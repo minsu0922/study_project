@@ -37,5 +37,11 @@
     "topic" : "정수 오버플로와 형 변환",
     "lastUsedAt" : "2026-11-22",
     "usedCount" : 1
+  }, {
+    "id" : 1088,
+    "domain" : "LANGUAGE_RUNTIME",
+    "topic" : "참조형 매개변수의 값 전달과 재할당",
+    "lastUsedAt" : "2026-11-29",
+    "usedCount" : 1
   } ]
 }
