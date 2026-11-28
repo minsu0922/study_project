@@ -1,0 +1,104 @@
+{
+  "formatVersion" : 1,
+  "note" : "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
+  "date" : "2026-11-29",
+  "generatedAt" : "2026-11-28T23:00:14.421447829Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-5",
+  "documentSlug" : null,
+  "problems" : [ {
+    "type" : null,
+    "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 자바는 인자를 값으로 넘기는데, 배열 변수에 든 값은 배열 객체를 가리키는 참조(주소 같은 것)다. 그래서 매개변수와 원래 변수가 같은 배열을 가리키고, 그 배열의 칸을 바꾸면 양쪽에서 보인다.\n6행 int[] nums = {1, 2, 3}: nums는 [1, 2, 3] 배열을 가리킨다.\n7행 change(nums): nums의 참조가 복사되어 arr도 같은 배열을 가리킨다.\n3행 arr[0] = 10: 같은 배열의 첫 칸이 10으로 바뀌어 배열은 [10, 2, 3]이 된다.\n8행 System.out.println(nums[0]): nums도 같은 배열을 보므로 10을 출력한다.\n그래서 출력은 10이다.",
+    "choices" : [ {
+      "text" : "1",
+      "correct" : false,
+      "rationale" : "메서드에 배열 사본이 넘어가서 원본은 그대로라고 오해한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "10",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "0",
+      "correct" : false,
+      "rationale" : "메서드가 끝나면 바꾼 배열이 초기화된다고 오해한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "11",
+      "correct" : false,
+      "rationale" : "arr[0] = 10이 기존 값에 10을 더한다고 오해한 답이다",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "메서드 안에서 배열 원소를 바꿀 때의 결과",
+    "questionKind" : null,
+    "skipReason" : ""
+  }, {
+    "type" : null,
+    "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 매개변수는 인자의 값을 복사해 받은 별개의 지역 변수다. 매개변수에 새 객체를 대입(재할당)하면 그 매개변수만 다른 객체를 가리키고, 호출한 쪽 변수는 그대로다.\n7행 String word = \"hi\": word는 \"hi\" 문자열을 가리킨다.\n8행 addMark(word): 참조가 복사되어 s도 \"hi\"를 가리킨다.\n3행 s = s + \"!\": 새 문자열 \"hi!\"가 만들어지고 s만 그것을 가리킨다. word는 여전히 \"hi\"다.\n4행 System.out.println(s): hi!를 출력한다.\n9행 System.out.println(word): word는 바뀌지 않았으므로 hi를 출력한다.\n그래서 출력은 hi! / hi다.",
+    "choices" : [ {
+      "text" : "hi! / hi",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "hi! / hi!",
+      "correct" : false,
+      "rationale" : "매개변수 s에 새 문자열을 대입하면 호출한 쪽 word도 바뀐다고 오해한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "hi / hi",
+      "correct" : false,
+      "rationale" : "3행의 대입이 메서드 안의 s조차 바꾸지 못한다고 오해한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "hi / hi!",
+      "correct" : false,
+      "rationale" : "출력 순서와 대입 효과를 거꾸로 이해한 답이다",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "매개변수에 새 문자열을 대입할 때의 결과",
+    "questionKind" : null,
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : [ {
+    "problemIndex" : 1,
+    "type" : "AWKWARD_SENTENCE",
+    "message" : "어색하거나 뜻이 흐린 문장이 있습니다",
+    "detail" : "지금: 「출력 순서와 대입 효과를 거꾸로 이해한 답이다」\n고치면: 4행 출력에는 대입 전 값이 찍히고 9행 출력에는 대입된 값이 찍힌다고 오해한 답이다",
+    "suggestion" : {
+      "target" : "RATIONALE",
+      "choiceIndex" : 3,
+      "text" : "4행 출력에는 대입 전 값이 찍히고 9행 출력에는 대입된 값이 찍힌다고 오해한 답이다"
+    }
+  } ],
+  "codeTopic" : "참조형 매개변수의 값 전달과 재할당",
+  "codeParts" : [ {
+    "problemIndex" : 0,
+    "kind" : "CODE_OUTPUT",
+    "language" : "java",
+    "code" : "public class Main {\n    static void change(int[] arr) {\n        arr[0] = 10;\n    }\n    public static void main(String[] args) {\n        int[] nums = {1, 2, 3};\n        change(nums);\n        System.out.println(nums[0]);\n    }\n}",
+    "expectedOutput" : "10",
+    "targetLine" : 0,
+    "errorType" : ""
+  }, {
+    "problemIndex" : 1,
+    "kind" : "CODE_OUTPUT",
+    "language" : "java",
+    "code" : "public class Main {\n    static void addMark(String s) {\n        s = s + \"!\";\n        System.out.println(s);\n    }\n    public static void main(String[] args) {\n        String word = \"hi\";\n        addMark(word);\n        System.out.println(word);\n    }\n}",
+    "expectedOutput" : "hi!\nhi",
+    "targetLine" : 0,
+    "errorType" : ""
+  } ]
+}

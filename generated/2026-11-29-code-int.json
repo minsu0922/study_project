@@ -1,0 +1,94 @@
+{
+  "formatVersion" : 1,
+  "note" : "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
+  "date" : "2026-11-29",
+  "generatedAt" : "2026-11-28T23:00:14.467647094Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "INTERMEDIATE",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-5",
+  "documentSlug" : null,
+  "problems" : [ {
+    "type" : null,
+    "question" : "빈칸에 코드를 넣어 실행했을 때 1이 출력되게 하려면 무엇을 넣어야 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 매개변수 b는 참조의 복사본이라 b.v를 바꾸면 원래 객체가 바뀐다. 하지만 b에 새 객체를 대입하면 그 뒤의 b.v 변경은 새 객체에만 적용되고 원래 객체는 그대로다.\n10행 Box box = new Box(): box는 v가 0인 객체를 가리킨다.\n11행 box.v = 1: 그 객체의 v가 1이 된다.\n12행 update(box): b도 같은 객체를 가리킨다.\n6행 b = new Box(): b가 v가 0인 새 객체를 가리키게 된다. box는 여전히 원래 객체다.\n7행 b.v = b.v + 5: 새 객체의 v가 5가 된다. 원래 객체의 v는 1 그대로다.\n13행 System.out.println(box.v): 1을 출력한다.\n오답 b.v = 10이나 b.v++는 6행에서 b가 원래 객체를 계속 가리키므로 7행 변경이 box에 반영되어 출력이 1이 아니게 된다.\n그래서 빈칸에 들어갈 코드는 b = new Box()다.",
+    "choices" : [ {
+      "text" : "b = new Box()",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "b.v = 0",
+      "correct" : false,
+      "rationale" : "원래 객체의 v를 0으로 만든 뒤 5를 더해 5가 출력된다",
+      "matchText" : ""
+    }, {
+      "text" : "b.v = 10",
+      "correct" : false,
+      "rationale" : "원래 객체의 v를 10으로 만든 뒤 5를 더해 15가 출력된다",
+      "matchText" : ""
+    }, {
+      "text" : "b.v++",
+      "correct" : false,
+      "rationale" : "원래 객체의 v가 2가 된 뒤 5를 더해 7이 출력된다",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "매개변수 재할당과 필드 변경이 섞인 메서드",
+    "questionKind" : null,
+    "skipReason" : ""
+  }, {
+    "type" : null,
+    "question" : "다음 코드는 0을 출력해야 하지만 2를 출력한다. 5행을 어떻게 고쳐야 0이 출력되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 매개변수에 새 객체를 대입하면 매개변수만 다른 객체를 가리킬 뿐 호출한 쪽 변수는 바뀌지 않는다. 원래 객체를 바꾸려면 매개변수가 가리키는 객체의 메서드를 호출해야 한다.\n8행 List<String> names = new ArrayList<>(): names는 빈 리스트를 가리킨다.\n9행과 10행 names.add: names는 [A, B]가 된다.\n11행 clearAll(names): list도 같은 [A, B] 리스트를 가리킨다.\n5행 list.clear(): 같은 리스트의 원소를 모두 지워 리스트는 []가 된다.\n12행 System.out.println(names.size()): names도 같은 리스트를 보므로 0을 출력한다.\n원래 코드 list = new ArrayList<>()는 5행에서 list만 새 리스트를 가리키게 하므로 names는 [A, B]로 남아 2가 출력된다.\n그래서 고칠 코드는 list.clear();다.",
+    "choices" : [ {
+      "text" : "list.clear();",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "list = null;",
+      "correct" : false,
+      "rationale" : "매개변수에 null을 넣으면 원래 리스트도 사라진다고 오해한 답으로 2가 출력된다",
+      "matchText" : ""
+    }, {
+      "text" : "list = List.of();",
+      "correct" : false,
+      "rationale" : "빈 리스트를 매개변수에 대입해도 호출한 쪽은 그대로라 2가 출력된다",
+      "matchText" : ""
+    }, {
+      "text" : "list.remove(0);",
+      "correct" : false,
+      "rationale" : "첫 원소 하나만 지워 1이 출력된다",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "리스트를 비우려는 메서드의 버그 고치기",
+    "questionKind" : null,
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : [ ],
+  "codeTopic" : "참조형 매개변수의 값 전달과 재할당",
+  "codeParts" : [ {
+    "problemIndex" : 0,
+    "kind" : "CODE_BLANK",
+    "language" : "java",
+    "code" : "class Box {\n    int v;\n}\npublic class Main {\n    static void update(Box b) {\n        ____;\n        b.v = b.v + 5;\n    }\n    public static void main(String[] args) {\n        Box box = new Box();\n        box.v = 1;\n        update(box);\n        System.out.println(box.v);\n    }\n}",
+    "expectedOutput" : "1",
+    "targetLine" : 0,
+    "errorType" : ""
+  }, {
+    "problemIndex" : 1,
+    "kind" : "CODE_FIX",
+    "language" : "java",
+    "code" : "import java.util.*;\n\npublic class Main {\n    static void clearAll(List<String> list) {\n        list = new ArrayList<>();\n    }\n    public static void main(String[] args) {\n        List<String> names = new ArrayList<>();\n        names.add(\"A\");\n        names.add(\"B\");\n        clearAll(names);\n        System.out.println(names.size());\n    }\n}",
+    "expectedOutput" : "0",
+    "targetLine" : 5,
+    "errorType" : ""
+  } ]
+}
