@@ -18,6 +18,7 @@ public record MapResponse(List<DomainNode> domains, List<LinkNode> links) {
     }
 
     /**
+     * @param id          주제 번호. 주제 없이 나온 문서가 선 역은 문서 번호에 음수 부호를 붙인다
      * @param title       문서 제목(없으면 줄인 주제 문장)
      * @param shortName   역 이름
      * @param description 주제 문장의 줄표 뒤 설명. 없으면 null

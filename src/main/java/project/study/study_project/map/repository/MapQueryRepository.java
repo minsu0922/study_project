@@ -30,6 +30,17 @@ public interface MapQueryRepository extends Repository<Document, Long> {
         int getLineColor();
     }
 
+    /** 주제 없이 나온 공개 문서 — 관리자가 직접 쓰거나 올린 글, 주제가 지워진 글 */
+    @Query("select d.id as id, d.domain as domain, d.slug as slug, d.title as title, d.contentMd as contentMd "
+            + "from Document d where d.hidden = false and d.topicId is null and d.domain in :domains order by d.id asc")
+    List<LooseDocRow> looseDocuments(@Param("domains") Collection<DomainCode> domains);
+
+    interface LooseDocRow extends DocText {
+        Long getId();
+
+        DomainCode getDomain();
+    }
+
     interface TopicRow {
         Long getId();
 
@@ -40,9 +51,12 @@ public interface MapQueryRepository extends Repository<Document, Long> {
         String getShortName();
     }
 
-    interface DocRow {
+    interface DocRow extends DocText {
         Long getTopicId();
+    }
 
+    /** 주제와 이어졌든 아니든 역에 붙는 문서 한 편 */
+    interface DocText {
         String getSlug();
 
         String getTitle();

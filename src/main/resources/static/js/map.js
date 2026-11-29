@@ -111,9 +111,9 @@ function renderLegend() {
   }
 }
 
-/* ── 주소 ── #NETWORK-1107처럼 펼친 역을 남긴다. 새로 고치거나 주소를 보내도 같은 역이 열린다 */
+/* ── 주소 ── #NETWORK-1107처럼 펼친 역을 남긴다. 주제 없는 문서의 역은 번호가 음수다(#NETWORK--288). 새로 고치거나 주소를 보내도 같은 역이 열린다 */
 function topicInHash() {
-  const id = Number((/-(\d+)$/.exec(location.hash) || [])[1]);
+  const id = Number((/-(-?\d+)$/.exec(location.hash) || [])[1]);
   return topicIndex.has(id) ? id : null;
 }
 

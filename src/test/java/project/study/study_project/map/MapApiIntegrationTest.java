@@ -218,8 +218,70 @@ class MapApiIntegrationTest {
         assertThat(ids.indexOf(firstB.getId().intValue())).isLessThan(ids.indexOf(lastA.getId().intValue()));
     }
 
+    @Test
+    @DisplayName("주제 없는 문서는 노선 끝에 역으로 선다. 입문편과 심화편은 한 역이다")
+    void looseDocumentsBecomeStations() throws Exception {
+        TopicQueueItem t = topic(TestDomains.NETWORK, "TCP 연결", 1000);
+        Document beginner = looseDoc(TestDomains.NETWORK, "직접 쓴 글 (TIME_WAIT)", "loose-x", "본문");
+        Document advanced = looseDoc(TestDomains.NETWORK, "직접 쓴 글 (TIME_WAIT)", "loose-x-advanced", ADVANCED_BODY);
+        problem(beginner.getSlug());
+        problem(advanced.getSlug());
+
+        String body = mockMvc.perform(get("/api/map")).andExpect(status().isOk())
+                .andExpect(jsonPath(node(-beginner.getId(), "shortName"), hasItem("TIME_WAIT")))
+                .andExpect(jsonPath(node(-beginner.getId(), "documents.length()"), hasItem(2)))
+                .andExpect(jsonPath(node(-beginner.getId(), "problemTotal"), hasItem(2)))
+                .andExpect(jsonPath(node(-advanced.getId(), "id")).isEmpty())
+                .andReturn().getResponse().getContentAsString();
+
+        List<Integer> ids = JsonPath.read(body, "$.data.domains[?(@.code=='NETWORK')].topics[*].id");
+        assertThat(ids.indexOf(-beginner.getId().intValue())).isGreaterThan(ids.indexOf(t.getId().intValue()));
+    }
+
+    @Test
+    @DisplayName("주제에 이으면 따로 서지 않고, 숨기거나 분야가 꺼지면 빠진다")
+    void looseStationDisappears() throws Exception {
+        TopicQueueItem t = topic(TestDomains.NETWORK, "TCP 연결", 1000);
+        Document linked = looseDoc(TestDomains.NETWORK, "이을 글", "loose-a", "본문");
+        linked.linkTopic(t.getId());
+        Document hidden = looseDoc(TestDomains.NETWORK, "숨길 글", "loose-b", "본문");
+        hidden.hide();
+        Document off = looseDoc(TestDomains.OS, "꺼질 분야 글", "loose-c", "본문");
+        documentRepository.flush();
+        domainSettingService.findAll().stream().filter(s -> s.getDomain().equals(TestDomains.OS))
+                .forEach(s -> domainSettingService.edit(TestDomains.OS,
+                        new AdminDomainSettingRequest(false, s.getDisplayName(), s.getHint())));
+
+        mockMvc.perform(get("/api/map")).andExpect(status().isOk())
+                .andExpect(jsonPath(node(t, "documents[0].slug"), hasItem(linked.getSlug())))
+                .andExpect(jsonPath(node(-linked.getId(), "id")).isEmpty())
+                .andExpect(jsonPath(node(-hidden.getId(), "id")).isEmpty())
+                .andExpect(jsonPath(node(-off.getId(), "id")).isEmpty());
+    }
+
+    @Test
+    @DisplayName("주제 없는 문서의 역에도 내 진도가 실린다")
+    void looseStationCarriesProgress() throws Exception {
+        Document d = looseDoc(TestDomains.NETWORK, "괄호가 길면 앞부분 (열두 글자를 넘는 긴 설명이다)", "loose-p", "본문");
+        Problem p = problem(d.getSlug());
+        User me = fixtures.user(Role.USER);
+        quizService.submit(me.getId(), new QuizSubmitRequest(p.getId(), "O"));
+
+        mockMvc.perform(get("/api/map").header(HttpHeaders.AUTHORIZATION, fixtures.bearer(me)))
+                .andExpect(jsonPath(node(-d.getId(), "shortName"), hasItem("괄호가 길면 앞부분")))
+                .andExpect(jsonPath(node(-d.getId(), "solved"), hasItem(1)));
+    }
+
     private static String node(TopicQueueItem t, String field) {
-        return "$.data.domains[*].topics[?(@.id==" + t.getId() + ")]." + field;
+        return node(t.getId(), field);
+    }
+
+    private static String node(Long id, String field) {
+        return "$.data.domains[*].topics[?(@.id==" + id + ")]." + field;
+    }
+
+    private Document looseDoc(DomainCode domain, String title, String slug, String body) {
+        return documentRepository.saveAndFlush(Document.create(domain, title, slug, body, null, Set.of()));
     }
 
     private TopicQueueItem topic(DomainCode domain, String text, int sortOrder) {

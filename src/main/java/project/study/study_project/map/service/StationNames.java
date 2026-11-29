@@ -6,6 +6,7 @@ import project.study.study_project.llm.domain.TopicQueueItem;
 final class StationNames {
 
     private static final int MAX = 24;
+    private static final int MAX_INNER = 12;
     private static final String[] SEPARATORS = {" — ", " (", "—"};
 
     private StationNames() {
@@ -34,6 +35,18 @@ final class StationNames {
         }
         s = s.strip();
         return s.length() > MAX ? s.substring(0, MAX) + "…" : s;
+    }
+
+    /** 문서 제목에서 역 이름을 딴다. 제목 끝 괄호에 든 짧은 이름(예: TIME_WAIT)이 있으면 그것을 쓴다 */
+    static String ofTitle(String title) {
+        int open = title.lastIndexOf('(');
+        if (open > 0 && title.endsWith(")")) {
+            String inner = title.substring(open + 1, title.length() - 1).strip();
+            if (!inner.isEmpty() && inner.length() <= MAX_INNER) {
+                return inner;
+            }
+        }
+        return shorten(title);
     }
 
     /** 주제 문장에서 줄표 뒤 설명. 없으면 null */
