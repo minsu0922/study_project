@@ -92,6 +92,14 @@ public class TopicLink {
         decide(TopicLinkStatus.REJECTED);
     }
 
+    /** 이유를 적어 보냈을 때만 바꾼다. 빈칸이면 있던 이유를 둔다. */
+    public void changeReason(String reason) {
+        String next = normalizeReason(reason);
+        if (next != null) {
+            this.reason = next;
+        }
+    }
+
     private void decide(TopicLinkStatus next) {
         // 같은 버튼을 두 번 눌러도 처음 정한 때가 남는다
         if (status == next) {

@@ -10,13 +10,16 @@ import project.study.study_project.learningpath.repository.LearningPathStatsRepo
 import project.study.study_project.learningpath.repository.LearningPathStatsRepository.KeyProgress;
 import project.study.study_project.llm.client.ClaudeDocumentGenerator;
 import project.study.study_project.llm.client.DocumentEdition;
+import project.study.study_project.map.domain.TopicLinkStatus;
 import project.study.study_project.map.dto.MapResponse;
 import project.study.study_project.map.dto.MapResponse.DocLink;
 import project.study.study_project.map.dto.MapResponse.DomainNode;
 import project.study.study_project.map.dto.MapResponse.TopicNode;
 import project.study.study_project.map.repository.MapQueryRepository;
+import project.study.study_project.map.repository.MapQueryRepository.ColorRow;
 import project.study.study_project.map.repository.MapQueryRepository.DocRow;
 import project.study.study_project.map.repository.MapQueryRepository.TopicRow;
+import project.study.study_project.map.repository.TopicLinkRepository;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -25,16 +28,15 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** 지도 조립 — 쿼리는 네 번(주제, 문서, 문제 수, 내 진도)이고 주제 수와 상관없다. */
+/** 지도 조립 — 쿼리는 여섯 번(주제, 문서, 문제 수, 내 진도, 노선 색, 환승)이고 주제 수와 상관없다. */
 @Service
 @RequiredArgsConstructor
 public class MapService {
 
-    private static final int MAX_TITLE = 24;
-
     private final MapQueryRepository mapRepository;
     private final LearningPathStatsRepository statsRepository;
     private final DomainCatalog domainCatalog;
+    private final TopicLinkRepository linkRepository;
 
     /** @param userId 비로그인이면 null — 진도 쿼리를 건너뛰고 0으로 채운다 */
     @Transactional(readOnly = true)
@@ -69,17 +71,32 @@ public class MapService {
                 links.add(new DocLink(d.getSlug(), d.getTitle(), editionOf(d)));
             }
             nodesByDomain.computeIfAbsent(t.getDomain(), k -> new ArrayList<>())
-                    .add(new TopicNode(t.getId(), titleOf(t, mine), links, total, attempted, solved));
+                    .add(new TopicNode(t.getId(), titleOf(t, mine),
+                            StationNames.of(t.getShortName(), t.getTopic()),
+                            StationNames.description(t.getTopic()), links, total, attempted, solved));
         }
 
+        Map<DomainCode, Integer> colors = mapRepository.lineColors().stream()
+                .collect(Collectors.toMap(ColorRow::getDomain, ColorRow::getLineColor));
         List<DomainNode> result = new ArrayList<>();
         for (DomainCode code : domains) {
             List<TopicNode> nodes = nodesByDomain.get(code);
             if (nodes != null) {
-                result.add(new DomainNode(code.value(), domainCatalog.displayName(code), nodes));
+                result.add(new DomainNode(code.value(), domainCatalog.displayName(code),
+                        colors.getOrDefault(code, 1), nodes));
             }
         }
-        return new MapResponse(result);
+        return new MapResponse(result, links(topics));
+    }
+
+    /** 두 주제가 모두 지도에 있고 분야가 다른 승인 쌍. 승인한 뒤 분야가 꺼지거나 같아진 쌍은 빠진다 */
+    private List<List<Long>> links(List<TopicRow> topics) {
+        Map<Long, DomainCode> domainOf = topics.stream().collect(Collectors.toMap(TopicRow::getId, TopicRow::getDomain));
+        return linkRepository.findAllByStatusOrderByTopicAIdAscTopicBIdAsc(TopicLinkStatus.APPROVED).stream()
+                .filter(l -> domainOf.containsKey(l.getTopicAId()) && domainOf.containsKey(l.getTopicBId()))
+                .filter(l -> !domainOf.get(l.getTopicAId()).equals(domainOf.get(l.getTopicBId())))
+                .map(l -> List.of(l.getTopicAId(), l.getTopicBId()))
+                .toList();
     }
 
     private static String editionOf(DocRow d) {
@@ -90,26 +107,9 @@ public class MapService {
     /** 입문편 제목, 없으면 첫 문서 제목, 문서가 없으면 줄인 주제 문장 */
     private static String titleOf(TopicRow topic, List<DocRow> docs) {
         if (docs.isEmpty()) {
-            return shorten(topic.getTopic());
+            return StationNames.shorten(topic.getTopic());
         }
         return docs.stream().filter(d -> "BEGINNER".equals(editionOf(d))).findFirst()
                 .orElse(docs.get(0)).getTitle();
-    }
-
-    /** 구분자(" — ", " (", "—") 중 처음 나오는 곳 앞까지 자르고, 그래도 24자를 넘으면 24자 + 줄임표 */
-    static String shorten(String topic) {
-        String s = topic;
-        int cut = -1;
-        for (String sep : new String[]{" — ", " (", "—"}) {
-            int i = s.indexOf(sep);
-            if (i > 0 && (cut < 0 || i < cut)) {
-                cut = i;
-            }
-        }
-        if (cut > 0) {
-            s = s.substring(0, cut);
-        }
-        s = s.strip();
-        return s.length() > MAX_TITLE ? s.substring(0, MAX_TITLE) + "…" : s;
     }
 }
