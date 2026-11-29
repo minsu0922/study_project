@@ -84,6 +84,10 @@ public class Document {
     @Column(name = "topic_id")
     private Long topicId;
 
+    /** 사람이 연결을 푼 문서(V52). 주제가 지워져 비게 된 것과 다르다. 백필은 이 문서를 다시 잇지 않는다. */
+    @Column(name = "topic_unlinked", nullable = false)
+    private boolean topicUnlinked;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -104,6 +108,13 @@ public class Document {
 
     public void linkTopic(Long topicId) {
         this.topicId = topicId;
+        this.topicUnlinked = false;
+    }
+
+    /** 사람이 연결을 푼다. 푼 사실을 남겨야 백필이 되돌리지 않는다. */
+    public void unlinkTopic() {
+        this.topicId = null;
+        this.topicUnlinked = true;
     }
 
     /** 관리자 등록용 팩터리. slug 중복 검사는 서비스 책임(DOC_002). */

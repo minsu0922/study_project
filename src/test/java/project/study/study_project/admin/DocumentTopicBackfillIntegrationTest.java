@@ -179,6 +179,61 @@ class DocumentTopicBackfillIntegrationTest {
     }
 
     @Test
+    @DisplayName("손으로 푼 문서는 다시 잇지 않고 UNLINKED_BY_HAND로 보고한다")
+    void keepsManualUnlink() throws IOException {
+        TopicQueueItem topic = topic(TestDomains.NETWORK);
+        writeUsage(usage(topic.getId(), "NETWORK", "2026-10-05"));
+        writeDocumentFile("2026-10-05", "NETWORK", "bf-a-" + suffix, null);
+        Document a = document("bf-a-" + suffix);
+        backfillService.backfill();
+        backfillService.linkTopic(a.getId(), null);
+
+        DocumentTopicBackfillResult result = backfillService.backfill();
+
+        assertThat(a.getTopicId()).isNull();
+        assertThat(result.linked()).isZero();
+        assertThat(result.unlinked())
+                .extracting(DocumentTopicBackfillResult.Unlinked::topicId, DocumentTopicBackfillResult.Unlinked::reason)
+                .containsExactly(Tuple.tuple(topic.getId(), "UNLINKED_BY_HAND"));
+    }
+
+    @Test
+    @DisplayName("한 편만 손으로 풀었으면 다른 편은 이은 채로 둔다")
+    void manualUnlinkOfOneEditionKeepsTheOther() throws IOException {
+        TopicQueueItem topic = topic(TestDomains.NETWORK);
+        writeUsage(usage(topic.getId(), "NETWORK", "2026-10-05"));
+        writeDocumentFile("2026-10-05", "NETWORK", "bf-a-" + suffix, "bf-b-" + suffix);
+        Document a = document("bf-a-" + suffix);
+        Document b = document("bf-b-" + suffix);
+        backfillService.linkTopic(a.getId(), null);
+
+        DocumentTopicBackfillResult result = backfillService.backfill();
+
+        assertThat(a.getTopicId()).isNull();
+        assertThat(b.getTopicId()).isEqualTo(topic.getId());
+        assertThat(result.linked()).isEqualTo(1);
+        assertThat(result.unlinked()).extracting(DocumentTopicBackfillResult.Unlinked::reason)
+                .containsExactly("UNLINKED_BY_HAND");
+    }
+
+    @Test
+    @DisplayName("풀었다가 손으로 다시 이으면 백필도 이어진 문서로 센다")
+    void relinkingByHandClearsTheUnlink() throws IOException {
+        TopicQueueItem topic = topic(TestDomains.NETWORK);
+        writeUsage(usage(topic.getId(), "NETWORK", "2026-10-05"));
+        writeDocumentFile("2026-10-05", "NETWORK", "bf-a-" + suffix, null);
+        Document a = document("bf-a-" + suffix);
+        backfillService.linkTopic(a.getId(), null);
+        backfillService.linkTopic(a.getId(), topic.getId());
+
+        DocumentTopicBackfillResult result = backfillService.backfill();
+
+        assertThat(result.linked()).isEqualTo(1);
+        assertThat(result.unlinked()).isEmpty();
+        assertThat(a.getTopicId()).isEqualTo(topic.getId());
+    }
+
+    @Test
     @DisplayName("손으로 잇고 풀고, 없는 주제 id는 404")
     void manualLinkAndUnlink() throws Exception {
         TopicQueueItem topic = topic(TestDomains.NETWORK);

@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -36,7 +37,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DocumentTopicBackfillService {
 
-    private static final int ALREADY_LINKED = -1;
+    private enum LinkResult { LINKED, NOT_FOUND, ALREADY_LINKED, UNLINKED_BY_HAND }
 
     private final TopicQueueItemRepository topicRepository;
     private final DocumentRepository documentRepository;
@@ -72,22 +73,18 @@ public class DocumentTopicBackfillService {
                 unlinked.add(problem);
                 continue;
             }
-            int[] results = {link(topic.getId(), file.document()), link(topic.getId(), file.advancedDocument())};
-            int count = 0;
-            boolean alreadyLinked = false;
-            for (int result : results) {
-                if (result == ALREADY_LINKED) {
-                    alreadyLinked = true;
-                } else {
-                    count += result;
-                }
-            }
-            if (alreadyLinked) {
+            List<LinkResult> results = List.of(
+                    link(topic.getId(), file.document()), link(topic.getId(), file.advancedDocument()));
+            if (results.contains(LinkResult.ALREADY_LINKED)) {
                 unlinked.add(unlinked(usage, "ALREADY_LINKED"));
-            } else if (count == 0) {
+            }
+            if (results.contains(LinkResult.UNLINKED_BY_HAND)) {
+                unlinked.add(unlinked(usage, "UNLINKED_BY_HAND"));
+            }
+            if (results.stream().allMatch(r -> r == LinkResult.NOT_FOUND)) {
                 unlinked.add(unlinked(usage, "DOCUMENT_MISSING"));
             }
-            linked += count;
+            linked += Collections.frequency(results, LinkResult.LINKED);
         }
         return new DocumentTopicBackfillResult(linked, unlinked);
     }
@@ -100,7 +97,11 @@ public class DocumentTopicBackfillService {
         if (topicId != null && !topicRepository.existsById(topicId)) {
             throw new BusinessException(ErrorCode.TOPIC_001);
         }
-        document.linkTopic(topicId);
+        if (topicId == null) {
+            document.unlinkTopic();
+        } else {
+            document.linkTopic(topicId);
+        }
     }
 
     /** 기록에 분야가 없으면 대기열 줄의 분야와 견준다 */
@@ -109,18 +110,21 @@ public class DocumentTopicBackfillService {
         return file.domain() != null && file.domain().value().equals(expected);
     }
 
-    /** 이은 문서는 1, 못 찾으면 0, 이미 다른 주제에 이어져 있으면 ALREADY_LINKED. 손으로 이은 것을 덮지 않는다 */
-    private int link(Long topicId, GeneratedDocumentItem item) {
+    /** 사람이 다른 주제에 잇거나 푼 문서는 건드리지 않는다 */
+    private LinkResult link(Long topicId, GeneratedDocumentItem item) {
         if (item == null || item.slug() == null) {
-            return 0;
+            return LinkResult.NOT_FOUND;
         }
         return documentRepository.findBySlug(item.slug()).map(document -> {
             if (document.getTopicId() != null && !document.getTopicId().equals(topicId)) {
-                return ALREADY_LINKED;
+                return LinkResult.ALREADY_LINKED;
+            }
+            if (document.isTopicUnlinked()) {
+                return LinkResult.UNLINKED_BY_HAND;
             }
             document.linkTopic(topicId);
-            return 1;
-        }).orElse(0);
+            return LinkResult.LINKED;
+        }).orElse(LinkResult.NOT_FOUND);
     }
 
     private static Unlinked unlinked(TopicUsageFile.Usage usage, String reason) {
