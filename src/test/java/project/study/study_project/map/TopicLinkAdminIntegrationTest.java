@@ -89,8 +89,9 @@ class TopicLinkAdminIntegrationTest {
 
         mockMvc.perform(get("/api/map")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.links.length()").value(1))
-                .andExpect(jsonPath("$.data.links[0][0]").value(net.getId()))
-                .andExpect(jsonPath("$.data.links[0][1]").value(os.getId()));
+                .andExpect(jsonPath("$.data.links[0].a").value(net.getId()))
+                .andExpect(jsonPath("$.data.links[0].b").value(os.getId()))
+                .andExpect(jsonPath("$.data.links[0].reason").value("같은 장치"));
         list("APPROVED").andExpect(jsonPath("$.data.links[0].a.name").value("쿠키"))
                 .andExpect(jsonPath("$.data.links[0].a.approvedCount").value(1))
                 .andExpect(jsonPath("$.data.approved").value(1));

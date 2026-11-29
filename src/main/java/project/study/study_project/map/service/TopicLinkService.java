@@ -91,7 +91,7 @@ public class TopicLinkService {
         TopicLink existing = linkRepository.findByTopicAIdAndTopicBId(Math.min(one, other), Math.max(one, other))
                 .orElse(null);
         if (existing != null && existing.getStatus() == TopicLinkStatus.APPROVED) {
-            throw new BusinessException(ErrorCode.LINK_002, "이미 환승으로 이은 주제입니다.");
+            throw new BusinessException(ErrorCode.LINK_002, "이미 이어진 주제입니다.");
         }
         requireConnectable(one, other);
         if (existing != null) {
@@ -186,12 +186,12 @@ public class TopicLinkService {
             throw new BusinessException(ErrorCode.LINK_002, "개념 문서 주제끼리만 이을 수 있습니다.");
         }
         if (a.getDomain().equals(b.getDomain())) {
-            throw new BusinessException(ErrorCode.LINK_002, "분야가 같은 주제는 환승이 아닙니다. 이미 같은 노선에 있습니다.");
+            throw new BusinessException(ErrorCode.LINK_002, "분야가 같은 주제는 이을 수 없습니다. 이미 같은 노선에 있습니다.");
         }
         Map<Long, Integer> approved = approvedCounts(linkRepository.findAll());
         for (TopicQueueItem t : List.of(a, b)) {
             if (approved.getOrDefault(t.getId(), 0) >= MAX_PER_TOPIC) {
-                throw new BusinessException(ErrorCode.LINK_002, "「" + StationNames.of(t) + "」은(는) 환승이 이미 "
+                throw new BusinessException(ErrorCode.LINK_002, "「" + StationNames.of(t) + "」은(는) 이어진 주제가 이미 "
                         + MAX_PER_TOPIC + "곳입니다. 하나를 거절한 뒤 다시 이으세요.");
             }
         }

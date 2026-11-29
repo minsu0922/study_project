@@ -3837,9 +3837,23 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .map-docs a:hover { border-color: var(--border-strong); background: var(--fill); }
 .map-docs .badge { flex: none; margin: 0; }
 .map-go { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.map-info .map-transfer { gap: 5px; padding: 4px 10px; min-height: 0; border: 2px solid var(--c2); border-radius: 0; background: var(--card); color: var(--text); font: inherit; font-size: var(--fs-2); font-weight: 600; text-align: left; cursor: pointer; }
-.map-transfer b { color: var(--c2); }
-.map-info .map-transfer:hover { background: var(--fill); }
+.mn { margin-top: 14px; }
+.mn h4 { margin: 0 0 8px; font-size: 15px; }
+.mn-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.mn article { max-width: 560px; padding: 10px 12px 12px; background: var(--card); border: 1px solid var(--border); }
+.mn svg { display: block; width: 100%; height: auto; max-width: 400px; margin: 0 auto; }
+.mn p { margin: 6px 0 10px; font-size: var(--fs-2); word-break: keep-all; }
+.mn article button {
+  min-height: 38px; padding: 6px 14px; border: 2px solid var(--k); border-radius: 0; background: none; color: var(--text);
+  font: inherit; font-size: var(--fs-2); font-weight: 700; cursor: pointer;
+}
+.mn article button:hover { background: var(--fill); }
+/* 역을 가리키면 이어진 역만 진하게 남는다 */
+.ml.is-hover .ml-stop:not(.is-lit), .ml.is-hover g[data-dot]:not(.is-lit) { opacity: .22; }
+.ml.is-hover .ml-strip > svg > path { opacity: .35; }
+.ml.is-hover .ml-stop.is-lit span { outline: 2px solid var(--text); }
+.ml-stop, .ml g[data-dot] { transition: opacity .12s; }
+@media (prefers-reduced-motion: reduce) { .ml-stop, .ml g[data-dot] { transition: none; } }
 @media (max-width: 767px) {
   .ml-line { grid-template-columns: minmax(0, 1fr); }
   .ml-all { margin-bottom: 10px; }

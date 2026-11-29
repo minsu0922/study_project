@@ -5,9 +5,13 @@ import java.util.List;
 /**
  * 기술 지도 — 분야가 노선, 주제가 역이고, 역마다 문서와 내 진도가 붙는다.
  *
- * @param links 승인한 환승. 주제 번호 두 개씩이고, 두 주제가 모두 domains 안에 있다
+ * @param links 승인한 이어지는 주제 쌍. 두 주제가 모두 domains 안에 있다
  */
-public record MapResponse(List<DomainNode> domains, List<List<Long>> links) {
+public record MapResponse(List<DomainNode> domains, List<LinkNode> links) {
+
+    /** @param reason 두 주제가 함께 다루는 장치 한 줄. 없으면 null */
+    public record LinkNode(Long a, Long b, String reason) {
+    }
 
     /** @param colorNo 노선 색 번호(CSS 변수 --line-N) */
     public record DomainNode(String code, String label, int colorNo, List<TopicNode> topics) {

@@ -14,6 +14,7 @@ import project.study.study_project.map.domain.TopicLinkStatus;
 import project.study.study_project.map.dto.MapResponse;
 import project.study.study_project.map.dto.MapResponse.DocLink;
 import project.study.study_project.map.dto.MapResponse.DomainNode;
+import project.study.study_project.map.dto.MapResponse.LinkNode;
 import project.study.study_project.map.dto.MapResponse.TopicNode;
 import project.study.study_project.map.repository.MapQueryRepository;
 import project.study.study_project.map.repository.MapQueryRepository.ColorRow;
@@ -90,12 +91,12 @@ public class MapService {
     }
 
     /** 두 주제가 모두 지도에 있고 분야가 다른 승인 쌍. 승인한 뒤 분야가 꺼지거나 같아진 쌍은 빠진다 */
-    private List<List<Long>> links(List<TopicRow> topics) {
+    private List<LinkNode> links(List<TopicRow> topics) {
         Map<Long, DomainCode> domainOf = topics.stream().collect(Collectors.toMap(TopicRow::getId, TopicRow::getDomain));
         return linkRepository.findAllByStatusOrderByTopicAIdAscTopicBIdAsc(TopicLinkStatus.APPROVED).stream()
                 .filter(l -> domainOf.containsKey(l.getTopicAId()) && domainOf.containsKey(l.getTopicBId()))
                 .filter(l -> !domainOf.get(l.getTopicAId()).equals(domainOf.get(l.getTopicBId())))
-                .map(l -> List.of(l.getTopicAId(), l.getTopicBId()))
+                .map(l -> new LinkNode(l.getTopicAId(), l.getTopicBId(), l.getReason()))
                 .toList();
     }
 
