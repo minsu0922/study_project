@@ -92,16 +92,13 @@ public class DocumentTopicBackfillService {
     /** 손으로 잇는다. topicId가 null이면 푼다. 문서 본문은 건드리지 않으므로 캐시를 비우지 않는다 */
     @Transactional
     public void linkTopic(Long documentId, Long topicId) {
-        var document = documentRepository.findById(documentId)
-                .orElseThrow(() -> new BusinessException(ErrorCode.DOC_001));
+        if (!documentRepository.existsById(documentId)) {
+            throw new BusinessException(ErrorCode.DOC_001);
+        }
         if (topicId != null && !topicRepository.existsById(topicId)) {
             throw new BusinessException(ErrorCode.TOPIC_001);
         }
-        if (topicId == null) {
-            document.unlinkTopic();
-        } else {
-            document.linkTopic(topicId);
-        }
+        documentRepository.updateTopicLink(documentId, topicId, topicId == null);
     }
 
     /** 기록에 분야가 없으면 대기열 줄의 분야와 견준다 */
@@ -122,7 +119,9 @@ public class DocumentTopicBackfillService {
             if (document.isTopicUnlinked()) {
                 return LinkResult.UNLINKED_BY_HAND;
             }
-            document.linkTopic(topicId);
+            if (document.getTopicId() == null) {
+                documentRepository.updateTopicLink(document.getId(), topicId, false);
+            }
             return LinkResult.LINKED;
         }).orElse(LinkResult.NOT_FOUND);
     }

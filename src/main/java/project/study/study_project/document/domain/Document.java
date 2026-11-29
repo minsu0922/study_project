@@ -106,15 +106,10 @@ public class Document {
         this.tags = new LinkedHashSet<>(tags);
     }
 
+    /** 새로 등록하는 문서에만 쓴다. 나간 문서는 수정일이 바뀌므로 {@code DocumentRepository.updateTopicLink}로 잇는다. */
     public void linkTopic(Long topicId) {
         this.topicId = topicId;
         this.topicUnlinked = false;
-    }
-
-    /** 사람이 연결을 푼다. 푼 사실을 남겨야 백필이 되돌리지 않는다. */
-    public void unlinkTopic() {
-        this.topicId = null;
-        this.topicUnlinked = true;
     }
 
     /** 관리자 등록용 팩터리. slug 중복 검사는 서비스 책임(DOC_002). */

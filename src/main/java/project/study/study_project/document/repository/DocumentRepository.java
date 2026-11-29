@@ -1,6 +1,7 @@
 package project.study.study_project.document.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import project.study.study_project.document.domain.Document;
@@ -109,6 +110,16 @@ public interface DocumentRepository extends JpaRepository<Document, Long>, Docum
      * 이 분야를 쓰는 문서가 몇 건인지. {@link ProblemRepository#countByDomain}과 같은 이유.
      */
     long countByDomain(DomainCode domain);
+
+    /**
+     * 주제 연결만 바꾼다. 엔티티로 고치면 {@code @LastModifiedDate}가 수정일을 새로 찍어,
+     * 본문을 안 고친 글이 홈과 목록에서 방금 고친 글로 보인다.
+     *
+     * @param unlinked 사람이 푼 것인가. 백필은 이 값이 참인 문서를 다시 잇지 않는다
+     */
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("update Document d set d.topicId = :topicId, d.topicUnlinked = :unlinked where d.id = :id")
+    void updateTopicLink(@Param("id") Long id, @Param("topicId") Long topicId, @Param("unlinked") boolean unlinked);
 
     /** 랜딩 화면의 문서 수 — 내려 둔 문서는 읽을 수 없으므로 세지 않는다. */
     long countByHiddenFalse();

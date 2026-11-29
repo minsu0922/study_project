@@ -1,5 +1,6 @@
 package project.study.study_project.admin;
 
+import jakarta.persistence.EntityManager;
 import org.assertj.core.groups.Tuple;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
@@ -9,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
@@ -30,6 +32,7 @@ import project.study.study_project.user.domain.Role;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
@@ -66,6 +69,10 @@ class DocumentTopicBackfillIntegrationTest {
     private DocumentRepository documentRepository;
     @Autowired
     private TopicQueueItemRepository topicRepository;
+    @Autowired
+    private EntityManager em;
+    @Autowired
+    private JdbcTemplate jdbc;
 
     private final String suffix = UUID.randomUUID().toString().substring(0, 8);
 
@@ -93,8 +100,8 @@ class DocumentTopicBackfillIntegrationTest {
 
         assertThat(result.linked()).isEqualTo(2);
         assertThat(result.unlinked()).isEmpty();
-        assertThat(a.getTopicId()).isEqualTo(topic.getId());
-        assertThat(b.getTopicId()).isEqualTo(topic.getId());
+        assertThat(topicIdOf(a)).isEqualTo(topic.getId());
+        assertThat(topicIdOf(b)).isEqualTo(topic.getId());
     }
 
     @Test
@@ -122,7 +129,7 @@ class DocumentTopicBackfillIntegrationTest {
 
         assertThat(result.linked()).isZero();
         assertThat(result.unlinked().get(0).reason()).isEqualTo("DOMAIN_MISMATCH");
-        assertThat(a.getTopicId()).isNull();
+        assertThat(topicIdOf(a)).isNull();
     }
 
     @Test
@@ -156,7 +163,7 @@ class DocumentTopicBackfillIntegrationTest {
         DocumentTopicBackfillResult second = backfillService.backfill();
 
         assertThat(second.linked()).isEqualTo(1);
-        assertThat(a.getTopicId()).isEqualTo(topic.getId());
+        assertThat(topicIdOf(a)).isEqualTo(topic.getId());
     }
 
     @Test
@@ -171,7 +178,7 @@ class DocumentTopicBackfillIntegrationTest {
 
         DocumentTopicBackfillResult result = backfillService.backfill();
 
-        assertThat(a.getTopicId()).isEqualTo(topicB.getId());
+        assertThat(topicIdOf(a)).isEqualTo(topicB.getId());
         assertThat(result.linked()).isZero();
         assertThat(result.unlinked())
                 .extracting(DocumentTopicBackfillResult.Unlinked::topicId, DocumentTopicBackfillResult.Unlinked::reason)
@@ -190,7 +197,7 @@ class DocumentTopicBackfillIntegrationTest {
 
         DocumentTopicBackfillResult result = backfillService.backfill();
 
-        assertThat(a.getTopicId()).isNull();
+        assertThat(topicIdOf(a)).isNull();
         assertThat(result.linked()).isZero();
         assertThat(result.unlinked())
                 .extracting(DocumentTopicBackfillResult.Unlinked::topicId, DocumentTopicBackfillResult.Unlinked::reason)
@@ -209,8 +216,8 @@ class DocumentTopicBackfillIntegrationTest {
 
         DocumentTopicBackfillResult result = backfillService.backfill();
 
-        assertThat(a.getTopicId()).isNull();
-        assertThat(b.getTopicId()).isEqualTo(topic.getId());
+        assertThat(topicIdOf(a)).isNull();
+        assertThat(topicIdOf(b)).isEqualTo(topic.getId());
         assertThat(result.linked()).isEqualTo(1);
         assertThat(result.unlinked()).extracting(DocumentTopicBackfillResult.Unlinked::reason)
                 .containsExactly("UNLINKED_BY_HAND");
@@ -230,7 +237,7 @@ class DocumentTopicBackfillIntegrationTest {
 
         assertThat(result.linked()).isEqualTo(1);
         assertThat(result.unlinked()).isEmpty();
-        assertThat(a.getTopicId()).isEqualTo(topic.getId());
+        assertThat(topicIdOf(a)).isEqualTo(topic.getId());
     }
 
     @Test
@@ -243,13 +250,13 @@ class DocumentTopicBackfillIntegrationTest {
         mockMvc.perform(put("/api/admin/documents/" + a.getId() + "/topic").header("Authorization", admin)
                         .contentType(MediaType.APPLICATION_JSON).content("{\"topicId\":" + topic.getId() + "}"))
                 .andExpect(status().isOk());
-        assertThat(a.getTopicId()).isEqualTo(topic.getId());
+        assertThat(topicIdOf(a)).isEqualTo(topic.getId());
         assertThat(adminDocumentService.get(a.getId()).topicId()).isEqualTo(topic.getId());
 
         mockMvc.perform(put("/api/admin/documents/" + a.getId() + "/topic").header("Authorization", admin)
                         .contentType(MediaType.APPLICATION_JSON).content("{\"topicId\":null}"))
                 .andExpect(status().isOk());
-        assertThat(a.getTopicId()).isNull();
+        assertThat(topicIdOf(a)).isNull();
 
         mockMvc.perform(put("/api/admin/documents/" + a.getId() + "/topic").header("Authorization", admin)
                         .contentType(MediaType.APPLICATION_JSON).content("{\"topicId\":999999002}"))
@@ -277,6 +284,41 @@ class DocumentTopicBackfillIntegrationTest {
 
         assertThat(updated.title()).isEqualTo("고친 제목");
         assertThat(documentRepository.findById(a.getId()).orElseThrow().getTopicId()).isEqualTo(topic.getId());
+    }
+
+    @Test
+    @DisplayName("백필과 손으로 잇기·풀기는 문서 수정일을 바꾸지 않는다")
+    void topicLinkKeepsUpdatedAt() throws IOException {
+        TopicQueueItem topic = topic(TestDomains.NETWORK);
+        writeUsage(usage(topic.getId(), "NETWORK", "2026-10-05"));
+        writeDocumentFile("2026-10-05", "NETWORK", "bf-a-" + suffix, null);
+        Document a = document("bf-a-" + suffix);
+        em.flush();
+        LocalDateTime old = LocalDateTime.of(2026, 9, 1, 12, 0);
+        jdbc.update("UPDATE document SET updated_at = ? WHERE id = ?", old, a.getId());
+        em.clear();
+
+        backfillService.backfill();
+        assertThat(topicIdOf(a)).isEqualTo(topic.getId());
+        assertThat(updatedAtOf(a)).isEqualTo(old);
+
+        backfillService.linkTopic(a.getId(), null);
+        assertThat(topicIdOf(a)).isNull();
+        assertThat(updatedAtOf(a)).isEqualTo(old);
+
+        backfillService.linkTopic(a.getId(), topic.getId());
+        assertThat(topicIdOf(a)).isEqualTo(topic.getId());
+        assertThat(updatedAtOf(a)).isEqualTo(old);
+    }
+
+    private Long topicIdOf(Document document) {
+        em.flush();
+        return jdbc.queryForObject("SELECT topic_id FROM document WHERE id = ?", Long.class, document.getId());
+    }
+
+    private LocalDateTime updatedAtOf(Document document) {
+        em.flush();
+        return jdbc.queryForObject("SELECT updated_at FROM document WHERE id = ?", LocalDateTime.class, document.getId());
     }
 
     private TopicQueueItem topic(DomainCode domain) {
