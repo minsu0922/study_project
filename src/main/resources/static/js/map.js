@@ -88,7 +88,9 @@ async function loadMap() {
     if (selected) openLines.add(topicIndex.get(selected).domain.code);
     wire();
     render();
-    if (selected) stopOf(selected).scrollIntoView({ block: "center" });
+    // 코스 줄이 노선도 위에 들어오며 밀리므로, 주소의 역으로는 코스까지 그린 뒤에 간다
+    await loadCourses();
+    if (selected) stopOf(selected).scrollIntoView({ block: "center", behavior: "instant" });
   } catch (e) {
     showErrorAlert(message, e, "노선도를 불러오지 못했습니다");
   } finally {
@@ -146,7 +148,7 @@ function render() {
   const wide = window.matchMedia("(min-width: 768px)").matches;
   const width = Math.max(240, view.clientWidth - 2 - (wide ? 182 : 0));
   const all = domains.every(d => openLines.has(d.code));
-  view.innerHTML = `${wide ? "" : `<button type="button" class="btn-outline ml-all" data-all="${all ? "close" : "open"}">${all ? "모두 접기" : "모두 펴기"}</button>`}
+  view.innerHTML = `${courseHtml(Math.max(240, view.clientWidth - 2))}${wide ? "" : `<button type="button" class="btn-outline ml-all" data-all="${all ? "close" : "open"}">${all ? "모두 접기" : "모두 펴기"}</button>`}
     <div class="ml">${domains.map(d => lineHtml(d, width, wide)).join("")}</div>`;
 }
 
@@ -243,7 +245,7 @@ function infoHtml(id) {
   const near = transfersOf(id).map(o => `<button type="button" class="map-transfer" data-go="${o.topic.id}" style="--c2:${lineColor(o.domain)}">
     갈아타기 <b>${escapeHtml(o.domain.label)}</b> ${escapeHtml(o.topic.shortName)}</button>`).join("");
   return `<div class="map-info" id="mapInfo"><button type="button" class="map-info-close" data-close aria-label="닫기">✕</button>
-    <h3>${escapeHtml(t.shortName)}</h3>${t.description ? `<p>${escapeHtml(t.description)}</p>` : ""}${body}${near ? `<div class="map-go">${near}</div>` : ""}</div>`;
+    <h3>${escapeHtml(t.shortName)}</h3>${courseNote(id)}${t.description ? `<p>${escapeHtml(t.description)}</p>` : ""}${body}${near ? `<div class="map-go">${near}</div>` : ""}</div>`;
 }
 
 /* ── 고르기 ── */
@@ -260,7 +262,7 @@ function select(id, jump) {
   const d = id && topicIndex.get(id).domain;
   if (d) openLines.add(d.code);
   // 역을 훑을 때마다 뒤로 가기가 쌓이지 않게 주소만 갈아 끼운다
-  history.replaceState(null, "", id ? `#${d.code}-${id}` : location.pathname);
+  syncAddress();
   render();
   const stop = stopOf(anchor);
   if (!jump && before !== undefined) {
@@ -303,11 +305,19 @@ function foldAll(open) {
 
 function clearSelected() {
   selected = null;
-  history.replaceState(null, "", location.pathname);
+  syncAddress();
+}
+
+/** 고른 코스와 펼친 역을 주소에 남긴다 */
+function syncAddress() {
+  const query = course ? `?course=${encodeURIComponent(course.summary.key)}` : "";
+  const hash = selected ? `#${topicIndex.get(selected).domain.code}-${selected}` : "";
+  history.replaceState(null, "", location.pathname + query + hash);
 }
 
 function wire() {
   $("mapView").addEventListener("click", e => {
+    if (onCourseClick(e)) return;
     const fold = e.target.closest("[data-fold]"), all = e.target.closest("[data-all]");
     if (fold) { foldLine(fold.dataset.fold); return; }
     if (all) { foldAll(all.dataset.all === "open"); return; }
