@@ -24,24 +24,17 @@ try {
   <div id="mapLegend" class="map-legend" hidden></div>
 
   <div id="mapLayout" class="map-layout" hidden>
-    <details id="mapWhole" class="map-whole" open>
-      <summary>전체 노선도</summary>
-      <div id="mapScroll" class="lm-scroll"></div>
-    </details>
-    <div>
-      <div id="mapPicks" class="map-picks" role="group" aria-label="노선 고르기"></div>
-      <section id="mapBoard" class="map-board" aria-label="고른 노선의 역"></section>
-    </div>
+    <div id="mapPicks" class="map-picks" role="group" aria-label="노선 고르기"></div>
+    <section id="mapBoard" class="map-board" aria-label="고른 노선의 역"></section>
   </div>
 </main>
 
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
 <script>
-/* 셸은 화면마다 HTML에서 부른다(StaticPageStructureTest가 지킨다). 그리기는 line-map.js·map.js */
+/* 셸은 화면마다 HTML에서 부른다(StaticPageStructureTest가 지킨다). 그리기는 map.js */
 renderShell({ active: "map", title: "기술 지도" });
 </script>
-<script src="/js/line-map.js"></script>
 <script src="/js/map.js"></script>
 </body>
 </html>

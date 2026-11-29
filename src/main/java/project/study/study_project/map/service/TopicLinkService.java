@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class TopicLinkService {
 
-    /** 주제 하나가 쓸 수 있는 승인 환승 수. 늘리면 전체 노선도가 옆으로 길어진다. */
+    /** 주제 하나가 쓸 수 있는 승인 환승 수. 역 하나에 갈아타기가 많으면 어디로 갈지 고르기 어렵다. */
     public static final int MAX_PER_TOPIC = 2;
 
     /** 후보 찾기 한 번에 보내는 확인 전 주제 수. */

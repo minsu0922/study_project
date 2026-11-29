@@ -3771,8 +3771,7 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .review-open-row .btn { font-weight: 600; }
 
 /* ── 기술 지도·노선도 (map.html, admin/lines.html) ───────────────────
- * 전체 노선도(.lm)는 js/line-map.js가 좌표를 정한다. 왼쪽 전체 노선도 + 오른쪽 역 목록,
- * 1000px 이하는 노선 고르기 + 역 목록이 먼저고 전체 노선도는 접는다.
+ * 왼쪽에서 노선을 고르고 오른쪽에 그 노선의 역을 보인다. 767px 이하는 노선 고르기가 위로 간다.
  * 노선 색은 LineColors.COUNT(16)와 수가 같아야 한다. 이름표 글자(--line-plate)와 4.5:1 이상이다. */
 :root {
   --line-plate: #fff;
@@ -3797,51 +3796,24 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
     --line-13: #4fc7a1; --line-14: #b69cff; --line-15: #ee7fae; --line-16: #8fb0cf;
   }
 }
-.lm { position: relative; }
-.lm > svg { position: absolute; inset: 0; }
-.lm-scroll { overflow-x: auto; padding: 4px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
-.lm button { font: inherit; border: 0; border-radius: 0; cursor: pointer; }
-.lm .lm-s {
-  display: block; position: absolute; z-index: 1; padding: 1px 2px; min-height: 0; background: none; color: var(--text);
-  font-size: 13px; line-height: 1.16; font-weight: 700; width: max-content; max-width: 116px; text-align: center;
-}
-/* 이름은 두 줄까지. 더 길면 줄이고 title로 전체를 보인다 — 세 줄이면 옆 노선에 닿는다 */
-.lm-s span {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-  word-break: keep-all; overflow-wrap: anywhere;
-}
-.lm .lm-above { transform: translate(-50%, -100%); }
-.lm .lm-below { transform: translateX(-50%); }
-.lm .lm-side { transform: translateY(-100%); text-align: left; max-width: 104px; }
-.lm .lm-s.is-none { font-weight: 500; color: var(--muted); }
-.lm .lm-s:hover { text-decoration: underline; text-underline-offset: 3px; }
-.lm .lm-s.is-on { background: var(--text); color: var(--card); }
-/* 환승이 아닌 역. 이름은 가리키거나 고르면 뜬다 */
-.lm .lm-dot {
-  position: absolute; width: 24px; height: 24px; min-height: 0; padding: 0; background: none; transform: translate(-50%, -50%);
-}
-.lm .lm-dot:hover, .lm .lm-dot.is-on { z-index: 3; }
-.lm .lm-dot:hover::after, .lm .lm-dot:focus::after, .lm .lm-dot.is-on::after {
-  content: attr(data-name); position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
-  padding: 2px 8px; background: var(--text); color: var(--card); font-size: 13px; font-weight: 700; white-space: nowrap; pointer-events: none;
-}
-.lm .lm-plate {
-  display: block; position: absolute; z-index: 2; left: var(--lm-x, 0px); width: 150px; transform: translateY(-50%); padding: 6px 10px;
-  color: var(--line-plate); font-weight: 800; font-size: 14px; line-height: 1.2; text-align: left; min-height: 0;
-}
-.lm-plate span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.lm-plate small { display: block; font-weight: 600; font-size: 11.5px; white-space: nowrap; }
-.lm .lm-plate[aria-pressed="true"] { outline: 3px solid var(--text); outline-offset: 1px; }
-.lm-mark { flex: none; display: block; }
+.map-mark { flex: none; display: block; }
 
-.container.map-page { max-width: 1320px; }
+.container.map-page { max-width: 1000px; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 14px; font-size: var(--fs-2); color: var(--text-2); }
 .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 324px; gap: 24px; align-items: start; }
+.map-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: start; }
 .map-layout[hidden] { display: none; }
-.map-whole { position: sticky; top: calc(var(--shell-top-h) + 12px); min-width: 0; }
-.map-whole summary { display: none; padding: 10px 0; font-weight: 700; cursor: pointer; }
-.map-picks { display: none; }
+.map-picks { display: grid; gap: 10px; position: sticky; top: calc(var(--shell-top-h) + 16px); }
+/* 이름표 오른쪽으로 노선이 짧게 나온다 */
+.map-picks button {
+  position: relative; display: block; width: 170px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 0;
+  background: var(--c); color: var(--line-plate); font: inherit; font-size: 15px; font-weight: 800; line-height: 1.25; text-align: left; cursor: pointer;
+}
+.map-picks button::after { content: ""; position: absolute; left: 100%; top: calc(50% - 4px); width: 24px; height: 8px; background: var(--c); }
+.map-picks button[aria-pressed="true"]::after { width: 40px; top: calc(50% - 6px); height: 12px; }
+.map-picks button[aria-pressed="true"] { outline: 3px solid var(--text); outline-offset: 1px; }
+.map-picks span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.map-picks small { display: block; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .map-board { border-top: 8px solid var(--c); padding-top: 12px; min-width: 0; }
 .map-board h2 { margin: 0; font-size: 1.35rem; }
 .map-board > .meta { margin: 2px 0 12px; }
@@ -3852,7 +3824,7 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .map-stop:first-child::before { top: 20px; }
 .map-stop:last-child::before { bottom: auto; height: 20px; }
 .map-stop:only-child::before { display: none; }
-.map-stop .lm-mark { position: relative; z-index: 1; margin: 9px 0 0 6px; }
+.map-stop .map-mark { position: relative; z-index: 1; margin: 9px 0 0 6px; }
 .map-stop-btn {
   display: flex; gap: 10px; justify-content: space-between; align-items: baseline; width: 100%; min-height: 40px;
   padding: 7px 6px 7px 8px; border: 0; border-radius: 0; background: none; color: var(--text);
@@ -3880,16 +3852,12 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 }
 .map-transfer b { color: var(--c2); }
 .map-transfer:hover { background: var(--fill); }
-@media (max-width: 1000px) {
-  .map-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .map-whole { position: static; }
-  .map-whole summary { display: list-item; }
-  .map-picks { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 16px; }
-  .map-picks button {
-    padding: 6px 10px; min-height: 36px; border: 2px solid var(--c); border-radius: 0; background: none; color: var(--c);
-    font: inherit; font-size: var(--fs-2); font-weight: 800; cursor: pointer;
-  }
-  .map-picks button[aria-pressed="true"] { background: var(--c); color: var(--line-plate); }
+@media (max-width: 767px) {
+  .map-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .map-picks { position: static; display: flex; flex-wrap: wrap; gap: 8px; }
+  .map-picks button { width: auto; min-height: 40px; padding: 6px 10px; border: 2px solid var(--c); background: none; color: var(--c); font-size: var(--fs-2); }
+  .map-picks button::after, .map-picks small { display: none; }
+  .map-picks button[aria-pressed="true"] { background: var(--c); color: var(--line-plate); outline: none; }
 }
 
 /* 관리자 「노선도」 */
@@ -3899,7 +3867,6 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .ln-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
 .ln-item p { margin: 4px 0 8px; color: var(--text-2); overflow-wrap: anywhere; }
 .ln-acts { display: flex; flex-wrap: wrap; gap: 6px; }
-.ln-preview { margin: 10px 0 4px; }
 .ln-name { width: 100%; min-width: 130px; }
 .ln-names { width: 100%; }
 .ln-names th { text-align: left; }

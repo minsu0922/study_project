@@ -23,7 +23,7 @@ try {
   <div id="adminUi" hidden>
     <p class="meta">기술 지도의 환승·역 이름·노선 색을 고칩니다. 역(주제)과 노선(분야)의 추가·삭제·순서는
       <a href="/admin/topics.html">주제 대기열</a>과 <a href="/admin/settings.html">분야 설정</a>에서 합니다.
-      역 자리와 노선 차례는 저절로 정해집니다. <a href="/map.html" target="_blank" rel="noopener">사용자 화면 열기 ↗</a></p>
+      승인한 환승은 두 역에 「갈아타기」로 나옵니다. <a href="/map.html" target="_blank" rel="noopener">사용자 화면 열기 ↗</a></p>
     <div class="tabs" id="tabs" role="tablist">
       <button class="tab-btn active" data-tab="links" role="tab" aria-selected="true">환승</button>
       <button class="tab-btn" data-tab="names" role="tab" aria-selected="false">역 이름</button>
@@ -46,9 +46,7 @@ try {
         </div>
         <div class="field"><label for="hReason">함께 다루는 장치 한 줄 <span class="meta">(선택)</span></label>
           <input type="text" id="hReason" maxlength="200" placeholder="커밋과 롤백"></div>
-        <div class="ln-acts"><button type="button" id="hSave">환승으로 잇기</button>
-          <button type="button" class="btn-outline" id="hPreviewBtn">미리 보기</button></div>
-        <div class="ln-preview" id="hPreview"></div>
+        <div class="ln-acts"><button type="button" id="hSave">환승으로 잇기</button></div>
       </details>
       <div class="seg" id="statusTabs" style="margin:12px 0">
         <button type="button" class="seg-btn active" data-status="CANDIDATE"></button>
@@ -59,7 +57,7 @@ try {
     </section>
 
     <section id="tab-names" hidden>
-      <p class="meta">역 이름은 20자까지입니다. 노선도에서는 두 줄(열 글자 남짓)까지 보입니다. 비우면 주제 문장을 줄여 씁니다.</p>
+      <p class="meta">역 이름은 20자까지입니다. 비우면 주제 문장을 줄여 씁니다.</p>
       <div class="filters">
         <div class="field"><label for="nDomain">분야</label><select id="nDomain"></select></div>
         <div class="field field-search"><label for="nQ">검색</label><input type="search" id="nQ" placeholder="주제나 이름 일부"></div>
@@ -80,10 +78,8 @@ try {
 <script src="/js/shell.js"></script>
 <script src="/admin/js/admin-shell.js"></script>
 <script src="/admin/js/admin-common.js"></script>
-<script src="/js/line-map.js"></script>
 <script>
-/* 노선도 관리 — /api/admin/topic-links, /topic-queue/{id}/short-name, /domain-settings/{code}/line-color.
- * 미리보기는 /api/map에 쌍 하나를 더해 그려 볼 뿐 저장하지 않는다. */
+/* 노선도 관리 — /api/admin/topic-links, /topic-queue/{id}/short-name, /domain-settings/{code}/line-color. */
 const STATUS = { CANDIDATE: "확인할 후보", APPROVED: "승인한 환승", REJECTED: "거절함" };
 const $ = id => document.getElementById(id);
 
@@ -91,7 +87,6 @@ let links = null;        // TopicLinkListResponse (전체)
 let status = "CANDIDATE";
 let topics = [];         // 개념 주제 전부
 let domainRows = [];     // 분야 설정
-let mapData = null;      // 미리보기용 /api/map
 
 if (initAdminPage("lines")) start();
 
@@ -139,9 +134,6 @@ function wire() {
   // 요금이 나오는 일이라 두 번 눌러야 나간다
   $("findBtn").addEventListener("click", e => armedAction(e.currentTarget, findCandidates, "요금이 나옵니다. 한 번 더 누르기"));
   $("hSave").addEventListener("click", saveByHand);
-  $("hPreviewBtn").addEventListener("click", () =>
-    preview($("hPreview"), [Number($("hA").value), Number($("hB").value)]));
-  ["hA", "hB"].forEach(id => $(id).addEventListener("change", () => { $("hPreview").innerHTML = ""; }));
   $("nDomain").addEventListener("change", renderNames);
   $("nEmpty").addEventListener("change", renderNames);
   $("nQ").addEventListener("input", renderNames);
@@ -161,7 +153,6 @@ function wire() {
 /* ── 환승 ── */
 async function loadLinks() {
   links = await api("/api/admin/topic-links");
-  mapData = null;   // 승인이 바뀌었을 수 있어 다음 미리보기 때 다시 받는다
   renderLinks();
 }
 
@@ -198,10 +189,9 @@ function linkHtml(l) {
     <p>${l.reason ? escapeHtml(l.reason) : `<span class="meta">이유 없음</span>`}
       <span class="meta">${l.source === "AI" ? "AI 후보" : "손으로 이음"}</span></p>
     <div class="ln-acts">
-      ${l.status !== "APPROVED" ? `<button type="button" class="btn-sm" data-act="approve">승인</button>
-        <button type="button" class="btn-sm btn-outline" data-act="preview">미리 보기</button>` : ""}
+      ${l.status !== "APPROVED" ? `<button type="button" class="btn-sm" data-act="approve">승인</button>` : ""}
       ${l.status !== "REJECTED" ? `<button type="button" class="btn-sm btn-outline" data-act="reject">${l.status === "APPROVED" ? "환승 거두기" : "거절"}</button>` : ""}
-    </div><div class="ln-preview"></div></div>`;
+    </div></div>`;
 }
 
 async function onLinkClick(e) {
@@ -209,12 +199,6 @@ async function onLinkClick(e) {
   if (!btn) return;
   const item = btn.closest(".ln-item"), id = Number(item.dataset.id);
   const link = links.links.find(l => l.id === id), act = btn.dataset.act;
-  if (act === "preview") {
-    const box = item.querySelector(".ln-preview");
-    if (box.innerHTML) box.innerHTML = "";
-    else await preview(box, [link.a.id, link.b.id]);
-    return;
-  }
   btn.disabled = true;
   try {
     await api(`/api/admin/topic-links/${id}/${act}`, { method: "POST" });
@@ -268,44 +252,11 @@ async function saveByHand() {
       body: JSON.stringify({ topicId, otherId, reason: $("hReason").value }) });
     status = "APPROVED";
     $("hReason").value = "";
-    $("hPreview").innerHTML = "";
     await loadLinks();
     showOk($("message"), "환승으로 이었습니다");
   } catch (e) {
     showError($("message"), e);
   }
-}
-
-/** 승인했을 때의 노선도를 그려 보인다. 저장은 하지 않는다 */
-async function preview(box, pair) {
-  try {
-    if (!mapData) mapData = await api("/api/map");
-  } catch (e) {
-    showError(box, e);
-    return;
-  }
-  const all = mapData.domains.flatMap(d => d.topics.map(t => ({ id: t.id, code: d.code })));
-  const found = pair.map(id => all.find(t => t.id === id));
-  if (found.some(t => !t)) {
-    box.innerHTML = `<p class="meta">꺼진 분야의 주제이거나 아직 고르지 않은 주제가 있어 지도에 나오지 않아요.</p>`;
-    return;
-  }
-  if (found[0].code === found[1].code) {
-    box.innerHTML = `<p class="meta">분야가 같아 환승이 아니에요.</p>`;
-    return;
-  }
-  const before = LineMap.layout(mapData.domains, mapData.links).order.join();
-  const next = [...mapData.links, pair];
-  const moved = LineMap.layout(mapData.domains, next).order.join() !== before;
-  box.innerHTML = `<p class="meta">${moved ? "승인하면 노선 차례가 바뀝니다." : "승인해도 노선 차례는 그대로입니다."} 검은 이름표가 새 환승역입니다.</p>
-    <div class="lm-scroll">${LineMap.html(mapData.domains, next, {
-      state: t => (t.documents.length ? "open" : "none"), stateName: () => "미리 보기",
-      line: null, selected: new Set(pair) })}</div>`;
-  const scroll = box.querySelector(".lm-scroll");
-  LineMap.pinPlates(scroll);
-  // 새 환승역이 오른쪽 밖에 있으면 보이는 데까지 민다
-  const on = scroll.querySelector(".lm-s.is-on");
-  if (on) scroll.scrollLeft = Math.max(0, on.offsetLeft - scroll.clientWidth / 2);
 }
 
 /* ── 역 이름 ── */
@@ -327,7 +278,6 @@ async function saveName(id) {
   try {
     await api(`/api/admin/topic-queue/${id}/short-name`, { method: "PUT", body: JSON.stringify({ shortName: value }) });
     topics.find(t => t.id === id).shortName = value || null;
-    mapData = null;
     // 표를 다시 그리면 다른 줄에 적던 글자가 날아가 이 줄만 알린다
     btn.textContent = "저장됨";
     setTimeout(() => { btn.textContent = "저장"; }, 1500);
@@ -359,7 +309,6 @@ async function saveColor(code, lineColor) {
     await api(`/api/admin/domain-settings/${encodeURIComponent(code)}/line-color`,
       { method: "PUT", body: JSON.stringify({ lineColor }) });
     domainRows.find(d => d.code === code).lineColor = lineColor;
-    mapData = null;
     renderColors();
     renderLinks();
     document.querySelector(`.ln-swatch[data-code="${CSS.escape(code)}"][data-color="${lineColor}"]`)?.focus();
