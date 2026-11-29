@@ -3812,10 +3812,19 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 }
 .lm .lm-above { transform: translate(-50%, -100%); }
 .lm .lm-below { transform: translateX(-50%); }
-.lm .lm-side { transform: translateY(-100%); text-align: left; max-width: 84px; }
+.lm .lm-side { transform: translateY(-100%); text-align: left; max-width: 104px; }
 .lm .lm-s.is-none { font-weight: 500; color: var(--muted); }
 .lm .lm-s:hover { text-decoration: underline; text-underline-offset: 3px; }
 .lm .lm-s.is-on { background: var(--text); color: var(--card); }
+/* 환승이 아닌 역. 이름은 가리키거나 고르면 뜬다 */
+.lm .lm-dot {
+  position: absolute; width: 24px; height: 24px; min-height: 0; padding: 0; background: none; transform: translate(-50%, -50%);
+}
+.lm .lm-dot:hover, .lm .lm-dot.is-on { z-index: 3; }
+.lm .lm-dot:hover::after, .lm .lm-dot:focus::after, .lm .lm-dot.is-on::after {
+  content: attr(data-name); position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+  padding: 2px 8px; background: var(--text); color: var(--card); font-size: 13px; font-weight: 700; white-space: nowrap; pointer-events: none;
+}
 .lm .lm-plate {
   display: block; position: absolute; z-index: 2; left: var(--lm-x, 0px); width: 150px; transform: translateY(-50%); padding: 6px 10px;
   color: var(--line-plate); font-weight: 800; font-size: 14px; line-height: 1.2; text-align: left; min-height: 0;

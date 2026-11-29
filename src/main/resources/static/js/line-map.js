@@ -5,9 +5,10 @@
 const LineMap = (() => {
   const ROW_H = 74;       // 노선 사이. 두 줄 이름이 위아래로 들어가는 높이
   const X0 = 160;         // 환승역과 역 이름이 놓일 수 있는 왼쪽 끝. 노선 이름표(150)와 띄운 값
-  const Y0 = 40;
+  const Y0 = 44;
+  const DOT_STEP = 24;           // 환승이 아닌 역(점) 사이. 누르는 칸이 24px이라 더 좁히면 겹친다
   const PLATE_W = 150;
-  const COL_STEP = 112;          // 한 환승 묶음 안에서 옆 칸까지. 앞 칸의 역 이름을 지난 자리다
+  const COL_STEP = 130;          // 한 환승 묶음 안에서 옆 칸까지. 앞 칸의 역 이름을 지난 자리다
   const BEND = ROW_H / 2 - 13;   // 꺾여 만날 때 노선이 옮겨 가는 높이
 
   /**
@@ -127,7 +128,7 @@ const LineMap = (() => {
     });
     g.ids.forEach(id => {
       const [k0, k1] = cols.get(id);
-      segs.push([rowOf(id), k0 * COL_STEP - 18, k1 * COL_STEP + 15 + textWidth(topic.get(id).shortName, 84) + 6]);
+      segs.push([rowOf(id), k0 * COL_STEP - 18, k1 * COL_STEP + 15 + textWidth(topic.get(id).shortName, 104) + 6]);
     });
     return { cols, verts, segs };
   }
@@ -154,6 +155,32 @@ const LineMap = (() => {
         return { ...g, x, flat, shape, right: x + Math.max(...segs.map(v => v[2])) };
       }
     });
+  }
+
+  /**
+   * 환승이 아닌 역을 노선의 빈자리에 왼쪽부터 대기열 순서로 놓는다. 자리가 남으면 고르게 벌리고,
+   * 모자라면 노선을 오른쪽으로 늘린다.
+   *
+   * @param blocked 이 줄에서 못 쓰는 구간 [[왼쪽, 오른쪽]]
+   * @param end     지금 노선이 끝나는 자리
+   * @returns {number[]} 점의 x
+   */
+  function dotXs(count, blocked, end) {
+    const slots = [];
+    let x = X0 + 10;
+    const step = () => {
+      for (let hit = true; hit;) {
+        hit = false;
+        for (const [a, b] of blocked) if (x > a && x < b) { x = b; hit = true; }
+      }
+      slots.push(x);
+      x += DOT_STEP;
+    };
+    while (slots.length < count || x <= end) step();
+    // 줄 끝을 넘은 자리는 모자랄 때만 쓴다
+    const inside = slots.filter(v => v <= end).length;
+    const room = Math.max(count, inside);
+    return Array.from({ length: count }, (_, i) => slots[Math.floor((i + .5) * room / count)]);
   }
 
   const color = d => `var(--line-${d.colorNo})`;
@@ -189,7 +216,7 @@ const LineMap = (() => {
   }
 
   /**
-   * 전체 노선도. 노선과 환승역만 그려 주제가 늘어도 높이가 그대로다.
+   * 전체 노선도. 환승역은 이름까지, 나머지 역은 이름 없는 점으로 그린다. 주제가 늘어도 높이는 그대로다.
    *
    * @param opt.state    주제 → 상태
    * @param opt.stateName 상태 → 화면 글자
@@ -205,10 +232,10 @@ const LineMap = (() => {
       d.topics.forEach(t => { topic.set(t.id, t); domainOf.set(t.id, d); });
     });
     const groups = pack(unplaced, order, topic, id => order.indexOf(domainOf.get(id).code));
-    const width = Math.ceil(Math.max(X0 + 60, ...groups.map(g => g.right + 14)));
     const height = Y0 * 2 + (order.length - 1) * ROW_H;
 
-    const rows = order.map(() => []), pos = new Map();
+    let width = Math.max(X0 + 60, ...groups.map(g => g.right + 14));
+    const rows = order.map(() => []), blocked = order.map(() => []), pos = new Map();
     let walk = "", caps = "", lines = "", marks = "", labels = "";
     groups.forEach(g => {
       const gx = g.x, bend = isBend(g);
@@ -219,10 +246,12 @@ const LineMap = (() => {
         const x0 = gx + k0 * COL_STEP, x1 = gx + k1 * COL_STEP;
         pos.set(id, { x: x0, end: x1, y, flat: g.flat });
         rows[r].push(pos.get(id));
+        const reach = bend ? g.flat + BEND + 10 : 24;
+        blocked[r].push([x0 - reach, x1 + reach]);
         const s = opt.state(t);
         const on = opt.selected && opt.selected.has(id);
         const cls = bend ? (up ? "lm-above" : "lm-below") : "lm-side";
-        const left = bend ? gx : x1 + 15, top = bend ? (up ? y - 15 : y + 15) : y - 6;
+        const left = bend ? gx : x1 + 15, top = bend ? (up ? y - 15 : y + 15) : y - 9;
         labels += `<button type="button" class="lm-s ${cls}${s === "none" ? " is-none" : ""}${on ? " is-on" : ""}" data-topic="${id}"
           style="left:${left}px;top:${top}px" title="${escapeHtml(t.shortName)}"
           aria-label="${escapeHtml(`${t.shortName}, ${d.label}, ${opt.stateName(s)}`)}"><span>${twoLines(t.shortName)}</span></button>`;
@@ -234,6 +263,7 @@ const LineMap = (() => {
         caps += `<rect x="${gx - 13}" y="${a - 13}" width="26" height="${b - a + 26}" rx="13" style="fill:var(--card);stroke:var(--text)" stroke-width="2.6"/>`;
       } else {
         g.shape.verts.forEach(v => {
+          for (let r = v.a; r <= v.b; r++) blocked[r].push([gx + v.k * COL_STEP - 16, gx + v.k * COL_STEP + 16]);
           const line = `M${gx + v.k * COL_STEP} ${Y0 + v.a * ROW_H}V${Y0 + v.b * ROW_H}`;
           walk += `<path d="${line}" style="stroke:var(--text)" stroke-width="7"/><path d="${line}" style="stroke:var(--card)" stroke-width="2.4"/>`;
         });
@@ -249,12 +279,25 @@ const LineMap = (() => {
         path += `H${q.x - BEND - q.flat}L${q.x - q.flat} ${q.y}H${q.x + q.flat}L${q.x + BEND + q.flat} ${y}`;
       });
       const last = stops[stops.length - 1];
-      path += `H${last ? last.end + (last.y === y ? 30 : last.flat + BEND + 10) : X0 + 20}`;
+      let end = last ? last.end + (last.y === y ? 30 : last.flat + BEND + 10) : X0 + 20;
+      const rest = d.topics.filter(t => !pos.has(t.id));
+      const xs = dotXs(rest.length, blocked[r], end);
+      if (xs.length) end = Math.max(end, xs[xs.length - 1] + 18);
+      width = Math.max(width, end + 24);
+      rest.forEach((t, i) => {
+        const s = opt.state(t), on = opt.selected && opt.selected.has(t.id);
+        marks += `<g transform="translate(${xs[i]} ${y}) scale(.82)">${mark(s, 0, 0, color(d))}</g>`;
+        // 역 목록에 같은 역이 다 있어 탭 이동에서는 뺀다. 넣으면 노선도를 지나는 데 백 번 눌러야 한다
+        labels += `<button type="button" class="lm-dot${on ? " is-on" : ""}" tabindex="-1" data-topic="${t.id}" data-name="${escapeHtml(t.shortName)}"
+          style="left:${xs[i]}px;top:${y}px" aria-label="${escapeHtml(`${t.shortName}, ${d.label}, ${opt.stateName(s)}`)}"></button>`;
+      });
+      path += `H${end}`;
       lines += `<path d="${path}" fill="none" style="stroke:var(--card)" stroke-width="${active ? 17 : 13}" stroke-linejoin="round"/>`
         + `<path d="${path}" fill="none" style="stroke:${color(d)}" stroke-width="${active ? 11 : 7}" stroke-linejoin="round"/>`;
       labels += `<button type="button" class="lm-plate" data-line="${escapeHtml(code)}" aria-pressed="${active}"
         style="top:${y}px;background:${color(d)}"><span>${escapeHtml(d.label)}</span><small>${escapeHtml(opt.sub ? opt.sub(d) : `${d.topics.length}역`)}</small></button>`;
     });
+    width = Math.ceil(width);
     return `<div class="lm" style="width:${width}px;height:${height}px">
       <svg width="${width}" height="${height}" aria-hidden="true">${walk}${lines}${caps}${marks}</svg>${labels}</div>`;
   }

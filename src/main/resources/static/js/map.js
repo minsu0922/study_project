@@ -1,5 +1,5 @@
 /* 기술 지도(노선도) — GET /api/map (공개, 로그인했으면 내 진도가 실린다).
- * 왼쪽은 노선과 환승역만 있는 전체 노선도(line-map.js), 오른쪽은 고른 노선의 모든 역이다.
+ * 왼쪽은 전체 노선도(line-map.js. 환승역은 이름, 나머지는 점), 오른쪽은 고른 노선의 모든 역이다.
  * 좁은 화면은 노선 고르기와 역 목록을 앞세우고 전체 노선도를 접어 둔다. */
 
 const STATE_LABEL = {
@@ -50,7 +50,7 @@ async function loadMap() {
     domains.forEach(d => d.topics.forEach(t => topicIndex.set(t.id, { topic: t, domain: d })));
     line = domains[0].code;
     renderLegend();
-    $("mapSummary").textContent = `노선 ${domains.length}개, 역 ${topicIndex.size}개. 노선을 고르면 그 노선의 역이 모두 나와요.`;
+    $("mapSummary").textContent = `노선 ${domains.length}개, 역 ${topicIndex.size}개. 작은 점도 역이에요. 가리키면 이름이 뜨고, 누르면 역 목록에서 펼쳐져요.`;
     if (window.matchMedia("(max-width: 1000px)").matches) $("mapWhole").open = false;
     $("mapLayout").hidden = false;
     LineMap.pinPlates($("mapScroll"));
