@@ -251,7 +251,8 @@ class TopicLinkAdminIntegrationTest {
     @Test
     @DisplayName("지도에 노선 색·역 이름·설명이 실린다")
     void mapCarriesLineData() throws Exception {
-        domainSettingService.changeLineColor(TestDomains.NETWORK, 7);
+        domainSettingService.findAll().stream().filter(d -> d.getDomain().equals(TestDomains.NETWORK))
+                .forEach(d -> d.changeLineColor(7));
         os.changeShortName("스레드역");
         em.flush();
 

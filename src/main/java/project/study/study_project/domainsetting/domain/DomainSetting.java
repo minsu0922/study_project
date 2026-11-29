@@ -138,7 +138,7 @@ public class DomainSetting {
         this.sortOrder = sortOrder;
     }
 
-    /** 노선 색을 바꾼다. 다른 분야와 같은 색이어도 막지 않는다 — 분야가 16개를 넘으면 겹칠 수밖에 없다. */
+    /** 노선 색을 정한다. 분야를 만들 때 한 번 부른다. 다른 분야와 같은 색이어도 막지 않는다 — 분야가 16개를 넘으면 겹칠 수밖에 없다. */
     public void changeLineColor(int lineColor) {
         if (!LineColors.isValid(lineColor)) {
             throw new IllegalArgumentException("노선 색 번호는 1~" + LineColors.COUNT + "입니다: " + lineColor);

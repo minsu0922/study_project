@@ -363,13 +363,6 @@ public class DomainSettingService implements DomainCatalog {
         events.publishEvent(new DomainSettingChanged());
     }
 
-    /** 노선 색을 바꾼다(V55). 배치가 안 쓰는 값이라 파일을 다시 내보내지 않는다. */
-    @Transactional
-    public void changeLineColor(DomainCode domain, int lineColor) {
-        find(domain).changeLineColor(lineColor);
-        log.info("노선 색 변경: [{}] {}번", domain, lineColor);
-    }
-
     /**
      * 순서 이동 — 이웃과 {@code sortOrder}를 맞바꾼다({@code TopicQueueService.move}와 같은 방식,
      * 같은 이유는 그 메서드 Javadoc 참고).

@@ -21,7 +21,6 @@ import project.study.study_project.admin.dto.AdminTopicQueueMoveRequest;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.llm.dto.AdminTopicBoxesRequest;
 import project.study.study_project.llm.dto.AdminTopicQueueRequest;
-import project.study.study_project.llm.dto.AdminTopicShortNameRequest;
 import project.study.study_project.global.response.ApiResponse;
 import project.study.study_project.global.response.PageResponse;
 import project.study.study_project.llm.dto.TopicQueueItemResponse;
@@ -125,14 +124,6 @@ public class AdminTopicQueueController {
     public ApiResponse<TopicQueueItemResponse> updateTopicBoxes(@PathVariable Long id,
                                                                @Valid @RequestBody AdminTopicBoxesRequest request) {
         return ApiResponse.ok(topicQueueService.updateTopicBoxes(id, request));
-    }
-
-    /** 노선도 역 이름 저장(V54). 빈칸이면 지운다. 없는 id면 404(TOPIC_001), 코드 주제면 400. */
-    @PutMapping("/{id}/short-name")
-    public ApiResponse<Void> updateShortName(@PathVariable Long id,
-                                             @Valid @RequestBody AdminTopicShortNameRequest request) {
-        topicQueueService.updateShortName(id, request);
-        return ApiResponse.ok();
     }
 
     /** 삭제 — 되돌릴 수 없다. 없는 id면 404(TOPIC_001). */

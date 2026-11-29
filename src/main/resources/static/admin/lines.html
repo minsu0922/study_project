@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>관리자 · 노선도 — csquiz</title>
+<title>관리자 · 이어지는 주제 — csquiz</title>
 <script>
 /* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — FOUC 방지. */
 try {
@@ -17,21 +17,15 @@ try {
 <div id="shell"></div>
 
 <main class="container admin lines-page">
-  <h1>노선도</h1>
+  <h1>이어지는 주제</h1>
   <div id="guard"></div>
 
   <div id="adminUi" hidden>
-    <p class="meta">기술 지도의 이어지는 주제·역 이름·노선 색을 고칩니다. 역(주제)과 노선(분야)의 추가·삭제·순서는
-      <a href="/admin/topics.html">주제 대기열</a>과 <a href="/admin/settings.html">분야 설정</a>에서 합니다.
-      승인한 쌍은 두 역의 「이어지는 주제」에 이유와 함께 나옵니다. <a href="/map.html" target="_blank" rel="noopener">사용자 화면 열기 ↗</a></p>
-    <div class="tabs" id="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="links" role="tab" aria-selected="true">이어지는 주제</button>
-      <button class="tab-btn" data-tab="names" role="tab" aria-selected="false">역 이름</button>
-      <button class="tab-btn" data-tab="colors" role="tab" aria-selected="false">노선 색</button>
-    </div>
+    <p class="meta">기술 지도에서 어느 역끼리 이어지는지 정합니다. 승인한 쌍은 두 역의 「이어지는 주제」에 이유와 함께 나옵니다.
+      <a href="/map.html" target="_blank" rel="noopener">사용자 화면 열기 ↗</a></p>
     <div id="message"></div>
 
-    <section id="tab-links">
+    <section>
       <div class="card">
         <p style="margin-top:0"><b id="unchecked"></b></p>
         <p class="meta">AI가 주제 문장과 메모의 「핵심 개념」·「다루지 않을 것」을 읽고 주제마다 두 곳까지 후보를 냅니다.
@@ -55,22 +49,6 @@ try {
       </div>
       <div id="linkList"></div>
     </section>
-
-    <section id="tab-names" hidden>
-      <p class="meta">역 이름은 20자까지입니다. 비우면 주제 문장을 줄여 씁니다.</p>
-      <div class="filters">
-        <div class="field"><label for="nDomain">분야</label><select id="nDomain"></select></div>
-        <div class="field field-search"><label for="nQ">검색</label><input type="search" id="nQ" placeholder="주제나 이름 일부"></div>
-        <div class="field"><label><input type="checkbox" id="nEmpty"> 비어 있는 것만</label></div>
-      </div>
-      <p class="meta" id="nCount"></p>
-      <div style="overflow-x:auto"><table class="ln-names"><thead><tr><th>분야</th><th>주제</th><th>역 이름</th><th></th></tr></thead><tbody id="nBody"></tbody></table></div>
-    </section>
-
-    <section id="tab-colors" hidden>
-      <p class="meta">분야 순서를 바꿔도 색은 그대로입니다. 새 분야는 안 쓴 색을 저절로 받습니다.</p>
-      <div id="colorList"></div>
-    </section>
   </div>
 </main>
 
@@ -79,21 +57,19 @@ try {
 <script src="/admin/js/admin-shell.js"></script>
 <script src="/admin/js/admin-common.js"></script>
 <script>
-/* 노선도 관리 — /api/admin/topic-links, /topic-queue/{id}/short-name, /domain-settings/{code}/line-color. */
+/* 이어지는 주제 관리 — /api/admin/topic-links. 역 이름과 노선 색은 저절로 정해져 여기서 고치지 않는다. */
 const STATUS = { CANDIDATE: "확인할 후보", APPROVED: "승인함", REJECTED: "거절함" };
 const $ = id => document.getElementById(id);
 
 let links = null;        // TopicLinkListResponse (전체)
 let status = "CANDIDATE";
 let topics = [];         // 개념 주제 전부
-let domainRows = [];     // 분야 설정
+let domainRows = [];     // 분야 설정(차례와 노선 색)
 
 if (initAdminPage("lines")) start();
 
 async function start() {
   wire();
-  const tab = location.hash.slice(1);
-  if (["links", "names", "colors"].includes(tab)) showTab(tab);
   try {
     const [, page, rows] = await Promise.all([
       loadLinks(), api("/api/admin/topic-queue?kind=CONCEPT&size=1000"), api("/api/admin/domain-settings")]);
@@ -101,29 +77,12 @@ async function start() {
     domainRows = rows;
     renderLinks();   // 노선 색은 분야 설정을 받아야 안다
     renderTopicSelects();
-    renderNames();
-    renderColors();
   } catch (e) {
-    showErrorAlert($("message"), e, "노선도 정보를 불러오지 못했습니다");
+    showErrorAlert($("message"), e, "이어지는 주제를 불러오지 못했습니다");
   }
 }
 
-function showTab(tab) {
-  document.querySelectorAll("#tabs .tab-btn").forEach(b => {
-    const on = b.dataset.tab === tab;
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-selected", String(on));
-  });
-  ["links", "names", "colors"].forEach(t => { $(`tab-${t}`).hidden = t !== tab; });
-  $("message").innerHTML = "";
-  history.replaceState(null, "", `#${tab}`);
-}
-
 function wire() {
-  $("tabs").addEventListener("click", e => {
-    const b = e.target.closest("[data-tab]");
-    if (b) showTab(b.dataset.tab);
-  });
   $("statusTabs").addEventListener("click", e => {
     const b = e.target.closest("[data-status]");
     if (!b) return;
@@ -134,20 +93,6 @@ function wire() {
   // 요금이 나오는 일이라 두 번 눌러야 나간다
   $("findBtn").addEventListener("click", e => armedAction(e.currentTarget, findCandidates, "요금이 나옵니다. 한 번 더 누르기"));
   $("hSave").addEventListener("click", saveByHand);
-  $("nDomain").addEventListener("change", renderNames);
-  $("nEmpty").addEventListener("change", renderNames);
-  $("nQ").addEventListener("input", renderNames);
-  $("nBody").addEventListener("click", e => {
-    const b = e.target.closest("[data-save]");
-    if (b) saveName(Number(b.dataset.save));
-  });
-  $("nBody").addEventListener("keydown", e => {
-    if (e.key === "Enter" && e.target.matches(".ln-name")) saveName(Number(e.target.dataset.id));
-  });
-  $("colorList").addEventListener("click", e => {
-    const b = e.target.closest("[data-color]");
-    if (b) saveColor(b.dataset.code, Number(b.dataset.color));
-  });
 }
 
 /* ── 이어지는 주제 ── */
@@ -237,8 +182,6 @@ function renderTopicSelects() {
   const html = `<option value="">고르세요</option>` + order.map(c => `<optgroup label="${escapeHtml(groups.get(c).label)}">${
     groups.get(c).list.map(t => `<option value="${t.id}">${escapeHtml(t.shortName || cut(t.topic, 40))}</option>`).join("")}</optgroup>`).join("");
   ["hA", "hB"].forEach(id => { const v = $(id).value; $(id).innerHTML = html; $(id).value = v; });
-  $("nDomain").innerHTML = `<option value="">전체</option>` + order.map(c =>
-    `<option value="${escapeHtml(c)}">${escapeHtml(groups.get(c).label)}</option>`).join("");
 }
 
 async function saveByHand() {
@@ -259,63 +202,6 @@ async function saveByHand() {
   }
 }
 
-/* ── 역 이름 ── */
-function renderNames() {
-  const domain = $("nDomain").value, q = $("nQ").value.trim().toLowerCase(), empty = $("nEmpty").checked;
-  const list = topics.filter(t => (!domain || t.domain === domain) && (!empty || !t.shortName)
-    && (!q || `${t.topic} ${t.shortName || ""}`.toLowerCase().includes(q)));
-  $("nCount").textContent = `${list.length}개 · 전체 ${topics.length}개 가운데 이름이 빈 주제 ${topics.filter(t => !t.shortName).length}개`;
-  $("nBody").innerHTML = list.map(t => `<tr>
-    <td>${escapeHtml(t.domainLabel)}</td><td>${escapeHtml(t.topic)}</td>
-    <td><input type="text" class="ln-name" data-id="${t.id}" maxlength="20" value="${escapeHtml(t.shortName || "")}"
-      aria-label="${escapeHtml(cut(t.topic, 30))} 역 이름"></td>
-    <td><button type="button" class="btn-sm btn-outline" data-save="${t.id}">저장</button></td></tr>`).join("");
-}
-
-async function saveName(id) {
-  const input = document.querySelector(`.ln-name[data-id="${id}"]`), btn = document.querySelector(`[data-save="${id}"]`);
-  const value = input.value.trim();
-  try {
-    await api(`/api/admin/topic-queue/${id}/short-name`, { method: "PUT", body: JSON.stringify({ shortName: value }) });
-    topics.find(t => t.id === id).shortName = value || null;
-    // 표를 다시 그리면 다른 줄에 적던 글자가 날아가 이 줄만 알린다
-    btn.textContent = "저장됨";
-    setTimeout(() => { btn.textContent = "저장"; }, 1500);
-    renderTopicSelects();
-  } catch (e) {
-    showError($("message"), e);
-  }
-}
-
-/* ── 노선 색 ── */
-function renderColors() {
-  const usedBy = no => domainRows.filter(d => d.lineColor === no);
-  $("colorList").innerHTML = domainRows.map(d => {
-    const same = usedBy(d.lineColor).filter(o => o.code !== d.code).map(o => o.displayName);
-    return `<div class="ln-item"><div class="ln-pair"><span class="ln-chip" style="--c:var(--line-${d.lineColor})">${escapeHtml(d.displayName)}</span>
-      ${d.enabled ? "" : `<span class="meta">꺼진 분야</span>`}
-      ${same.length ? `<span class="badge orange">${escapeHtml(same.join(", "))}와 같은 색</span>` : ""}</div>
-      <div class="ln-swatches" style="margin-top:8px">${Array.from({ length: 16 }, (_, i) => i + 1).map(no => {
-        const owner = usedBy(no).map(o => o.displayName).join(", ");
-        return `<button type="button" class="ln-swatch" data-code="${escapeHtml(d.code)}" data-color="${no}" aria-pressed="${no === d.lineColor}"
-          style="--c:var(--line-${no})" title="${owner ? `${escapeHtml(owner)}가 쓰는 색` : "안 쓴 색"}"
-          aria-label="${escapeHtml(d.displayName)} 색 ${no}번">${no}</button>`;
-      }).join("")}</div></div>`;
-  }).join("");
-}
-
-async function saveColor(code, lineColor) {
-  try {
-    await api(`/api/admin/domain-settings/${encodeURIComponent(code)}/line-color`,
-      { method: "PUT", body: JSON.stringify({ lineColor }) });
-    domainRows.find(d => d.code === code).lineColor = lineColor;
-    renderColors();
-    renderLinks();
-    document.querySelector(`.ln-swatch[data-code="${CSS.escape(code)}"][data-color="${lineColor}"]`)?.focus();
-  } catch (e) {
-    showError($("message"), e);
-  }
-}
 </script>
 </body>
 </html>

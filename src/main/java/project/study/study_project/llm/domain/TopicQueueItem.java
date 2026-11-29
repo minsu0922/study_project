@@ -244,6 +244,10 @@ public class TopicQueueItem {
                 || !linkBasis(this.memo).equals(linkBasis(memo))) {
             this.linkCheckedAt = null;
         }
+        // 역 이름을 고치는 화면이 없다. 남겨 두면 주제가 바뀌어도 노선도에 옛 이름이 나온다
+        if (!Objects.equals(this.topic, topic)) {
+            this.shortName = null;
+        }
         this.domain = domain;
         this.topic = topic;
         this.memo = memo;

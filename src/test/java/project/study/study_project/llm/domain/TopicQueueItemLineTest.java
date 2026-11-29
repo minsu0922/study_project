@@ -57,4 +57,16 @@ class TopicQueueItemLineTest {
 
         assertThat(item.getLinkCheckedAt()).isEqualTo(CHECKED);
     }
+
+    @Test
+    @DisplayName("주제 문장이 바뀌면 역 이름을 지우고, 메모만 바뀌면 둔다")
+    void clearsShortNameWhenTopicChanges() {
+        item.changeShortName("쿠키");
+
+        item.edit(NETWORK, "쿠키", "핵심 개념: 쿠키");
+        assertThat(item.getShortName()).isEqualTo("쿠키");
+
+        item.edit(NETWORK, "세션", "핵심 개념: 쿠키");
+        assertThat(item.getShortName()).isNull();
+    }
 }
