@@ -63,7 +63,7 @@ public enum ErrorCode {
     TOPIC_002("TOPIC_002", HttpStatus.CONFLICT, "같은 분야에 같은 주제 범위가 이미 있습니다."),
 
     // 노선도 환승(V53). LINK_002의 문구는 막힌 이유(같은 분야, 상한, 이미 이음)를 실어 서비스가 만든다.
-    LINK_001("LINK_001", HttpStatus.NOT_FOUND, "환승을 찾을 수 없습니다."),
+    LINK_001("LINK_001", HttpStatus.NOT_FOUND, "이어지는 주제 쌍을 찾을 수 없습니다."),
     LINK_002("LINK_002", HttpStatus.CONFLICT, "이을 수 없는 주제입니다."),
 
     // 분야 설정(V19). 관리 화면이 늘 findAll()로 실제 있는 행만 보여 주므로 정상 경로에서는

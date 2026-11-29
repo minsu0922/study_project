@@ -44,7 +44,7 @@ public class ClaudeTopicLinkFinder implements TopicLinkFinder {
             var response = ClaudeCalls.create("환승 후보", params);
             // 잘린 답을 받아들이면 못 받은 주제까지 확인한 것으로 남는다
             if (response.truncated() || response.value() == null || response.value().suggestions() == null) {
-                throw new BusinessException(ErrorCode.LLM_003, "모델 응답에 환승 후보가 없거나 잘렸습니다.");
+                throw new BusinessException(ErrorCode.LLM_003, "모델 응답에 이어지는 주제 후보가 없거나 잘렸습니다.");
             }
             return response.value().suggestions();
         } catch (AnthropicServiceException e) {
@@ -52,7 +52,7 @@ public class ClaudeTopicLinkFinder implements TopicLinkFinder {
             throw new BusinessException(ErrorCode.LLM_003, "Claude API 오류: " + e.getMessage());
         } catch (AnthropicIoException e) {
             log.warn("Claude API 네트워크 오류(환승 후보): {}", e.getMessage());
-            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 환승 후보를 찾지 못했습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 이어지는 주제를 찾지 못했습니다.");
         }
     }
 

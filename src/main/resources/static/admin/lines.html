@@ -21,11 +21,11 @@ try {
   <div id="guard"></div>
 
   <div id="adminUi" hidden>
-    <p class="meta">기술 지도의 환승·역 이름·노선 색을 고칩니다. 역(주제)과 노선(분야)의 추가·삭제·순서는
+    <p class="meta">기술 지도의 이어지는 주제·역 이름·노선 색을 고칩니다. 역(주제)과 노선(분야)의 추가·삭제·순서는
       <a href="/admin/topics.html">주제 대기열</a>과 <a href="/admin/settings.html">분야 설정</a>에서 합니다.
-      승인한 환승은 두 역에 「갈아타기」로 나옵니다. <a href="/map.html" target="_blank" rel="noopener">사용자 화면 열기 ↗</a></p>
+      승인한 쌍은 두 역의 「이어지는 주제」에 이유와 함께 나옵니다. <a href="/map.html" target="_blank" rel="noopener">사용자 화면 열기 ↗</a></p>
     <div class="tabs" id="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="links" role="tab" aria-selected="true">환승</button>
+      <button class="tab-btn active" data-tab="links" role="tab" aria-selected="true">이어지는 주제</button>
       <button class="tab-btn" data-tab="names" role="tab" aria-selected="false">역 이름</button>
       <button class="tab-btn" data-tab="colors" role="tab" aria-selected="false">노선 색</button>
     </div>
@@ -36,7 +36,7 @@ try {
         <p style="margin-top:0"><b id="unchecked"></b></p>
         <p class="meta">AI가 주제 문장과 메모의 「핵심 개념」·「다루지 않을 것」을 읽고 주제마다 두 곳까지 후보를 냅니다.
           승인한 것만 지도에 나옵니다. <b>누를 때마다 API 요금이 나옵니다.</b></p>
-        <button type="button" id="findBtn">환승 후보 찾기</button>
+        <button type="button" id="findBtn">이어지는 주제 찾기</button>
       </div>
       <details class="card form-panel">
         <summary>손으로 잇기</summary>
@@ -44,9 +44,9 @@ try {
           <div class="field" style="flex:1 1 300px"><label for="hA">첫 주제</label><select id="hA"></select></div>
           <div class="field" style="flex:1 1 300px"><label for="hB">둘째 주제 <span class="meta">(분야가 달라야 해요)</span></label><select id="hB"></select></div>
         </div>
-        <div class="field"><label for="hReason">함께 다루는 장치 한 줄 <span class="meta">(선택)</span></label>
+        <div class="field"><label for="hReason">함께 다루는 장치 한 줄. 지도에 그대로 나옵니다 <span class="meta">(선택)</span></label>
           <input type="text" id="hReason" maxlength="200" placeholder="커밋과 롤백"></div>
-        <div class="ln-acts"><button type="button" id="hSave">환승으로 잇기</button></div>
+        <div class="ln-acts"><button type="button" id="hSave">잇기</button></div>
       </details>
       <div class="seg" id="statusTabs" style="margin:12px 0">
         <button type="button" class="seg-btn active" data-status="CANDIDATE"></button>
@@ -80,7 +80,7 @@ try {
 <script src="/admin/js/admin-common.js"></script>
 <script>
 /* 노선도 관리 — /api/admin/topic-links, /topic-queue/{id}/short-name, /domain-settings/{code}/line-color. */
-const STATUS = { CANDIDATE: "확인할 후보", APPROVED: "승인한 환승", REJECTED: "거절함" };
+const STATUS = { CANDIDATE: "확인할 후보", APPROVED: "승인함", REJECTED: "거절함" };
 const $ = id => document.getElementById(id);
 
 let links = null;        // TopicLinkListResponse (전체)
@@ -150,7 +150,7 @@ function wire() {
   });
 }
 
-/* ── 환승 ── */
+/* ── 이어지는 주제 ── */
 async function loadLinks() {
   links = await api("/api/admin/topic-links");
   renderLinks();
@@ -158,8 +158,8 @@ async function loadLinks() {
 
 function renderLinks() {
   $("unchecked").textContent = links.uncheckedTopics === 0
-    ? "환승을 확인하지 않은 주제가 없습니다."
-    : `환승 확인 전인 주제 ${links.uncheckedTopics}개 — 한 번에 ${links.batchSize}개까지 묻습니다.`;
+    ? "이어지는 주제를 확인하지 않은 주제가 없습니다."
+    : `이어지는 주제를 확인하기 전인 주제 ${links.uncheckedTopics}개 — 한 번에 ${links.batchSize}개까지 묻습니다.`;
   $("findBtn").disabled = links.uncheckedTopics === 0;
   const counts = { CANDIDATE: links.candidates, APPROVED: links.approved, REJECTED: links.rejected };
   document.querySelectorAll("#statusTabs [data-status]").forEach(b => {
@@ -180,7 +180,7 @@ function colorOf(code) {
 function stationHtml(s) {
   return `<span class="ln-chip" style="--c:${colorOf(s.domain)}">${escapeHtml(s.domainLabel)}</span>
     <span title="${escapeHtml(s.topic)}">${escapeHtml(s.name)}</span>
-    <span class="meta">환승 ${s.approvedCount}/${links.maxPerTopic}</span>`;
+    <span class="meta">이어짐 ${s.approvedCount}/${links.maxPerTopic}</span>`;
 }
 
 function linkHtml(l) {
@@ -190,7 +190,7 @@ function linkHtml(l) {
       <span class="meta">${l.source === "AI" ? "AI 후보" : "손으로 이음"}</span></p>
     <div class="ln-acts">
       ${l.status !== "APPROVED" ? `<button type="button" class="btn-sm" data-act="approve">승인</button>` : ""}
-      ${l.status !== "REJECTED" ? `<button type="button" class="btn-sm btn-outline" data-act="reject">${l.status === "APPROVED" ? "환승 거두기" : "거절"}</button>` : ""}
+      ${l.status !== "REJECTED" ? `<button type="button" class="btn-sm btn-outline" data-act="reject">${l.status === "APPROVED" ? "승인 거두기" : "거절"}</button>` : ""}
     </div></div>`;
 }
 
@@ -221,7 +221,7 @@ async function findCandidates() {
   } catch (e) {
     showError($("message"), e);
   } finally {
-    btn.textContent = "환승 후보 찾기";
+    btn.textContent = "이어지는 주제 찾기";
     await loadLinks();
   }
 }
@@ -253,7 +253,7 @@ async function saveByHand() {
     status = "APPROVED";
     $("hReason").value = "";
     await loadLinks();
-    showOk($("message"), "환승으로 이었습니다");
+    showOk($("message"), "두 주제를 이었습니다");
   } catch (e) {
     showError($("message"), e);
   }
