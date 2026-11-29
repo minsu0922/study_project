@@ -15,6 +15,7 @@ import project.study.study_project.domainsetting.support.DomainHints;
  * @param promptPreview 프롬프트에 그대로 이어 붙는 꼴, 앞 공백과 괄호까지 포함
  *                       ({@link DomainHints#hintFor}). 화면이 "실제로 모델에게 나갈 것"을
  *                       상상이 아니라 눈으로 보여 주려고 원문과 따로 둔다(task-9-brief)
+ * @param lineColor     노선도의 노선 색 번호(1~16)
  */
 public record AdminDomainSettingResponse(
         String code,
@@ -22,7 +23,8 @@ public record AdminDomainSettingResponse(
         int sortOrder,
         String displayName,
         String hint,
-        String promptPreview
+        String promptPreview,
+        int lineColor
 ) {
 
     public static AdminDomainSettingResponse from(DomainSetting setting, DomainHints hints) {
@@ -32,6 +34,7 @@ public record AdminDomainSettingResponse(
                 setting.getSortOrder(),
                 setting.getDisplayName(),
                 setting.getHint(),
-                hints.hintFor(setting.getDomain()));
+                hints.hintFor(setting.getDomain()),
+                setting.getLineColor());
     }
 }

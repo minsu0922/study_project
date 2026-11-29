@@ -15,6 +15,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import project.study.study_project.global.common.DomainCode;
+import project.study.study_project.domainsetting.support.LineColors;
 import project.study.study_project.global.common.DomainCodeJavaType;
 
 import java.time.LocalDateTime;
@@ -87,6 +88,10 @@ public class DomainSetting {
     @Column
     private String hint;
 
+    /** 노선도의 노선 색 번호(V55). 순서와 상관없이 그 분야를 따라다닌다. */
+    @Column(name = "line_color", nullable = false)
+    private int lineColor = 1;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -131,6 +136,14 @@ public class DomainSetting {
     /** 순서 바꾸기 — 두 행의 값을 맞바꾸는 방식이라 서비스가 짝지어 호출한다({@code TopicQueueItem}과 동일). */
     public void changeOrder(int sortOrder) {
         this.sortOrder = sortOrder;
+    }
+
+    /** 노선 색을 바꾼다. 다른 분야와 같은 색이어도 막지 않는다 — 분야가 16개를 넘으면 겹칠 수밖에 없다. */
+    public void changeLineColor(int lineColor) {
+        if (!LineColors.isValid(lineColor)) {
+            throw new IllegalArgumentException("노선 색 번호는 1~" + LineColors.COUNT + "입니다: " + lineColor);
+        }
+        this.lineColor = lineColor;
     }
 
     /**

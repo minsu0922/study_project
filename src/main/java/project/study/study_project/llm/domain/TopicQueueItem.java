@@ -15,9 +15,12 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import project.study.study_project.global.common.DomainCode;
+import project.study.study_project.llm.support.TopicBrief;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Objects;
 
 /**
  * 개념 문서 <b>주제 범위</b> 한 줄 — {@code topic_queue} 테이블(V10·V11)과 대응.
@@ -103,6 +106,14 @@ public class TopicQueueItem {
     /** 심화편 「글의 주제」 상자 본문(V48). 입문편과 각도가 달라 따로 쓴다. */
     @Column(name = "advanced_topic_box", columnDefinition = "TEXT")
     private String advancedTopicBox;
+
+    /** 노선도 역 이름(V54). {@code null}이면 주제 문장을 줄여 쓴다. */
+    @Column(name = "short_name", length = 20)
+    private String shortName;
+
+    /** 환승 후보를 마지막으로 확인한 때(V54). {@code null}이면 「환승 확인 전」이다. */
+    @Column(name = "link_checked_at")
+    private LocalDateTime linkCheckedAt;
 
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -228,9 +239,31 @@ public class TopicQueueItem {
      * 몫이고, 한 메서드가 두 가지 일을 하면 부르는 쪽이 의도를 못 드러낸다.
      */
     public void edit(DomainCode domain, String topic, String memo) {
+        // 환승을 고를 때 보는 값이 바뀌었을 때만 다시 확인하게 한다. 「그림」·「실물」만 고친 것은 상관없다
+        if (!Objects.equals(this.domain, domain) || !Objects.equals(this.topic, topic)
+                || !linkBasis(this.memo).equals(linkBasis(memo))) {
+            this.linkCheckedAt = null;
+        }
         this.domain = domain;
         this.topic = topic;
         this.memo = memo;
+    }
+
+    /** 메모에서 환승을 고를 때 보는 두 칸. 지시 형식이 아닌 메모는 빈 목록이다. */
+    private static List<String> linkBasis(String memo) {
+        TopicBrief brief = TopicBrief.parse(memo);
+        return brief == null ? List.of()
+                : List.of(Objects.toString(brief.concepts(), ""), Objects.toString(brief.outOfScope(), ""));
+    }
+
+    /** 역 이름을 바꾼다. 빈칸은 이름이 없는 것으로 저장한다. */
+    public void changeShortName(String shortName) {
+        this.shortName = shortName == null || shortName.isBlank() ? null : shortName.strip();
+    }
+
+    /** 환승 후보를 확인했다고 남긴다. 후보가 없어도 남겨야 다음에 또 묻지 않는다. */
+    public void markLinkChecked(LocalDateTime at) {
+        this.linkCheckedAt = at;
     }
 
     /**

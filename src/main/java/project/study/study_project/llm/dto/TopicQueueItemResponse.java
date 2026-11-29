@@ -5,6 +5,7 @@ import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.llm.domain.TopicQueueItem;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 /**
  * 주제 범위 한 줄의 화면용 표현.
@@ -39,7 +40,9 @@ public record TopicQueueItemResponse(
         TopicKind kind,
         String beginnerTopicBox,
         String advancedTopicBox,
-        boolean hasTopicBoxes
+        boolean hasTopicBoxes,
+        String shortName,
+        LocalDateTime linkCheckedAt
 ) {
 
     /**
@@ -52,6 +55,7 @@ public record TopicQueueItemResponse(
                 item.getId(), item.getDomain(), domainLabel,
                 item.getTopic(), item.getMemo(), item.getSortOrder(),
                 item.getLastUsedAt(), item.getUsedCount(), next, order, position, item.getKind(),
-                item.getBeginnerTopicBox(), item.getAdvancedTopicBox(), item.hasTopicBoxes());
+                item.getBeginnerTopicBox(), item.getAdvancedTopicBox(), item.hasTopicBoxes(),
+                item.getShortName(), item.getLinkCheckedAt());
     }
 }

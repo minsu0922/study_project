@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import project.study.study_project.llm.dto.AdminTopicBoxesRequest;
 import project.study.study_project.llm.dto.AdminTopicQueueRequest;
+import project.study.study_project.llm.dto.AdminTopicShortNameRequest;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.global.common.Texts;
 import project.study.study_project.global.exception.BusinessException;
@@ -434,6 +435,18 @@ public class TopicQueueService {
         int last = (int) repository.countByKind(item.getKind());
         return TopicQueueItemResponse.from(
                 item, domainCatalog.displayName(item.getDomain()), false, last, last);
+    }
+
+    /** 노선도 역 이름을 바꾼다(V54). 배치가 안 쓰는 값이라 파일을 다시 내보내지 않는다. */
+    @Transactional
+    public void updateShortName(Long id, AdminTopicShortNameRequest request) {
+        TopicQueueItem item = find(id);
+        // 코드 주제는 노선도에 없다. 받아 두면 아무 데도 안 나오는 이름이 쌓인다
+        if (item.getKind() != TopicKind.CONCEPT) {
+            throw new BusinessException(ErrorCode.VALIDATION_ERROR, "개념 문서 주제만 역 이름을 쓸 수 있습니다.");
+        }
+        item.changeShortName(request.shortName());
+        log.info("노선도 역 이름 변경: #{} {} → {}", id, item.getTopic(), item.getShortName());
     }
 
     /**

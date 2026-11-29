@@ -91,6 +91,9 @@ class DomainSettingServiceSyncTest {
                 .filteredOn(s -> s.getDomain().equals(TestDomains.INTEGRATED))
                 .singleElement()
                 .extracting(DomainSetting::isEnabled).isEqualTo(false);
+
+        // 노선 색은 분야마다 다르게 태어난다(V55).
+        assertThat(saved.getAllValues()).extracting(DomainSetting::getLineColor).doesNotHaveDuplicates();
     }
 
     @Test

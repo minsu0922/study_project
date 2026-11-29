@@ -20,6 +20,7 @@ import project.study.study_project.domainsetting.support.DefaultDomains;
 import project.study.study_project.domainsetting.support.DomainCatalog;
 import project.study.study_project.domainsetting.support.DomainEntry;
 import project.study.study_project.domainsetting.support.DomainHints;
+import project.study.study_project.domainsetting.support.LineColors;
 import project.study.study_project.llm.support.GenerationSchedule;
 import project.study.study_project.quiz.repository.ProblemRepository;
 
@@ -232,12 +233,16 @@ public class DomainSettingService implements DomainCatalog {
         // 폴백 목록 길이 다음부터 번호를 이어 붙이려면 순회 중에 값을 누적해야 하므로
         // for-each 바깥에 카운터를 둔다(스트림으로 짜면 이 누적 상태를 감추기 더 번거롭다).
         int nextOrderAfterFallback = fallbackBatchDomains.size();
+        List<Integer> usedColors = new ArrayList<>();
         for (DomainCode domain : DefaultDomains.codes()) {
             int fallbackIndex = fallbackBatchDomains.indexOf(domain);
             boolean enabled = fallbackIndex >= 0;
             int sortOrder = enabled ? fallbackIndex : nextOrderAfterFallback++;
-            repository.save(DomainSetting.initial(domain, enabled, sortOrder,
-                    DefaultDomains.displayName(domain), DomainHints.BUILT_IN.rawHintFor(domain)));
+            DomainSetting setting = DomainSetting.initial(domain, enabled, sortOrder,
+                    DefaultDomains.displayName(domain), DomainHints.BUILT_IN.rawHintFor(domain));
+            setting.changeLineColor(LineColors.next(usedColors));
+            usedColors.add(setting.getLineColor());
+            repository.save(setting);
             log.info("분야 설정: 빈 표를 채웁니다 — [{}] (enabled={}, sortOrder={})",
                     domain, enabled, sortOrder);
         }
@@ -358,6 +363,13 @@ public class DomainSettingService implements DomainCatalog {
         events.publishEvent(new DomainSettingChanged());
     }
 
+    /** 노선 색을 바꾼다(V55). 배치가 안 쓰는 값이라 파일을 다시 내보내지 않는다. */
+    @Transactional
+    public void changeLineColor(DomainCode domain, int lineColor) {
+        find(domain).changeLineColor(lineColor);
+        log.info("노선 색 변경: [{}] {}번", domain, lineColor);
+    }
+
     /**
      * 순서 이동 — 이웃과 {@code sortOrder}를 맞바꾼다({@code TopicQueueService.move}와 같은 방식,
      * 같은 이유는 그 메서드 Javadoc 참고).
@@ -455,6 +467,8 @@ public class DomainSettingService implements DomainCatalog {
         int sortOrder = repository.findMaxSortOrder() + 1;
         DomainSetting setting = DomainSetting.initial(
                 request.code(), false, sortOrder, request.displayName(), request.hint());
+        setting.changeLineColor(LineColors.next(
+                repository.findAll().stream().map(DomainSetting::getLineColor).toList()));
         repository.save(setting);
         log.info("분야 설정: [{}] 행을 새로 만들었습니다(관리자 추가, enabled=false, sortOrder={}) "
                         + "— 커밋해야 다음 배치부터 반영됩니다",

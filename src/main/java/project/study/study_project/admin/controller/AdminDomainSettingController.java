@@ -17,6 +17,7 @@ import project.study.study_project.llm.dto.AdminDomainCreateRequest;
 import project.study.study_project.admin.dto.AdminDomainSettingMoveRequest;
 import project.study.study_project.llm.dto.AdminDomainSettingRequest;
 import project.study.study_project.admin.dto.AdminDomainSettingResponse;
+import project.study.study_project.admin.dto.AdminLineColorRequest;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
@@ -112,6 +113,14 @@ public class AdminDomainSettingController {
     public ApiResponse<Void> edit(@PathVariable DomainCode domain,
                                   @Valid @RequestBody AdminDomainSettingRequest request) {
         domainSettingService.edit(domain, request);
+        return ApiResponse.ok();
+    }
+
+    /** 노선 색 바꾸기 — 1~16번. 벗어나면 400, 없는 분야면 404(DOMAIN_001). */
+    @PutMapping("/{domain}/line-color")
+    public ApiResponse<Void> changeLineColor(@PathVariable DomainCode domain,
+                                             @Valid @RequestBody AdminLineColorRequest request) {
+        domainSettingService.changeLineColor(domain, request.lineColor());
         return ApiResponse.ok();
     }
 
