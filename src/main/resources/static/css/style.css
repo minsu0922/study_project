@@ -3842,7 +3842,17 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .map-info .map-transfer:hover { background: var(--fill); }
 @media (max-width: 767px) {
   .ml-line { grid-template-columns: minmax(0, 1fr); }
-  .ml-plate { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 10px 4px; }
+  .ml-all { margin-bottom: 10px; }
+  .ml-line { padding: 8px 0; }
+  .ml-plate { margin: 0 10px; padding: 0; }
+  .ml-plate button {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 6px 12px; border: 0; border-radius: 0;
+    background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  }
+  .ml-plate button span { flex: 1; }
+  .ml-plate button::after { content: "▾"; }
+  .ml-plate button[aria-expanded="true"]::after { content: "▴"; }
+  .ml-strip { margin-top: 4px; }
   .ml-strip::before { display: none; }
   .map-info { margin: 4px 10px 8px; padding-left: 14px; }
 }

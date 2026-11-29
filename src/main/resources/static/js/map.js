@@ -12,6 +12,8 @@ let links = [];
 const topicIndex = new Map();
 let loggedIn = false;
 let selected = null;   // 펼친 주제 id
+/** 좁은 화면에서 펴 둔 분야 코드. 처음엔 다 접혀 있다 — 다 펴면 노선도가 3000px을 넘는다 */
+const openLines = new Set();
 
 const $ = id => document.getElementById(id);
 const lineColor = d => `var(--line-${d.colorNo})`;
@@ -83,6 +85,7 @@ async function loadMap() {
     domains.forEach(d => d.topics.forEach(t => topicIndex.set(t.id, { topic: t, domain: d })));
     renderLegend();
     selected = topicInHash();
+    if (selected) openLines.add(topicIndex.get(selected).domain.code);
     wire();
     render();
     if (selected) stopOf(selected).scrollIntoView({ block: "center" });
@@ -142,10 +145,14 @@ function render() {
   // 좁은 화면은 노선 이름이 위로 올라가 선이 폭을 다 쓴다. CSS의 767px와 같아야 한다
   const wide = window.matchMedia("(min-width: 768px)").matches;
   const width = Math.max(240, view.clientWidth - 2 - (wide ? 182 : 0));
-  view.innerHTML = `<div class="ml">${domains.map(d => lineHtml(d, width, wide ? 0 : PAD)).join("")}</div>`;
+  const all = domains.every(d => openLines.has(d.code));
+  view.innerHTML = `${wide ? "" : `<button type="button" class="btn-outline ml-all" data-all="${all ? "close" : "open"}">${all ? "모두 접기" : "모두 펴기"}</button>`}
+    <div class="ml">${domains.map(d => lineHtml(d, width, wide)).join("")}</div>`;
 }
 
-function lineHtml(d, width, start) {
+function lineHtml(d, width, wide) {
+  if (!wide && !openLines.has(d.code)) return `<section class="ml-line" style="--c:${lineColor(d)}">${plateHtml(d, wide)}</section>`;
+  const start = wide ? 0 : PAD;
   const stops = layoutStops(d, width);
   const picked = selected && topicIndex.get(selected);
   const near = new Set(picked ? transfersOf(selected).map(o => o.topic.id) : []);
@@ -164,10 +171,17 @@ function lineHtml(d, width, start) {
   });
   const height = stops.length ? stops[stops.length - 1].y + 58 : 40;
   return `<section class="ml-line" style="--c:${lineColor(d)}">
-    <h2 class="ml-plate"><span>${escapeHtml(d.label)}</span><small>${escapeHtml(lineCount(d))}</small></h2>
+    ${plateHtml(d, wide)}
     <div class="ml-strip" style="height:${height}px"><svg width="${width}" height="${height}" aria-hidden="true">${svg}</svg>${html}</div>
     ${picked && picked.domain === d ? infoHtml(selected) : ""}
   </section>`;
+}
+
+/** 노선 이름표. 좁은 화면에서는 노선을 접고 펴는 단추다 */
+function plateHtml(d, wide) {
+  const inner = `<span>${escapeHtml(d.label)}</span><small>${escapeHtml(lineCount(d))}</small>`;
+  if (wide) return `<h2 class="ml-plate">${inner}</h2>`;
+  return `<h2 class="ml-plate"><button type="button" data-fold="${escapeHtml(d.code)}" aria-expanded="${openLines.has(d.code)}">${inner}</button></h2>`;
 }
 
 /** 이름 길이만큼 자리를 주고, 폭을 넘으면 다음 줄로 꺾는다. 홀수 줄은 오른쪽에서 왼쪽으로 간다 */
@@ -244,6 +258,7 @@ function select(id, jump) {
   const before = stopOf(anchor)?.getBoundingClientRect().top;
   selected = id;
   const d = id && topicIndex.get(id).domain;
+  if (d) openLines.add(d.code);
   // 역을 훑을 때마다 뒤로 가기가 쌓이지 않게 주소만 갈아 끼운다
   history.replaceState(null, "", id ? `#${d.code}-${id}` : location.pathname);
   render();
@@ -263,8 +278,39 @@ function select(id, jump) {
   }
 }
 
+/** 접으면 그 노선에 펼쳐 둔 역도 닫는다 */
+function foldLine(code) {
+  if (openLines.has(code)) {
+    openLines.delete(code);
+    if (selected && topicIndex.get(selected).domain.code === code) clearSelected();
+  } else {
+    openLines.add(code);
+  }
+  const at = () => document.querySelector(`[data-fold="${CSS.escape(code)}"]`);
+  const before = at().getBoundingClientRect().top;
+  render();
+  move(at().getBoundingClientRect().top - before);
+  at().focus({ preventScroll: true });
+}
+
+function foldAll(open) {
+  openLines.clear();
+  if (open) domains.forEach(d => openLines.add(d.code));
+  else clearSelected();
+  render();
+  document.querySelector("[data-all]")?.focus({ preventScroll: true });
+}
+
+function clearSelected() {
+  selected = null;
+  history.replaceState(null, "", location.pathname);
+}
+
 function wire() {
   $("mapView").addEventListener("click", e => {
+    const fold = e.target.closest("[data-fold]"), all = e.target.closest("[data-all]");
+    if (fold) { foldLine(fold.dataset.fold); return; }
+    if (all) { foldAll(all.dataset.all === "open"); return; }
     const stop = e.target.closest(".ml-stop"), go = e.target.closest("[data-go]");
     if (stop) {
       const id = Number(stop.dataset.topic);
@@ -277,6 +323,7 @@ function wire() {
   });
   window.addEventListener("hashchange", () => {
     selected = topicInHash();
+    if (selected) openLines.add(topicIndex.get(selected).domain.code);
     render();
     if (selected) stopOf(selected).scrollIntoView({ block: "center" });
   });
