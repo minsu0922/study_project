@@ -1,9 +1,6 @@
 /* 기술 지도(노선도) — GET /api/map (공개, 로그인했으면 내 진도가 실린다).
- * 화면은 둘이고 주소의 #이 가른다. 뒤로 가기가 그대로 먹는다.
- *   #없음            전체 노선 — 노선마다 곧은 선과 역 원. 이름과 환승 선은 없다
- *   #NETWORK         상세 노선 — 고른 노선만 크게, 역 이름과 환승 이름표
- *   #NETWORK-1107    상세 노선에서 그 역을 펼친 것
- * 모든 노선에 이름과 환승 통로를 함께 그린 첫 구현은 어지러워서 버렸다(설계 문서 2026-11-29). */
+ * 노선마다 선 하나에 모든 역과 이름을 그린다. 역을 누르면 그 노선 아래에 설명·문서·갈아타기가 펼쳐진다.
+ * 환승은 상대 노선 색 네모와 「갈아타기」로만 보인다. 노선 사이를 선으로 이은 그림은 어지러워서 버렸다(설계 문서 2026-11-29). */
 
 const STATE_LABEL = {
   none: "준비 중", unsolved: "아직 안 풂", partial: "푸는 중", done: "다 맞힘", open: "문서 있음",
@@ -14,6 +11,7 @@ let links = [];
 /** 주제 id → { topic, domain } */
 const topicIndex = new Map();
 let loggedIn = false;
+let selected = null;   // 펼친 주제 id
 
 const $ = id => document.getElementById(id);
 const lineColor = d => `var(--line-${d.colorNo})`;
@@ -84,10 +82,10 @@ async function loadMap() {
     }
     domains.forEach(d => d.topics.forEach(t => topicIndex.set(t.id, { topic: t, domain: d })));
     renderLegend();
-    window.addEventListener("hashchange", () => { render(); moveFocus(); });
+    selected = topicInHash();
     wire();
     render();
-    if (route().topicId) showStation(route().topicId);
+    if (selected) stopOf(selected).scrollIntoView({ block: "center" });
   } catch (e) {
     showErrorAlert(message, e, "노선도를 불러오지 못했습니다");
   } finally {
@@ -99,102 +97,121 @@ function renderLegend() {
   const looks = loggedIn ? ["done", "partial", "unsolved"] : ["open"];
   const el = $("mapLegend");
   el.innerHTML = looks.map(k => `<span>${dotIcon(k, false, "var(--text)")}${STATE_LABEL[k]}</span>`).join("")
-    + `<span>${dotIcon("none", false)}공사 중(문서 준비 중)</span><span>${dotIcon("open", true)}환승역</span>`;
+    + `<span>${dotIcon("none", false)}공사 중(문서 준비 중)</span><span>${dotIcon("open", true)}환승역(위 색은 갈아탈 노선)</span>`;
   el.hidden = false;
   if (!loggedIn) {
     $("message").innerHTML = `<div class="alert info">로그인하면 진도가 칠해집니다 <a href="/login.html">로그인하기</a></div>`;
   }
 }
 
-/* ── 주소 ── */
-/** 모르는 노선이나 역이면 전체 노선으로 본다 */
-function route() {
-  const m = /^#([A-Z0-9_]+)(?:-(\d+))?$/.exec(location.hash);
-  const domain = m && domains.find(d => d.code === m[1]);
-  if (!domain) return { domain: null, topicId: null };
-  const id = Number(m[2]);
-  return { domain, topicId: domain.topics.some(t => t.id === id) ? id : null };
+/* ── 주소 ── #NETWORK-1107처럼 펼친 역을 남긴다. 새로 고치거나 주소를 보내도 같은 역이 열린다 */
+function topicInHash() {
+  const id = Number((/-(\d+)$/.exec(location.hash) || [])[1]);
+  return topicIndex.has(id) ? id : null;
 }
 
-const hashOf = (d, t) => `#${d.code}${t ? `-${t.id}` : ""}`;
+/* ── 그리기 ── */
+const PAD = 22;        // 꺾이는 선이 들어갈 양옆
+const ROW_H = 96;      // 한 노선이 꺾였을 때 줄 사이. 위로 환승 점, 아래로 이름 두 줄이 들어간다
+const FIRST_Y = 34;
+const NAME_GAP = 12;   // 옆 이름과의 틈
+const ruler = document.createElement("canvas").getContext("2d");
+
+function textWidth(s) {
+  return ruler.measureText(s).width;
+}
+
+/** 역 이름을 두 줄까지 나눈다. 띄어쓰기 가운데 두 줄 길이가 가장 고른 자리를 고른다 */
+function nameLines(name) {
+  const words = name.split(" ");
+  let best = [name], width = textWidth(name);
+  if (width <= 62) return { lines: best, width };
+  for (let k = 1; k < words.length; k++) {
+    const pair = [words.slice(0, k).join(" "), words.slice(k).join(" ")];
+    const w = Math.max(...pair.map(textWidth));
+    if (w < width) { best = pair; width = w; }
+  }
+  return { lines: best, width };
+}
 
 function render() {
-  const { domain, topicId } = route();
+  $("mapSummary").textContent = `노선 ${domains.length}개, 역 ${topicIndex.size}개. 역을 누르면 설명과 문서, 갈아탈 역이 나와요.`;
   const view = $("mapView");
   view.hidden = false;
-  if (!domain) {
-    $("mapSummary").textContent = `노선 ${domains.length}개, 역 ${topicIndex.size}개. 노선을 누르면 역 이름과 갈아탈 곳이 나와요.`;
-    view.innerHTML = wholeHtml();
-    return;
-  }
-  $("mapSummary").textContent = "역 이름을 누르면 설명과 문서가 나와요. 역 위 이름표를 누르면 그 노선으로 갈아타요.";
-  view.innerHTML = detailHtml(domain, topicId);
+  ruler.font = `700 13.5px ${getComputedStyle(document.body).fontFamily}`;
+  // 좁은 화면은 노선 이름이 위로 올라가 선이 폭을 다 쓴다. CSS의 767px와 같아야 한다
+  const wide = window.matchMedia("(min-width: 768px)").matches;
+  const width = Math.max(240, view.clientWidth - 2 - (wide ? 182 : 0));
+  view.innerHTML = `<div class="ml">${domains.map(d => lineHtml(d, width, wide ? 0 : PAD)).join("")}</div>`;
 }
 
-/* ── 전체 노선 ── */
-function wholeHtml() {
-  const most = Math.max(2, ...domains.map(d => d.topics.length));
-  const at = k => k / (most - 1) * 100;
-  return `<div class="mw" style="--most:${most - 1}">${domains.map(d => `
-    <div class="mw-row" style="--c:${lineColor(d)}">
-      <a class="mw-plate" href="${hashOf(d)}"><span>${escapeHtml(d.label)}</span><small>${escapeHtml(lineCount(d))}</small></a>
-      <div class="mw-track"><i class="mw-line" style="width:${at(d.topics.length - 1)}%"></i>${d.topics.map((t, k) => {
-        const look = lookOf(t);
-        // 이름은 노선 상세에 다 있어 역은 탭 이동에서 뺀다. 넣으면 이 화면을 지나는 데 백 번 눌러야 한다
-        return `<a class="mw-st" tabindex="-1" href="${hashOf(d, t)}" data-name="${escapeHtml(t.shortName)}" style="left:${at(k)}%"
-          aria-label="${escapeHtml(`${t.shortName}, ${STATE_LABEL[look]}`)}">${dotIcon(look, transfersOf(t.id).length > 0, "var(--c)")}</a>`;
-      }).join("")}</div>
-    </div>`).join("")}</div>`;
-}
-
-/* ── 상세 노선 ── */
-const ROW_H = 152;    // 줄 사이. 위로 환승 이름표 둘, 아래로 역 이름 세 줄이 들어간다
-const FIRST_Y = 72;
-const EDGE = 14;      // 꺾이는 선과 테두리 사이
-
-function detailHtml(d, topicId) {
-  const width = Math.max(260, $("mapView").clientWidth - 2);
-  const perRow = Math.max(2, Math.min(8, Math.floor((width - 60) / 122)));
-  const step = (width - 60) / perRow;
-  // 줄마다 방향을 바꿔 선이 한 번에 이어지게 한다
-  const stops = d.topics.map((t, k) => {
-    const row = Math.floor(k / perRow), col = k % perRow;
-    return { t, x: Math.round(30 + step * ((row % 2 ? perRow - 1 - col : col) + .5)), y: FIRST_Y + row * ROW_H };
+function lineHtml(d, width, start) {
+  const stops = layoutStops(d, width);
+  const picked = selected && topicIndex.get(selected);
+  const near = new Set(picked ? transfersOf(selected).map(o => o.topic.id) : []);
+  let svg = `<path d="${linePath(stops, width, start)}" fill="none" style="stroke:var(--c)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let html = "";
+  stops.forEach(({ t, x, y, lines, pitch }) => {
+    const look = lookOf(t), to = transfersOf(t.id), on = t.id === selected;
+    svg += dot(look, to.length > 0, "var(--c)", x, y);
+    // 갈아탈 노선의 색을 원 위에 찍는다. 이름은 펼친 칸에 글자로 나온다
+    to.forEach((o, i) => {
+      svg += `<rect x="${x - 5 + (i - (to.length - 1) / 2) * 13}" y="${y - 28}" width="10" height="10" style="fill:${lineColor(o.domain)}"/>`;
+    });
+    const label = `${t.shortName}, ${STATE_LABEL[look]}${to.length ? `, 갈아타기 ${to.map(o => o.domain.label).join(", ")}` : ""}`;
+    html += `<button type="button" class="ml-stop${look === "none" ? " is-none" : ""}${on ? " is-on" : ""}${near.has(t.id) ? " is-near" : ""}" data-topic="${t.id}"
+      aria-expanded="${on}" style="left:${x}px;top:${y - 14}px;width:${Math.round(pitch - 4)}px" aria-label="${escapeHtml(label)}"><span>${lines.map(escapeHtml).join("<br>")}</span></button>`;
   });
+  const height = stops.length ? stops[stops.length - 1].y + 58 : 40;
+  return `<section class="ml-line" style="--c:${lineColor(d)}">
+    <h2 class="ml-plate"><span>${escapeHtml(d.label)}</span><small>${escapeHtml(lineCount(d))}</small></h2>
+    <div class="ml-strip" style="height:${height}px"><svg width="${width}" height="${height}" aria-hidden="true">${svg}</svg>${html}</div>
+    ${picked && picked.domain === d ? infoHtml(selected) : ""}
+  </section>`;
+}
+
+/** 이름 길이만큼 자리를 주고, 폭을 넘으면 다음 줄로 꺾는다. 홀수 줄은 오른쪽에서 왼쪽으로 간다 */
+function layoutStops(d, width) {
+  const room = width - PAD * 2;
+  const rows = [[]];
+  let used = 0;
+  d.topics.forEach(t => {
+    const { lines, width: w } = nameLines(t.shortName);
+    const pitch = Math.min(room, Math.max(54, w + NAME_GAP));
+    if (rows[rows.length - 1].length && used + pitch > room) { rows.push([]); used = 0; }
+    rows[rows.length - 1].push({ t, lines, pitch });
+    used += pitch;
+  });
+  const out = [];
+  rows.forEach((row, r) => {
+    // 꺾이는 줄은 끝까지 채운다. 마지막 줄은 늘리지 않아야 역이 둘만 남아도 벌어지지 않는다
+    const extra = r < rows.length - 1 ? (room - row.reduce((s, v) => s + v.pitch, 0)) / row.length : 0;
+    let x = PAD;
+    row.forEach(v => {
+      const pitch = v.pitch + extra, center = x + pitch / 2;
+      out.push({ ...v, x: Math.round(r % 2 ? width - center : center), y: FIRST_Y + r * ROW_H });
+      x += pitch;
+    });
+  });
+  return out;
+}
+
+function linePath(stops, width, start) {
   let path = "";
   stops.forEach((s, k) => {
     const prev = stops[k - 1];
-    if (!prev) path = `M${s.x} ${s.y}`;
+    if (!prev) path = `M${start} ${s.y}H${s.x}`;
     else if (prev.y === s.y) path += `H${s.x}`;
     else {
-      const side = prev.x > width / 2 ? 1 : -1, edge = side > 0 ? width - EDGE : EDGE;
-      path += `H${edge - side * 22}Q${edge} ${prev.y} ${edge} ${prev.y + 22}V${s.y - 22}Q${edge} ${s.y} ${edge - side * 22} ${s.y}H${s.x}`;
+      const side = prev.x > width / 2 ? 1 : -1, edge = side > 0 ? width - 8 : 8;
+      path += `H${edge - side * 18}Q${edge} ${prev.y} ${edge} ${prev.y + 18}V${s.y - 18}Q${edge} ${s.y} ${edge - side * 18} ${s.y}H${s.x}`;
     }
   });
-  let svg = `<path d="${path}" fill="none" style="stroke:var(--c)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
-  let html = "";
-  stops.forEach(({ t, x, y }) => {
-    const look = lookOf(t), near = transfersOf(t.id), on = t.id === topicId;
-    if (near.length) svg += `<path d="M${x} ${y - 12}V${y - 26}" style="stroke:var(--text)" stroke-width="3"/>`;
-    svg += dot(look, near.length > 0, "var(--c)", x, y);
-    html += `<button type="button" class="ms-name${look === "none" ? " is-none" : ""}${on ? " is-on" : ""}" data-topic="${t.id}" aria-expanded="${on}"
-      style="left:${x}px;top:${y + 17}px" aria-label="${escapeHtml(`${t.shortName}, ${STATE_LABEL[look]}`)}">${escapeHtml(t.shortName)}</button>`;
-    near.forEach((o, i) => {
-      html += `<a class="ms-transfer" href="${hashOf(o.domain, o.topic)}" style="--c:${lineColor(o.domain)};left:${x}px;top:${y - 47 - i * 21}px"
-        title="${escapeHtml(`${o.domain.label} ${o.topic.shortName}`)}" aria-label="${escapeHtml(`${o.domain.label} ${o.topic.shortName} 역으로 갈아타기`)}">${escapeHtml(o.topic.shortName)}</a>`;
-    });
-  });
-  const height = (stops.length ? stops[stops.length - 1].y : FIRST_Y) + 86;
-  return `<div class="ms" style="--c:${lineColor(d)}">
-    <div class="ms-head"><a class="btn btn-outline" href="#">← 전체 노선</a>
-      <h2 id="lineTitle" tabindex="-1">${escapeHtml(d.label)}</h2><span class="meta">${escapeHtml(lineCount(d))}</span></div>
-    <div class="ms-strip" style="height:${height}px"><svg width="${width}" height="${height}" aria-hidden="true">${svg}</svg>${html}</div>
-    <div id="mapInfo" aria-live="polite">${topicId ? infoHtml(topicId) : ""}</div>
-  </div>`;
+  return path;
 }
 
 function infoHtml(id) {
-  const { topic: t, domain: d } = topicIndex.get(id), look = lookOf(t);
+  const { topic: t } = topicIndex.get(id), look = lookOf(t);
   let body;
   if (look === "none") {
     body = `<p class="meta">이 역의 문서는 준비 중이에요.</p>`;
@@ -209,50 +226,67 @@ function infoHtml(id) {
         <span class="badge edition${adv ? " advanced" : ""}">${adv ? "심화편" : "입문편"}</span><span>${escapeHtml(doc.title)}</span></a></li>`;
     }).join("")}</ul>`;
   }
-  const near = transfersOf(id).map(o => `<a class="map-transfer" href="${hashOf(o.domain, o.topic)}" style="--c2:${lineColor(o.domain)}">
-    갈아타기 <b>${escapeHtml(o.domain.label)}</b> ${escapeHtml(o.topic.shortName)}</a>`).join("");
-  return `<section class="map-info" style="--c:${lineColor(d)}"><a class="map-info-close" href="${hashOf(d)}" aria-label="닫기">✕</a>
-    <h3>${escapeHtml(t.shortName)}</h3>${t.description ? `<p>${escapeHtml(t.description)}</p>` : ""}${body}${near ? `<div class="map-go">${near}</div>` : ""}</section>`;
+  const near = transfersOf(id).map(o => `<button type="button" class="map-transfer" data-go="${o.topic.id}" style="--c2:${lineColor(o.domain)}">
+    갈아타기 <b>${escapeHtml(o.domain.label)}</b> ${escapeHtml(o.topic.shortName)}</button>`).join("");
+  return `<div class="map-info" id="mapInfo"><button type="button" class="map-info-close" data-close aria-label="닫기">✕</button>
+    <h3>${escapeHtml(t.shortName)}</h3>${t.description ? `<p>${escapeHtml(t.description)}</p>` : ""}${body}${near ? `<div class="map-go">${near}</div>` : ""}</div>`;
 }
 
-/* ── 이동 ── */
-function showStation(id) {
-  document.querySelector(`.ms-name[data-topic="${id}"]`)?.scrollIntoView({ block: "center" });
-}
+/* ── 고르기 ── */
+const stopOf = id => document.querySelector(`.ml-stop[data-topic="${id}"]`);
 
-/** 화면을 다시 그리면 초점이 사라진다. 펼친 역이나 노선 제목으로 옮긴다 */
-function moveFocus() {
-  const { domain, topicId } = route();
-  if (topicId) {
-    const btn = document.querySelector(`.ms-name[data-topic="${topicId}"]`);
-    btn?.focus({ preventScroll: true });
-    const r = btn?.getBoundingClientRect();
-    // 이미 보이면 두고, 설명 칸에 가리거나 화면 밖이면 가운데로 옮긴다
-    const bottom = document.querySelector(".map-info")?.getBoundingClientRect().top ?? innerHeight;
-    if (r && (r.top < 150 || r.bottom > Math.min(bottom, innerHeight))) showStation(topicId);
-  } else if (domain) {
-    const title = $("lineTitle");
-    title.focus({ preventScroll: true });
-    const top = title.getBoundingClientRect().top;
-    if (top < 60 || top > innerHeight) window.scrollTo(0, 0);
-  } else {
-    window.scrollTo(0, 0);
+/** 부드럽게 움직이면 다음 자리 계산이 움직이는 중의 값을 읽는다 */
+const move = dy => window.scrollBy({ top: dy, behavior: "instant" });
+
+/** @param jump 다른 노선으로 갈아타 그 역까지 화면을 옮긴다 */
+function select(id, jump) {
+  const anchor = id ?? selected;
+  const before = stopOf(anchor)?.getBoundingClientRect().top;
+  selected = id;
+  const d = id && topicIndex.get(id).domain;
+  // 역을 훑을 때마다 뒤로 가기가 쌓이지 않게 주소만 갈아 끼운다
+  history.replaceState(null, "", id ? `#${d.code}-${id}` : location.pathname);
+  render();
+  const stop = stopOf(anchor);
+  if (!jump && before !== undefined) {
+    // 위쪽에 펼쳐 있던 칸이 닫히면 누른 역이 밀려 올라간다. 밀린 만큼 되돌린다
+    move(stop.getBoundingClientRect().top - before);
+  }
+  stop?.focus({ preventScroll: true });
+  if (jump) stop?.scrollIntoView({ block: "center", behavior: "instant" });
+  const info = $("mapInfo");
+  if (info) {
+    // 펼친 칸이 화면 아래로 넘치면 보이는 데까지 올린다. 누른 역이 위로 사라지지는 않게 한다
+    const over = info.getBoundingClientRect().bottom + 80 - innerHeight;
+    const spare = stop.getBoundingClientRect().top - 110;
+    if (over > 0 && spare > 0) move(Math.min(over, spare));
   }
 }
 
 function wire() {
   $("mapView").addEventListener("click", e => {
-    const name = e.target.closest(".ms-name");
-    if (!name) return;
-    const { domain, topicId } = route(), id = Number(name.dataset.topic);
-    // 같은 역을 다시 누르면 접는다. 역을 훑을 때마다 뒤로 가기가 쌓이지 않게 주소만 갈아 끼운다
-    location.replace(id === topicId ? hashOf(domain) : hashOf(domain, { id }));
+    const stop = e.target.closest(".ml-stop"), go = e.target.closest("[data-go]");
+    if (stop) {
+      const id = Number(stop.dataset.topic);
+      select(id === selected ? null : id, false);   // 같은 역을 다시 누르면 접는다
+    } else if (go) {
+      select(Number(go.dataset.go), true);
+    } else if (e.target.closest("[data-close]")) {
+      select(null, false);
+    }
+  });
+  window.addEventListener("hashchange", () => {
+    selected = topicInHash();
+    render();
+    if (selected) stopOf(selected).scrollIntoView({ block: "center" });
   });
   // 줄바꿈 자리가 폭에 달려 있어 폭이 바뀔 때만 다시 그린다
   let width = innerWidth;
   window.addEventListener("resize", () => {
     if (innerWidth === width) return;
     width = innerWidth;
-    if (route().domain) render();
+    render();
   });
+  // 글꼴이 늦게 오면 이름 폭이 달라진다
+  document.fonts?.ready.then(render);
 }

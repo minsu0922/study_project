@@ -3771,7 +3771,7 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .review-open-row .btn { font-weight: 600; }
 
 /* ── 기술 지도·노선도 (map.html, admin/lines.html) ───────────────────
- * 전체 노선(.mw)은 폭에 맞춰 역 간격이 줄고, 상세 노선(.ms)은 map.js가 줄을 꺾는다. 둘 다 옆으로 밀지 않는다.
+ * 역 자리와 줄바꿈은 map.js가 이름 길이로 정한다. 옆으로 밀지 않는다.
  * 노선 색은 LineColors.COUNT(16)와 수가 같아야 한다. 이름표 글자(--line-plate)와 4.5:1 이상이다. */
 :root {
   --line-plate: #fff;
@@ -3796,66 +3796,39 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
     --line-13: #4fc7a1; --line-14: #b69cff; --line-15: #ee7fae; --line-16: #8fb0cf;
   }
 }
-.container.map-page { max-width: 1160px; }
+.container.map-page { max-width: 1320px; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 14px; font-size: var(--fs-2); color: var(--text-2); }
 .map-legend span { display: inline-flex; align-items: center; gap: 4px; }
 .map-legend svg { width: 26px; height: 26px; }
 .map-view[hidden] { display: none; }
 
-/* 전체 노선 */
-.mw { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 0; }
-.mw-row { position: relative; display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: center; padding: 8px 14px; }
-.mw-row:hover { background: var(--fill); }
-.mw-plate {
-  display: block; padding: 6px 12px; background: var(--c); color: var(--line-plate); font-size: 15px; font-weight: 800; line-height: 1.25; text-decoration: none;
+.ml { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.ml-line { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 12px; padding: 12px 0 8px; }
+.ml-line + .ml-line { border-top: 1px solid var(--border); }
+.ml-plate { align-self: start; margin: 11px 0 0 12px; padding: 5px 10px; background: var(--c); color: var(--line-plate); font-size: 15px; font-weight: 800; line-height: 1.25; }
+.ml-plate span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ml-plate small { display: block; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.ml-strip { position: relative; }
+.ml-strip > svg { position: absolute; inset: 0; overflow: visible; }
+/* 선이 이름표에서 나오게 칸 사이 틈을 메운다 */
+.ml-strip::before { content: ""; position: absolute; left: -12px; top: 30px; width: 13px; height: 8px; background: var(--c); }
+.ml .ml-stop {
+  position: absolute; display: block; min-height: 62px; padding: 30px 0 2px; border: 0; border-radius: 0; background: none; color: var(--text);
+  transform: translateX(-50%); font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; cursor: pointer;
 }
-/* 줄 전체를 누르게 한다. 역(.mw-st)은 이 위에 있다 */
-.mw-plate::after { content: ""; position: absolute; inset: 0; }
-.mw-plate:hover { text-decoration: none; color: var(--line-plate); }
-.mw-plate span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.mw-plate small { display: block; font-size: 12px; font-weight: 600; white-space: nowrap; }
-.mw-track { position: relative; height: 40px; margin: 0 20px 0 34px; container-type: inline-size; }
-.mw-line { position: absolute; left: 0; top: 16px; height: 8px; background: var(--c); pointer-events: none; }
-.mw-line::before { content: ""; position: absolute; right: 100%; width: 34px; height: 8px; background: var(--c); }
-.mw-st {
-  --size: min(30px, calc(100cqw / var(--most) * 1.15));
-  position: absolute; z-index: 1; top: 50%; width: var(--size); height: var(--size); transform: translate(-50%, -50%);
-}
-.mw-st svg { display: block; width: 100%; height: 100%; }
-.mw-st:hover { z-index: 2; }
-.mw-st:hover::after {
-  content: attr(data-name); position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); padding: 2px 8px;
-  background: var(--text); color: var(--card); font-size: 13px; font-weight: 700; white-space: nowrap; pointer-events: none;
-}
-
-/* 상세 노선 */
-.ms-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
-.ms-head h2 { margin: 0; padding-left: 12px; border-left: 10px solid var(--c); font-size: 1.35rem; line-height: 1.2; }
-.ms-head h2:focus { outline: none; }
-.ms-strip { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-.ms-strip > svg { position: absolute; inset: 0; }
-.ms .ms-name {
-  position: absolute; width: 104px; min-height: 28px; padding: 3px 2px; border: 0; border-radius: 0; background: none; color: var(--text);
-  transform: translateX(-50%); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.22; text-align: center; white-space: normal;
-  display: block; word-break: keep-all; overflow-wrap: anywhere; cursor: pointer;
-}
-.ms .ms-name.is-none { font-weight: 500; color: var(--muted); }
-.ms .ms-name:hover { background: var(--fill); }
-.ms .ms-name.is-on { background: var(--text); color: var(--card); }
-.ms-transfer {
-  position: absolute; transform: translateX(-50%); max-width: 112px; padding: 1px 7px; background: var(--c); color: var(--line-plate);
-  font-size: 12px; font-weight: 800; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none;
-}
-.ms-transfer:hover { color: var(--line-plate); text-decoration: underline; }
-/* 긴 노선의 위쪽 역을 눌러도 설명이 보이게 화면 아래에 붙는다 */
-#mapInfo { position: sticky; bottom: 12px; z-index: 3; }
+.ml-stop span { display: inline-block; padding: 1px 3px; }
+.ml .ml-stop.is-none { color: var(--muted); }
+.ml .ml-stop:hover span { background: var(--fill); }
+.ml .ml-stop.is-near span { outline: 2px solid var(--text); }
+.ml .ml-stop.is-on span { background: var(--text); color: var(--card); }
+/* 역을 누르면 그 노선 아래에 펼쳐진다 */
 .map-info {
-  position: relative; margin-top: 14px; padding: 14px 48px 14px 18px; max-height: 60vh; overflow-y: auto;
-  background: var(--card); border: 1px solid var(--border-strong); border-left: 8px solid var(--c); box-shadow: var(--overlay-shadow);
+  position: relative; grid-column: 1 / -1; margin: 4px 12px 8px; padding: 14px 52px 14px 18px;
+  background: var(--fill); border-left: 8px solid var(--c);
 }
 .map-info h3 { margin: 0 0 2px; font-size: 1.1rem; }
 .map-info p { margin: 0 0 8px; }
-.map-info-close { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; display: grid; place-items: center; color: var(--text-2); text-decoration: none; }
+.map-info .map-info-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; min-height: 0; padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; cursor: pointer; }
 .map-docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px; }
 .map-docs a {
   display: flex; align-items: center; gap: 8px; height: 100%; padding: 8px 10px; border-radius: var(--radius);
@@ -3864,17 +3837,14 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .map-docs a:hover { border-color: var(--border-strong); background: var(--fill); }
 .map-docs .badge { flex: none; margin: 0; }
 .map-go { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.map-transfer { padding: 3px 9px; border: 2px solid var(--c2); color: var(--text); font-size: var(--fs-2); font-weight: 600; text-decoration: none; }
+.map-info .map-transfer { gap: 5px; padding: 4px 10px; min-height: 0; border: 2px solid var(--c2); border-radius: 0; background: var(--card); color: var(--text); font: inherit; font-size: var(--fs-2); font-weight: 600; text-align: left; cursor: pointer; }
 .map-transfer b { color: var(--c2); }
-.map-transfer:hover { background: var(--fill); }
+.map-info .map-transfer:hover { background: var(--fill); }
 @media (max-width: 767px) {
-  .mw-row { grid-template-columns: minmax(0, 1fr); padding: 8px 12px; }
-  .mw-plate { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; }
-  .mw-track { margin: 0 14px; }
-  .mw-line::before { display: none; }
-  /* 원이 작아 손가락으로 못 고른다. 줄 전체를 누르게 하고 역은 안 누른다 */
-  .mw-st { pointer-events: none; }
-  #mapInfo { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .ml-line { grid-template-columns: minmax(0, 1fr); }
+  .ml-plate { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 10px 4px; }
+  .ml-strip::before { display: none; }
+  .map-info { margin: 4px 10px 8px; padding-left: 14px; }
 }
 
 /* 관리자 「노선도」 */
