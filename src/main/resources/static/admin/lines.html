@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 · 노선도 — csquiz</title>
+<script>
+/* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — FOUC 방지. */
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-shell">
+<div id="shell"></div>
+
+<main class="container admin lines-page">
+  <h1>노선도</h1>
+  <div id="guard"></div>
+
+  <div id="adminUi" hidden>
+    <p class="meta">기술 지도의 환승·역 이름·노선 색을 고칩니다. 역(주제)과 노선(분야)의 추가·삭제·순서는
+      <a href="/admin/topics.html">주제 대기열</a>과 <a href="/admin/settings.html">분야 설정</a>에서 합니다.
+      역 자리와 노선 차례는 저절로 정해집니다. <a href="/map.html" target="_blank" rel="noopener">사용자 화면 열기 ↗</a></p>
+    <div class="tabs" id="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="links" role="tab" aria-selected="true">환승</button>
+      <button class="tab-btn" data-tab="names" role="tab" aria-selected="false">역 이름</button>
+      <button class="tab-btn" data-tab="colors" role="tab" aria-selected="false">노선 색</button>
+    </div>
+    <div id="message"></div>
+
+    <section id="tab-links">
+      <div class="card">
+        <p style="margin-top:0"><b id="unchecked"></b></p>
+        <p class="meta">AI가 주제 문장과 메모의 「핵심 개념」·「다루지 않을 것」을 읽고 주제마다 두 곳까지 후보를 냅니다.
+          승인한 것만 지도에 나옵니다. <b>누를 때마다 API 요금이 나옵니다.</b></p>
+        <button type="button" id="findBtn">환승 후보 찾기</button>
+      </div>
+      <details class="card form-panel">
+        <summary>손으로 잇기</summary>
+        <div class="filters">
+          <div class="field" style="flex:1 1 300px"><label for="hA">첫 주제</label><select id="hA"></select></div>
+          <div class="field" style="flex:1 1 300px"><label for="hB">둘째 주제 <span class="meta">(분야가 달라야 해요)</span></label><select id="hB"></select></div>
+        </div>
+        <div class="field"><label for="hReason">함께 다루는 장치 한 줄 <span class="meta">(선택)</span></label>
+          <input type="text" id="hReason" maxlength="200" placeholder="커밋과 롤백"></div>
+        <div class="ln-acts"><button type="button" id="hSave">환승으로 잇기</button>
+          <button type="button" class="btn-outline" id="hPreviewBtn">미리 보기</button></div>
+        <div class="ln-preview" id="hPreview"></div>
+      </details>
+      <div class="seg" id="statusTabs" style="margin:12px 0">
+        <button type="button" class="seg-btn active" data-status="CANDIDATE"></button>
+        <button type="button" class="seg-btn" data-status="APPROVED"></button>
+        <button type="button" class="seg-btn" data-status="REJECTED"></button>
+      </div>
+      <div id="linkList"></div>
+    </section>
+
+    <section id="tab-names" hidden>
+      <p class="meta">역 이름은 20자까지입니다. 노선도에서는 두 줄(열 글자 남짓)까지 보입니다. 비우면 주제 문장을 줄여 씁니다.</p>
+      <div class="filters">
+        <div class="field"><label for="nDomain">분야</label><select id="nDomain"></select></div>
+        <div class="field field-search"><label for="nQ">검색</label><input type="search" id="nQ" placeholder="주제나 이름 일부"></div>
+        <div class="field"><label><input type="checkbox" id="nEmpty"> 비어 있는 것만</label></div>
+      </div>
+      <p class="meta" id="nCount"></p>
+      <div style="overflow-x:auto"><table class="ln-names"><thead><tr><th>분야</th><th>주제</th><th>역 이름</th><th></th></tr></thead><tbody id="nBody"></tbody></table></div>
+    </section>
+
+    <section id="tab-colors" hidden>
+      <p class="meta">분야 순서를 바꿔도 색은 그대로입니다. 새 분야는 안 쓴 색을 저절로 받습니다.</p>
+      <div id="colorList"></div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/admin/js/admin-shell.js"></script>
+<script src="/admin/js/admin-common.js"></script>
+<script src="/js/line-map.js"></script>
+<script>
+/* 노선도 관리 — /api/admin/topic-links, /topic-queue/{id}/short-name, /domain-settings/{code}/line-color.
+ * 미리보기는 /api/map에 쌍 하나를 더해 그려 볼 뿐 저장하지 않는다. */
+const STATUS = { CANDIDATE: "확인할 후보", APPROVED: "승인한 환승", REJECTED: "거절함" };
+const $ = id => document.getElementById(id);
+
+let links = null;        // TopicLinkListResponse (전체)
+let status = "CANDIDATE";
+let topics = [];         // 개념 주제 전부
+let domainRows = [];     // 분야 설정
+let mapData = null;      // 미리보기용 /api/map
+
+if (initAdminPage("lines")) start();
+
+async function start() {
+  wire();
+  const tab = location.hash.slice(1);
+  if (["links", "names", "colors"].includes(tab)) showTab(tab);
+  try {
+    const [, page, rows] = await Promise.all([
+      loadLinks(), api("/api/admin/topic-queue?kind=CONCEPT&size=1000"), api("/api/admin/domain-settings")]);
+    topics = page.content;
+    domainRows = rows;
+    renderLinks();   // 노선 색은 분야 설정을 받아야 안다
+    renderTopicSelects();
+    renderNames();
+    renderColors();
+  } catch (e) {
+    showErrorAlert($("message"), e, "노선도 정보를 불러오지 못했습니다");
+  }
+}
+
+function showTab(tab) {
+  document.querySelectorAll("#tabs .tab-btn").forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+  ["links", "names", "colors"].forEach(t => { $(`tab-${t}`).hidden = t !== tab; });
+  $("message").innerHTML = "";
+  history.replaceState(null, "", `#${tab}`);
+}
+
+function wire() {
+  $("tabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-tab]");
+    if (b) showTab(b.dataset.tab);
+  });
+  $("statusTabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-status]");
+    if (!b) return;
+    status = b.dataset.status;
+    renderLinks();
+  });
+  $("linkList").addEventListener("click", onLinkClick);
+  // 요금이 나오는 일이라 두 번 눌러야 나간다
+  $("findBtn").addEventListener("click", e => armedAction(e.currentTarget, findCandidates, "요금이 나옵니다. 한 번 더 누르기"));
+  $("hSave").addEventListener("click", saveByHand);
+  $("hPreviewBtn").addEventListener("click", () =>
+    preview($("hPreview"), [Number($("hA").value), Number($("hB").value)]));
+  ["hA", "hB"].forEach(id => $(id).addEventListener("change", () => { $("hPreview").innerHTML = ""; }));
+  $("nDomain").addEventListener("change", renderNames);
+  $("nEmpty").addEventListener("change", renderNames);
+  $("nQ").addEventListener("input", renderNames);
+  $("nBody").addEventListener("click", e => {
+    const b = e.target.closest("[data-save]");
+    if (b) saveName(Number(b.dataset.save));
+  });
+  $("nBody").addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches(".ln-name")) saveName(Number(e.target.dataset.id));
+  });
+  $("colorList").addEventListener("click", e => {
+    const b = e.target.closest("[data-color]");
+    if (b) saveColor(b.dataset.code, Number(b.dataset.color));
+  });
+}
+
+/* ── 환승 ── */
+async function loadLinks() {
+  links = await api("/api/admin/topic-links");
+  mapData = null;   // 승인이 바뀌었을 수 있어 다음 미리보기 때 다시 받는다
+  renderLinks();
+}
+
+function renderLinks() {
+  $("unchecked").textContent = links.uncheckedTopics === 0
+    ? "환승을 확인하지 않은 주제가 없습니다."
+    : `환승 확인 전인 주제 ${links.uncheckedTopics}개 — 한 번에 ${links.batchSize}개까지 묻습니다.`;
+  $("findBtn").disabled = links.uncheckedTopics === 0;
+  const counts = { CANDIDATE: links.candidates, APPROVED: links.approved, REJECTED: links.rejected };
+  document.querySelectorAll("#statusTabs [data-status]").forEach(b => {
+    b.textContent = `${STATUS[b.dataset.status]} ${counts[b.dataset.status]}`;
+    b.classList.toggle("active", b.dataset.status === status);
+  });
+  const items = links.links.filter(l => l.status === status);
+  $("linkList").innerHTML = items.length === 0
+    ? `<p class="meta">${status === "CANDIDATE" ? "확인할 후보가 없어요." : "아직 없어요."}</p>`
+    : items.map(linkHtml).join("");
+}
+
+function colorOf(code) {
+  const d = domainRows.find(v => v.code === code);
+  return `var(--line-${d ? d.lineColor : 1})`;
+}
+
+function stationHtml(s) {
+  return `<span class="ln-chip" style="--c:${colorOf(s.domain)}">${escapeHtml(s.domainLabel)}</span>
+    <span title="${escapeHtml(s.topic)}">${escapeHtml(s.name)}</span>
+    <span class="meta">환승 ${s.approvedCount}/${links.maxPerTopic}</span>`;
+}
+
+function linkHtml(l) {
+  return `<div class="ln-item" data-id="${l.id}">
+    <div class="ln-pair">${stationHtml(l.a)}<span aria-hidden="true">↔</span>${stationHtml(l.b)}</div>
+    <p>${l.reason ? escapeHtml(l.reason) : `<span class="meta">이유 없음</span>`}
+      <span class="meta">${l.source === "AI" ? "AI 후보" : "손으로 이음"}</span></p>
+    <div class="ln-acts">
+      ${l.status !== "APPROVED" ? `<button type="button" class="btn-sm" data-act="approve">승인</button>
+        <button type="button" class="btn-sm btn-outline" data-act="preview">미리 보기</button>` : ""}
+      ${l.status !== "REJECTED" ? `<button type="button" class="btn-sm btn-outline" data-act="reject">${l.status === "APPROVED" ? "환승 거두기" : "거절"}</button>` : ""}
+    </div><div class="ln-preview"></div></div>`;
+}
+
+async function onLinkClick(e) {
+  const btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  const item = btn.closest(".ln-item"), id = Number(item.dataset.id);
+  const link = links.links.find(l => l.id === id), act = btn.dataset.act;
+  if (act === "preview") {
+    const box = item.querySelector(".ln-preview");
+    if (box.innerHTML) box.innerHTML = "";
+    else await preview(box, [link.a.id, link.b.id]);
+    return;
+  }
+  btn.disabled = true;
+  try {
+    await api(`/api/admin/topic-links/${id}/${act}`, { method: "POST" });
+    await loadLinks();
+    showOk($("message"), `${link.a.name} ↔ ${link.b.name}: ${act === "approve" ? "승인했습니다" : "거절했습니다"}`);
+  } catch (err) {
+    showError($("message"), err);
+    btn.disabled = false;
+  }
+}
+
+async function findCandidates() {
+  const btn = $("findBtn");
+  btn.disabled = true;
+  btn.textContent = "찾는 중… (1~2분)";
+  try {
+    const r = await api("/api/admin/topic-links/candidates", { method: "POST" });
+    status = "CANDIDATE";
+    showOk($("message"), `주제 ${r.asked}개를 물어 후보 ${r.saved}쌍을 받았습니다`);
+  } catch (e) {
+    showError($("message"), e);
+  } finally {
+    btn.textContent = "환승 후보 찾기";
+    await loadLinks();
+  }
+}
+
+/** 주제 고르기 칸 — 분야별로 묶는다 */
+function renderTopicSelects() {
+  const groups = new Map();
+  topics.forEach(t => {
+    if (!groups.has(t.domain)) groups.set(t.domain, { label: t.domainLabel, list: [] });
+    groups.get(t.domain).list.push(t);
+  });
+  const order = domainRows.map(d => d.code).filter(c => groups.has(c));
+  const html = `<option value="">고르세요</option>` + order.map(c => `<optgroup label="${escapeHtml(groups.get(c).label)}">${
+    groups.get(c).list.map(t => `<option value="${t.id}">${escapeHtml(t.shortName || cut(t.topic, 40))}</option>`).join("")}</optgroup>`).join("");
+  ["hA", "hB"].forEach(id => { const v = $(id).value; $(id).innerHTML = html; $(id).value = v; });
+  $("nDomain").innerHTML = `<option value="">전체</option>` + order.map(c =>
+    `<option value="${escapeHtml(c)}">${escapeHtml(groups.get(c).label)}</option>`).join("");
+}
+
+async function saveByHand() {
+  const topicId = Number($("hA").value), otherId = Number($("hB").value);
+  if (!topicId || !otherId) {
+    $("message").innerHTML = `<div class="alert error">두 주제를 모두 고르세요.</div>`;
+    return;
+  }
+  try {
+    await api("/api/admin/topic-links", { method: "POST",
+      body: JSON.stringify({ topicId, otherId, reason: $("hReason").value }) });
+    status = "APPROVED";
+    $("hReason").value = "";
+    $("hPreview").innerHTML = "";
+    await loadLinks();
+    showOk($("message"), "환승으로 이었습니다");
+  } catch (e) {
+    showError($("message"), e);
+  }
+}
+
+/** 승인했을 때의 노선도를 그려 보인다. 저장은 하지 않는다 */
+async function preview(box, pair) {
+  try {
+    if (!mapData) mapData = await api("/api/map");
+  } catch (e) {
+    showError(box, e);
+    return;
+  }
+  const all = mapData.domains.flatMap(d => d.topics.map(t => ({ id: t.id, code: d.code })));
+  const found = pair.map(id => all.find(t => t.id === id));
+  if (found.some(t => !t)) {
+    box.innerHTML = `<p class="meta">꺼진 분야의 주제이거나 아직 고르지 않은 주제가 있어 지도에 나오지 않아요.</p>`;
+    return;
+  }
+  if (found[0].code === found[1].code) {
+    box.innerHTML = `<p class="meta">분야가 같아 환승이 아니에요.</p>`;
+    return;
+  }
+  const before = LineMap.layout(mapData.domains, mapData.links).order.join();
+  const next = [...mapData.links, pair];
+  const moved = LineMap.layout(mapData.domains, next).order.join() !== before;
+  box.innerHTML = `<p class="meta">${moved ? "승인하면 노선 차례가 바뀝니다." : "승인해도 노선 차례는 그대로입니다."} 검은 이름표가 새 환승역입니다.</p>
+    <div class="lm-scroll">${LineMap.html(mapData.domains, next, {
+      state: t => (t.documents.length ? "open" : "none"), stateName: () => "미리 보기",
+      line: null, selected: new Set(pair) })}</div>`;
+  const scroll = box.querySelector(".lm-scroll");
+  LineMap.pinPlates(scroll);
+  // 새 환승역이 오른쪽 밖에 있으면 보이는 데까지 민다
+  const on = scroll.querySelector(".lm-s.is-on");
+  if (on) scroll.scrollLeft = Math.max(0, on.offsetLeft - scroll.clientWidth / 2);
+}
+
+/* ── 역 이름 ── */
+function renderNames() {
+  const domain = $("nDomain").value, q = $("nQ").value.trim().toLowerCase(), empty = $("nEmpty").checked;
+  const list = topics.filter(t => (!domain || t.domain === domain) && (!empty || !t.shortName)
+    && (!q || `${t.topic} ${t.shortName || ""}`.toLowerCase().includes(q)));
+  $("nCount").textContent = `${list.length}개 · 전체 ${topics.length}개 가운데 이름이 빈 주제 ${topics.filter(t => !t.shortName).length}개`;
+  $("nBody").innerHTML = list.map(t => `<tr>
+    <td>${escapeHtml(t.domainLabel)}</td><td>${escapeHtml(t.topic)}</td>
+    <td><input type="text" class="ln-name" data-id="${t.id}" maxlength="20" value="${escapeHtml(t.shortName || "")}"
+      aria-label="${escapeHtml(cut(t.topic, 30))} 역 이름"></td>
+    <td><button type="button" class="btn-sm btn-outline" data-save="${t.id}">저장</button></td></tr>`).join("");
+}
+
+async function saveName(id) {
+  const input = document.querySelector(`.ln-name[data-id="${id}"]`), btn = document.querySelector(`[data-save="${id}"]`);
+  const value = input.value.trim();
+  try {
+    await api(`/api/admin/topic-queue/${id}/short-name`, { method: "PUT", body: JSON.stringify({ shortName: value }) });
+    topics.find(t => t.id === id).shortName = value || null;
+    mapData = null;
+    // 표를 다시 그리면 다른 줄에 적던 글자가 날아가 이 줄만 알린다
+    btn.textContent = "저장됨";
+    setTimeout(() => { btn.textContent = "저장"; }, 1500);
+    renderTopicSelects();
+  } catch (e) {
+    showError($("message"), e);
+  }
+}
+
+/* ── 노선 색 ── */
+function renderColors() {
+  const usedBy = no => domainRows.filter(d => d.lineColor === no);
+  $("colorList").innerHTML = domainRows.map(d => {
+    const same = usedBy(d.lineColor).filter(o => o.code !== d.code).map(o => o.displayName);
+    return `<div class="ln-item"><div class="ln-pair"><span class="ln-chip" style="--c:var(--line-${d.lineColor})">${escapeHtml(d.displayName)}</span>
+      ${d.enabled ? "" : `<span class="meta">꺼진 분야</span>`}
+      ${same.length ? `<span class="badge orange">${escapeHtml(same.join(", "))}와 같은 색</span>` : ""}</div>
+      <div class="ln-swatches" style="margin-top:8px">${Array.from({ length: 16 }, (_, i) => i + 1).map(no => {
+        const owner = usedBy(no).map(o => o.displayName).join(", ");
+        return `<button type="button" class="ln-swatch" data-code="${escapeHtml(d.code)}" data-color="${no}" aria-pressed="${no === d.lineColor}"
+          style="--c:var(--line-${no})" title="${owner ? `${escapeHtml(owner)}가 쓰는 색` : "안 쓴 색"}"
+          aria-label="${escapeHtml(d.displayName)} 색 ${no}번">${no}</button>`;
+      }).join("")}</div></div>`;
+  }).join("");
+}
+
+async function saveColor(code, lineColor) {
+  try {
+    await api(`/api/admin/domain-settings/${encodeURIComponent(code)}/line-color`,
+      { method: "PUT", body: JSON.stringify({ lineColor }) });
+    domainRows.find(d => d.code === code).lineColor = lineColor;
+    mapData = null;
+    renderColors();
+    renderLinks();
+    document.querySelector(`.ln-swatch[data-code="${CSS.escape(code)}"][data-color="${lineColor}"]`)?.focus();
+  } catch (e) {
+    showError($("message"), e);
+  }
+}
+</script>
+</body>
+</html>
