@@ -333,8 +333,8 @@ function statusCount(v) {
 }
 
 function renderSide() {
-  const byDomain = new Map((counts?.domains ?? []).map(d => [d.domain, d.count]));
-  document.getElementById("domains").innerHTML = DOMAINS.map(([code, label]) => `
+  const byDomain = counts && new Map(counts.domains.map(d => [d.domain, d.count]));
+  document.getElementById("domains").innerHTML = sideDomains(byDomain, selectedDomain).map(([code, label]) => `
     <button type="button" class="pl-domain" data-domain="${code}" aria-pressed="${selectedDomain === code}">
       <span class="row"><span class="name">${escapeHtml(label)}</span>${
         counts ? `<span class="n">${byDomain.get(code) ?? 0}</span>` : ""}</span></button>`).join("");
@@ -369,6 +369,8 @@ wireFilterBar({
   onReset: () => { selectedDomain = null; selectedStatus = null; renderSide(); },
   onChange: () => { page = 0; loadStatus(); },
 });
+showResetWhenActive("filterResetBtn", () =>
+  document.getElementById("q").value.trim() !== "" || Boolean(selectedDomain || selectedStatus));
 if (isLoggedIn()) domainsReady.then(loadCounts);
 const pager = mountPager(document.getElementById("pager"), p => {
   page = p; loadStatus();

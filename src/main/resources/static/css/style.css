@@ -61,6 +61,8 @@
   /* 개념 문서 본문의 강조 글자(2026-11-12). 굵게·결론 상자·바른 사실을 본문 검정보다
      한 단계 진한 인디고·초록으로 칠한다. 흰 카드 위 대비 7:1 이상. */
   --doc-em: #3730a3; --doc-key-ink: #312e81; --doc-fact-ink: #14532d; --doc-hl: #c7d2fe;
+  /* 입문편·심화편 — 남색의 농도로 가른다. 난이도의 초록·빨강을 함께 쓰면 심화편이 경고처럼 보인다 */
+  --ed1-bg: #eef2ff; --ed1-fg: #4f46e5; --ed2-bg: #c7d2fe; --ed2-fg: #312e81;
   --lv3-bg: #fef2f2; --lv3-fg: #991b1b; --lv3-solid: #ef4444;   /* 고급 — 배지 위 7.6:1 */
 
   /* ── 중립색: slate 계열 (2026-08-29 개편 4단계) ─────────────────
@@ -317,6 +319,7 @@
    *
    * --lv*-solid만 중간톤을 유지한다. 이건 글자가 아니라 <막대·점>에 쓰는 면색이라
    * 대비 기준이 다르고(3:1), 너무 밝으면 진도 막대가 눈을 찌른다. */
+  --ed1-bg: #343075; --ed1-fg: #a5b4fc; --ed2-bg: #4338ca; --ed2-fg: #e0e7ff;
   --lv1-bg: #052e22; --lv1-fg: #6ee7b7; --lv1-solid: #34d399;
   --lv2-bg: #422006; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
   --lv3-bg: #4c1414; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
@@ -377,6 +380,7 @@
      *
      * --lv*-solid만 중간톤을 유지한다. 이건 글자가 아니라 <막대·점>에 쓰는 면색이라
      * 대비 기준이 다르고(3:1), 너무 밝으면 진도 막대가 눈을 찌른다. */
+    --ed1-bg: #343075; --ed1-fg: #a5b4fc; --ed2-bg: #4338ca; --ed2-fg: #e0e7ff;
     --lv1-bg: #052e22; --lv1-fg: #6ee7b7; --lv1-solid: #34d399;
     --lv2-bg: #422006; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
     --doc-em: #e0e7ff; --doc-key-ink: #eef2ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(165, 180, 252, .32);
@@ -1265,8 +1269,7 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
  * 그래서 편 표시는 장식이 아니라 <유일한 구별 수단>이다. 제목 바로 아래 한 줄로 두는 이유가
  * 그것이다 — 배지 줄(분야·태그)에만 두면 제목을 읽고 나서 눈이 한 번 더 아래로 내려가야 한다.
  *
- * 색을 난이도 배지와 같은 계열(lv1/lv3)로 맞췄다. 입문편-초급, 심화편-고급이 실제로 대응하고
- * (1·2일차는 입문편, 3일차는 심화편에서 문제가 나온다) 색이 그 관계를 한 번 더 말해 준다.
+ * 입문편은 옅은 남색, 심화편은 진한 남색이다(--ed1, --ed2). 모든 화면이 같은 색을 쓴다.
  * 색만으로 알리지 않는 규칙은 여기서도 지킨다 — 글자가 항상 함께 있다. */
 .doc-sub {
   margin: 2px 0 8px;
@@ -1274,8 +1277,8 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
   color: var(--muted);
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
-.doc-sub .edition { color: var(--lv1-fg); }
-.doc-sub .edition.advanced { color: var(--lv3-fg); }
+.doc-sub .edition { color: var(--ed1-fg); }
+.doc-sub .edition.advanced { color: var(--ed2-fg); }
 
 /* ── 한 주제 = 한 줄(문서 목록) ── 2026-09-08, 줄 목록으로 바꾼 것은 2026-10-17
  *
@@ -1286,15 +1289,15 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
    같은 자리와 생김새가 같아, 목록에서만 눌린다는 사실이 안 보인다. 제목 바로 뒤에 붙인다. */
 .doc-group .edition {
   display: inline-block; margin-left: 6px; vertical-align: 2px;
-  color: var(--lv1-fg); border: 1px solid currentColor; border-radius: 999px;
+  color: var(--ed1-fg); border: 1px solid currentColor; border-radius: 999px;
   padding: 0 9px; font-size: var(--fs-1); font-weight: 600; text-decoration: none;
 }
-.doc-group .edition.advanced { color: var(--lv3-fg); }
+.doc-group .edition.advanced { color: var(--ed2-fg); }
 /* 첫 화면 새 소식에서는 칩이 둘째 줄(분야 옆)에 선다 — 앞 알약과 같은 간격으로 붙인다 */
 .doc-group .meta .edition { margin: 0 4px 0 0; vertical-align: 0; }
 .doc-group .edition:hover { background: var(--fill); }
-.badge.edition { background: var(--lv1-bg); color: var(--lv1-fg); }
-.badge.edition.advanced { background: var(--lv3-bg); color: var(--lv3-fg); }
+.badge.edition { background: var(--ed1-bg); color: var(--ed1-fg); }
+.badge.edition.advanced { background: var(--ed2-bg); color: var(--ed2-fg); }
 
 /* 다 읽은 사람이 갈 곳. 본문 끝에 두는 이유는 <읽기를 마친 순간>이 다음 편을 고를 유일한
  * 시점이기 때문이다. 상단 링크만 두면 아직 안 읽은 사람에게 이동을 권하는 셈이 된다. */
@@ -1410,6 +1413,8 @@ input.invalid:focus { outline-color: var(--wrong); }
 /* 목록 필터 줄의 모양은 하나다: 검색 칸(넓게) → 고르기 칸들 → 필터 지우기(wireFilterBar) */
 .filters .field.field-search { flex: 2 1 220px; }
 .filters .field.field-reset { flex: none; min-width: 0; }
+.filters .field.field-reset[hidden] { display: none; }
+.filters:focus { outline: none; }
 /* 좁은 화면에서 고르기 칸을 접는 [필터] 단추(api.js collapseFilterBars). 넓은 화면에서는 안 보인다.
    975px은 아래 옆 기둥이 가로 칩 줄로 접히는 눈금과 같다 — 둘이 같은 폭에서 바뀌어야 한다. */
 .filters .field.field-toggle { display: none; }

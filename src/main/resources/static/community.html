@@ -153,10 +153,10 @@ function syncControls() {
 
 /* 옆 기둥의 분야. 내 활동 탭은 분야로 거르지 않으므로 눌린 것을 두지 않는다. */
 function renderSideDomains() {
-  const counts = new Map((domainCounts ?? []).map(d => [d.domain, d.count]));
-  document.getElementById("domains").innerHTML = DOMAINS.map(([code, label]) => {
+  const counts = domainCounts && new Map(domainCounts.map(d => [d.domain, d.count]));
+  document.getElementById("domains").innerHTML = sideDomains(counts, state.domain).map(([code, label]) => {
     const on = uses("domain") && state.domain === code;
-    const n = domainCounts ? `<span class="n">${counts.get(code) ?? 0}</span>` : "";
+    const n = counts ? `<span class="n">${counts.get(code) ?? 0}</span>` : "";
     return `<button type="button" class="pl-domain" data-domain="${code}" aria-pressed="${on}">
       <span class="row"><span class="name">${escapeHtml(label)}</span>${n}</span></button>`;
   }).join("");
@@ -347,11 +347,15 @@ document.getElementById("domains").addEventListener("click", e => {
 categoryFilter.addEventListener("change", () => apply({ category: categoryFilter.value, q: qInput.value.trim(), page: 0 }));
 sortSelect.addEventListener("change", () => apply({ sort: sortSelect.value, q: qInput.value.trim(), page: 0 }));
 kindSelect.addEventListener("change", () => apply({ kind: kindSelect.value, page: 0 }));
+// 감춘 칸의 조건은 이 탭에서 걸린 것이 아니다
+const DEFAULTS = { q: "", domain: "", category: "", sort: "latest", kind: "written" };
 const pager = mountPager(document.getElementById("pager"), p => apply({ page: p }));
 window.addEventListener("popstate", () => { readStateFromUrl(); show(); });
 
 fillSelect(categoryFilter, POST_CATEGORIES, "전체");
 readStateFromUrl();
+showResetWhenActive("filterResetBtn", () =>
+  Object.keys(DEFAULTS).some(k => uses(k) && (k === "q" ? qInput.value.trim() : state[k]) !== DEFAULTS[k]));
 show();
 loadSideRooms();
 // 분야 이름은 서버 값으로 다시 그린다(api.js domainsReady). 수는 목록과 따로 받는다

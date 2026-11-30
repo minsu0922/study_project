@@ -124,6 +124,7 @@ async function init() {
   });
 
   wireFilterBar({ search: "q", reset: "filterResetBtn", onChange: () => { page = 0; load(); } });
+  showResetWhenActive("filterResetBtn", () => document.getElementById("q").value.trim() !== "");
 
   const pager = mountPager(document.getElementById("pager"), p => { page = p; load(); });
   load();

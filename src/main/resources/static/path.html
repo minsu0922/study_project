@@ -115,7 +115,6 @@ function renderSteps(d) {
 }
 
 const stepDocUrl = s => `/document.html?slug=${encodeURIComponent(s.documentSlug)}&course=${encodeURIComponent(key)}&step=${s.seq}`;
-const editionHtml = s => s.edition ? `<span class="badge source">${escapeHtml(s.edition)}</span>` : "";
 
 function nextStepHtml(s) {
   const pct = s.total > 0 ? Math.round(s.solved / s.total * 100) : 0;
@@ -124,7 +123,7 @@ function nextStepHtml(s) {
       <span class="lp-seq" aria-hidden="true">${s.seq}</span>
       <div class="lp-body">
         <div class="lp-step-title">
-          <b>${escapeHtml(s.title)}</b>${editionHtml(s)}
+          <b>${escapeHtml(s.title)}</b>${editionBadge(s.edition)}
           <span class="badge orange">다음 추천</span>
         </div>
         <div class="meta">문제 ${s.total}개${isLoggedIn() ? ` · 맞힘 ${s.solved} · 푼 문제 ${s.attempted}` : ""}</div>
@@ -144,7 +143,7 @@ function stepRowHtml(s) {
   return `
     <li class="lp-step row${s.done ? " done" : ""}">
       <span class="lp-seq" aria-hidden="true">${s.done ? icon("checkCircle") : s.seq}</span>
-      <div class="lp-step-title"><b>${escapeHtml(s.title)}</b>${editionHtml(s)}</div>
+      <div class="lp-step-title"><b>${escapeHtml(s.title)}</b>${editionBadge(s.edition)}</div>
       <span class="lp-count">${count}${s.done ? `<span class="visually-hidden"> 다 맞힘</span>` : ""}</span>
       <span class="lp-links">
         ${s.documentSlug ? `<a href="${stepDocUrl(s)}" aria-label="${escapeHtml(label)} 문서 읽기">문서</a>` : ""}

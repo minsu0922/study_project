@@ -243,8 +243,8 @@ function renderDomains() {
   const rows = summary?.domains ?? [];
   const max = rows.reduce((m, d) => Math.max(m, d.solved), 0);
 
-  // 분야를 전부 펴서 보여 준다. 일부만 보이면 걸린 필터가 화면 밖에 숨는 일이 생긴다.
-  const html = rows.map(d => `
+  // 문제가 있는 분야는 전부 편다. 일부만 보이면 걸린 필터가 화면 밖에 숨는 일이 생긴다.
+  const html = rows.filter(d => d.total > 0 || d.domain === selectedDomain).map(d => `
     <button class="pl-domain" data-domain="${d.domain}"
             aria-pressed="${selectedDomain === d.domain}"
             aria-label="${escapeHtml(d.label)}, 맞힌 문제 ${d.solved}개">
@@ -307,6 +307,8 @@ function initFilters() {
     },
   });
   keyword = document.getElementById("q").value.trim();
+  showResetWhenActive("filterResetBtn", () => document.getElementById("q").value.trim() !== ""
+    || Boolean(selectedDomain || selectedState) || selectedLevels.size > 0);
 }
 
 /* ═══════════ 목록 ═══════════ */

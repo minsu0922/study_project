@@ -356,8 +356,7 @@ function isAdvancedEdition(edition) {
 /**
  * 편 배지 HTML — 짝이 없으면 <빈 문자열>이라 마크업 자체가 생기지 않는다.
  *
- * 색은 난이도 배지와 같은 lv1/lv3을 쓴다. 입문편이 초급과, 심화편이 고급과 같은 색인 것은
- * 우연이 아니라 의도다 — 출제 배치가 실제로 그렇게 갈라 캔다(초·중급은 입문편, 고급은 심화편).
+ * 색은 남색의 농도로 가른다(--ed1, --ed2). 난이도 배지의 초록·빨강은 쓰지 않는다.
  */
 function editionBadge(edition) {
   if (!edition) return "";
@@ -492,6 +491,40 @@ function wireFilterBar({ search, selects = [], reset, onChange, onReset }) {
     if (onReset) onReset();
     onChange();
   });
+}
+
+/**
+ * 학습 화면의 "필터 지우기"를 조건이 걸렸을 때만 보인다. 지울 것이 없는데 늘 서 있으면 눈만 끈다.
+ * 조건은 칩·기둥·주소 등 화면마다 다른 곳에서 바뀐다. 처리기가 끝난 뒤에 다시 묻는다.
+ *
+ * @param isActive 지금 지울 조건이 있는가
+ */
+function showResetWhenActive(resetId, isActive) {
+  const field = document.getElementById(resetId).closest(".field-reset");
+  const form = field.closest(".filters");
+  form.tabIndex = -1;
+  const update = () => {
+    const hide = !isActive();
+    if (field.hidden === hide) return;
+    // 누른 단추가 사라지면 초점이 문서 처음으로 돌아간다. 검색 칸에 주면 폰에서 키보드가 올라온다
+    const focused = hide && field.contains(document.activeElement);
+    field.hidden = hide;
+    if (focused) form.focus({ preventScroll: true });
+  };
+  ["click", "input", "change"].forEach(type => document.addEventListener(type, () => setTimeout(update)));
+  window.addEventListener("popstate", () => setTimeout(update));
+  update();
+}
+
+/**
+ * 옆 기둥에 그릴 분야 — 항목이 없는 분야는 뺀다. 눌러도 빈 목록뿐이다.
+ * 고른 분야는 비어 있어도 남긴다(주소로 들어왔거나 방금 비었을 때 걸린 필터가 안 보이면 안 된다).
+ *
+ * @param counts   분야 코드 → 수. 아직 못 받았으면 null이고, 그때는 모두 그린다
+ * @param selected 지금 고른 분야 코드
+ */
+function sideDomains(counts, selected) {
+  return counts ? DOMAINS.filter(([code]) => counts.get(code) > 0 || code === selected) : DOMAINS;
 }
 
 /**

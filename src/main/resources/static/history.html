@@ -106,6 +106,8 @@ async function init() {
     search: "q", selects: ["resultFilter", "domainFilter"], reset: "filterResetBtn",
     onChange: () => { page = 0; load(); },
   });
+  showResetWhenActive("filterResetBtn", () =>
+    filterParams({ q: "q", correct: "resultFilter", domain: "domainFilter" }).toString() !== "");
 
   const pager = mountPager(document.getElementById("pager"), p => { page = p; load(); });
   load();

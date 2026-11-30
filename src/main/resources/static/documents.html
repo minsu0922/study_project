@@ -72,7 +72,7 @@ renderShell({ active: "docs", title: "개념 문서" });
 /** 옆 기둥에서 고른 분야. null이면 전체 */
 let selectedDomain = null;
 /** 옆 기둥에 적을 수(GET /api/documents/facets). 못 받아 와도 목록은 그대로 뜬다 */
-let facets = { domains: [], tags: [] };
+let facets = null;
 /** 기둥에 펴 두는 태그 수. 많이 쓰인 것부터다 — 다 펴면 기둥이 목록보다 길어진다 */
 const SIDE_TAG_LIMIT = 12;
 
@@ -99,13 +99,14 @@ function renderTagFilter() {
 
 /** 옆 기둥 — 분야(문서 수)와 많이 쓰인 태그. 고른 것은 눌린 모양으로 둔다. */
 function renderSide() {
-  const counts = new Map(facets.domains.map(d => [d.domain, d.count]));
-  document.getElementById("domains").innerHTML = DOMAINS.map(([code, label]) => `
+  const counts = facets && new Map(facets.domains.map(d => [d.domain, d.count]));
+  document.getElementById("domains").innerHTML = sideDomains(counts, selectedDomain).map(([code, label]) => `
     <button class="pl-domain" data-domain="${code}" aria-pressed="${selectedDomain === code}"
-            aria-label="${escapeHtml(label)}, 문서 ${counts.get(code) ?? 0}편">
-      <span class="row"><span class="name">${escapeHtml(label)}</span><span class="n">${counts.get(code) ?? 0}</span></span>
+            aria-label="${escapeHtml(label)}${counts ? `, 문서 ${counts.get(code) ?? 0}편` : ""}">
+      <span class="row"><span class="name">${escapeHtml(label)}</span>${
+        counts ? `<span class="n">${counts.get(code) ?? 0}</span>` : ""}</span>
     </button>`).join("");
-  const tags = facets.tags.slice(0, SIDE_TAG_LIMIT);
+  const tags = (facets?.tags ?? []).slice(0, SIDE_TAG_LIMIT);
   document.getElementById("tags").innerHTML = tags.length
     ? tags.map(t => `<button class="pl-level" data-tag="${escapeHtml(t.name)}"
         aria-pressed="${activeTag === t.name}">#${escapeHtml(t.name)} <span class="n">${t.count}</span></button>`).join("")
@@ -269,6 +270,8 @@ wireFilterBar({
   },
 });
 keyword = document.getElementById("q").value.trim();
+showResetWhenActive("filterResetBtn", () =>
+  document.getElementById("q").value.trim() !== "" || selectedDomain !== null || Boolean(activeTag));
 const pager = mountPager(document.getElementById("pager"), p => { page = p; loadDocs(); });
 
 // 기둥의 분야 이름은 서버 값을 기다렸다가 그린다(domainsReady) — 옛 이름으로 한 번 그렸다가
@@ -280,7 +283,7 @@ const pager = mountPager(document.getElementById("pager"), p => { page = p; load
   loadDocs();
   try {
     facets = await api("/api/documents/facets");
-  } catch (e) { /* 수는 없어도 되는 정보다 — 0으로 둔다 */ }
+  } catch (e) { /* 수는 없어도 되는 정보다 — 이름만 둔다 */ }
   renderSide();
 })();
 </script>

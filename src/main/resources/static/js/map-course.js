@@ -128,7 +128,7 @@ function stepHtml() {
   const id = stepTopic(s), key = course.summary.key, c = id ? lineColor(topicIndex.get(id).domain) : "var(--muted)";
   const num = s.total === 0 ? "아직 문제가 없어요" : loggedIn ? `${s.total}문제 중 ${s.solved}문제 맞힘` : `문제 ${s.total}개`;
   return `<div class="map-info" id="stepInfo" style="--c:${c}"><button type="button" class="map-info-close" data-step-close aria-label="닫기">✕</button>
-    <h3>${s.seq}단계 ${escapeHtml(s.title)}${s.edition ? ` <span class="badge source">${escapeHtml(s.edition)}</span>` : ""}</h3>
+    <h3>${s.seq}단계 ${escapeHtml(s.title)}${s.edition ? ` ${editionBadge(s.edition)}` : ""}</h3>
     <p class="meta">${num}${id ? "" : " · 노선도에 없는 단계예요"}</p>
     <div class="map-go">${s.documentSlug ? `<a class="btn btn-outline" href="/document.html?slug=${encodeURIComponent(s.documentSlug)}&course=${
       encodeURIComponent(key)}&step=${s.seq}">문서 읽기</a>` : ""}${s.total > 0 ? `<a class="btn" href="${courseUrl(key, s.seq)}">문제 풀기 ${s.total}</a>` : ""}${
