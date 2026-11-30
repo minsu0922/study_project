@@ -3836,6 +3836,7 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 }
 .map-docs a:hover { border-color: var(--border-strong); background: var(--fill); }
 .map-docs .badge { flex: none; margin: 0; }
+.map-docs b { flex: none; margin-left: auto; color: var(--primary-dark); font-size: var(--fs-2); text-decoration: underline; text-underline-offset: 3px; }
 .map-go { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .mn { margin-top: 14px; }
 .mn h4 { margin: 0 0 8px; font-size: 15px; }

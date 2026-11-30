@@ -242,7 +242,7 @@ function infoHtml(id) {
     body = `<p class="meta">${num}</p><ul class="map-docs">${docs.map(doc => {
       const adv = doc.edition === "ADVANCED";
       return `<li><a href="/document.html?slug=${encodeURIComponent(doc.slug)}">
-        <span class="badge edition${adv ? " advanced" : ""}">${adv ? "심화편" : "입문편"}</span><span>${escapeHtml(doc.title)}</span></a></li>`;
+        <span class="badge edition${adv ? " advanced" : ""}">${adv ? "심화편" : "입문편"}</span><span>${escapeHtml(doc.title)}</span><b>문서 읽기</b></a></li>`;
     }).join("")}</ul>`;
   }
   return `<div class="map-info" id="mapInfo"><button type="button" class="map-info-close" data-close aria-label="닫기">✕</button>
