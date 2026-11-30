@@ -229,6 +229,10 @@ function linePath(stops, width, start) {
   return path;
 }
 
+/** 입문편을 먼저 — 문서 화면의 차례와 같다 */
+const docsOf = t => [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"));
+const docUrl = doc => `/document.html?slug=${encodeURIComponent(doc.slug)}`;
+
 function infoHtml(id) {
   const { topic: t } = topicIndex.get(id), look = lookOf(t);
   let body;
@@ -237,11 +241,9 @@ function infoHtml(id) {
   } else {
     const num = t.problemTotal === 0 ? "아직 문제가 없어요"
       : loggedIn ? `${STATE_LABEL[look]} · ${t.problemTotal}문제 중 ${t.solved}문제 맞힘` : `문제 ${t.problemTotal}개`;
-    // 입문편을 먼저 — 문서 화면의 차례와 같다
-    const docs = [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"));
-    body = `<p class="meta">${num}</p><ul class="map-docs">${docs.map(doc => {
+    body = `<p class="meta">${num}</p><ul class="map-docs">${docsOf(t).map(doc => {
       const adv = doc.edition === "ADVANCED";
-      return `<li><a href="/document.html?slug=${encodeURIComponent(doc.slug)}">
+      return `<li><a href="${docUrl(doc)}">
         <span class="badge edition${adv ? " advanced" : ""}">${adv ? "심화편" : "입문편"}</span><span>${escapeHtml(doc.title)}</span><b>문서 읽기</b></a></li>`;
     }).join("")}</ul>`;
   }
@@ -256,7 +258,13 @@ function nearHtml(id) {
   const wide = window.matchMedia("(min-width: 768px)").matches;
   return `<div class="mn"><h4>이어지는 주제</h4><div class="mn-list">${to.map(o => `<article>${jointSvg(id, o, wide)}
     ${o.reason ? `<p>${escapeHtml(o.reason)}</p>` : ""}
-    <button type="button" data-go="${o.topic.id}" style="--k:${lineColor(o.domain)}">${escapeHtml(o.topic.shortName)} 보기</button></article>`).join("")}</div></div>`;
+    <div class="mn-go"><button type="button" data-go="${o.topic.id}" style="--k:${lineColor(o.domain)}">${escapeHtml(o.topic.shortName)} 보기</button>${nearDocs(o.topic)}</div></article>`).join("")}</div></div>`;
+}
+
+function nearDocs(t) {
+  if (t.documents.length === 0) return `<span class="meta">문서 준비 중</span>`;
+  return docsOf(t).map(doc => `<a href="${docUrl(doc)}" aria-label="${escapeHtml(`${doc.title} ${doc.edition === "ADVANCED" ? "심화편" : "입문편"} 읽기`)}">${
+    doc.edition === "ADVANCED" ? "심화편" : "입문편"} 읽기</a>`).join("");
 }
 
 /** 두 노선을 앞뒤 역까지 잘라 그리고 이어진 두 역을 세로로 잇는다 */

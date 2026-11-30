@@ -3836,7 +3836,8 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 }
 .map-docs a:hover { border-color: var(--border-strong); background: var(--fill); }
 .map-docs .badge { flex: none; margin: 0; }
-.map-docs b { flex: none; margin-left: auto; color: var(--primary-dark); font-size: var(--fs-2); text-decoration: underline; text-underline-offset: 3px; }
+.map-docs b { flex: none; margin-left: auto; }
+.map-docs b, .mn-go a { color: var(--primary-dark); font-size: var(--fs-2); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .map-go { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .mn { margin-top: 14px; }
 .mn h4 { margin: 0 0 8px; font-size: 15px; }
@@ -3844,6 +3845,8 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .mn article { max-width: 560px; padding: 10px 12px 12px; background: var(--card); border: 1px solid var(--border); }
 .mn svg { display: block; width: 100%; height: auto; max-width: 400px; margin: 0 auto; }
 .mn p { margin: 6px 0 10px; font-size: var(--fs-2); word-break: keep-all; }
+.mn-go { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.mn-go a { padding: 8px 0; }
 .mn article button {
   min-height: 38px; padding: 6px 14px; border: 2px solid var(--k); border-radius: 0; background: none; color: var(--text);
   font: inherit; font-size: var(--fs-2); font-weight: 700; cursor: pointer;
