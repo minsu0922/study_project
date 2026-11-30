@@ -3269,6 +3269,32 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .lp-step.next .lp-seq { background: var(--primary); color: var(--on-primary, #fff); }
 .lp-step.done .lp-seq { background: transparent; color: var(--correct-fg); font-size: 1.3rem; }
 .lp-body { flex: 1; min-width: 0; }
+/* 다음 단계가 아닌 줄. 옆 줄과 붙여 한 목록으로 보인다 */
+.lp-step.row {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; padding: 4px 14px;
+}
+.lp-step.row + .lp-step.row { margin-top: calc(-1 * var(--sp-3) - 1px); }
+.lp-step.row:has(+ .lp-step.row) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.lp-step.row + .lp-step.row { border-top-left-radius: 0; border-top-right-radius: 0; }
+.lp-step.row b { font-weight: 600; }
+.lp-count { min-width: 64px; color: var(--text-2); font-size: var(--fs-2); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lp-links { display: flex; justify-content: flex-end; min-width: 108px; }
+.lp-links a, .lp-links button {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 44px; padding: 0 10px; border: 0; background: none;
+  color: var(--primary-dark); font: inherit; font-size: var(--fs-2); font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.lp-links a:hover, .lp-links button:hover { background: var(--fill); text-decoration: underline; }
+@media (max-width: 560px) {
+  .lp-step.row { grid-template-columns: 30px auto minmax(0, 1fr) auto; padding: 10px 14px 2px; }
+  .lp-step.row .lp-seq { align-self: start; }
+  /* 제목 칸을 풀어 이름은 윗줄 전체, 편 배지는 아랫줄 맞힌 수 옆에 둔다 */
+  .lp-step.row .lp-step-title { display: contents; }
+  .lp-step.row b { grid-column: 2 / -1; font-size: var(--fs-3); line-height: 1.5; }
+  .lp-step.row .badge { grid-column: 2; margin: 0; }
+  .lp-count { grid-column: 3; text-align: left; }
+  .lp-step.row:not(:has(.badge)) .lp-count { grid-column: 2 / 4; }
+  .lp-links { min-width: 0; margin-right: -10px; }
+}
 .lp-step-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 /* 관리 콘솔의 코스 편집 — 왼쪽 고른 단계, 오른쪽 문서 고르기. 고르기 목록은 길어서 칸 안에서 스크롤한다 */
 .lp-editor { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); margin-top: var(--sp-3); }

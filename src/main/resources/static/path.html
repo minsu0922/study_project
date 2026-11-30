@@ -79,9 +79,9 @@ function renderHead(s, steps) {
   const pct = s.total > 0 ? Math.round(s.solved / s.total * 100) : 0;
   // 다 풀어 본 뒤에는 못 맞힌 문제가 남은 첫 단계로 보낸다. 단계 세트는 못 맞힌 문제를 앞에 낸다
   const retry = !s.nextSeq && isLoggedIn() ? steps.find(st => st.total > 0 && st.solved < st.total) : null;
+  // 첫 단계면 바로 아래 카드에 같은 단추가 있다
   const nextBtn = s.nextSeq
-    ? `<button type="button" class="btn-lg" data-solve="${s.nextSeq}">${
-        s.attempted > 0 ? "이어서 하기" : "첫 단계 시작"} · ${s.nextSeq}단계 →</button>`
+    ? s.nextSeq > 1 ? `<button type="button" class="btn-lg" data-solve="${s.nextSeq}">이어서 하기 · ${s.nextSeq}단계 →</button>` : ""
     : retry ? `<button type="button" class="btn-lg" data-solve="${retry.seq}">못 맞힌 문제 다시 풀기 · ${retry.seq}단계 →</button>`
     : "";
   // 시작 기록은 단계 문제를 받을 때 저절로 남는다. 단추는 "진행 중"에서 빼는 쪽만 둔다
@@ -106,34 +106,51 @@ function renderHead(s, steps) {
   document.getElementById("stopBtn")?.addEventListener("click", stopCourse);
 }
 
+/* 다음 단계 하나만 카드로 펴고 나머지는 한 줄로 둔다. 채운 단추도 거기에만 있다 —
+   단계마다 채우면 28단계 코스에서 다음 할 일이 묻힌다 */
 function renderSteps(d) {
   const next = d.summary.nextSeq;
-  document.getElementById("steps").innerHTML = d.steps.map(s => {
-    const pct = s.total > 0 ? Math.round(s.solved / s.total * 100) : 0;
-    const state = s.done ? " done" : s.seq === next ? " next" : "";
-    const mark = s.done ? icon("checkCircle") : s.seq;
-    return `
-      <li class="lp-step${state}">
-        <span class="lp-seq" aria-hidden="true">${mark}</span>
-        <div class="lp-body">
-          <div class="lp-step-title">
-            <b>${escapeHtml(s.title)}</b>
-            ${s.edition ? `<span class="badge source">${escapeHtml(s.edition)}</span>` : ""}
-            ${s.seq === next ? `<span class="badge orange">다음 추천</span>` : ""}
-          </div>
-          <div class="meta">문제 ${s.total}개${isLoggedIn() ? ` · 맞힘 ${s.solved} · 푼 문제 ${s.attempted}` : ""}</div>
-          ${isLoggedIn() ? `<div class="bar" role="progressbar" aria-label="${s.seq}단계 진도" aria-valuemin="0"
-               aria-valuemax="${s.total}" aria-valuenow="${s.solved}"><i style="width:${pct}%"></i></div>` : ""}
-          <div class="lp-actions">
-            ${s.documentSlug ? `<a class="btn btn-outline" href="/document.html?slug=${encodeURIComponent(s.documentSlug)}&course=${
-              encodeURIComponent(key)}&step=${s.seq}">${
-              icon("book")} 문서 읽기</a>` : ""}
-            ${s.total > 0 ? `<button type="button" class="btn" data-solve="${s.seq}">문제 풀기 ${s.total}</button>`
-              : `<span class="meta">아직 이 문서로 만든 문제가 없어요</span>`}
-          </div>
+  document.getElementById("steps").innerHTML =
+    d.steps.map(s => s.seq === next ? nextStepHtml(s) : stepRowHtml(s)).join("");
+}
+
+const stepDocUrl = s => `/document.html?slug=${encodeURIComponent(s.documentSlug)}&course=${encodeURIComponent(key)}&step=${s.seq}`;
+const editionHtml = s => s.edition ? `<span class="badge source">${escapeHtml(s.edition)}</span>` : "";
+
+function nextStepHtml(s) {
+  const pct = s.total > 0 ? Math.round(s.solved / s.total * 100) : 0;
+  return `
+    <li class="lp-step next" aria-current="step">
+      <span class="lp-seq" aria-hidden="true">${s.seq}</span>
+      <div class="lp-body">
+        <div class="lp-step-title">
+          <b>${escapeHtml(s.title)}</b>${editionHtml(s)}
+          <span class="badge orange">다음 추천</span>
         </div>
-      </li>`;
-  }).join("");
+        <div class="meta">문제 ${s.total}개${isLoggedIn() ? ` · 맞힘 ${s.solved} · 푼 문제 ${s.attempted}` : ""}</div>
+        ${isLoggedIn() ? `<div class="bar" role="progressbar" aria-label="${s.seq}단계 진도" aria-valuemin="0"
+             aria-valuemax="${s.total}" aria-valuenow="${s.solved}"><i style="width:${pct}%"></i></div>` : ""}
+        <div class="lp-actions">
+          ${s.documentSlug ? `<a class="btn btn-outline" href="${stepDocUrl(s)}">${icon("book")} 문서 읽기</a>` : ""}
+          <button type="button" class="btn" data-solve="${s.seq}">문제 풀기 ${s.total}</button>
+        </div>
+      </div>
+    </li>`;
+}
+
+function stepRowHtml(s) {
+  const count = s.total === 0 ? "문제 준비 중" : isLoggedIn() ? `${s.solved} / ${s.total}` : `${s.total}문제`;
+  const label = `${s.seq}단계 ${s.title}${s.edition ? ` ${s.edition}` : ""}`;
+  return `
+    <li class="lp-step row${s.done ? " done" : ""}">
+      <span class="lp-seq" aria-hidden="true">${s.done ? icon("checkCircle") : s.seq}</span>
+      <div class="lp-step-title"><b>${escapeHtml(s.title)}</b>${editionHtml(s)}</div>
+      <span class="lp-count">${count}${s.done ? `<span class="visually-hidden"> 다 맞힘</span>` : ""}</span>
+      <span class="lp-links">
+        ${s.documentSlug ? `<a href="${stepDocUrl(s)}" aria-label="${escapeHtml(label)} 문서 읽기">문서</a>` : ""}
+        ${s.total > 0 ? `<button type="button" data-solve="${s.seq}" aria-label="${escapeHtml(label)} 문제 풀기">풀기</button>` : ""}
+      </span>
+    </li>`;
 }
 
 overviewEl.addEventListener("click", e => {
