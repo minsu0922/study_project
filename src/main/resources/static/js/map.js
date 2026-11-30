@@ -154,6 +154,15 @@ function render() {
     <div class="ml">${domains.map(d => lineHtml(d, width, wide)).join("")}</div>`;
 }
 
+/** 누른 자리와 상관없이 다시 그릴 때 쓴다(폭 변화, 글꼴·코스 도착). 초점이 있던 단추로 되돌린다 */
+function redraw() {
+  const view = $("mapView"), el = document.activeElement;
+  const keyOf = e => e.tagName + JSON.stringify(e.dataset) + (e.getAttribute("href") || "");
+  const key = view.contains(el) ? keyOf(el) : null;
+  render();
+  if (key) [...view.querySelectorAll("button, a")].find(e => keyOf(e) === key)?.focus({ preventScroll: true });
+}
+
 function lineHtml(d, width, wide) {
   if (!wide && !openLines.has(d.code)) return `<section class="ml-line" style="--c:${lineColor(d)}">${plateHtml(d, wide)}</section>`;
   const start = wide ? 0 : PAD;
@@ -394,10 +403,21 @@ function wire() {
     });
     $("mapView").addEventListener("pointerleave", () => light(null));
   }
+  // 키보드로 옮겨 다닐 때도 이어진 역을 보인다. 마우스로 누른 초점은 가리키기가 맡는다
+  $("mapView").addEventListener("focusin", e => {
+    const stop = e.target.closest(".ml-stop[data-topic]");
+    if (stop && stop.matches(":focus-visible")) light(Number(stop.dataset.topic));
+  });
+  $("mapView").addEventListener("focusout", () => light(null));
+  $("mapView").addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (pickedStep && (e.target.closest(".mc") || !selected)) pickStep(null);
+    else if (selected) select(null, false);
+  });
   window.addEventListener("hashchange", () => {
     selected = topicInHash();
     if (selected) openLines.add(topicIndex.get(selected).domain.code);
-    render();
+    redraw();
     if (selected) stopOf(selected).scrollIntoView({ block: "center" });
   });
   // 줄바꿈 자리가 폭에 달려 있어 폭이 바뀔 때만 다시 그린다
@@ -405,8 +425,8 @@ function wire() {
   window.addEventListener("resize", () => {
     if (innerWidth === width) return;
     width = innerWidth;
-    render();
+    redraw();
   });
   // 글꼴이 늦게 오면 이름 폭이 달라진다
-  document.fonts?.ready.then(render);
+  document.fonts?.ready.then(redraw);
 }

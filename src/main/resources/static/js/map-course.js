@@ -8,6 +8,7 @@
 let courseList = [];      // 추천 코스 요약
 let course = null;        // 고른 코스 상세 { summary, steps }
 let pickedStep = null;    // 펼친 단계 번호
+let pickNo = 0;           // 코스를 고른 차례. 늦게 온 앞 코스의 응답을 버린다
 /** 문서 slug → 주제 id. 지도에 없는 문서면 없다 */
 const topicBySlug = new Map();
 
@@ -18,29 +19,48 @@ async function loadCourses() {
     courseList = (await api("/api/learning-paths")).filter(c => c.kind === "CUSTOM");
   } catch (e) {
     courseList = [];
+    redraw();
+    return;
   }
   const key = new URLSearchParams(location.search).get("course");
-  if (key && courseList.some(c => c.key === key)) await pickCourse(key);
-  else render();
+  if (key && courseList.some(c => c.key === key)) {
+    await pickCourse(key);
+    return;
+  }
+  if (key) {
+    courseAlert("주소에 적힌 코스를 찾을 수 없어 전체 노선을 보여 드려요.");
+    syncAddress();
+  }
+  redraw();
+}
+
+/** 로그인 안내를 지우지 않게 따로 칸을 만든다. 빈 값이면 거둔다 */
+function courseAlert(error, prefix) {
+  $("courseAlert")?.remove();
+  if (!error) return;
+  const box = document.createElement("div");
+  box.id = "courseAlert";
+  showErrorAlert(box, error, prefix);
+  $("message").prepend(box);
 }
 
 /** @param key 빈 값이면 코스를 거둔다 */
 async function pickCourse(key) {
-  pickedStep = null;
-  if (!key) {
-    course = null;
-  } else {
+  const no = ++pickNo;
+  let detail = null, error = null;
+  if (key) {
     try {
-      const detail = await api(`/api/learning-paths/${encodeURIComponent(key)}`);
-      course = detail;
-      document.querySelector("#message .alert.error")?.remove();
+      detail = await api(`/api/learning-paths/${encodeURIComponent(key)}`);
     } catch (e) {
-      course = null;
-      showErrorAlert($("message"), e, "코스를 불러오지 못했습니다");
+      error = e;
     }
+    if (no !== pickNo) return;   // 그사이 다른 코스를 골랐다
   }
+  course = detail;
+  pickedStep = null;
+  courseAlert(error, "코스를 불러오지 못했습니다");
   syncAddress();
-  render();
+  redraw();
 }
 
 const stepTopic = s => (s.documentSlug && topicBySlug.get(s.documentSlug)) || null;
@@ -144,8 +164,8 @@ function pickStep(seq) {
 function onCourseClick(e) {
   const pick = e.target.closest("[data-course]"), step = e.target.closest("[data-step]");
   if (pick) {
-    const key = pick.dataset.course;
-    pickCourse(key).then(() => document.querySelector(`[data-course="${CSS.escape(key)}"]`)?.focus({ preventScroll: true }));
+    pick.focus({ preventScroll: true });   // 누른 단추에 초점을 안 주는 브라우저가 있다
+    pickCourse(pick.dataset.course);
     return true;
   }
   if (step) {
