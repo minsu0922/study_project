@@ -192,12 +192,14 @@
      가독성은 대비만의 문제가 아니다. 같은 대비라도 11px과 12px은 읽는 부담이 다르고,
      이 크기가 붙는 자리(메타·라벨·배지)는 화면에서 <수가 가장 많은> 글자다.
      대비를 올리는 것과 함께 해야 체감이 바뀐다. */
-  --fs-1: 12px;   /* 보조 설명, 메타 */
-  --fs-2: 13px;   /* 본문 */
-  --fs-3: 15px;   /* 조금 큰 본문, 목록 제목 */
-  --fs-4: 17px;   /* 문제 지문, 소제목 */
-  --fs-5: 21px;   /* 화면 제목 */
-  --fs-6: 30px;   /* 랜딩 큰 제목 */
+  /* 눈금에 없는 값은 쓰지 않는다. 예외는 넷이다 — 문서 본문(.doc-body), 점수판의 큰 숫자, 폰의 보기 버튼과 랜딩 제목,
+     관리 콘솔 전용 규칙. 브라우저의 기본 글자 크기를 키운 사람을 위해 rem으로 적는다. */
+  --fs-1: .75rem;   /* 12px 보조 설명, 메타 */
+  --fs-2: .8125rem;   /* 13px 본문 */
+  --fs-3: .9375rem;   /* 15px 조금 큰 본문, 목록 제목 */
+  --fs-4: 1.0625rem;   /* 17px 문제 지문, 소제목 */
+  --fs-5: 1.3125rem;   /* 21px 화면 제목 */
+  --fs-6: 1.875rem;   /* 30px 랜딩 큰 제목 */
 
   /* ── 간격 눈금 6단 (4의 배수) ──────────────────────────────────────
    * 4의 배수로 묶는 이유: 값이 자유로우면 6과 7이 섞인다. 눈으로는 안 보이는데
@@ -210,6 +212,11 @@
      높이를 내용에 맡기면 글꼴이나 문구가 바뀔 때마다 겹침이 생기는데, 그 겹침은
      "지문이 긴 문제를 폰으로 풀 때"만 나타나서 개발 중에 잘 안 걸린다. */
   --shell-top-h: 48px;
+
+  /* 본문 폭 두 가지(여백 포함). 넓은 쪽은 훑는 화면, 좁은 쪽은 읽고 푸는 화면이다.
+     문서 읽기만 목차 기둥 때문에 따로 정한다(.container.doc). */
+  --w-wide: 1152px;
+  --w-read: 860px;
 }
 
 /* ═════════════════════════════════════════════════════════════════════
@@ -446,7 +453,8 @@
 .skip-link:focus-visible { transform: translateY(0); }
 main:focus, main:focus-visible { outline: none; }
 
-html { scroll-behavior: smooth; }
+/* 스크롤바 자리를 늘 비워 둔다. 내용이 짧은 화면으로 옮길 때 본문이 옆으로 밀리지 않게 한다 */
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 
 /* ── 움직임을 줄여 달라고 한 사람에게는 줄인다 ── 2026-09-07
  *
@@ -515,7 +523,7 @@ body {
 .like-btn {
   /* gap이 있어야 한다. 버튼이 inline-flex라 글자와 숫자 사이의 공백이 사라져 "추천0"으로 붙는다. */
   margin-top: 12px; padding: 6px 14px; min-height: 36px; border-radius: 999px; gap: 6px;
-  background: none; border: 1px solid var(--border); color: var(--text-2); font-size: .9rem;
+  background: none; border: 1px solid var(--border); color: var(--text-2); font-size: var(--fs-3);
 }
 .like-btn[aria-pressed="true"] {
   background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); font-weight: 600;
@@ -537,7 +545,7 @@ body {
 .trend-axis {
   display: flex; justify-content: space-between; margin-top: 4px;
   border-top: 1px solid var(--border); padding-top: 4px;
-  color: var(--muted); font-size: .75rem;
+  color: var(--muted); font-size: var(--fs-1);
 }
 /* 관리 학습 현황의 이용 추이(admin/index.html). 위에 요약 카드 넷, 아래에 고른 카드의 날짜별 차트 하나.
    카드를 누르면 차트가 바뀐다. 고른 카드는 테두리와 aria-pressed 둘 다로 알린다. */
@@ -546,7 +554,7 @@ body {
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 2px; background: var(--card); }
 .seg button {
   background: none; border: none; color: var(--text-2); min-height: 32px; padding: 4px 14px;
-  border-radius: 999px; font-size: .85rem; cursor: pointer;
+  border-radius: 999px; font-size: var(--fs-2); cursor: pointer;
 }
 .seg button[aria-pressed="true"] { background: var(--primary); color: var(--bg); font-weight: 600; }
 .usage-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
@@ -609,7 +617,7 @@ body {
    담긴 상태는 색과 글자("★ 북마크됨") 둘 다로 알린다. */
 .bookmark-btn {
   background: none; border: none; padding: 10px 0; min-height: 0;
-  color: var(--muted); font-size: .82rem; cursor: pointer;
+  color: var(--muted); font-size: var(--fs-2); cursor: pointer;
 }
 .bookmark-btn[aria-pressed="true"] { color: var(--review); font-weight: 600; }
 @media (hover: hover) {
@@ -627,7 +635,7 @@ body {
 }
 .recovery-code[hidden] { display: none; }
 .recovery-code-text {
-  font-family: Consolas, monospace; font-size: 1.05rem; letter-spacing: .04em;
+  font-family: Consolas, monospace; font-size: var(--fs-4); letter-spacing: .04em;
   user-select: all;
 }
 .recovery-copy { flex: none; }
@@ -646,7 +654,7 @@ body {
 .nav-badge {
   display: inline-block; min-width: 18px; text-align: center;
   background: var(--review); color: var(--on-review);
-  border-radius: 999px; font-size: .7rem; font-weight: 700;
+  border-radius: 999px; font-size: var(--fs-1); font-weight: 700;
   padding: 0 5px; margin-left: 4px; vertical-align: 2px;
 }
 
@@ -668,7 +676,7 @@ body {
   grid-area: main;
   min-width: 0;
   width: 100%;
-  max-width: 860px;
+  max-width: var(--w-read);
   margin: 0 auto;
   padding: 24px 16px 40px;
 }
@@ -676,7 +684,7 @@ body {
 /* 로그인한 첫 화면도 넓게 쓴다 — 2026-10-05
  * 두 칸(내 것 / 새 소식)을 담으려는 것이다. 아래 .home-grid가 실제로 두 칸이 되는 폭에서만
  * 넓어지게 같은 기준(1,100px)을 건다 — 한 칸일 때 넓히면 줄만 길어진다. */
-@media (min-width: 1100px) { .container.home-wide { max-width: 1200px; } }
+@media (min-width: 1100px) { .container.home-wide { max-width: var(--w-wide); } }
 
 /* 문서 읽기 화면만 넓게 쓴다 — 2026-09-15
  *
@@ -730,7 +738,7 @@ body {
   color: var(--text-2); text-decoration: none; font-size: var(--fs-2); white-space: nowrap;
 }
 .shell-top .brand {
-  font-weight: 800; font-size: 1.05rem; color: var(--primary);
+  font-weight: 800; font-size: var(--fs-4); color: var(--primary);
   letter-spacing: -.02em; flex: none;
 }
 /* 화면 이름은 꺾이지 않는다. 아이콘이 셋으로 늘면서 375px에서 "커뮤니티"가 두 줄이 됐다 —
@@ -790,8 +798,10 @@ body {
 
 /* ── "나" 구역 사이드바(shell.js renderMySide) ──
    넓으면 왼쪽 기둥(관리 콘솔 기둥과 같은 생김새: 묶음 이름이 항목보다 크다), 좁으면 가로로 밀어 보는 한 줄 */
-.container.my-layout { max-width: 980px; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 32px; align-items: start; }
-.my-body { min-width: 0; max-width: 680px; }
+.container.my-layout { max-width: var(--w-wide); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 32px; align-items: start; }
+.my-body { min-width: 0; }
+/* 설정·계정은 한 줄에 칸 하나라 넓히면 이름과 조작이 멀어진다 */
+.my-body:has(.setting-row) { max-width: 680px; }
 .my-side { position: sticky; top: calc(var(--shell-top-h) + 20px); display: flex; flex-direction: column; gap: 2px; }
 .my-side .my-group { font-size: var(--fs-3); font-weight: 800; color: var(--text); padding: 14px 8px 4px; }
 .my-side .my-group:first-child { padding-top: 0; }
@@ -824,7 +834,7 @@ body {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4);
   padding: 24px 16px;
 }
-.shell-foot .brand { font-weight: 800; font-size: 1rem; color: var(--primary); letter-spacing: -.02em; }
+.shell-foot .brand { font-weight: 800; font-size: var(--fs-3); color: var(--primary); letter-spacing: -.02em; }
 .shell-foot-links { display: flex; flex-direction: column; gap: 2px; }
 .shell-foot-label { font-weight: 700; color: var(--text-2); margin-bottom: 2px; }
 .shell-foot a { color: var(--text-2); text-decoration: none; }
@@ -847,7 +857,7 @@ body {
 }
 .shell-tab {
   flex: 1; text-align: center; text-decoration: none;
-  color: var(--muted); font-size: 10px; line-height: 1.4;
+  color: var(--muted); font-size: var(--fs-1); line-height: 1.4;
   /* 44px은 손가락 표적의 하한이다. 이보다 작으면 옆 탭이 눌린다 */
   min-height: 44px; padding: 6px 2px 7px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -892,7 +902,7 @@ body {
     padding: 0 32px;
   }
   .shell-head .brand {
-    font-size: 1.2rem; font-weight: 800; color: var(--primary);
+    font-size: var(--fs-5); font-weight: 800; color: var(--primary);
     text-decoration: none; letter-spacing: -.02em; margin-right: 20px; flex: none;
   }
   .shell-head .spacer { flex: 1; }
@@ -943,7 +953,7 @@ body {
   .shell-account summary::-webkit-details-marker { display: none; }
   .shell-account summary:hover, .shell-account[open] summary { background: var(--fill); }
   .shell-account summary #accountName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .shell-account .caret { color: var(--muted); font-size: .7rem; }
+  .shell-account .caret { color: var(--muted); font-size: var(--fs-1); }
   .shell-account-menu {
     position: absolute; right: 0; top: calc(100% + 6px); z-index: 60;
     min-width: 168px; padding: 6px;
@@ -1137,7 +1147,7 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
   display: inline-block;
   background: var(--primary-soft); color: var(--primary-dark);
   border-radius: 999px; padding: 2px 11px;
-  font-size: .74rem; font-weight: 600; margin-right: 6px;
+  font-size: var(--fs-1); font-weight: 600; margin-right: 6px;
 }
 .badge.gray { background: var(--fill); color: var(--text-2); }
 
@@ -1273,7 +1283,7 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
  * 색만으로 알리지 않는 규칙은 여기서도 지킨다 — 글자가 항상 함께 있다. */
 .doc-sub {
   margin: 2px 0 8px;
-  font-size: .82rem; font-weight: 600;
+  font-size: var(--fs-2); font-weight: 600;
   color: var(--muted);
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
@@ -1307,9 +1317,9 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
   background: var(--card); text-decoration: none; color: inherit;
 }
 .next-edition:hover { border-color: var(--border-strong); }
-.next-edition .label { font-size: .78rem; font-weight: 700; color: var(--primary); }
+.next-edition .label { font-size: var(--fs-1); font-weight: 700; color: var(--primary); }
 .next-edition .name { display: block; margin-top: 4px; font-weight: 700; }
-.next-edition .hint { display: block; margin-top: 4px; font-size: .82rem; color: var(--muted); }
+.next-edition .hint { display: block; margin-top: 4px; font-size: var(--fs-2); color: var(--muted); }
 /* 다음에 읽을 글 — 「이어서 읽기」 카드와 같은 모양을 두 장 나란히. 좁은 화면에서는 한 줄씩 */
 .next-reads { margin-top: 28px; }
 .next-reads .section-label { margin-top: 0; }
@@ -1357,7 +1367,7 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
 input[type=text], input[type=search], input[type=email], input[type=password], select, textarea {
   width: 100%; padding: 10px 12px;
   border: 1px solid var(--control-border); border-radius: var(--radius);
-  font-size: .95rem; font-family: inherit;
+  font-size: var(--fs-3); font-family: inherit;
   /* 면색과 글자색을 <둘 다> 적는다. 예전에는 글자색을 안 적고 브라우저 기본값에
      맡겼는데, 그 값은 브라우저가 페이지를 밝다고 보느냐 어둡다고 보느냐로 갈린다.
      우리가 정하지 않으면 어두운 테마에서 검은 글씨가 나올 여지를 남기는 셈이다. */
@@ -1452,10 +1462,10 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
    실측: 카드 위 6.29 → 7.9, 옅은 판 위 5.74 → 7.21 (다크 4.98 → 7.45). */
 .btn-outline { background: var(--card); color: var(--primary-dark); border: 1px solid var(--primary); }
 .btn-outline:hover { background: var(--primary-soft); }
-.btn-lg { padding: 14px 30px; font-size: 1.05rem; border-radius: var(--radius-lg); }  /* 시작하기 등 핵심 동작 */
+.btn-lg { padding: 14px 30px; font-size: var(--fs-4); border-radius: var(--radius-lg); }  /* 시작하기 등 핵심 동작 */
 /* 본론 옆에 딸린 작은 동작(제보 보내기 등). 기본 버튼과 같은 무게로 두면 화면의 주된 행동이
    무엇인지 흐려진다 — .btn-lg의 반대쪽 눈금이다. */
-.btn-sm { padding: 6px 14px; font-size: .85rem; }
+.btn-sm { padding: 6px 14px; font-size: var(--fs-2); }
 
 /* ── 가입 폼의 두 줄 (signup.html) ── 2026-09-08 ──────────────────────
  * "비밀번호 보기"는 체크박스지만 <칸이 아니라 스위치>라, 위 입력 칸들과 같은 무게로
@@ -1476,7 +1486,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
 }
 
 /* ── 알림/결과 박스 ── */
-.alert { border-radius: var(--radius); padding: 11px 14px; margin: 12px 0; font-size: .9rem; }
+.alert { border-radius: var(--radius); padding: 11px 14px; margin: 12px 0; font-size: var(--fs-3); }
 /* 글자는 --wrong이 아니라 --wrong-fg다. --wrong(#dc2626)을 --wrong-bg 위에 얹으면
    4.41:1로 AA(4.5)에 아슬아슬하게 못 미친다 — 오류 문구는 <제일 읽혀야 하는 글자>라
    그 자리에서 아끼지 않는다. --wrong-fg는 같은 자리에서 6.3:1이다. */
@@ -1484,7 +1494,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
 .alert.info { background: var(--primary-soft); color: var(--primary-dark); }
 
 /* (구)채점 결과 박스 — 오답노트 등에서 계속 사용 */
-.result { border-radius: var(--radius); padding: 12px 16px; margin-top: 12px; font-size: .92rem; }
+.result { border-radius: var(--radius); padding: 12px 16px; margin-top: 12px; font-size: var(--fs-3); }
 .result.correct { background: var(--correct-bg); border: 1px solid var(--correct); }
 .result.wrong { background: var(--wrong-bg); border: 1px solid var(--wrong); }
 .result .verdict { font-weight: 700; }
@@ -1780,7 +1790,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
 
 /* OX는 두 개의 큰 정사각 버튼 — 나란히 */
 .ox-row { display: flex; gap: 12px; }
-.ox-row .opt { justify-content: center; font-size: 1.5rem; font-weight: 800; padding: 20px 0; }
+.ox-row .opt { justify-content: center; font-size: var(--fs-5); font-weight: 800; padding: 20px 0; }
 /* 채점 뒤 "✓ 정답" 표시가 margin-left:auto로 O·X를 왼쪽 끝으로 밀었다. 글자 아래로 내린다 */
 .ox-row .opt { flex-direction: column; gap: 4px; }
 .ox-row .opt .mark { margin-left: 0; }
@@ -1795,12 +1805,12 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
 @media (min-width: 640px) { .match-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
 .match-col { display: flex; flex-direction: column; gap: 8px; }
 /* 열 제목 — 좁은 화면에서 두 열이 쌓여도 어디까지가 ①이고 어디부터 ②인지 보이게 */
-.match-title { font-size: .85rem; font-weight: 700; color: var(--text-2); }
+.match-title { font-size: var(--fs-2); font-weight: 700; color: var(--text-2); }
 .match-right { padding-top: var(--sp-3); border-top: 1px dashed var(--border-strong); }
 @media (min-width: 640px) { .match-right { padding-top: 0; border-top: none; } }
 
 /* 조작 안내 — 보기보다 먼저 읽혀야 해서 보기 위에, 본문 색으로 둔다 */
-.play-guide { font-size: .92rem; font-weight: 600; color: var(--text-2); margin-bottom: 10px; }
+.play-guide { font-size: var(--fs-3); font-weight: 600; color: var(--text-2); margin-bottom: 10px; }
 
 /* 순서 배열 — 위는 빈칸 1~N(내가 놓은 순서), 아래는 남은 항목 */
 .order-slots { list-style: none; margin: 0 0 var(--sp-3); padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -1809,7 +1819,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
   border: 1.5px dashed var(--border-strong); border-radius: var(--radius); color: var(--muted);
 }
 .order-slot.next { border-color: var(--primary); color: var(--text-2); }
-.order-undo { margin-left: auto; font-size: .8rem; color: var(--muted); font-weight: 500; }
+.order-undo { margin-left: auto; font-size: var(--fs-2); color: var(--muted); font-weight: 500; }
 .order-pool { display: flex; flex-direction: column; gap: 8px; padding-top: var(--sp-3); border-top: 1px solid var(--border); }
 /* 지금 고른 왼쪽 — "이제 오른쪽을 누르세요"를 색으로 알린다.
    .selected(이어짐)와 달라야 한다: 하나는 진행 중, 하나는 끝난 상태다. */
@@ -1822,7 +1832,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
    색은 판정 띠에만 깐다. 긴 해설을 초록·빨강 판 위에서 읽게 하면 글자 대비가 떨어지고
    판 전체가 "경고문"처럼 읽힌다. 본문은 카드와 같은 바탕이다. */
 .feedback {
-  border-radius: var(--radius-lg); margin-top: 16px; font-size: .93rem;
+  border-radius: var(--radius-lg); margin-top: 16px; font-size: var(--fs-3);
   background: var(--card); overflow: hidden;
 }
 /* 테두리를 --correct/--wrong으로 쓴다. 예전에는 옅은 초록·빨강(#bbf7d0·#fecaca)을
@@ -1836,7 +1846,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
 .fb-body { padding: 4px 18px 14px; }
 /* 서술형처럼 해설이 없는 문제는 본문이 빈다. 빈 칸의 여백만 남지 않게 접는다. */
 .fb-body:not(:has(*)) { display: none; }
-.fb-note { margin-top: 10px; font-size: .82rem; color: var(--muted); }
+.fb-note { margin-top: 10px; font-size: var(--fs-2); color: var(--muted); }
 /* 도구 줄 — 네 가지를 같은 크기·같은 줄에 둔다. 개념 문서만 브랜드색이다:
    틀린 사람이 다음에 할 일로 가장 쓸모 있는 것이 그것이라서다.
    제보는 오른쪽 끝으로 밀어 곁문으로 둔다. 제보 폼이 열리면 줄 전체 폭을 쓴다. */
@@ -1848,7 +1858,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
    같은 무게(0-3-1)로 적고 뒤에 둬서 이긴다 — 선택자를 줄이면 다시 본문 색으로 돌아간다. */
 .feedback .fb-tools a.fb-doc {
   display: inline-block; padding: 10px 0;   /* 세로 여백이 탭 영역을 만든다 */
-  font-size: .82rem; font-weight: 600; color: var(--primary-dark);
+  font-size: var(--fs-2); font-weight: 600; color: var(--primary-dark);
 }
 .fb-doc-where { font-weight: 500; color: var(--text-2); }
 .feedback .fb-tools a.room-link { color: var(--muted); }
@@ -1859,7 +1869,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
   margin: 4px 0 10px; padding: 10px 12px; border-left: 3px solid var(--primary);
   background: var(--fill); border-radius: 6px; color: var(--text);
 }
-.exp-label { display: block; font-size: .78rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 2px; }
+.exp-label { display: block; font-size: var(--fs-1); font-weight: 700; color: var(--primary-dark); margin-bottom: 2px; }
 .feedback .explain p.exp-conclusion { margin-top: 10px; font-weight: 700; color: var(--text); }
 
 /* 글 자료 — 코드가 아니라 본문 글꼴로, 줄 번호 없이 */
@@ -1871,7 +1881,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
 .fb-tools .report { margin: 0 0 0 auto; }
 .fb-tools .report:has(.report-form:not([hidden])) { flex-basis: 100%; margin-left: 0; }
 .fb-tools .report-form { padding-bottom: 14px; }
-.feedback .verdict { font-weight: 800; font-size: 1.02rem; }
+.feedback .verdict { font-weight: 800; font-size: var(--fs-4); }
 .feedback.correct .verdict { color: var(--correct-fg); }
 .feedback.wrong .verdict { color: var(--wrong-fg); }
 /* 해설은 "정답 근거 + 오답 셋"이라 본래 목록으로 쓰인다 — 실측 22개 중 17개가
@@ -1904,7 +1914,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
 }
 .feedback .wrong-analysis-title {
   font-weight: 700;
-  font-size: .86rem;
+  font-size: var(--fs-2);
   color: var(--muted);
   margin-bottom: 4px;
 }
@@ -1927,7 +1937,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
 }
 .kbd-hint kbd {
   background: var(--fill); border: 1px solid var(--border); border-bottom-width: 2px;
-  border-radius: 5px; padding: 0 5px; font-size: .75rem; font-family: inherit;
+  border-radius: 5px; padding: 0 5px; font-size: var(--fs-1); font-family: inherit;
 }
 
 /* ── 결과 화면 ── */
@@ -1937,16 +1947,16 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
   letter-spacing: -.03em;
 }
 .score-board .big small { font-size: 1.4rem; color: var(--muted); font-weight: 600; }
-.score-board .msg { font-size: 1.05rem; margin-top: 8px; }
-.score-board .sub { color: var(--muted); font-size: .88rem; margin-top: 4px; }
+.score-board .msg { font-size: var(--fs-4); margin-top: 8px; }
+.score-board .sub { color: var(--muted); font-size: var(--fs-2); margin-top: 4px; }
 .score-board .actions { margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 /* 결과 화면의 오답 복기 목록 — 문제·내 답·정답·해설을 한 카드에 */
-.review-list h2 { font-size: 1.1rem; margin: 26px 0 12px; }
+.review-list h2 { font-size: var(--fs-4); margin: 26px 0 12px; }
 .miss-item .q { font-weight: 600; margin-bottom: 6px; }
-.miss-item .my { color: var(--wrong); font-size: .9rem; }
-.miss-item .ans { color: var(--correct); font-size: .9rem; }
-.miss-item .exp { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+.miss-item .my { color: var(--wrong); font-size: var(--fs-3); }
+.miss-item .ans { color: var(--correct); font-size: var(--fs-3); }
+.miss-item .exp { color: var(--muted); font-size: var(--fs-2); margin-top: 6px; }
 
 /* =====================================================================
  * 홈(index.html) — 히어로 + 빠른 시작 카드
@@ -2282,7 +2292,7 @@ body.admin-shell {
 }
 
 /* 히어로 아래 보조 안내 한 줄(비로그인 유도문 등) */
-.hero .note { color: var(--muted); font-size: .84rem; margin-top: 12px; }
+.hero .note { color: var(--muted); font-size: var(--fs-2); margin-top: 12px; }
 
 /* ── 문서 본문(마크다운 렌더링 영역) ── */
 .doc-body { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 30px; }
@@ -2465,7 +2475,7 @@ body.admin-shell {
  * 자기 모양은 자기가 갖는다. */
 .tab-btn {
   display: inline-block; text-decoration: none;
-  font-family: inherit; font-size: .92rem; line-height: 1.4;
+  font-family: inherit; font-size: var(--fs-3); line-height: 1.4;
   padding: 7px 14px; border-radius: var(--radius);
   background: var(--card); color: var(--text); border: 1px solid var(--border);
   cursor: pointer;
@@ -2635,7 +2645,7 @@ table.grid td.click-cell:hover { background: var(--primary-soft); cursor: pointe
  * margin-left는 첫 버튼 왼쪽에도 빈 6px을 만들어 열이 미묘하게 어긋난다.
  * flex/gap을 쓰지 않은 이유: .row-actions는 <td>에도 붙는데, td에 display:flex를
  * 주면 table-cell이 아니게 되어 표 레이아웃이 깨진다. */
-.row-actions button { padding: 4px 10px; font-size: .8rem; }
+.row-actions button { padding: 4px 10px; font-size: var(--fs-2); }
 .row-actions button + button, .row-actions button + .btn { margin-left: 6px; }
 .danger { background: var(--danger-solid); }
 /* 호버는 한 단계 더 진하게. 라이트에서 --wrong-fg(#b91c1c)는 면색(#a01717)보다
@@ -2646,7 +2656,7 @@ table.grid td.click-cell:hover { background: var(--primary-soft); cursor: pointe
  * 그냥 회색 한 줄로 두면 로딩 실패와 구분이 안 된다. */
 .empty-state {
   background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius);
-  padding: 22px; text-align: center; color: var(--muted); font-size: .9rem;
+  padding: 22px; text-align: center; color: var(--muted); font-size: var(--fs-3);
 }
 
 /* ── AI 문서 검수 본문 뷰어 ──
@@ -2857,7 +2867,7 @@ a.todo-tile:hover { border-color: var(--primary); background: var(--primary-soft
 .report { margin-top: 12px; }
 .report-open {
   background: none; border: none; padding: 10px 0;   /* 세로 여백이 탭 영역을 만든다 */
-  color: var(--muted); font-size: .82rem; text-decoration: underline;
+  color: var(--muted); font-size: var(--fs-2); text-decoration: underline;
   text-underline-offset: 3px; cursor: pointer;
 }
 @media (hover: hover) {
@@ -2875,7 +2885,7 @@ a.todo-tile:hover { border-color: var(--primary); background: var(--primary-soft
 .report-chips .chip {
   background: var(--card); color: var(--text-2);
   border: 1px solid var(--border); border-radius: 999px;
-  padding: 6px 12px; font-size: .82rem; line-height: 1.4; cursor: pointer;
+  padding: 6px 12px; font-size: var(--fs-2); line-height: 1.4; cursor: pointer;
 }
 @media (hover: hover) {
   .report-chips .chip:hover { background: var(--fill); color: var(--text); }
@@ -2885,35 +2895,35 @@ a.todo-tile:hover { border-color: var(--primary); background: var(--primary-soft
   background: var(--primary-soft); color: var(--primary);
   border-color: var(--primary); font-weight: 600;
 }
-.report-detail { width: 100%; font-size: .85rem; }
+.report-detail { width: 100%; font-size: var(--fs-2); }
 .report-actions { display: flex; gap: 8px; margin-top: 8px; }
-.report-msg { margin-top: 8px; font-size: .82rem; color: var(--text-2); }
+.report-msg { margin-top: 8px; font-size: var(--fs-2); color: var(--text-2); }
 .report-msg.error { color: var(--wrong); }
 /* 보내고 난 자리. 폼을 지우고 이 한 줄만 남는다 — 같은 문제는 한 번만 보낼 수 있다. */
-.report-done { margin-top: 10px; font-size: .85rem; color: var(--correct); }
+.report-done { margin-top: 10px; font-size: var(--fs-2); color: var(--correct); }
 
 /* ── 글의 댓글 (js/discussion.js, V23) ─────────────────────────────
  * 글 화면(post.html)의 본문 아래에 붙는다. */
 .discussion { margin-top: var(--sp-3); }
 .discussion:empty { display: none; }
-.disc-head { font-size: 1rem; margin: 0 0 8px; }
+.disc-head { font-size: var(--fs-3); margin: 0 0 8px; }
 .disc-item { padding: 10px 0; border-top: 1px solid var(--border); }
 .disc-item.reply { margin-left: 20px; padding-left: 12px; border-top: none; border-left: 2px solid var(--border); }
 .disc-item.gone > .meta { font-style: italic; }
-.disc-meta { font-size: .85rem; margin-bottom: 4px; }
+.disc-meta { font-size: var(--fs-2); margin-bottom: 4px; }
 /* 줄바꿈을 살린다. 본문은 평문이고 escapeHtml로 넣으므로 pre-wrap이 없으면 한 문단으로 뭉친다. */
-.disc-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; }
+.disc-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-3); }
 .disc-tools { display: flex; gap: 12px; margin-top: 4px; }
 .disc-tools button {
   background: none; border: none; padding: 6px 0;
-  color: var(--muted); font-size: .8rem; cursor: pointer;
+  color: var(--muted); font-size: var(--fs-2); cursor: pointer;
 }
 @media (hover: hover) { .disc-tools button:hover { background: none; color: var(--text-2); } }
 .disc-form { margin-top: 8px; }
-.disc-form textarea, .disc-form input, .disc-form select { width: 100%; font-size: .9rem; margin-bottom: 6px; }
+.disc-form textarea, .disc-form input, .disc-form select { width: 100%; font-size: var(--fs-3); margin-bottom: 6px; }
 .disc-actions { display: flex; gap: 8px; }
-.disc-note { margin-top: 10px; font-size: .85rem; color: var(--text-2); }
-.disc-msg { margin-top: 8px; font-size: .85rem; color: var(--text-2); }
+.disc-note { margin-top: 10px; font-size: var(--fs-2); color: var(--text-2); }
+.disc-msg { margin-top: 8px; font-size: var(--fs-2); color: var(--text-2); }
 .disc-msg.error { color: var(--wrong); }
 /* ── 토론방과 글 (discussion.html, post.html) ──────────────────────── */
 /* 지문은 길 수 있다(상황 지문은 250자). 세 줄에서 자른다 — 전문은 "문제 보기"에 있다. */
@@ -2941,7 +2951,7 @@ a.todo-tile:hover { border-color: var(--primary); background: var(--primary-soft
 /* 오른쪽 끝에 할 일(지금 풀기 ›)이나 단추(북마크)가 붙는 줄 */
 .list-row.split { flex-direction: row; align-items: center; gap: 12px; }
 .list-row-main { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
-.list-row-end { flex: none; font-size: .86rem; color: var(--muted); white-space: nowrap; }
+.list-row-end { flex: none; font-size: var(--fs-2); color: var(--muted); white-space: nowrap; }
 .list-row-end.is-correct { color: var(--correct-fg); font-weight: 600; }
 .list-row-end.is-wrong { color: var(--wrong-fg); font-weight: 600; }
 .list-row .meta .badge { margin: 0 4px 0 0; }
@@ -2955,7 +2965,7 @@ a.todo-tile:hover { border-color: var(--primary); background: var(--primary-soft
    말하므로 색을 못 가려도 읽힌다. 오류 지적만 눈에 띄게 한다 — 관리자가 훑다가 걸려야 하는 글이다. */
 .post-cat {
   display: inline-block; margin-right: 6px; vertical-align: 1px;
-  font-size: .72rem; font-weight: 600; line-height: 1.5;
+  font-size: var(--fs-1); font-weight: 600; line-height: 1.5;
   padding: 0 7px; border-radius: 4px; white-space: nowrap;
   background: var(--fill); color: var(--text-2);
 }
@@ -2988,12 +2998,12 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 /* 줄의 분야 표시. 모든 목록이 같은 알약을 쓴다. */
 .list-row-domain {
   display: inline-block; margin-right: 6px;
-  font-size: .74rem; color: var(--primary-dark);
+  font-size: var(--fs-1); color: var(--primary-dark);
   background: var(--primary-soft); padding: 1px 8px; border-radius: 999px;
 }
 /* 줄 안의 두 번째 링크(커뮤니티 글이 속한 문제 → 그 토론방). */
 .list-row-sub { color: var(--text-2); }
-.list-row-count { font-weight: 400; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.list-row-count { font-weight: 400; font-size: var(--fs-2); color: var(--muted); white-space: nowrap; }
 .list-row.gone { font-style: italic; }
 .post-title { font-size: var(--fs-4, 1.3rem); margin: 0 0 6px; overflow-wrap: anywhere; }
 /* 줄바꿈을 살린다. 본문은 서식 없는 글이고 escapeHtml로 넣으므로 pre-wrap이 없으면 한 문단으로 뭉친다. */
@@ -3003,7 +3013,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 /* 토론방 링크(js/room-link.js). 제보 입구(.report-open)와 같은 무게다 — 눌러 달라고 조르지 않는다. */
 .room-link {
   display: inline-block; padding: 10px 0;   /* 세로 여백이 탭 영역을 만든다 */
-  color: var(--muted); font-size: .82rem; text-underline-offset: 3px;
+  color: var(--muted); font-size: var(--fs-2); text-underline-offset: 3px;
 }
 /* 위의 display가 hidden 속성을 이긴다. 비로그인에게 거둔 링크가 그대로 보이지 않게 다시 적는다. */
 .room-link[hidden] { display: none; }
@@ -3012,7 +3022,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 @media (hover: hover) { .pl-comments[data-room]:hover { color: var(--primary); } }
 
 /* 문제 목록의 토론 글 수. 제목 옆에 조용히 붙는다. */
-.pl-comments { margin-left: 6px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.pl-comments { margin-left: 6px; font-size: var(--fs-2); color: var(--muted); white-space: nowrap; }
 
 .reject-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .reject-chips .chip {
@@ -3047,7 +3057,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 @media (max-width: 560px) {
   .container { padding-top: 18px; }
   .player-card { padding: 20px 16px; }
-  .player-card .q-text { font-size: 1.08rem; }
+  .player-card .q-text { font-size: var(--fs-4); }
   .hero { padding-top: 28px; }
   .hero h1 { font-size: 1.55rem; }
 
@@ -3071,7 +3081,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   /* 보기 버튼 — 손가락으로 누를 수 있는 크기로. 44px는 애플·구글이 함께 권하는 최소 탭 영역이고,
      여기서는 두 줄 이상인 보기가 흔해 실제로는 더 커진다. */
   .opt { padding: 15px 14px; min-height: 48px; font-size: 1rem; }
-  .opt .key { width: 30px; height: 30px; font-size: .85rem; }
+  .opt .key { width: 30px; height: 30px; font-size: var(--fs-2); }
   .ox-row .opt { padding: 26px 0; }     /* OX는 두 개뿐이라 더 크게 — 가장 누르기 쉬운 형태 */
 
   /* 짝짓기 1열 규칙은 640px로 옮겼다(아래) — 셸이 생기면서 560~640px 구간에서도
@@ -3080,10 +3090,10 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   /* 제출/다음은 이 화면의 유일한 주 동작이다. 데스크톱에서는 오른쪽 아래 작은 버튼이지만,
      폰에서는 가로를 꽉 채워 엄지가 어디에 있든 닿게 한다. */
   .player-actions { margin-top: 16px; }
-  .player-actions button { flex: 1; padding: 15px 20px; font-size: 1.02rem; border-radius: var(--radius-lg); }
+  .player-actions button { flex: 1; padding: 15px 20px; font-size: var(--fs-4); border-radius: var(--radius-lg); }
 
   /* 관리 화면: 탭이 5개라 좁은 화면에서 두 줄이 된다. 글자·여백을 줄여 세 줄이 되는 것만 막는다 */
-  .tab-btn { padding: 8px 12px; font-size: .85rem; }
+  .tab-btn { padding: 8px 12px; font-size: var(--fs-2); }
   .doc-preview { max-height: 50vh; padding: 12px 14px; }
 }
 
@@ -3114,7 +3124,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .problem-list {
   --pl-sidebar-w: 190px;
 
-  max-width: 980px;
+  max-width: var(--w-wide);
   color: var(--text);
 }
 
@@ -3127,11 +3137,11 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   background: var(--fill); border-radius: var(--radius);
   padding: 12px 14px;
 }
-.pl-stat .num { font-size: 22px; font-weight: 500; line-height: 1.2; }
-.pl-stat .label { font-size: 11px; color: var(--text-2); margin-top: 2px; }
+.pl-stat .num { font-size: var(--fs-5); font-weight: 500; line-height: 1.2; }
+.pl-stat .label { font-size: var(--fs-1); color: var(--text-2); margin-top: 2px; }
 /* 값이 없는 카드(정답률 null 등) — 숫자 자리를 비우지 않고 이유를 적는다.
    "0%"로 채우면 다 틀렸다는 뜻이 되어 정반대 신호가 된다. */
-.pl-stat .num.none { font-size: 13px; color: var(--text-2); padding: 5px 0; }
+.pl-stat .num.none { font-size: var(--fs-2); color: var(--text-2); padding: 5px 0; }
 
 /* ── 본문 2단 ─────────────────────────────────────────────────── */
 .pl-body { display: flex; gap: 20px; align-items: flex-start; }
@@ -3142,7 +3152,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .pl-main { flex: 1; min-width: 0; }   /* min-width:0 — 안 주면 긴 제목이 표를 밀어낸다 */
 
 .pl-side h2 {
-  font-size: 11px; font-weight: 400; color: var(--muted);
+  font-size: var(--fs-1); font-weight: 400; color: var(--muted);
   margin: 0 0 8px;
 }
 .pl-side h2.second { margin-top: 20px; }
@@ -3157,13 +3167,13 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   display: block; width: 100%; text-align: left;
   background: none; border: 0; cursor: pointer;
   padding: 7px 8px; border-radius: var(--radius);
-  font: inherit; font-size: 13px; color: var(--text);
+  font: inherit; font-size: var(--fs-2); color: var(--text);
 }
 .pl-domain:hover { background: var(--fill); }
 .pl-domain[aria-pressed="true"] { background: var(--primary-soft); }
 .pl-domain .row { display: flex; align-items: baseline; gap: 6px; }
 .pl-domain .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pl-domain .n { font-size: 11px; color: var(--muted); flex: none; }
+.pl-domain .n { font-size: var(--fs-1); color: var(--muted); flex: none; }
 /* span이라 block을 줘야 폭과 높이가 먹는다 */
 .pl-bar { display: block; height: 3px; border-radius: 2px; background: var(--fill); margin-top: 5px; }
 .pl-bar > i { display: block; height: 100%; border-radius: 2px; background: var(--primary); }
@@ -3173,7 +3183,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .pl-level {
   border: 1px solid var(--border); background: var(--card);
   border-radius: 999px; padding: 5px 12px;
-  font: inherit; font-size: 11px; font-weight: 500; cursor: pointer;
+  font: inherit; font-size: var(--fs-1); font-weight: 500; cursor: pointer;
   color: var(--text-2);
 }
 .pl-level[aria-pressed="true"][data-lv="BEGINNER"]     { background: var(--lv1-bg); color: var(--lv1-fg); border-color: var(--lv1-solid); }
@@ -3183,7 +3193,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 /* ── 옆 기둥을 함께 쓰는 화면(개념 문서·커뮤니티) ───────────────────
  * 문제 목록의 기둥(.pl-body·.pl-side)을 그대로 빌린다. 세 화면이 같은 모양이어야 하고,
  * 좁은 화면에서 가로 줄로 접히는 규칙(아래 975px)도 한 벌로 끝난다. */
-.side-page { max-width: 980px; }
+.side-page { max-width: var(--w-wide); }
 
 /* 복습 화면의 틀린 문제 한 줄 — 풀 때가 된 줄은 "다음 복습" 글자색으로만 띄운다.
    줄 목록에서 왼쪽 띠를 두면 그 줄만 들여쓰기된 것처럼 어긋난다. */
@@ -3200,7 +3210,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .wa-item > summary::-webkit-details-marker { display: none; }
 .wa-item > summary:hover { background: var(--fill); }
 .wa-item > summary::after {
-  content: "펼치기 ▾"; font-size: .8rem; color: var(--muted);
+  content: "펼치기 ▾"; font-size: var(--fs-2); color: var(--muted);
   position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
 }
 .wa-item[open] > summary::after { content: "접기 ▴"; }
@@ -3215,7 +3225,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .lp-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); margin: var(--sp-2) 0 var(--sp-5); }
 @media (min-width: 640px) { .lp-grid { grid-template-columns: 1fr 1fr; } }
 /* 코스(paths.html)와 노선도(map.html)를 오가는 탭. 두 화면의 폭이 같아야 탭을 눌러도 자리가 안 움직인다 */
-.container.roadmap { max-width: 1152px; }
+.container.roadmap { max-width: var(--w-wide); }
 .roadmap > h1 { margin-bottom: var(--sp-2); }
 .rm-tabs { display: flex; gap: 24px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
 .rm-tabs a {
@@ -3272,7 +3282,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   background: var(--fill); font-weight: 700; font-variant-numeric: tabular-nums;
 }
 .lp-step.next .lp-seq { background: var(--primary); color: var(--on-primary, #fff); }
-.lp-step.done .lp-seq { background: transparent; color: var(--correct-fg); font-size: 1.3rem; }
+.lp-step.done .lp-seq { background: transparent; color: var(--correct-fg); font-size: var(--fs-5); }
 .lp-body { flex: 1; min-width: 0; }
 /* 다음 단계가 아닌 줄. 옆 줄과 붙여 한 목록으로 보인다 */
 .lp-step.row {
@@ -3347,7 +3357,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   font-size: .95rem; font-family: inherit; background: var(--card); color: var(--text);
 }
 
-.pl-domain .n, .pl-level .n { font-size: 11px; color: var(--muted); }
+.pl-domain .n, .pl-level .n { font-size: var(--fs-1); color: var(--muted); }
 .pl-level .n { margin-left: 3px; }
 /* 진척 바가 없는 기둥이라 버튼 공통 하한(44px)이면 줄 사이가 비어 보인다. 마우스로 고르는 넓은 화면에서만 줄인다 */
 @media (min-width: 976px) {
@@ -3361,18 +3371,18 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .pl-rooms { display: flex; flex-direction: column; gap: 2px; }
 .pl-room {
   display: block; padding: 6px 8px; border-radius: var(--radius);
-  color: var(--text); text-decoration: none; font-size: 13px;
+  color: var(--text); text-decoration: none; font-size: var(--fs-2);
 }
 .pl-room:hover { background: var(--fill); }
 .pl-room .name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pl-room .meta { font-size: 11px; }
+.pl-room .meta { font-size: var(--fs-1); }
 
 /* ── 상태 필터 칩 ─────────────────────────────────────────────── */
 .pl-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .pl-chip {
   border: 1px solid var(--control-border); background: var(--card);
   border-radius: 20px; padding: 6px 12px;
-  font: inherit; font-size: 12px; cursor: pointer; color: var(--text-2);
+  font: inherit; font-size: var(--fs-1); cursor: pointer; color: var(--text-2);
 }
 .pl-chip:hover { border-color: var(--text-2); }
 .pl-chip[aria-checked="true"] {
@@ -3384,22 +3394,22 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   display: flex; align-items: center; gap: 10px;
   padding: 9px 14px; border-bottom: 1px solid var(--border);
 }
-.pl-head { font-size: 11px; color: var(--muted); }
+.pl-head { font-size: var(--fs-1); color: var(--muted); }
 .pl-row {
   background: var(--card); color: inherit; text-decoration: none;
   min-height: 44px;                      /* 터치 타깃 — 스펙 §4 */
 }
 .pl-row:last-child { border-bottom: 0; }
 .pl-row:hover { background: var(--fill); }
-.pl-state { width: 18px; flex: none; display: flex; align-items: center; font-size: 15px; }
-.pl-title { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pl-type { width: 56px; flex: none; font-size: 12px; color: var(--text-2); }
+.pl-state { width: 18px; flex: none; display: flex; align-items: center; font-size: var(--fs-3); }
+.pl-title { flex: 1; min-width: 0; font-size: var(--fs-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-type { width: 56px; flex: none; font-size: var(--fs-1); color: var(--text-2); }
 .pl-lv   { width: 46px; flex: none; }
-.pl-when { width: 74px; flex: none; font-size: 12px; color: var(--text-2); text-align: right; }
+.pl-when { width: 74px; flex: none; font-size: var(--fs-1); color: var(--text-2); text-align: right; }
 
 .pl-badge {
   display: inline-block; border-radius: 999px;
-  padding: 2px 8px; font-size: 11px; font-weight: 500;
+  padding: 2px 8px; font-size: var(--fs-1); font-weight: 500;
 }
 .pl-badge[data-lv="BEGINNER"]     { background: var(--lv1-bg); color: var(--lv1-fg); }
 .pl-badge[data-lv="INTERMEDIATE"] { background: var(--lv2-bg); color: var(--lv2-fg); }
@@ -3407,11 +3417,11 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 
 /* 복습 차례 표시 — 색만으로 알리지 않으려고 글자를 함께 쓴다 */
 .pl-due {
-  font-size: 11px; color: var(--lv2-fg); background: var(--lv2-bg);
+  font-size: var(--fs-1); color: var(--lv2-fg); background: var(--lv2-bg);
   border-radius: 999px; padding: 2px 7px; flex: none;
 }
 
-.pl-empty { padding: 40px 14px; text-align: center; color: var(--text-2); font-size: 14px; }
+.pl-empty { padding: 40px 14px; text-align: center; color: var(--text-2); font-size: var(--fs-3); }
 
 /* 비로그인 문제 목록(problems.html anon) — 나와의 관계를 말하는 칸을 감춘다. 다 "안 푼 문제"·"—"라 정보가 없다 */
 .pl-anon .pl-stats, .pl-anon #chips, .pl-anon .pl-state, .pl-anon .pl-when, .pl-anon .pl-unit { display: none; }
@@ -3492,7 +3502,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   .pl-title { flex: 1 1 100%; order: 1; white-space: normal; }
   .pl-meta-line {
     flex: 1 1 100%; order: 2; margin-top: 3px;
-    font-size: 12px; color: var(--text-2);
+    font-size: var(--fs-1); color: var(--text-2);
   }
   .pl-lv, .pl-type, .pl-when { display: none; }   /* 2줄 메타가 대신한다 */
   /* 상태 아이콘은 우측 끝 고정 */
@@ -3874,16 +3884,16 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .ml { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
 .ml-line { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 12px; padding: 12px 0 8px; }
 .ml-line + .ml-line { border-top: 1px solid var(--border); }
-.ml-plate { align-self: start; margin: 11px 0 0 12px; padding: 5px 10px; background: var(--c); color: var(--line-plate); font-size: 15px; font-weight: 800; line-height: 1.25; }
+.ml-plate { align-self: start; margin: 11px 0 0 12px; padding: 5px 10px; background: var(--c); color: var(--line-plate); font-size: var(--fs-3); font-weight: 800; line-height: 1.25; }
 .ml-plate span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.ml-plate small { display: block; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.ml-plate small { display: block; font-size: var(--fs-1); font-weight: 600; white-space: nowrap; }
 .ml-strip { position: relative; }
 .ml-strip > svg { position: absolute; inset: 0; overflow: visible; }
 /* 선이 이름표에서 나오게 칸 사이 틈을 메운다 */
 .ml-strip::before { content: ""; position: absolute; left: -12px; top: 30px; width: 13px; height: 8px; background: var(--c); }
 .ml .ml-stop, .mc .ml-stop {
   position: absolute; display: block; min-height: 62px; padding: 30px 0 2px; border: 0; border-radius: 0; background: none; color: var(--text);
-  transform: translateX(-50%); font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; cursor: pointer;
+  transform: translateX(-50%); font: inherit; font-size: var(--fs-2); font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; cursor: pointer;
 }
 .ml-stop span { display: inline-block; padding: 1px 3px; }
 .ml .ml-stop.is-none { color: var(--muted); font-weight: 500; }
@@ -3895,7 +3905,7 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
   position: relative; grid-column: 1 / -1; margin: 4px 12px 8px; padding: 14px 52px 14px 18px;
   background: var(--fill); border-left: 8px solid var(--c);
 }
-.map-info h3 { margin: 0 0 2px; font-size: 1.1rem; }
+.map-info h3 { margin: 0 0 2px; font-size: var(--fs-4); }
 .map-info p { margin: 0 0 8px; }
 .map-info .map-info-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; min-height: 0; padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; cursor: pointer; }
 .map-docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 6px; }
@@ -3911,7 +3921,7 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .map-docs b, .mn-go a { color: var(--primary-dark); font-size: var(--fs-2); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .map-go { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .mn { margin-top: 14px; }
-.mn h4 { margin: 0 0 8px; font-size: 15px; }
+.mn h4 { margin: 0 0 8px; font-size: var(--fs-3); }
 .mn-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 10px; }
 .mn article { max-width: 560px; padding: 10px 12px 12px; background: var(--card); border: 1px solid var(--border); }
 .mn svg { display: block; width: 100%; height: auto; max-width: 400px; margin: 0 auto; }
@@ -3949,7 +3959,7 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 /* 노선도 위의 추천 코스 한 줄(js/map-course.js) */
 .mc { margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
 .mc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-.mc-bar b { font-size: 1.1rem; }
+.mc-bar b { font-size: var(--fs-4); }
 .mc-go { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .mc .ml-strip { margin-top: 10px; }
 .mc .ml-strip::before { display: none; }

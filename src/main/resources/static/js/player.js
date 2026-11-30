@@ -834,7 +834,7 @@ function startPlayer(mountEl, problems, opts = {}) {
             <div class="ans">정답: ${escapeHtml(m.ans)}</div>
             ${m.why ? `<div class="my" style="margin-top:4px">왜 틀렸나: ${escapeHtml(m.why)}</div>` : ""}
             ${m.exp ? `<div class="exp">${escapeHtml(m.exp)}</div>` : ""}
-            ${m.doc ? `<div class="exp" style="font-size:.86rem">${icon("book")} <a href="/document.html?slug=${
+            ${m.doc ? `<div class="exp" style="font-size:var(--fs-2)">${icon("book")} <a href="/document.html?slug=${
               encodeURIComponent(m.doc)}" target="_blank" rel="noopener">이 문제의 개념 문서 읽기</a></div>` : ""}
             <!-- 틀린 문제를 다시 읽는 이 자리가 "왜 이게 답이지"를 묻고 싶어지는 때다. -->
             <div>${roomLink(m.pid)}</div>

@@ -188,7 +188,9 @@ function nameLines(name) {
 function render() {
   const view = $("mapView");
   view.hidden = false;
-  ruler.font = `700 13.5px ${getComputedStyle(document.body).fontFamily}`;
+  // .ml-stop의 --fs-2와 같은 크기로 재야 이름이 안 겹친다
+  const px = parseFloat(getComputedStyle(document.documentElement).fontSize) * .8125;
+  ruler.font = `700 ${px}px ${getComputedStyle(document.body).fontFamily}`;
   // 좁은 화면은 노선 이름이 위로 올라가 선이 폭을 다 쓴다. CSS의 767px와 같아야 한다
   const wide = window.matchMedia("(min-width: 768px)").matches;
   const width = Math.max(240, view.clientWidth - 2 - (wide ? 182 : 0));
@@ -336,7 +338,7 @@ function linePiece({ topic: t, domain: d }, y, above, w, named) {
     if (named) out += `<text x="${nx}" y="${above ? y - 20 : y + 30}" text-anchor="middle" font-size="12" style="fill:var(--muted)">${
       escapeHtml(o.shortName.length > 9 ? `${o.shortName.slice(0, 8)}…` : o.shortName)}</text>`;
   });
-  return out + `<text x="${x}" y="${above ? y - 24 : y + 34}" text-anchor="middle" font-size="14.5" font-weight="800" style="fill:var(--text)">${escapeHtml(t.shortName)}</text>
+  return out + `<text x="${x}" y="${above ? y - 24 : y + 34}" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--text)">${escapeHtml(t.shortName)}</text>
     <text x="${x}" y="${above ? y - 42 : y + 51}" text-anchor="middle" font-size="12" font-weight="700" style="fill:${c}">${escapeHtml(d.label)}</text>`;
 }
 

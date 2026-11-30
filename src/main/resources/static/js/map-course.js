@@ -99,7 +99,7 @@ function stepDot(state, seq, c, x, y) {
   const edge = state === "todo" ? c : fill;
   const inner = state === "done"
     ? `<path d="M${x - 5} ${y}l4 4.4 7-8.4" fill="none" style="stroke:var(--card)" stroke-width="2.4"/>`
-    : `<text x="${x}" y="${y + 4.5}" text-anchor="middle" style="fill:${state === "next" ? "var(--on-primary)" : "var(--text)"}" font-size="12.5" font-weight="800">${seq}</text>`;
+    : `<text x="${x}" y="${y + 4.5}" text-anchor="middle" style="fill:${state === "next" ? "var(--on-primary)" : "var(--text)"}" font-size="12" font-weight="800">${seq}</text>`;
   return `<circle cx="${x}" cy="${y}" r="13" style="fill:${fill};stroke:${edge}" stroke-width="3"/>${inner}`;
 }
 
