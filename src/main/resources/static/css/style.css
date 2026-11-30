@@ -2237,7 +2237,7 @@ body.admin-shell {
 .sample-choice {
   border: 1px solid var(--border); border-radius: var(--radius);
   padding: var(--sp-2) var(--sp-3); font-size: var(--fs-2); color: var(--text-2);
-  display: flex; gap: var(--sp-2); align-items: flex-start;
+  display: flex; gap: var(--sp-2); align-items: center; justify-content: flex-start;
   background: var(--card); text-align: left; font-weight: 400; width: 100%;
 }
 @media (hover: hover) {
@@ -3162,7 +3162,8 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .pl-domain .row { display: flex; align-items: baseline; gap: 6px; }
 .pl-domain .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl-domain .n { font-size: 11px; color: var(--muted); flex: none; }
-.pl-bar { height: 3px; border-radius: 2px; background: var(--fill); margin-top: 5px; }
+/* span이라 block을 줘야 폭과 높이가 먹는다 */
+.pl-bar { display: block; height: 3px; border-radius: 2px; background: var(--fill); margin-top: 5px; }
 .pl-bar > i { display: block; height: 100%; border-radius: 2px; background: var(--primary); }
 
 /* 난이도 토글 — 다중 선택 */

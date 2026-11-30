@@ -195,7 +195,10 @@ async function loadLanding() {
     // 된다. 실제로 짝짓기가 뽑혀 "각 구역과 설명을 연결하시오"만 덩그러니 뜬 화면을 봤다 —
     // "이런 문제가 나옵니다"라고 해 놓고 문제를 안 보여 준 셈이다. 뽑을 때 걸러야 할 조건을
     // 그리는 쪽에서만 알고 있었던 것이 원인이다.
-    const pick = async q => (await api(`/api/quiz?size=1${q}`)).problems[0];
+    // 코드·자료가 붙은 문제도 뺀다. 견본 카드에는 코드 칸이 없어 "다음 코드는…"만 남고 풀 수 없다.
+    // 서버에 그 조건이 없어 여럿을 받아 고른다.
+    const pick = async q =>
+      (await api(`/api/quiz?size=20${q}`)).problems.find(x => !x.code && !x.codeChoices);
     const p = (await pick("&level=BEGINNER&type=MULTIPLE_CHOICE"))
       ?? (await pick("&type=MULTIPLE_CHOICE"))
       ?? (await pick(""));
