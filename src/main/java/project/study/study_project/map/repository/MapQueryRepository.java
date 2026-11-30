@@ -17,9 +17,14 @@ public interface MapQueryRepository extends Repository<Document, Long> {
             + "order by t.sortOrder asc, t.id asc")
     List<TopicRow> conceptTopics(@Param("domains") Collection<DomainCode> domains);
 
-    @Query("select d.topicId as topicId, d.slug as slug, d.title as title, d.contentMd as contentMd "
+    /** 심화편인가. 본문을 읽어 오지 않고 DB에서 가린다 — 기준은 ClaudeDocumentGenerator.editionOf와 같아야 한다 */
+    String ADVANCED = "case when locate(:mark, d.contentMd) > 0 or locate(:legacyMark, d.contentMd) > 0 "
+            + "then true else false end as advanced ";
+
+    @Query("select d.topicId as topicId, d.slug as slug, d.title as title, " + ADVANCED
             + "from Document d where d.hidden = false and d.topicId in :topicIds order by d.id asc")
-    List<DocRow> linkedDocuments(@Param("topicIds") Collection<Long> topicIds);
+    List<DocRow> linkedDocuments(@Param("topicIds") Collection<Long> topicIds,
+                                 @Param("mark") String mark, @Param("legacyMark") String legacyMark);
 
     @Query("select s.domain as domain, s.lineColor as lineColor from DomainSetting s")
     List<ColorRow> lineColors();
@@ -31,9 +36,10 @@ public interface MapQueryRepository extends Repository<Document, Long> {
     }
 
     /** 주제 없이 나온 공개 문서 — 관리자가 직접 쓰거나 올린 글, 주제가 지워진 글 */
-    @Query("select d.id as id, d.domain as domain, d.slug as slug, d.title as title, d.contentMd as contentMd "
+    @Query("select d.id as id, d.domain as domain, d.slug as slug, d.title as title, " + ADVANCED
             + "from Document d where d.hidden = false and d.topicId is null and d.domain in :domains order by d.id asc")
-    List<LooseDocRow> looseDocuments(@Param("domains") Collection<DomainCode> domains);
+    List<LooseDocRow> looseDocuments(@Param("domains") Collection<DomainCode> domains,
+                                     @Param("mark") String mark, @Param("legacyMark") String legacyMark);
 
     interface LooseDocRow extends DocText {
         Long getId();
@@ -61,6 +67,6 @@ public interface MapQueryRepository extends Repository<Document, Long> {
 
         String getTitle();
 
-        String getContentMd();
+        boolean getAdvanced();
     }
 }

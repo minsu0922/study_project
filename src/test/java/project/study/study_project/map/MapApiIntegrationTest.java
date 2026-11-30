@@ -17,6 +17,7 @@ import project.study.study_project.domainsetting.support.DomainCatalog;
 import project.study.study_project.global.common.Difficulty;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.global.common.ProblemType;
+import project.study.study_project.llm.client.ClaudeDocumentGenerator;
 import project.study.study_project.llm.domain.TopicKind;
 import project.study.study_project.llm.domain.TopicQueueItem;
 import project.study.study_project.llm.dto.AdminDomainSettingRequest;
@@ -137,6 +138,24 @@ class MapApiIntegrationTest {
                 .andExpect(jsonPath(node(t, "title"), hasItem("입문 글")))
                 .andExpect(jsonPath(node(t, "documents.length()"), hasItem(2)))
                 .andExpect(jsonPath(node(t, "documents[0].edition"), hasItem("ADVANCED")));
+    }
+
+    @Test
+    @DisplayName("옛 절 이름이 든 글도 심화편이고, 편 판정이 배치와 같다")
+    void editionMatchesGenerator() throws Exception {
+        TopicQueueItem t = topic(TestDomains.NETWORK, "TCP 연결", 1000);
+        List<String> bodies = List.of("본문", ADVANCED_BODY, "본문\n\n## 언제 깨지는가\n\n내용", "## 어떤 때 쓰는가");
+        for (String body : bodies) {
+            doc(t, "글", body);
+        }
+
+        String json = mockMvc.perform(get("/api/map")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+
+        assertThat(JsonPath.<List<String>>read(json,
+                "$.data.domains[*].topics[?(@.id==" + t.getId() + ")].documents[*].edition"))
+                .containsExactlyElementsOf(bodies.stream().map(b -> ClaudeDocumentGenerator.editionOf(b).name()).toList())
+                .containsExactly("BEGINNER", "ADVANCED", "ADVANCED", "BEGINNER");
     }
 
     @Test

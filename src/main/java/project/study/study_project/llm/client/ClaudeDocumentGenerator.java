@@ -594,6 +594,9 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
         return requiredSections(edition);
     }
 
+    /** 심화편에만 있는 절 이름. 이 절이 있으면 심화편이다. */
+    public static final String FAILURE_MODE_SECTION = "## 어떤 때 통하지 않는가";
+
     /**
      * 본문만 보고 어느 편인지 가려낸다 — 편 정보가 <b>따로 전달되지 않는 경로</b>를 위한 것이다.
      *
@@ -611,7 +614,7 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
         }
         // 새 이름과 옛 이름을 모두 표지로 인정한다 — 왜인지는 LEGACY_FAILURE_MODE_SECTION 주석에.
         // 이 판정이 틀리면 나가 있는 문서 14편이 입문편이 되고 고급 날이 통째로 폴백이 된다.
-        return contentMd.contains("## 어떤 때 통하지 않는가") || contentMd.contains(LEGACY_FAILURE_MODE_SECTION)
+        return contentMd.contains(FAILURE_MODE_SECTION) || contentMd.contains(LEGACY_FAILURE_MODE_SECTION)
                 ? DocumentEdition.ADVANCED
                 : DocumentEdition.BEGINNER;
     }

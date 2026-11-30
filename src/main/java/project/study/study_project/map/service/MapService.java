@@ -10,7 +10,6 @@ import project.study.study_project.learningpath.repository.LearningPathStatsRepo
 import project.study.study_project.learningpath.repository.LearningPathStatsRepository.KeyCount;
 import project.study.study_project.learningpath.repository.LearningPathStatsRepository.KeyProgress;
 import project.study.study_project.llm.client.ClaudeDocumentGenerator;
-import project.study.study_project.llm.client.DocumentEdition;
 import project.study.study_project.map.domain.TopicLinkStatus;
 import project.study.study_project.map.dto.MapResponse;
 import project.study.study_project.map.dto.MapResponse.DocLink;
@@ -35,7 +34,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/** 지도 조립 — 쿼리는 일곱 번(주제, 문서, 주제 없는 문서, 문제 수, 내 진도, 노선 색, 환승)이고 주제 수와 상관없다. */
+/** 지도 조립 — 쿼리는 일곱 번(주제, 문서, 주제 없는 문서, 문제 수, 내 진도, 노선 색, 이어지는 주제)이고 주제 수와 상관없다. */
 @Service
 @RequiredArgsConstructor
 public class MapService {
@@ -51,8 +50,10 @@ public class MapService {
         List<DomainCode> domains = domainCatalog.enabled();
         List<TopicRow> topics = domains.isEmpty() ? List.of() : mapRepository.conceptTopics(domains);
         List<Long> topicIds = topics.stream().map(TopicRow::getId).toList();
-        List<DocRow> docs = topicIds.isEmpty() ? List.of() : mapRepository.linkedDocuments(topicIds);
-        List<LooseDocRow> loose = domains.isEmpty() ? List.of() : mapRepository.looseDocuments(domains);
+        List<DocRow> docs = topicIds.isEmpty() ? List.of() : mapRepository.linkedDocuments(topicIds,
+                ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION);
+        List<LooseDocRow> loose = domains.isEmpty() ? List.of() : mapRepository.looseDocuments(domains,
+                ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION);
         List<String> slugs = Stream.concat(docs.stream(), loose.stream()).map(DocText::getSlug).toList();
 
         Map<String, Long> totalBySlug = slugs.isEmpty() ? Map.of()
@@ -130,13 +131,12 @@ public class MapService {
     }
 
     private static String editionOf(DocText d) {
-        DocumentEdition e = ClaudeDocumentGenerator.editionOf(d.getContentMd());
-        return e == DocumentEdition.ADVANCED ? "ADVANCED" : "BEGINNER";
+        return d.getAdvanced() ? "ADVANCED" : "BEGINNER";
     }
 
     /** 입문편 제목, 없으면 첫 문서 제목 */
     private static <T extends DocText> String titleOf(List<T> docs) {
-        return docs.stream().filter(d -> "BEGINNER".equals(editionOf(d))).findFirst()
+        return docs.stream().filter(d -> !d.getAdvanced()).findFirst()
                 .orElse(docs.get(0)).getTitle();
     }
 }
