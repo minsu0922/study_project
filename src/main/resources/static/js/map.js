@@ -1,9 +1,9 @@
-/* 기술 지도(노선도) — GET /api/map (공개, 로그인했으면 내 진도가 실린다).
+/* 기술 노선도 — GET /api/map (공개, 로그인했으면 내 진도가 실린다).
  * 노선마다 선 하나에 모든 역과 이름을 그린다. 역을 누르면 그 노선 아래에 설명·문서·이어지는 주제가 펼쳐진다.
  * 이어지는 주제는 상대 노선 색 네모로 알리고, 펼친 칸에 두 노선이 만나는 그림과 이유로 보인다. 노선 사이를 선으로 이은 그림은 어지러워서 버렸다(설계 문서 2026-11-29). */
 
 const STATE_LABEL = {
-  none: "준비 중", unsolved: "아직 안 풂", partial: "푸는 중", done: "다 맞힘", open: "문서 있음",
+  none: "준비 중", noproblem: "문제 준비 중", unsolved: "아직 안 풂", partial: "푸는 중", done: "다 맞힘", open: "문서 있음",
 };
 
 let domains = [];
@@ -24,11 +24,12 @@ const lineColor = d => `var(--line-${d.colorNo})`;
  */
 function topicState(t) {
   if (t.documents.length === 0) return "none";
-  if (t.attempted === 0 || t.problemTotal === 0) return "unsolved";
+  if (t.problemTotal === 0) return "noproblem";
+  if (t.attempted === 0) return "unsolved";
   return t.solved === t.problemTotal ? "done" : "partial";
 }
 
-/** 칠할 모양. 비로그인은 진도가 전부 0이라 넷으로 나누면 거짓이 된다 — 문서 있음/준비 중 둘만 쓴다 */
+/** 칠할 모양. 비로그인은 진도가 전부 0이라 진도로 나누면 거짓이 된다 — 문서 있음/준비 중 둘만 쓴다 */
 function lookOf(t) {
   const s = topicState(t);
   return loggedIn || s === "none" ? s : "open";
@@ -49,7 +50,7 @@ function dot(look, hub, c, x = 0, y = 0) {
     return `<circle cx="${x}" cy="${y}" r="${hub ? 9 : 6}" style="fill:var(--card);stroke:var(--muted)" stroke-width="2.5"/>`;
   }
   const edge = hub || look === "done" || look === "partial" ? "var(--text)" : c;
-  let out = `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${look === "done" ? "var(--text)" : "var(--card)"};stroke:${edge}" stroke-width="3"/>`;
+  let out = `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${look === "done" ? "var(--text)" : "var(--card)"};stroke:${edge}" stroke-width="3"${look === "noproblem" ? ` stroke-dasharray="4 3"` : ""}/>`;
   if (look === "done") {
     const k = r / 8;
     out += `<path d="M${x - 4 * k} ${y}l${2.9 * k} ${3.2 * k} ${5.1 * k} ${-6.2 * k}" fill="none" style="stroke:var(--card)" stroke-width="2.2"/>`;
@@ -73,9 +74,18 @@ loadMap();
 
 async function loadMap() {
   const message = $("message");
+  message.innerHTML = "";
   showLoading(message);
+  let data;
   try {
-    const data = await api("/api/map");
+    data = await api("/api/map");
+  } catch (e) {
+    clearLoading(message);
+    showErrorAlert(message, e, "노선도를 불러오지 못했습니다");
+    addRetry(message, e, loadMap);
+    return;
+  }
+  try {
     // 만료 토큰이면 api()가 지우고 비로그인으로 답한다. 그래서 부른 뒤에 판정한다
     loggedIn = isLoggedIn();
     domains = data.domains || [];
@@ -102,6 +112,7 @@ async function loadMap() {
 
 function renderLegend() {
   const looks = loggedIn ? ["done", "partial", "unsolved"] : ["open"];
+  if ([...topicIndex.values()].some(v => lookOf(v.topic) === "noproblem")) looks.push("noproblem");
   const el = $("mapLegend");
   el.innerHTML = looks.map(k => `<span>${dotIcon(k, false, "var(--text)")}${STATE_LABEL[k]}</span>`).join("")
     + `<span>${dotIcon("none", false)}공사 중(문서 준비 중)</span><span>${dotIcon("open", true)}이어지는 주제가 있는 역(위 색은 그 분야)</span>`;
@@ -109,6 +120,17 @@ function renderLegend() {
   if (!loggedIn) {
     $("message").innerHTML = `<div class="alert info">로그인하면 진도가 칠해집니다 <a href="/login.html">로그인하기</a></div>`;
   }
+}
+
+/** 오류 칸에 「다시 시도」를 단다. 로그인해야 풀리는 오류면 달지 않는다 */
+function addRetry(box, error, again) {
+  if (error.needLogin) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn-sm btn-outline map-retry";
+  btn.textContent = "다시 시도";
+  btn.addEventListener("click", () => { btn.disabled = true; again(); });
+  box.querySelector(".alert").append(btn);
 }
 
 /* ── 주소 ── #NETWORK-1107처럼 펼친 역을 남긴다. 주제 없는 문서의 역은 번호가 음수다(#NETWORK--288). 새로 고치거나 주소를 보내도 같은 역이 열린다 */
@@ -248,7 +270,7 @@ function infoHtml(id) {
   if (look === "none") {
     body = `<p class="meta">이 역의 문서는 준비 중이에요.</p>`;
   } else {
-    const num = t.problemTotal === 0 ? "아직 문제가 없어요"
+    const num = t.problemTotal === 0 ? "이 역의 문제는 준비 중이에요"
       : loggedIn ? `${STATE_LABEL[look]} · ${t.problemTotal}문제 중 ${t.solved}문제 맞힘` : `문제 ${t.problemTotal}개`;
     body = `<p class="meta">${num}</p><ul class="map-docs">${docsOf(t).map(doc => {
       const adv = doc.edition === "ADVANCED";

@@ -8,7 +8,7 @@ import project.study.study_project.global.response.ApiResponse;
 import project.study.study_project.map.dto.MapResponse;
 import project.study.study_project.map.service.MapService;
 
-/** 백엔드 기술 지도. 공개 API이고, 토큰이 있으면 내 진도가 실리고 없으면 0이다. */
+/** 백엔드 기술 노선도. 공개 API이고, 토큰이 있으면 내 진도가 실리고 없으면 0이다. */
 @RestController
 @RequiredArgsConstructor
 public class MapController {

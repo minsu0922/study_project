@@ -3,7 +3,7 @@ package project.study.study_project.map.dto;
 import java.util.List;
 
 /**
- * 기술 지도 — 분야가 노선, 주제가 역이고, 역마다 문서와 내 진도가 붙는다.
+ * 기술 노선도 — 분야가 노선, 주제가 역이고, 역마다 문서와 내 진도가 붙는다.
  *
  * @param links 승인한 이어지는 주제 쌍. 두 주제가 모두 domains 안에 있다
  */

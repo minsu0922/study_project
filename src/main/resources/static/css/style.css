@@ -3770,7 +3770,7 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .review-open-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 4px; }
 .review-open-row .btn { font-weight: 600; }
 
-/* ── 기술 지도·노선도 (map.html, admin/lines.html) ───────────────────
+/* ── 기술 노선도 (map.html, admin/lines.html) ───────────────────
  * 역 자리와 줄바꿈은 map.js가 이름 길이로 정한다. 옆으로 밀지 않는다.
  * 노선 색은 LineColors.COUNT(16)와 수가 같아야 한다. 이름표 글자(--line-plate)와 4.5:1 이상이다. */
 :root {
@@ -3801,6 +3801,7 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 .map-legend span { display: inline-flex; align-items: center; gap: 4px; }
 .map-legend svg { width: 26px; height: 26px; }
 .map-view[hidden] { display: none; }
+.map-retry { margin-left: 10px; }
 
 .ml { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
 .ml-line { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 12px; padding: 12px 0 8px; }

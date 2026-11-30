@@ -14,11 +14,17 @@ const topicBySlug = new Map();
 
 /** 코스를 못 받아도 노선도는 그대로 쓴다 */
 async function loadCourses() {
+  let failed = null;
   topicIndex.forEach(({ topic }, id) => topic.documents.forEach(doc => topicBySlug.set(doc.slug, id)));
   try {
     courseList = (await api("/api/learning-paths")).filter(c => c.kind === "CUSTOM");
   } catch (e) {
     courseList = [];
+    failed = e;
+  }
+  courseAlert(failed, "추천 코스를 불러오지 못했습니다");
+  if (failed) {
+    addRetry($("courseAlert"), failed, loadCourses);
     redraw();
     return;
   }
