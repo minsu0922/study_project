@@ -20,7 +20,7 @@ import project.study.study_project.map.service.TopicLinkService;
 
 import java.util.Map;
 
-/** 노선도 환승 관리 API. 권한은 SecurityConfig가 {@code /api/admin/**}에 한꺼번에 건다. */
+/** 이어지는 주제 관리 API. 권한은 SecurityConfig가 {@code /api/admin/**}에 한꺼번에 건다. */
 @RestController
 @RequestMapping("/api/admin/topic-links")
 @RequiredArgsConstructor
@@ -34,7 +34,7 @@ public class AdminTopicLinkController {
         return ApiResponse.ok(linkService.list(status));
     }
 
-    /** 확인 전 주제의 환승 후보를 AI에게 묻는다. <b>부를 때마다 API 요금이 나온다.</b> */
+    /** 확인 전 주제와 이어질 후보를 AI에게 묻는다. <b>부를 때마다 API 요금이 나온다.</b> */
     @PostMapping("/candidates")
     public ApiResponse<TopicLinkCandidateService.Outcome> findCandidates() {
         return ApiResponse.ok(candidateService.find());
@@ -54,7 +54,7 @@ public class AdminTopicLinkController {
         return ApiResponse.ok();
     }
 
-    /** 거절. 승인한 환승을 거두는 길도 이것이다. */
+    /** 거절. 승인한 쌍을 거두는 길도 이것이다. */
     @PostMapping("/{id}/reject")
     public ApiResponse<Void> reject(@PathVariable Long id) {
         linkService.reject(id);

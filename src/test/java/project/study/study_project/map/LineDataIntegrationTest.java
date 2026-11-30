@@ -70,7 +70,7 @@ class LineDataIntegrationTest {
     }
 
     @Test
-    @DisplayName("주제를 지우면 그 주제의 환승도 사라진다")
+    @DisplayName("주제를 지우면 그 주제가 든 쌍도 사라진다")
     void deletingTopicRemovesItsLinks() {
         TopicQueueItem a = topic(TopicKind.CONCEPT, "트랜잭션");
         TopicQueueItem b = topic(TopicKind.CONCEPT, "@Transactional");

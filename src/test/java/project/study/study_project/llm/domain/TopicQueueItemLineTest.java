@@ -3,13 +3,14 @@ package project.study.study_project.llm.domain;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.util.ReflectionTestUtils;
 import project.study.study_project.global.common.DomainCode;
 
 import java.time.LocalDateTime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** 환승을 고를 때 보는 값이 바뀌었을 때만 「환승 확인 전」으로 돌아간다. */
+/** 이어지는 주제를 고를 때 보는 값이 바뀌었을 때만 「확인 전」으로 돌아간다. */
 class TopicQueueItemLineTest {
 
     private static final DomainCode NETWORK = DomainCode.of("NETWORK");
@@ -61,7 +62,7 @@ class TopicQueueItemLineTest {
     @Test
     @DisplayName("주제 문장이 바뀌면 역 이름을 지우고, 메모만 바뀌면 둔다")
     void clearsShortNameWhenTopicChanges() {
-        item.changeShortName("쿠키");
+        ReflectionTestUtils.setField(item, "shortName", "쿠키");
 
         item.edit(NETWORK, "쿠키", "핵심 개념: 쿠키");
         assertThat(item.getShortName()).isEqualTo("쿠키");

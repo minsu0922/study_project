@@ -18,7 +18,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.time.LocalDateTime;
 
 /**
- * 노선도 환승 한 쌍(V53) — 다른 분야의 두 주제가 같은 장치를 다룬다.
+ * 이어지는 주제 한 쌍(V53) — 다른 분야의 두 주제가 같은 장치를 다룬다.
  *
  * <p>주제를 연관관계로 잡지 않고 번호만 든다. 주제를 지우면 DB 외래키가 이 행도 지운다.
  */

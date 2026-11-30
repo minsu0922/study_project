@@ -62,7 +62,7 @@ public enum ErrorCode {
     // 409인 이유는 DOC_002와 같다 — 요청 자체는 멀쩡하고 지금 상태와 부딪힐 뿐이다.
     TOPIC_002("TOPIC_002", HttpStatus.CONFLICT, "같은 분야에 같은 주제 범위가 이미 있습니다."),
 
-    // 노선도 환승(V53). LINK_002의 문구는 막힌 이유(같은 분야, 상한, 이미 이음)를 실어 서비스가 만든다.
+    // 이어지는 주제(V53). LINK_002의 문구는 막힌 이유(같은 분야, 상한, 이미 이음)를 실어 서비스가 만든다.
     LINK_001("LINK_001", HttpStatus.NOT_FOUND, "이어지는 주제 쌍을 찾을 수 없습니다."),
     LINK_002("LINK_002", HttpStatus.CONFLICT, "이을 수 없는 주제입니다."),
 

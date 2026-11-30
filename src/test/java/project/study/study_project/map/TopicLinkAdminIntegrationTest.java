@@ -10,6 +10,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,7 +47,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** 노선도 환승 관리 API와, 승인한 환승만 지도에 나오는지. 모델은 가짜다. */
+/** 이어지는 주제 관리 API와, 승인한 쌍만 지도에 나오는지. 모델은 가짜다. */
 @SpringBootTest(properties = "ratelimit.enabled=false")
 @AutoConfigureMockMvc
 @Transactional
@@ -253,7 +254,7 @@ class TopicLinkAdminIntegrationTest {
     void mapCarriesLineData() throws Exception {
         domainSettingService.findAll().stream().filter(d -> d.getDomain().equals(TestDomains.NETWORK))
                 .forEach(d -> d.changeLineColor(7));
-        os.changeShortName("스레드역");
+        ReflectionTestUtils.setField(os, "shortName", "스레드역");
         em.flush();
 
         String body = mockMvc.perform(get("/api/map")).andExpect(status().isOk())

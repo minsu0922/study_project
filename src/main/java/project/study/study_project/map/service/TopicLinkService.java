@@ -34,13 +34,13 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** 노선도 환승의 승인·거절·손으로 잇기, 그리고 후보 찾기의 앞뒤(재료 모으기, 걸러 저장하기). */
+/** 이어지는 주제의 승인·거절·손으로 잇기, 그리고 후보 찾기의 앞뒤(재료 모으기, 걸러 저장하기). */
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class TopicLinkService {
 
-    /** 주제 하나가 쓸 수 있는 승인 환승 수. 역 하나에 갈아타기가 많으면 어디로 갈지 고르기 어렵다. */
+    /** 주제 하나가 쓸 수 있는 승인 쌍 수. 이어지는 곳이 많으면 어디로 갈지 고르기 어렵다. */
     public static final int MAX_PER_TOPIC = 2;
 
     /** 후보 찾기 한 번에 보내는 확인 전 주제 수. */
@@ -174,7 +174,7 @@ public class TopicLinkService {
                 t.markLinkChecked(now);
             }
         }
-        log.info("환승 후보 찾기: 주제 {}개를 물어 후보 {}쌍을 저장했습니다(받은 답 {}쌍)",
+        log.info("이어지는 주제 후보 찾기: 주제 {}개를 물어 후보 {}쌍을 저장했습니다(받은 답 {}쌍)",
                 input.targetIds().size(), saved, suggestions.size());
         return saved;
     }

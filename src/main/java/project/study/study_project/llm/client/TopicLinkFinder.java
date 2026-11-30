@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import java.util.List;
 import java.util.Set;
 
-/** 노선도 환승 후보를 찾는 경계. 실제 구현은 Claude를 부르고, 테스트는 가짜를 넣는다. */
+/** 이어지는 주제 후보를 찾는 경계. 실제 구현은 Claude를 부르고, 테스트는 가짜를 넣는다. */
 public interface TopicLinkFinder {
 
     /** @param concepts 대기열 메모의 「핵심 개념」. 지시 형식이 아닌 메모면 null */

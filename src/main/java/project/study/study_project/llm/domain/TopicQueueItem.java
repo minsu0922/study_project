@@ -111,7 +111,7 @@ public class TopicQueueItem {
     @Column(name = "short_name", length = 20)
     private String shortName;
 
-    /** 환승 후보를 마지막으로 확인한 때(V54). {@code null}이면 「환승 확인 전」이다. */
+    /** 이어지는 주제 후보를 마지막으로 확인한 때(V54). {@code null}이면 아직 확인하지 않았다. */
     @Column(name = "link_checked_at")
     private LocalDateTime linkCheckedAt;
 
@@ -239,7 +239,7 @@ public class TopicQueueItem {
      * 몫이고, 한 메서드가 두 가지 일을 하면 부르는 쪽이 의도를 못 드러낸다.
      */
     public void edit(DomainCode domain, String topic, String memo) {
-        // 환승을 고를 때 보는 값이 바뀌었을 때만 다시 확인하게 한다. 「그림」·「실물」만 고친 것은 상관없다
+        // 이어지는 주제를 고를 때 보는 값이 바뀌었을 때만 다시 확인하게 한다. 「그림」·「실물」만 고친 것은 상관없다
         if (!Objects.equals(this.domain, domain) || !Objects.equals(this.topic, topic)
                 || !linkBasis(this.memo).equals(linkBasis(memo))) {
             this.linkCheckedAt = null;
@@ -253,19 +253,14 @@ public class TopicQueueItem {
         this.memo = memo;
     }
 
-    /** 메모에서 환승을 고를 때 보는 두 칸. 지시 형식이 아닌 메모는 빈 목록이다. */
+    /** 메모에서 이어지는 주제를 고를 때 보는 두 칸. 지시 형식이 아닌 메모는 빈 목록이다. */
     private static List<String> linkBasis(String memo) {
         TopicBrief brief = TopicBrief.parse(memo);
         return brief == null ? List.of()
                 : List.of(Objects.toString(brief.concepts(), ""), Objects.toString(brief.outOfScope(), ""));
     }
 
-    /** 역 이름을 바꾼다. 빈칸은 이름이 없는 것으로 저장한다. */
-    public void changeShortName(String shortName) {
-        this.shortName = shortName == null || shortName.isBlank() ? null : shortName.strip();
-    }
-
-    /** 환승 후보를 확인했다고 남긴다. 후보가 없어도 남겨야 다음에 또 묻지 않는다. */
+    /** 이어지는 주제 후보를 확인했다고 남긴다. 후보가 없어도 남겨야 다음에 또 묻지 않는다. */
     public void markLinkChecked(LocalDateTime at) {
         this.linkCheckedAt = at;
     }

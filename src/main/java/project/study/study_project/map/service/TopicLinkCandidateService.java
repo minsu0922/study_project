@@ -8,7 +8,7 @@ import project.study.study_project.map.service.TopicLinkService.CandidateInput;
 import java.util.List;
 
 /**
- * 환승 후보 찾기 — 재료를 읽고, 모델을 부르고, 저장한다.
+ * 이어지는 주제 후보 찾기 — 재료를 읽고, 모델을 부르고, 저장한다.
  *
  * <p>모델을 부르는 동안 DB 연결을 쥐고 있지 않으려고 트랜잭션을 앞뒤로 나눴다.
  * 같은 빈 안에서 나누면 {@code @Transactional}이 안 걸려 클래스를 따로 뒀다.
