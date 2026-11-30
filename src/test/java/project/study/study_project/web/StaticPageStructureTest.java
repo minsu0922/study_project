@@ -210,6 +210,28 @@ class StaticPageStructureTest {
         }
     }
 
+    /** 노선도는 메뉴에 없고 로드맵의 탭으로만 간다. 한쪽 탭이 빠지면 그 화면으로 가는 길이 끊긴다. */
+    @Test
+    @DisplayName("로드맵의 두 화면은 같은 탭을 두고 같은 메뉴를 켠다")
+    void roadmapPagesShareTabs() throws IOException {
+        for (String page : List.of("paths.html", "map.html")) {
+            assertThat(read(page)).as("%s: 탭이나 메뉴 표시가 어긋났다", page)
+                    .contains("href=\"/paths.html\"", "href=\"/map.html\"")
+                    .contains("href=\"/" + page + "\" aria-current=\"page\"")
+                    .contains("renderShell({ active: \"paths\"");
+        }
+    }
+
+    /** 폰 탭바는 다섯 칸이다. 여섯째는 shell.js의 slice가 조용히 잘라 메뉴에서 사라진다. */
+    @Test
+    @DisplayName("탭바에 오르는 메뉴는 다섯을 넘지 않고 로드맵이 들어 있다")
+    void tabBarHasAtMostFiveMenus() throws IOException {
+        List<String> tabs = Files.readAllLines(STATIC_DIR.resolve("js/shell.js")).stream()
+                .filter(line -> line.strip().startsWith("{ key:") && line.contains("tab: true"))
+                .toList();
+        assertThat(tabs).hasSizeLessThanOrEqualTo(5).anyMatch(line -> line.contains("/paths.html"));
+    }
+
     /**
      * 폴더에 있는데 목록에 없는 화면(그리고 그 반대)을 잡는다.
      *

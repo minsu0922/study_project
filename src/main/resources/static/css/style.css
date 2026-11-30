@@ -748,6 +748,7 @@ body {
 /* 아이콘끼리는 붙인다. 바의 gap(12px)을 그대로 두면 셋이 144px을 쓴다 — 표적은 40px로 이미 충분하다. */
 .shell-top .shell-icon + .shell-icon { margin-left: -12px; }
 .shell-top .shell-icon:hover { background: var(--fill); }
+.shell-top .shell-icon.active { color: var(--primary) !important; }  /* 위의 .shell-top a:not(...)가 무게로 이긴다 */
 /* 알림 종의 배지는 아이콘 오른쪽 위에 얹는다 — 옆에 두면 40px 칸이 넓어져 옆 아이콘을 민다. */
 .shell-top .shell-icon { position: relative; }
 .shell-top .shell-icon .nav-badge { position: absolute; top: 2px; right: 0; margin: 0; }
@@ -775,10 +776,6 @@ body {
    간격을 줄이고, 관리 문은 🛠만 남기고, 360px 밑에서는 화면 이름을 뺀다(본문 제목과 탭바가 같은 말을 한다) */
 @media (max-width: 420px) {
   .shell-top { gap: 6px; padding: 0 10px; }
-  .shell-top .shell-icon { width: 32px; }
-  /* 아이콘이 늘어 관리자 바가 넘쳤다. 마이페이지는 아이콘이 따로 있어 아이디는 뺀다.
-     위의 .shell-top a:not(...)가 선택자 무게로 이겨서 !important */
-  .shell-top .user-email { display: none !important; }
   .shell-top .shell-icon + .shell-icon { margin-left: -6px; }
   .shell-top .shell-door { padding: 4px 8px; }
   .shell-top .shell-door .door-text { display: none; }
@@ -3212,6 +3209,43 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
  * 카드 전체가 링크다. 진도 막대(.bar)를 span으로 넣으므로 block으로 세운다. */
 .lp-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); margin: var(--sp-2) 0 var(--sp-5); }
 @media (min-width: 640px) { .lp-grid { grid-template-columns: 1fr 1fr; } }
+/* 코스(paths.html)와 노선도(map.html)를 오가는 탭. 두 화면의 폭이 같아야 탭을 눌러도 자리가 안 움직인다 */
+.container.roadmap { max-width: 1152px; }
+.roadmap > h1 { margin-bottom: var(--sp-2); }
+.rm-tabs { display: flex; gap: 24px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+.rm-tabs a {
+  display: inline-flex; align-items: center; min-height: 44px; margin-bottom: -1px; border-bottom: 2px solid transparent;
+  color: var(--muted); font-size: var(--fs-3); font-weight: 700; text-decoration: none;
+}
+.rm-tabs a:hover { color: var(--text); }
+.rm-tabs a[aria-current="page"] { color: var(--text); border-bottom-color: var(--text); }
+/* 공부하던 코스 */
+.lp-now { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-bottom: var(--sp-5); padding: 18px 20px; background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: var(--radius-lg); }
+.lp-now-main { flex: 1 1 260px; min-width: 0; }
+.lp-now-main .meta { display: block; }
+.lp-now-main b { display: block; font-size: var(--fs-4); }
+.lp-now-main b a { color: inherit; text-decoration: none; }
+.lp-now-main .bar { display: block; max-width: 340px; margin-top: 8px; background: var(--primary-border); }
+.lp-recs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.lp-recs .card { margin: 0; }
+/* 분야별 코스는 한 줄씩. 이름만 다른 카드 아홉 장이라 줄로 바꿨다 */
+.lp-rows { list-style: none; margin: var(--sp-2) 0 0; padding: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.lp-rows li + li { border-top: 1px solid var(--border); }
+.lp-row {
+  display: grid; grid-template-columns: 10px minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, 1.6fr) 80px; align-items: center; gap: 14px;
+  min-height: 46px; padding: 8px 16px; color: inherit; text-decoration: none;
+}
+.lp-row:hover { background: var(--fill); }
+.lp-row:hover .bar { background: var(--border); }
+.lp-row.is-anon { grid-template-columns: 10px minmax(0, 1.3fr) minmax(0, 2.4fr) 80px; }
+.lp-row .c { width: 10px; height: 10px; background: var(--c, var(--muted)); }
+.lp-row b { font-weight: 600; }
+.lp-row .bar { display: block; margin: 0; }
+.lp-row .num { text-align: right; white-space: nowrap; }
+@media (max-width: 640px) {
+  .lp-row, .lp-row.is-anon { grid-template-columns: 10px minmax(0, 1fr) auto; }
+  .lp-row .meta, .lp-row .bar { display: none; }
+}
 .lp-card { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; }
 .lp-card:hover { border-color: var(--primary); }
 .lp-card .bar { display: block; }
@@ -3797,10 +3831,12 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
     --line-13: #4fc7a1; --line-14: #b69cff; --line-15: #ee7fae; --line-16: #8fb0cf;
   }
 }
-.container.map-page { max-width: 1320px; }
-.map-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 14px; font-size: var(--fs-2); color: var(--text-2); }
+.map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0 0 12px; font-size: var(--fs-2); color: var(--text-2); }
 .map-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.map-legend[hidden] { display: none; }
 .map-legend svg { width: 26px; height: 26px; }
+.map-legend label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 0 auto; font-size: var(--fs-2); color: var(--text-2); cursor: pointer; }
+.map-legend label input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
 .map-view[hidden] { display: none; }
 .map-retry { margin-left: 10px; }
 
@@ -3819,7 +3855,7 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
   transform: translateX(-50%); font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; cursor: pointer;
 }
 .ml-stop span { display: inline-block; padding: 1px 3px; }
-.ml .ml-stop.is-none { color: var(--muted); }
+.ml .ml-stop.is-none { color: var(--muted); font-weight: 500; }
 .ml .ml-stop:hover span { background: var(--fill); }
 .ml .ml-stop.is-near span { outline: 2px solid var(--text); }
 .ml .ml-stop.is-on span, .mc .ml-stop.is-on span { background: var(--text); color: var(--card); }
@@ -3880,12 +3916,6 @@ a.hl-num:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2
 }
 
 /* 노선도 위의 추천 코스 한 줄(js/map-course.js) */
-.mc-picks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.mc-picks button {
-  min-height: 36px; padding: 6px 14px; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--card); color: var(--text);
-  font: inherit; font-size: var(--fs-2); font-weight: 700; cursor: pointer;
-}
-.mc-picks button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--card); }
 .mc { margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
 .mc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
 .mc-bar b { font-size: 1.1rem; }

@@ -102,8 +102,8 @@ const ROLE_RANK = { public: 0, user: 1, admin: 2 };
 const ANON_LABELS = { today: "소개" };
 
 /** 기둥·탭바에 적을 이름. 비로그인이면 위 표가 먼저다. */
-function menuLabel(m, forTab = false) {
-  return (!isLoggedIn() && ANON_LABELS[m.key]) || (forTab && m.tabLabel) || m.label;
+function menuLabel(m) {
+  return (!isLoggedIn() && ANON_LABELS[m.key]) || m.label;
 }
 
 /** 지금 이 브라우저의 등급. */
@@ -167,26 +167,22 @@ const MENUS = [
   // 문제 목록은 비로그인에게도 연다(2026-10-18). 내 기록 칸만 감춘 카탈로그로 보인다(problems.html anon)
   { key: "problems", label: "문제", href: "/problems.html", need: "public", tab: true, icon: "list" },
   // 학습 로드맵(2026-10-20, docs/26). 코스와 단계는 비로그인에게도 보인다.
-  // 탭 없음: 다섯 칸이 차 있다. 폰에서는 상단 바 아이콘으로 가고, 홈의 "이어서 하기" 카드가 입구를 겸한다
-  { key: "paths", label: "로드맵", href: "/paths.html", need: "public", icon: "route" },
-  // 기술 노선도(2026-11-28). 주제마다 역 하나, 내 진도로 칠한다. 비로그인에게도 보인다.
-  // 아이콘이 route가 아닌 이유: 로드맵이 이미 쓴다. 바로 옆 두 메뉴가 같은 그림이면 안 갈린다
-  { key: "map", label: "기술 노선도", href: "/map.html", need: "public", icon: "target" },
+  // 노선도(map.html)는 이 메뉴 안의 탭이다. 따로 두면 같은 코스가 두 메뉴에 나온다
+  { key: "paths", label: "로드맵", href: "/paths.html", need: "public", tab: true, icon: "route" },
   // 배지는 "오늘 복습할 게 남았다"를 어느 화면에서든 보이게 하는 장치(loadReviewBadge)
   { key: "review", label: "복습", href: "/review.html", need: "user", badge: "reviewBadge", tab: true, icon: "repeat" },
   { key: "docs", label: "개념 문서", href: "/documents.html", need: "public", tab: true, icon: "book" },
   // 커뮤니티(문제별 토론방의 최근 글). 읽기가 비로그인까지 열려 있어 메뉴도 누구에게나 보인다.
-  // 탭 없음: 다섯 칸을 학습 화면이 다 쓴다. 폰에서는 상단 바의 아이콘으로 간다.
-  { key: "community", label: "커뮤니티", href: "/community.html", need: "public", icon: "message" },
-  // 탭 라벨만 "나"로 줄인다 — 탭 다섯 칸에 "내 기록"은 안 들어간다
-  { key: "me", label: "내 기록", href: "/me.html", need: "user", tab: true, icon: "user", tabLabel: "나" },
-  // 마이페이지(계정) — 2026-09-08 신설. 탭 없음: 다섯 상한을 학습 화면이 다 쓴다.
+  // 탭 없음: 다섯 칸을 학습 화면이 다 쓴다. 폰에서는 상단 바의 아이콘으로 간다(top).
+  { key: "community", label: "커뮤니티", href: "/community.html", need: "public", icon: "message", top: true },
+  // 폰에서는 상단 바 맨 오른쪽 사람 아이콘이다. 마이페이지·설정은 그 화면의 사이드바(MY_MENUS)로 간다
+  { key: "me", label: "내 기록", href: "/me.html", need: "user", icon: "user" },
+  // 마이페이지(계정) — 2026-09-08 신설.
   //
   // [왜 내 기록과 따로인가] 한 번은 내 기록 안에 넣었다가 갈랐다. 통계와 진도를 보러 온
   // 화면 끝에 탈퇴 폼이 달려 있었기 때문이다 — 설정 화면이 겪던 문제를 그대로 옮긴 셈이었다.
   // 지금은 셋이 각자 한 가지만 한다: 내 기록=학습 데이터, 마이페이지=계정, 설정=취향.
   { key: "mypage", label: "마이페이지", href: "/mypage.html", need: "user", icon: "user" },
-  // 탭 없음: 다섯 상한을 지키느라 뺐다. 입구는 사이드바와 내 기록 화면 안에 있다
   { key: "settings", label: "설정", href: "/settings.html", need: "user", icon: "sliders" },
   // 관리 콘솔은 "다른 영역으로 나간다"는 뜻이라 화살표를 붙여 다른 메뉴와 구분한다.
   //
@@ -295,18 +291,12 @@ function renderShell({ active = "", title = "" } = {}) {
            다 쓴다). 그래서 폰에서 관리자는 주소를 직접 치는 수밖에 없었다.
            콘솔 쪽 띠에 있는 "← 학습 화면으로"와 짝이 되는 문이다. -->
       ${console_.length ? `<a class="shell-door" href="/admin/llm.html" aria-label="관리 콘솔">${icon("wrench")}<span class="door-text">&nbsp;관리</span><span id="adminBadge-door"></span></a>` : ""}
-      <!-- 탭바에 자리를 못 얻은 메뉴(커뮤니티·마이페이지·설정)로 가는 길 — 2026-09-08.
-           탭 다섯은 학습 화면이 다 쓰고, 기둥은 좁은 화면에서 숨는다. 그래서 그전에는
-           내 기록 화면 본문에 입구를 뒀는데, 그건 <메뉴에 이미 있는 화면을 본문이 또
-           가리키는> 모양이라 걷어냈다. 길을 내는 것은 셸의 일이다.
-           글자 없이 아이콘만 두는 이유: 375px에서 브랜드·화면 이름과 함께 서야 한다.
-           title로 이름을 준다(마우스 툴팁 겸 스크린리더 이름). -->
-      ${[...study, ...personal].filter(m => !m.tab).map(m =>
-        `<a class="shell-icon" href="${m.href}" title="${escapeHtml(m.label)}"
-            aria-label="${escapeHtml(m.label)}">${icon(m.icon) || "•"}</a>`).join("")}
+      <!-- 탭바에 자리를 못 얻은 것은 커뮤니티·알림·나 셋만 둔다. 여섯을 늘어놓으니 글자 없는
+           그림을 구별할 수 없었다. title로 이름을 준다(마우스 툴팁 겸 스크린리더 이름). -->
+      ${study.filter(m => m.top).map(m => topIcon(m.href, m.label, m.icon, m.key === active)).join("")}
       ${anon ? "" : `<a class="shell-icon" href="/notifications.html" title="알림"
             aria-label="알림">${icon("bell")}<span id="notiBadge-top"></span></a>`}
-      ${authAreaHtml()}
+      ${anon ? authAreaHtml() : topIcon("/me.html", "내 기록과 계정", "user", PERSONAL.includes(active))}
     </header>
 
     <!-- 넓은 화면의 헤더. 폰에서는 숨고 위의 얇은 바와 아래 탭바가 대신한다(style.css).
@@ -333,7 +323,7 @@ function renderShell({ active = "", title = "" } = {}) {
       ${tabs.map(m => `
         <a class="shell-tab${m.key === active ? " active" : ""}" href="${m.href}"
            ${m.key === active ? 'aria-current="page"' : ""}>
-          <span class="ic">${icon(m.icon)}</span>${escapeHtml(menuLabel(m, true))}
+          <span class="ic">${icon(m.icon)}</span>${escapeHtml(menuLabel(m))}
           ${m.badge ? `<span id="${m.badge}-tab"></span>` : ""}
         </a>`).join("")}
     </nav>`;
@@ -434,6 +424,12 @@ function renderMySide(active) {
       </a>`).join("")}`).join("");
   // 좁은 화면의 가로 줄에서는 고른 항목이 화면 밖에 있을 수 있다. 보이는 자리로 당겨 둔다
   el.querySelector(".my-link.active")?.scrollIntoView({ block: "nearest", inline: "center" });
+}
+
+/** 폰 상단 바의 아이콘 하나 */
+function topIcon(href, label, name, on) {
+  return `<a class="shell-icon${on ? " active" : ""}" href="${href}" title="${escapeHtml(label)}"
+      aria-label="${escapeHtml(label)}"${on ? ' aria-current="page"' : ""}>${icon(name)}</a>`;
 }
 
 function headLinks(items, active) {

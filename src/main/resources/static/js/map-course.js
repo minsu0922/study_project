@@ -1,39 +1,34 @@
-/* 노선도 위의 추천 코스 한 줄 — GET /api/learning-paths, /api/learning-paths/{key}.
+/* 노선도 위의 추천 코스 한 줄 — GET /api/learning-paths/{key}. 코스는 코스 화면의 「노선도에서 보기」(?course=)로만 고른다.
  * 고른 코스의 단계를 순서대로 한 줄에 그리고, 단계를 누르면 그 줄 아래에 문서와 문제가 펼쳐진다.
  * 노선도의 역에 순서 번호를 겹치는 안은 버렸다 — 번호를 찾아 노선 사이를 오가야 했다.
- * 분야별 코스는 노선과 같은 것이라 고르는 칸에 넣지 않는다. 설계는 docs/superpowers/specs/2026-11-29-tech-map-line-design.md.
+ * 분야별 코스는 노선과 같은 것이라 받지 않는다. 설계는 docs/superpowers/specs/2026-11-29-tech-map-line-design.md.
  *
  * map.js보다 먼저 싣는다. 여기서 쓰는 $·topicIndex·layoutStops·render는 부를 때 map.js에 있다. */
 
-let courseList = [];      // 추천 코스 요약
 let course = null;        // 고른 코스 상세 { summary, steps }
 let pickedStep = null;    // 펼친 단계 번호
-let pickNo = 0;           // 코스를 고른 차례. 늦게 온 앞 코스의 응답을 버린다
 /** 문서 slug → 주제 id. 지도에 없는 문서면 없다 */
 const topicBySlug = new Map();
 
-/** 코스를 못 받아도 노선도는 그대로 쓴다 */
-async function loadCourses() {
-  let failed = null;
+/** 주소에 적힌 코스를 받는다. 못 받아도 노선도는 그대로 쓴다 */
+async function loadCourse() {
   topicIndex.forEach(({ topic }, id) => topic.documents.forEach(doc => topicBySlug.set(doc.slug, id)));
-  try {
-    courseList = (await api("/api/learning-paths")).filter(c => c.kind === "CUSTOM");
-  } catch (e) {
-    courseList = [];
-    failed = e;
-  }
-  courseAlert(failed, "추천 코스를 불러오지 못했습니다");
-  if (failed) {
-    addRetry($("courseAlert"), failed, loadCourses);
-    redraw();
-    return;
-  }
   const key = new URLSearchParams(location.search).get("course");
-  if (key && courseList.some(c => c.key === key)) {
-    await pickCourse(key);
-    return;
+  if (!key) return;
+  courseAlert(null);
+  let detail = null;
+  try {
+    detail = await api(`/api/learning-paths/${encodeURIComponent(key)}`);
+  } catch (e) {
+    if (!String(e.code || "").startsWith("PATH_")) {
+      courseAlert(e, "코스를 불러오지 못했습니다");
+      addRetry($("courseAlert"), e, loadCourse);
+      return;
+    }
   }
-  if (key) {
+  if (detail?.summary.kind === "CUSTOM") {
+    course = detail;
+  } else {
     courseAlert("주소에 적힌 코스를 찾을 수 없어 전체 노선을 보여 드려요.");
     syncAddress();
   }
@@ -50,23 +45,12 @@ function courseAlert(error, prefix) {
   $("message").prepend(box);
 }
 
-/** @param key 빈 값이면 코스를 거둔다 */
-async function pickCourse(key) {
-  const no = ++pickNo;
-  let detail = null, error = null;
-  if (key) {
-    try {
-      detail = await api(`/api/learning-paths/${encodeURIComponent(key)}`);
-    } catch (e) {
-      error = e;
-    }
-    if (no !== pickNo) return;   // 그사이 다른 코스를 골랐다
-  }
-  course = detail;
+function closeCourse() {
+  course = null;
   pickedStep = null;
-  courseAlert(error, "코스를 불러오지 못했습니다");
   syncAddress();
   redraw();
+  document.querySelector(".rm-tabs [aria-current]").focus({ preventScroll: true });   // 누른 단추가 사라진다
 }
 
 const stepTopic = s => (s.documentSlug && topicBySlug.get(s.documentSlug)) || null;
@@ -91,12 +75,7 @@ function courseNote(topicId) {
 }
 
 function courseHtml(width) {
-  if (courseList.length === 0) return "";
-  const key = course?.summary.key;
-  return `<div class="mc-picks" role="group" aria-label="코스 고르기">
-    <button type="button" data-course="" aria-pressed="${!course}">전체 노선</button>${courseList.map(c =>
-      `<button type="button" data-course="${escapeHtml(c.key)}" aria-pressed="${c.key === key}">${escapeHtml(c.title)}</button>`).join("")}
-  </div>${course ? `<section class="mc" aria-label="${escapeHtml(course.summary.title)}">${barHtml()}${stripHtml(width)}${stepHtml()}</section>` : ""}`;
+  return course ? `<section class="mc" aria-label="${escapeHtml(course.summary.title)}">${barHtml()}${stripHtml(width)}${stepHtml()}</section>` : "";
 }
 
 const courseUrl = (key, seq) => `/path.html?key=${encodeURIComponent(key)}${seq ? `&solve=${seq}` : ""}`;
@@ -111,7 +90,7 @@ function barHtml() {
   return `<div class="mc-bar"><b>${escapeHtml(s.title)}</b>
     <span class="meta">${loggedIn ? `${course.steps.length}단계 중 ${done}단계 다 맞힘` : `${course.steps.length}단계`}</span>
     ${next ? `<span class="meta">다음: ${next.seq}단계 ${escapeHtml(stepName(next))}</span>` : ""}
-    <span class="mc-go"><a class="btn btn-outline" href="${courseUrl(s.key)}">코스 화면</a>${go}</span></div>`;
+    <span class="mc-go"><button type="button" class="btn-outline" data-course-close>전체 노선만 보기</button><a class="btn btn-outline" href="${courseUrl(s.key)}">코스 화면</a>${go}</span></div>`;
 }
 
 /** 번호 원. 다 맞힌 단계는 체크, 다음 단계는 칠한 원, 나머지는 그 분야 색 테두리 */
@@ -168,10 +147,9 @@ function pickStep(seq) {
 
 /** @returns 코스 쪽에서 처리했으면 true */
 function onCourseClick(e) {
-  const pick = e.target.closest("[data-course]"), step = e.target.closest("[data-step]");
-  if (pick) {
-    pick.focus({ preventScroll: true });   // 누른 단추에 초점을 안 주는 브라우저가 있다
-    pickCourse(pick.dataset.course);
+  const step = e.target.closest("[data-step]");
+  if (e.target.closest("[data-course-close]")) {
+    closeCourse();
     return true;
   }
   if (step) {

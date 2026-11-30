@@ -1,6 +1,7 @@
 /* 기술 노선도 — GET /api/map (공개, 로그인했으면 내 진도가 실린다).
  * 노선마다 선 하나에 모든 역과 이름을 그린다. 역을 누르면 그 노선 아래에 설명·문서·이어지는 주제가 펼쳐진다.
- * 이어지는 주제는 상대 노선 색 네모로 알리고, 펼친 칸에 두 노선이 만나는 그림과 이유로 보인다. 노선 사이를 선으로 이은 그림은 어지러워서 버렸다(설계 문서 2026-11-29). */
+ * 이어지는 주제는 펼친 칸에서만 두 노선이 만나는 그림과 이유로 보인다. 역마다 표시를 얹거나 노선 사이를 이은 그림은 어지러워서 버렸다.
+ * 문서가 없는 역은 숨긴다. 절반이 넘어서 늘 그리면 빈 노선도로 보인다. */
 
 const STATE_LABEL = {
   none: "준비 중", noproblem: "문제 준비 중", unsolved: "아직 안 풂", partial: "푸는 중", done: "다 맞힘", open: "문서 있음",
@@ -12,7 +13,8 @@ let links = [];
 const topicIndex = new Map();
 let loggedIn = false;
 let selected = null;   // 펼친 주제 id
-/** 좁은 화면에서 펴 둔 분야 코드. 처음엔 다 접혀 있다 — 다 펴면 노선도가 3000px을 넘는다 */
+let showNone = false;  // 문서를 준비 중인 역도 그릴지
+/** 좁은 화면에서 펴 둔 분야 코드. 처음엔 다 펴 둔다 */
 const openLines = new Set();
 
 const $ = id => document.getElementById(id);
@@ -35,6 +37,17 @@ function lookOf(t) {
   return loggedIn || s === "none" ? s : "open";
 }
 
+const isReady = t => t.documents.length > 0;
+
+const shownTopics = d => showNone ? d.topics : d.topics.filter(isReady);
+
+/** 숨긴 역을 열려 하면 준비 중인 역을 함께 켠다. 이어지는 주제로 건너가거나 주소로 올 때다 */
+function ensureShown(id) {
+  if (!id || showNone || isReady(topicIndex.get(id).topic)) return;
+  showNone = true;
+  renderLegend();
+}
+
 /** 이 역과 이어지는 역들. reason은 두 주제가 함께 다루는 장치 한 줄이다 */
 function nearOf(id) {
   return links.filter(l => l.a === id || l.b === id)
@@ -43,14 +56,14 @@ function nearOf(id) {
     .map(l => ({ ...topicIndex.get(l.other), reason: l.reason }));
 }
 
-/** 역 표시. 이어지는 주제가 있는 역은 크게, 준비 중은 회색으로 작게 그린다 */
+/** 역 표시. 준비 중은 흐린 점이다. hub는 펼친 칸의 그림에서 이어진 두 역을 크게 그릴 때만 쓴다 */
 function dot(look, hub, c, x = 0, y = 0) {
   const r = hub ? 12 : 8;
   if (look === "none") {
-    return `<circle cx="${x}" cy="${y}" r="${hub ? 9 : 6}" style="fill:var(--card);stroke:var(--muted)" stroke-width="2.5"/>`;
+    return `<circle cx="${x}" cy="${y}" r="${hub ? 9 : 4}" style="fill:var(--card);stroke:var(--border-strong)" stroke-width="2"/>`;
   }
   const edge = hub || look === "done" || look === "partial" ? "var(--text)" : c;
-  let out = `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${look === "done" ? "var(--text)" : "var(--card)"};stroke:${edge}" stroke-width="3"${look === "noproblem" ? ` stroke-dasharray="4 3"` : ""}/>`;
+  let out = `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${look === "done" ? "var(--text)" : "var(--card)"};stroke:${edge}" stroke-width="3"/>`;
   if (look === "done") {
     const k = r / 8;
     out += `<path d="M${x - 4 * k} ${y}l${2.9 * k} ${3.2 * k} ${5.1 * k} ${-6.2 * k}" fill="none" style="stroke:var(--card)" stroke-width="2.2"/>`;
@@ -64,10 +77,16 @@ function dotIcon(look, hub, c) {
   return `<svg viewBox="-15 -15 30 30" aria-hidden="true">${dot(look, hub, c)}</svg>`;
 }
 
-/** 노선 이름 아래 숫자. 로그인이면 다 맞힌 역 수, 아니면 열린 역 수 */
+/** 노선 이름 아래 두 줄. 준비 중인 역은 세지 않는다 */
 function lineCount(d) {
-  if (loggedIn) return `${d.topics.length}역 중 ${d.topics.filter(t => topicState(t) === "done").length}역 다 맞힘`;
-  return `${d.topics.length}역 중 ${d.topics.filter(t => t.documents.length).length}역 열림`;
+  const ready = d.topics.filter(isReady);
+  if (ready.length === 0) return ["준비 중"];
+  const sum = key => ready.reduce((s, t) => s + t[key], 0);
+  const count = state => ready.filter(t => topicState(t) === state).length;
+  const done = count("done"), partial = count("partial");
+  const stops = loggedIn && done + partial > 0
+    ? [done && `다 맞힘 ${done}`, partial && `푸는 중 ${partial}`].filter(Boolean).join(", ") : `${ready.length}역`;
+  return [stops, loggedIn ? `${sum("solved")} / ${sum("problemTotal")}문제` : `${sum("problemTotal")}문제`];
 }
 
 loadMap();
@@ -95,13 +114,17 @@ async function loadMap() {
       return;
     }
     domains.forEach(d => d.topics.forEach(t => topicIndex.set(t.id, { topic: t, domain: d })));
-    renderLegend();
+    domains.forEach(d => openLines.add(d.code));
     selected = topicInHash();
-    if (selected) openLines.add(topicIndex.get(selected).domain.code);
+    renderLegend();
+    ensureShown(selected);
+    if (!loggedIn) {
+      message.innerHTML = `<div class="alert info">로그인하면 진도가 칠해집니다 <a href="/login.html">로그인하기</a></div>`;
+    }
     wire();
     render();
     // 코스 줄이 노선도 위에 들어오며 밀리므로, 주소의 역으로는 코스까지 그린 뒤에 간다
-    await loadCourses();
+    await loadCourse();
     if (selected) stopOf(selected).scrollIntoView({ block: "center", behavior: "instant" });
   } catch (e) {
     showErrorAlert(message, e, "노선도를 불러오지 못했습니다");
@@ -111,15 +134,14 @@ async function loadMap() {
 }
 
 function renderLegend() {
-  const looks = loggedIn ? ["done", "partial", "unsolved"] : ["open"];
-  if ([...topicIndex.values()].some(v => lookOf(v.topic) === "noproblem")) looks.push("noproblem");
+  // 비로그인은 진도가 없어 모양이 하나뿐이다. 준비 중인 역을 켰을 때만 설명한다
+  const looks = loggedIn ? ["done", "partial", "unsolved"] : showNone ? ["open"] : [];
+  if (showNone) looks.push("none");
+  const none = [...topicIndex.values()].filter(v => !isReady(v.topic)).length;
   const el = $("mapLegend");
   el.innerHTML = looks.map(k => `<span>${dotIcon(k, false, "var(--text)")}${STATE_LABEL[k]}</span>`).join("")
-    + `<span>${dotIcon("none", false)}공사 중(문서 준비 중)</span><span>${dotIcon("open", true)}이어지는 주제가 있는 역(위 색은 그 분야)</span>`;
-  el.hidden = false;
-  if (!loggedIn) {
-    $("message").innerHTML = `<div class="alert info">로그인하면 진도가 칠해집니다 <a href="/login.html">로그인하기</a></div>`;
-  }
+    + (none ? `<label><input type="checkbox" id="showNone"${showNone ? " checked" : ""}>준비 중인 역 ${none}개도 보기</label>` : "");
+  el.hidden = !el.innerHTML;
 }
 
 /** 오류 칸에 「다시 시도」를 단다. 로그인해야 풀리는 오류면 달지 않는다 */
@@ -141,7 +163,7 @@ function topicInHash() {
 
 /* ── 그리기 ── */
 const PAD = 22;        // 꺾이는 선이 들어갈 양옆
-const ROW_H = 96;      // 한 노선이 꺾였을 때 줄 사이. 위로 색 네모, 아래로 이름 두 줄이 들어간다
+const ROW_H = 96;      // 한 노선이 꺾였을 때 줄 사이. 아래로 이름 두 줄, 코스 줄은 위로 색 네모가 들어간다
 const FIRST_Y = 34;
 const NAME_GAP = 12;   // 옆 이름과의 틈
 const ruler = document.createElement("canvas").getContext("2d");
@@ -164,7 +186,6 @@ function nameLines(name) {
 }
 
 function render() {
-  $("mapSummary").textContent = `노선 ${domains.length}개, 역 ${topicIndex.size}개. 역을 누르면 설명과 문서, 이어지는 주제가 나와요.`;
   const view = $("mapView");
   view.hidden = false;
   ruler.font = `700 13.5px ${getComputedStyle(document.body).fontFamily}`;
@@ -188,19 +209,14 @@ function redraw() {
 function lineHtml(d, width, wide) {
   if (!wide && !openLines.has(d.code)) return `<section class="ml-line" style="--c:${lineColor(d)}">${plateHtml(d, wide)}</section>`;
   const start = wide ? 0 : PAD;
-  const stops = layoutStops(d, width);
+  const stops = layoutStops({ topics: shownTopics(d) }, width);
   const picked = selected && topicIndex.get(selected);
   const near = new Set(picked ? nearOf(selected).map(o => o.topic.id) : []);
   let svg = `<path d="${linePath(stops, width, start)}" fill="none" style="stroke:var(--c)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
   let html = "";
   stops.forEach(({ t, x, y, lines, pitch }) => {
     const look = lookOf(t), to = nearOf(t.id), on = t.id === selected;
-    svg += `<g data-dot="${t.id}">${dot(look, to.length > 0, "var(--c)", x, y)}`;
-    // 이어지는 주제가 있는 노선의 색을 원 위에 찍는다. 이름은 펼친 칸에 글자로 나온다
-    to.forEach((o, i) => {
-      svg += `<rect x="${x - 5 + (i - (to.length - 1) / 2) * 13}" y="${y - 28}" width="10" height="10" style="fill:${lineColor(o.domain)}"/>`;
-    });
-    svg += "</g>";
+    svg += `<g data-dot="${t.id}">${dot(look, false, "var(--c)", x, y)}</g>`;
     const label = `${t.shortName}, ${STATE_LABEL[look]}${to.length ? `, 이어지는 주제 ${to.map(o => o.domain.label).join(", ")}` : ""}`;
     html += `<button type="button" class="ml-stop${look === "none" ? " is-none" : ""}${on ? " is-on" : ""}${near.has(t.id) ? " is-near" : ""}" data-topic="${t.id}"
       aria-expanded="${on}" style="left:${x}px;top:${y - 14}px;width:${Math.round(pitch - 4)}px" aria-label="${escapeHtml(label)}"><span>${lines.map(escapeHtml).join("<br>")}</span></button>`;
@@ -215,7 +231,7 @@ function lineHtml(d, width, wide) {
 
 /** 노선 이름표. 좁은 화면에서는 노선을 접고 펴는 단추다 */
 function plateHtml(d, wide) {
-  const inner = `<span>${escapeHtml(d.label)}</span><small>${escapeHtml(lineCount(d))}</small>`;
+  const inner = `<span>${escapeHtml(d.label)}</span><small>${lineCount(d).map(escapeHtml).join("<br>")}</small>`;
   if (wide) return `<h2 class="ml-plate">${inner}</h2>`;
   return `<h2 class="ml-plate"><button type="button" data-fold="${escapeHtml(d.code)}" aria-expanded="${openLines.has(d.code)}">${inner}</button></h2>`;
 }
@@ -309,10 +325,12 @@ function jointSvg(id, other, wide) {
 
 /** @param named 앞뒤 역의 이름까지 적는다. 좁은 화면에서는 글자가 겹쳐 원만 그린다 */
 function linePiece({ topic: t, domain: d }, y, above, w, named) {
-  const k = d.topics.indexOf(t), c = lineColor(d), x = w / 2;
-  let out = `<path d="M${k > 0 ? 12 : x} ${y}H${k < d.topics.length - 1 ? w - 12 : x}" style="stroke:${c}" stroke-width="8"/>`;
+  // 숨긴 역은 앞뒤에도 그리지 않는다. 가운데 역은 준비 중이어도 그린다
+  const row = d.topics.filter(v => v === t || showNone || isReady(v));
+  const k = row.indexOf(t), c = lineColor(d), x = w / 2;
+  let out = `<path d="M${k > 0 ? 12 : x} ${y}H${k < row.length - 1 ? w - 12 : x}" style="stroke:${c}" stroke-width="8"/>`;
   [[k - 1, w * .175], [k + 1, w * .825]].forEach(([i, nx]) => {
-    const o = d.topics[i];
+    const o = row[i];
     if (!o) return;
     out += dot(lookOf(o), false, c, nx, y);
     if (named) out += `<text x="${nx}" y="${above ? y - 20 : y + 30}" text-anchor="middle" font-size="12" style="fill:var(--muted)">${
@@ -345,6 +363,7 @@ function select(id, jump) {
   const anchor = id ?? selected;
   const before = stopOf(anchor)?.getBoundingClientRect().top;
   selected = id;
+  ensureShown(id);
   const d = id && topicIndex.get(id).domain;
   if (d) openLines.add(d.code);
   // 역을 훑을 때마다 뒤로 가기가 쌓이지 않게 주소만 갈아 끼운다
@@ -417,6 +436,15 @@ function wire() {
       select(null, false);
     }
   });
+  $("mapLegend").addEventListener("change", e => {
+    if (e.target.id !== "showNone") return;
+    showNone = e.target.checked;
+    // 펼쳐 둔 역이 숨으면 그 칸도 닫는다
+    if (!showNone && selected && !isReady(topicIndex.get(selected).topic)) clearSelected();
+    renderLegend();
+    $("showNone").focus({ preventScroll: true });
+    render();
+  });
   // 손가락에는 가리키기가 없다. 누를 때 흐려졌다 돌아오면 깜빡여 보인다
   if (window.matchMedia("(hover: hover)").matches) {
     $("mapView").addEventListener("pointerover", e => {
@@ -438,6 +466,7 @@ function wire() {
   });
   window.addEventListener("hashchange", () => {
     selected = topicInHash();
+    ensureShown(selected);
     if (selected) openLines.add(topicIndex.get(selected).domain.code);
     redraw();
     if (selected) stopOf(selected).scrollIntoView({ block: "center" });
