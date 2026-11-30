@@ -31,6 +31,16 @@ public interface LearningPathStatsRepository extends Repository<Problem, Long> {
             + "order by d.domain asc, d.id asc")
     List<AdminDocumentRow> findAllDocumentsForAdmin();
 
+    /** 분야별 노선 색 — 코스 목록의 줄이 노선도와 같은 색을 쓴다 */
+    @Query("select s.domain as domain, s.lineColor as lineColor from DomainSetting s")
+    List<DomainColor> findLineColors();
+
+    interface DomainColor {
+        DomainCode getDomain();
+
+        int getLineColor();
+    }
+
     interface AdminDocumentRow extends DocumentRow {
         boolean isHidden();
     }

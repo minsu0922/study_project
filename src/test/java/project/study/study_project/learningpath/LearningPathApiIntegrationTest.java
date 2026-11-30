@@ -76,6 +76,21 @@ class LearningPathApiIntegrationTest {
     }
 
     @Test
+    @DisplayName("목록의 분야별 코스에는 노선 색이 있고, 추천 코스에는 없다")
+    void listCarriesLineColorOfDomainCourses() throws Exception {
+        Document d = doc();
+        String custom = "custom:" + published(d).getId();
+        String domain = "domain:" + d.getDomain().value();
+
+        String body = mockMvc.perform(get("/api/learning-paths")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        List<Integer> domainColor = JsonPath.read(body, "$.data[?(@.key=='" + domain + "')].lineColor");
+        List<Integer> customColor = JsonPath.read(body, "$.data[?(@.key=='" + custom + "')].lineColor");
+        assertThat(domainColor).hasSize(1).allSatisfy(c -> assertThat(c).isPositive());
+        assertThat(customColor).containsExactly((Integer) null);
+    }
+
+    @Test
     @DisplayName("단계 세트는 못 맞힌 문제가 먼저, 그 안에서 쉬운 문제가 먼저다. 받으면 코스가 시작된다")
     void stepSetOrdersUnsolvedFirstAndStartsCourse() throws Exception {
         Document d = doc();

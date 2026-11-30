@@ -551,7 +551,7 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 
 | 메서드 | 경로 | 비고 |
 |---|---|---|
-| GET | `/api/learning-paths` | 공개. 시작한 코스가 앞(최근 순). 토큰이 있으면 내 진도가 실린다 |
+| GET | `/api/learning-paths` | 공개. 시작한 코스가 앞(최근 순). 토큰이 있으면 내 진도가 실린다. 분야별 코스는 노선 색 번호 `lineColor`가 있다 |
 | GET | `/api/learning-paths/{key}` | 공개. `summary` + `steps[]`(단계마다 `total`·`attempted`·`solved`·`done`) |
 | GET | `/api/learning-paths/{key}/steps/{seq}/problems` | 공개. `GET /api/quiz`와 같은 모양. 못 맞힌 문제 먼저, 그 안에서 쉬운 문제 먼저. 로그인했으면 코스를 시작한 것으로 적는다 |
 | GET | `/api/me/learning-paths/current` | 홈의 "이어서 하기". 시작한 코스가 없으면 `data: null` |

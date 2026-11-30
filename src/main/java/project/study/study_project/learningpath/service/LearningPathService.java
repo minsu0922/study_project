@@ -12,6 +12,7 @@ import project.study.study_project.learningpath.dto.LearningPathRecommendation;
 import project.study.study_project.learningpath.dto.LearningPathRecommendation.RecommendReason;
 import project.study.study_project.learningpath.dto.LearningPathSummary;
 import project.study.study_project.learningpath.repository.LearningPathStatsRepository;
+import project.study.study_project.learningpath.repository.LearningPathStatsRepository.DomainColor;
 import project.study.study_project.learningpath.repository.UserLearningPathRepository;
 import project.study.study_project.quiz.domain.Problem;
 import project.study.study_project.quiz.dto.QuizProblemItem;
@@ -52,9 +53,12 @@ public class LearningPathService {
         List<Course> courses = catalog.all();
         Map<String, Integer> catalogOrder = new java.util.HashMap<>();
         for (int i = 0; i < courses.size(); i++) catalogOrder.put(courses.get(i).key().toString(), i);
+        Map<String, Integer> colors = statsRepository.findLineColors().stream()
+                .collect(Collectors.toMap(r -> PathKey.domain(r.getDomain().value()).toString(), DomainColor::getLineColor));
 
         return courses.stream()
-                .map(c -> summaryOf(c, progressService.progressOf(userId, c), mine.get(c.key().toString())))
+                .map(c -> summaryOf(c, progressService.progressOf(userId, c), mine.get(c.key().toString()),
+                        colors.get(c.key().toString())))
                 .sorted(Comparator
                         .comparing((LearningPathSummary s) -> !s.started())
                         .thenComparing(s -> s.lastStudiedAt() == null ? LocalDateTime.MIN : s.lastStudiedAt(),
@@ -74,7 +78,7 @@ public class LearningPathService {
             return new LearningPathDetail.StepItem(s.seq(), s.title(), s.edition(), s.documentSlug(),
                     s.difficulty(), p.total(), p.attempted(), p.solved(), p.done());
         }).toList();
-        return new LearningPathDetail(summaryOf(course, progress, started), steps);
+        return new LearningPathDetail(summaryOf(course, progress, started, null), steps);
     }
 
     /**
@@ -110,7 +114,7 @@ public class LearningPathService {
         for (UserLearningPath u : userPathRepository.findMine(userId)) {
             Optional<Course> course = PathKey.parse(u.getPathKey()).flatMap(catalog::find);
             if (course.isPresent()) {
-                return Optional.of(summaryOf(course.get(), progressService.progressOf(userId, course.get()), u));
+                return Optional.of(summaryOf(course.get(), progressService.progressOf(userId, course.get()), u, null));
             }
         }
         return Optional.empty();
@@ -192,10 +196,11 @@ public class LearningPathService {
                 .collect(Collectors.toMap(UserLearningPath::getPathKey, Function.identity(), (a, b) -> a));
     }
 
-    private static LearningPathSummary summaryOf(Course c, CourseProgress p, UserLearningPath started) {
+    private static LearningPathSummary summaryOf(Course c, CourseProgress p, UserLearningPath started,
+                                                 Integer lineColor) {
         String nextTitle = p.nextSeq() == null ? null : c.steps().get(p.nextSeq() - 1).title();
         return new LearningPathSummary(c.key().toString(), c.key().kind().name(), c.title(), c.description(),
                 c.steps().size(), p.total(), p.attempted(), p.solved(), p.nextSeq(), nextTitle,
-                started != null, started == null ? null : started.getLastStudiedAt());
+                started != null, started == null ? null : started.getLastStudiedAt(), lineColor);
     }
 }

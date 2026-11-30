@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
  * @param nextSeq       다음 추천 단계. 다 풀었으면 null
  * @param nextStepTitle 다음 추천 단계의 이름. 홈 카드가 "다음: ○○"로 쓴다
  * @param lastStudiedAt 시작한 코스만 차 있다
+ * @param lineColor     노선 색 번호(CSS 변수 --line-N). 목록의 분야별 코스만 차 있다
  */
 public record LearningPathSummary(
         String key,
@@ -24,6 +25,7 @@ public record LearningPathSummary(
         Integer nextSeq,
         String nextStepTitle,
         boolean started,
-        LocalDateTime lastStudiedAt
+        LocalDateTime lastStudiedAt,
+        Integer lineColor
 ) {
 }
