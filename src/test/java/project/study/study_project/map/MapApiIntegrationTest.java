@@ -8,6 +8,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 import project.study.study_project.TestDomains;
 import project.study.study_project.TestFixtures;
@@ -289,6 +290,61 @@ class MapApiIntegrationTest {
         mockMvc.perform(get("/api/map").header(HttpHeaders.AUTHORIZATION, fixtures.bearer(me)))
                 .andExpect(jsonPath(node(-d.getId(), "shortName"), hasItem("괄호가 길면 앞부분")))
                 .andExpect(jsonPath(node(-d.getId(), "solved"), hasItem(1)));
+    }
+
+    @Test
+    @DisplayName("비로그인은 모두 어둡고, 로그인하면 반 켜짐과 켜짐이 실린다")
+    void lightFollowsEditions() throws Exception {
+        TopicQueueItem t = topic(TestDomains.NETWORK, "쿠키", 1000);
+        Problem b = problem(doc(t, "입문 글", "본문").getSlug());
+        Document advanced = doc(t, "심화 글", ADVANCED_BODY);
+        Problem a = problem(advanced.getSlug());
+        User me = fixtures.user(Role.USER);
+
+        mockMvc.perform(get("/api/map")).andExpect(jsonPath(node(t, "light"), hasItem("NONE")));
+        quizService.submit(me.getId(), new QuizSubmitRequest(b.getId(), "O"));
+        mapOf(me).andExpect(jsonPath(node(t, "light"), hasItem("HALF")))
+                .andExpect(jsonPath(node(t, "newProblems"), hasItem(0)));
+        quizService.submit(me.getId(), new QuizSubmitRequest(a.getId(), "O"));
+        mapOf(me).andExpect(jsonPath(node(t, "light"), hasItem("FULL")))
+                .andExpect(jsonPath(node(t, "litAt")).isNotEmpty());
+
+        problem(advanced.getSlug());   // 켜진 뒤에 붙은 문제
+        mapOf(me).andExpect(jsonPath(node(t, "light"), hasItem("FULL")))
+                .andExpect(jsonPath(node(t, "newProblems"), hasItem(1)));
+    }
+
+    @Test
+    @DisplayName("기록이 아직 없어도 지금 다 맞힌 역은 켜진 역이다")
+    void completeStationIsLitBeforeRecord() throws Exception {
+        TopicQueueItem t = topic(TestDomains.NETWORK, "쿠키", 1000);
+        Problem p = problem(doc(t, "입문 글", "본문").getSlug());
+        User me = fixtures.user(Role.USER);
+        fixtures.solve(me, p);
+
+        mapOf(me).andExpect(jsonPath(node(t, "light"), hasItem("FULL")))
+                .andExpect(jsonPath(node(t, "litAt"), hasItem((Object) null)));
+    }
+
+    @Test
+    @DisplayName("주제 없는 문서의 역을 주제에 이으면 켜진 것도 따라간다")
+    void lightFollowsRelinkedDocument() throws Exception {
+        Document d = looseDoc(TestDomains.NETWORK, "직접 쓴 글", "loose-lit", "본문");
+        Problem p = problem(d.getSlug());
+        User me = fixtures.user(Role.USER);
+        quizService.submit(me.getId(), new QuizSubmitRequest(p.getId(), "O"));
+        mapOf(me).andExpect(jsonPath(node(-d.getId(), "light"), hasItem("FULL")));
+
+        TopicQueueItem t = topic(TestDomains.NETWORK, "이을 주제", 1000);
+        documentRepository.updateTopicLink(d.getId(), t.getId(), false);
+        problem(d.getSlug());   // 지금 다 맞힌 것이 아니라 기록으로 켜져 있어야 한다
+        mapOf(me).andExpect(jsonPath(node(t, "light"), hasItem("FULL")))
+                .andExpect(jsonPath(node(-d.getId(), "id")).isEmpty());
+    }
+
+    private ResultActions mapOf(User user) throws Exception {
+        return mockMvc.perform(get("/api/map").header(HttpHeaders.AUTHORIZATION, fixtures.bearer(user)))
+                .andExpect(status().isOk());
     }
 
     private static String node(TopicQueueItem t, String field) {

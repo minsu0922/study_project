@@ -1,5 +1,6 @@
 package project.study.study_project.map.dto;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -22,9 +23,13 @@ public record MapResponse(List<DomainNode> domains, List<LinkNode> links) {
      * @param title       문서 제목(없으면 줄인 주제 문장)
      * @param shortName   역 이름
      * @param description 주제 문장의 줄표 뒤 설명. 없으면 null
+     * @param light       NONE, HALF(마친 편이 있음), FULL(켜짐). 비로그인은 NONE
+     * @param litAt       켜진 때. 기록이 아직 없으면 null
+     * @param newProblems 켜진 역에서 아직 못 맞힌 문제 수. 그 밖에는 0
      */
     public record TopicNode(Long id, String title, String shortName, String description, List<DocLink> documents,
-                            long problemTotal, long attempted, long solved) {
+                            long problemTotal, long attempted, long solved,
+                            String light, LocalDateTime litAt, long newProblems) {
     }
 
     /** @param edition "BEGINNER" 또는 "ADVANCED" */

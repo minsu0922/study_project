@@ -4,7 +4,7 @@
  * 문서가 없는 역은 숨긴다. 절반이 넘어서 늘 그리면 빈 노선도로 보인다. */
 
 const STATE_LABEL = {
-  none: "준비 중", noproblem: "문제 준비 중", unsolved: "아직 안 풂", partial: "푸는 중", done: "다 맞힘", open: "문서 있음",
+  none: "준비 중", noproblem: "문제 준비 중", unsolved: "아직 어두움", partial: "반 켜짐", done: "불 켜짐", open: "문서 있음",
 };
 
 let domains = [];
@@ -21,14 +21,14 @@ const $ = id => document.getElementById(id);
 const lineColor = d => `var(--line-${d.colorNo})`;
 
 /**
- * 주제 하나의 진도 상태.
- * 풀어 봤는데 하나도 못 맞혔으면 partial이다 — 손을 댄 주제와 안 댄 주제를 가르려는 것이다.
+ * 주제 하나의 진도 상태. 판정은 서버가 한다(light). 편 하나를 마치면 반, 공개된 편을 다 마치면 켜진다.
+ * 한번 켜진 역은 새 문제가 붙어도 켜져 있으므로 문제 수로 다시 재지 않는다.
  */
 function topicState(t) {
   if (t.documents.length === 0) return "none";
+  if (t.light === "FULL") return "done";
   if (t.problemTotal === 0) return "noproblem";
-  if (t.attempted === 0) return "unsolved";
-  return t.solved === t.problemTotal ? "done" : "partial";
+  return t.light === "HALF" ? "partial" : "unsolved";
 }
 
 /** 칠할 모양. 비로그인은 진도가 전부 0이라 진도로 나누면 거짓이 된다 — 문서 있음/준비 중 둘만 쓴다 */
@@ -85,7 +85,7 @@ function lineCount(d) {
   const count = state => ready.filter(t => topicState(t) === state).length;
   const done = count("done"), partial = count("partial");
   const stops = loggedIn && done + partial > 0
-    ? [done && `다 맞힘 ${done}`, partial && `푸는 중 ${partial}`].filter(Boolean).join(", ") : `${ready.length}역`;
+    ? [done && `켜짐 ${done}`, partial && `반 켜짐 ${partial}`].filter(Boolean).join(", ") : `${ready.length}역`;
   return [stops, loggedIn ? `${sum("solved")} / ${sum("problemTotal")}문제` : `${sum("problemTotal")}문제`];
 }
 
@@ -289,7 +289,8 @@ function infoHtml(id) {
     body = `<p class="meta">이 역의 문서는 준비 중이에요.</p>`;
   } else {
     const num = t.problemTotal === 0 ? "이 역의 문제는 준비 중이에요"
-      : loggedIn ? `${STATE_LABEL[look]} · ${t.problemTotal}문제 중 ${t.solved}문제 맞힘` : `문제 ${t.problemTotal}개`;
+      : loggedIn ? `${STATE_LABEL[look]}${t.litAt ? ` (${shortDay(t.litAt.slice(0, 10))})` : ""} · ${t.problemTotal}문제 중 ${t.solved}문제 맞힘${
+        t.newProblems ? ` · 새 문제 ${t.newProblems}개` : ""}` : `문제 ${t.problemTotal}개`;
     body = `<p class="meta">${num}</p><ul class="map-docs">${docsOf(t).map(doc => {
       const adv = doc.edition === "ADVANCED";
       return `<li><a href="${docUrl(doc)}">
