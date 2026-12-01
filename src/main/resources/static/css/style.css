@@ -30,12 +30,14 @@
  * [가족 이름 주의] 이 파일이 정의하는 이름은 'Pretendard Variable'이다. body의 스택에
  * "Pretendard"만 적어 두면 불러와도 안 쓰인다 — 아래 body 규칙에 두 이름을 함께 적은 이유다. */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css");
+/* 역 이름과 큰 제목에만 쓰는 도현체. 쓰인 글자가 든 조각만 받고, 못 받으면 Pretendard로 보인다 */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/do-hyeon@5.2.5/index.css");
 
 :root {
   /* 브랜드: 남색 계열(인디고) — 파랑보다 차분하고 "학습 도구" 인상을 준다 */
-  --primary: #4f46e5;
-  --primary-dark: #4338ca;
-  --primary-soft: #eef2ff;       /* 배지·호버 등 옅은 강조 배경 */
+  --primary: #3a3695;
+  --primary-dark: #2b2877;
+  --primary-soft: #eeedfb;       /* 배지·호버 등 옅은 강조 배경 */
   /* 복습(리마인드) 강조. 2026-08-29에 --accent에서 이름을 바꿨다 —
      난이도 "중급"이 같은 주황(#f59e0b)을 쓰게 되면서, 이름이 뜻을 말해 주지 않으면
      둘 중 어느 쪽을 고치는 것인지 알 수 없어졌다. 값은 그대로다. */
@@ -60,9 +62,9 @@
 
   /* 개념 문서 본문의 강조 글자(2026-11-12). 굵게·결론 상자·바른 사실을 본문 검정보다
      한 단계 진한 인디고·초록으로 칠한다. 흰 카드 위 대비 7:1 이상. */
-  --doc-em: #3730a3; --doc-key-ink: #312e81; --doc-fact-ink: #14532d; --doc-hl: #c7d2fe;
+  --doc-em: #33308a; --doc-key-ink: #2b2877; --doc-fact-ink: #14532d; --doc-hl: #d6d3fa;
   /* 입문편·심화편 — 남색의 농도로 가른다. 난이도의 초록·빨강을 함께 쓰면 심화편이 경고처럼 보인다 */
-  --ed1-bg: #eef2ff; --ed1-fg: #4f46e5; --ed2-bg: #c7d2fe; --ed2-fg: #312e81;
+  --ed1-bg: #eeedfb; --ed1-fg: #3a3695; --ed2-bg: #c9c6f5; --ed2-fg: #2b2877;
   --lv3-bg: #fef2f2; --lv3-fg: #991b1b; --lv3-solid: #ef4444;   /* 고급 — 배지 위 7.6:1 */
 
   /* ── 중립색: slate 계열 (2026-08-29 개편 4단계) ─────────────────
@@ -74,16 +76,16 @@
    * AA(4.5:1)에 한참 못 미친다. 그 화면에서는 11px 라벨에만 써서 티가 덜 났지만,
    * 앱 전체의 보조 글자에 올리면 .meta가 전부 읽기 어려워진다. 같은 계열에서
    * 한 단계 진한 #64748b(4.76:1)로 올렸다. */
-  --bg: #f8fafc;                 /* 페이지 배경 (slate-50) */
+  --bg: #ffffff;                 /* 페이지 배경 (slate-50) */
   --card: #ffffff;
   /* 페이지·카드보다 한 단계 진한 채움. 통계 타일처럼 <배경 위에 얹힌 면>과
      흰 줄의 hover에 쓴다.
      이 토큰이 없어서 한 번 깨졌다(2026-08-29): 통계 타일이 --bg를 쓰고 있었는데
      페이지 배경도 --bg라 타일이 통째로 사라졌다. 화면을 띄워 보고 알았다 —
      "배경"과 "배경 위의 옅은 면"은 다른 것이라 토큰도 달라야 한다. */
-  --fill: #f1f5f9;               /* slate-100 */
-  --text: #0f172a;               /* slate-900 */
-  --text-2: #475569;             /* slate-600 — 본문보다 한 단계 여린 글자 */
+  --fill: #f1f2f6;               /* slate-100 */
+  --text: #1b1a3a;               /* slate-900 */
+  --text-2: #45445f;             /* slate-600 — 본문보다 한 단계 여린 글자 */
   /* 재어서 한 단계 진하게 했다 — 2026-09-07.
      이 값은 화면에서 <가장 많이 쓰이는 회색>이다(.meta·.label·.hint·표 머리·빈 상태…).
      그런데 그 글자들은 대개 11~12px이라 작다. 예전 #64748b는 흰 카드 위 4.76:1로
@@ -92,9 +94,9 @@
      떨어지고 있었다. 6.2:1(카드) / 5.66:1(옅은 판)로 올린다.
      --text-2(7.47:1)까지 올리지 않은 이유: 그러면 두 단계가 한 색이 되어
      "본문보다 여린 글자"와 "보조 설명"의 구분이 사라진다. */
-  --muted: #556274;
-  --border: #e2e8f0;             /* slate-200 */
-  --border-strong: #cbd5e1;      /* slate-300 — 호버·강조 테두리 */
+  --muted: #5a5975;
+  --border: #dfe0ea;             /* slate-200 */
+  --border-strong: #c5c6d6;      /* slate-300 — 호버·강조 테두리 */
   /* 조작 요소(입력 칸·보기 칩)의 테두리. 장식선과 <나눠> 둔다 — 2026-09-07.
    *
    * [왜 나눴나] 글자 대비만 재고 있었는데, 정작 "안 읽힌다"의 원인은 <상자가 안 보이는 것>
@@ -108,7 +110,7 @@
    * [왜 --border를 통째로 안 올렸나] 그 값은 표 줄·카드 테두리 같은 <장식선>에도 쓰인다.
    * 전부 3:1로 올리면 목록이 격자무늬가 되어 오히려 내용이 안 읽힌다. 3:1이 필요한 것은
    * "누를 수 있는 것의 경계"이지 모든 선이 아니다. */
-  --control-border: #7e8ba0;
+  --control-border: #7c7a99;
 
   /* 초점 링 — <선택 상태와 다른 색이어야 한다> 2026-09-07.
    *
@@ -122,7 +124,7 @@
    *
    * 브랜드색을 안 쓴 것이 아쉬워 보일 수 있지만, 초점 링은 꾸미는 물건이 아니라
    * <어느 배경 위에서도 보여야 하는> 표시다. 본문 색은 그 조건을 이미 만족한다. */
-  --focus-ring: #0f172a;
+  --focus-ring: #1b1a3a;
 
   --correct: #16a34a;
   --wrong: #dc2626;
@@ -149,7 +151,7 @@
   /* 옅은 강조 판의 테두리. 홈 히어로가 --primary-soft 바탕 + 이 테두리로 선다.
      지금까지는 이 자리에 쓸 이름이 없어 컴포넌트마다 #c7d2fe를 직접 적었다 —
      이름이 없으면 다크에서 고칠 자리를 찾지 못한다. */
-  --primary-border: #c7d2fe;
+  --primary-border: #c9c6f5;
 
   /* 진한 면 위에 얹히는 글자색.
    *
@@ -164,7 +166,7 @@
    * 흰 글자가 주황(#f59e0b) 위에서 2.15:1, 초록(#16a34a) 위에서 3.3:1로 미달이었다.
    * 주황과 초록은 <밝은> 채색이라 어두운 글자가 맞고, 빨강만 어두워서 흰 글자가 맞다.
    * 하나로 묶으면 반드시 한쪽이 틀린다 — 셋으로 가르는 것이 이름 두 개 더 두는 값이다. */
-  --on-review: #0f172a;    /* 주황 배지(복습 N) 위 — 8.2:1 */
+  --on-review: #1b1a3a;    /* 주황 배지(복습 N) 위 — 8.2:1 */
   --on-correct: #0f172a;   /* 초록 면 위 — 5.36:1 */
   --on-wrong: #ffffff;     /* 빨강 면 위 — 4.87:1 */
 
@@ -217,6 +219,12 @@
      문서 읽기만 목차 기둥 때문에 따로 정한다(.container.doc). */
   --w-wide: 1152px;
   --w-read: 860px;
+
+  /* 지하철 콘셉트(설계 2026-12-01-subway-home). 노랑은 흰 바탕에서 글자로 못 쓴다.
+     그래서 채우는 색(--go)과 글자·링크·고른 상태(--primary)를 나눈다 */
+  --go: #ffc91f; --go-dark: #f0b800; --on-go: #1b1a3a; --go-dot: #d99f00;
+  --led: #1b1a3a; --led-off: #34326a; --led-text: #ffb52e;
+  --font-sign: "Do Hyeon", "Pretendard Variable", "Pretendard", "Malgun Gothic", sans-serif;
 }
 
 /* ═════════════════════════════════════════════════════════════════════
@@ -280,28 +288,28 @@
      다크의 바탕>이다. 처음에는 한 단계 더 어두운 #0b1120이었는데 화면이 무거웠다.
      새 값을 지어내는 대신 이미 쓰던 눈금에서 골랐다: 지어낸 값은 나머지 색과
      온도가 어긋나기 쉽고, "이 값은 어디서 왔나"에 답할 수 없다. */
-  --bg: #0d1424;
-  --card: #1a2338;
-  --fill: #2b3752;
-  --text: #eef2f7;
-  --text-2: #d7dfe9;
-  --muted: #b6c2d1;
-  --border: #334155;
-  --border-strong: #475569;
-  --control-border: #74849e;
-  --focus-ring: #eef2f7;
+  --bg: #191838;
+  --card: #22214f;
+  --fill: #2d2b63;
+  --text: #f1f0ff;
+  --text-2: #d8d6f2;
+  --muted: #b9b6e3;
+  --border: #3b3976;
+  --border-strong: #56539a;
+  --control-border: #817ec4;
+  --focus-ring: #f1f0ff;
 
-  --primary: #a5b4fc;
-  --primary-dark: #c7cffe;
-  --primary-soft: #343075;
-  --primary-border: #4338ca;
+  --primary: #b9b4ff;
+  --primary-dark: #d6d2ff;
+  --primary-soft: #33307a;
+  --primary-border: #5b57b0;
   /* 라이트와 반대다 — 밝은 면 위에는 어두운 글자. --bg와 같은 값을 쓰는 것은 우연이 아니라
      "가장 어두운 면"이 곧 이 팔레트에서 가장 진한 색이기 때문이다. */
-  --on-primary: #0d1424;
+  --on-primary: #14142e;
   /* 다크에서는 셋 다 밝은 채색이라 어두운 글자 하나로 통한다(6.3~10.7:1). */
-  --on-review: #0d1424;
-  --on-correct: #0d1424;
-  --on-wrong: #0d1424;
+  --on-review: #14142e;
+  --on-correct: #14142e;
+  --on-wrong: #14142e;
   /* 판이 아주 어두워서 면색을 그대로 글자로 써도 넉넉하다(7.69 / 5.36) */
   --correct-fg: #34d399;
   --wrong-fg: #fca5a5;   /* 오류 <글자>. #f87171은 --wrong-bg 위에서 5.36:1이라 한 단계 밝혔다(7.81:1) */
@@ -311,12 +319,12 @@
   --danger-solid: #f87171;
 
   --review: #fbbf24;
-  --review-soft: #422006;
+  --review-soft: #45301a;
 
   --correct: #34d399;
   --wrong: #f87171;
-  --correct-bg: #052e22;
-  --wrong-bg: #4c1414;
+  --correct-bg: #10352f;
+  --wrong-bg: #4c1830;
 
   /* [색 있는 배경은 <아주 어둡게>, 글자는 <아주 밝게>]
    * 처음에는 라이트의 배지 색을 그대로 어둡게만 한 중간톤(#7f1d1d 위에 #f87171)을 썼다.
@@ -326,13 +334,14 @@
    *
    * --lv*-solid만 중간톤을 유지한다. 이건 글자가 아니라 <막대·점>에 쓰는 면색이라
    * 대비 기준이 다르고(3:1), 너무 밝으면 진도 막대가 눈을 찌른다. */
-  --ed1-bg: #343075; --ed1-fg: #a5b4fc; --ed2-bg: #4338ca; --ed2-fg: #e0e7ff;
-  --lv1-bg: #052e22; --lv1-fg: #6ee7b7; --lv1-solid: #34d399;
-  --lv2-bg: #422006; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
-  --lv3-bg: #4c1414; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
-  --doc-em: #e0e7ff; --doc-key-ink: #eef2ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(165, 180, 252, .32);
+  --ed1-bg: #33307a; --ed1-fg: #c9c5ff; --ed2-bg: #5b57b0; --ed2-fg: #f1f0ff;
+  --lv1-bg: #10352f; --lv1-fg: #6ee7b7; --lv1-solid: #34d399;
+  --lv2-bg: #45301a; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
+  --lv3-bg: #4c1830; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
+  --doc-em: #e0ddff; --doc-key-ink: #f1f0ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(185, 180, 255, .32);
 
   --overlay-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+  --led: #10102a;
 }
 
 /* 기기 설정을 따르는 경우. 위 블록과 <값이 같다> — 고칠 때 둘을 함께 고친다.
@@ -343,28 +352,28 @@
        다크의 바탕>이다. 처음에는 한 단계 더 어두운 #0b1120이었는데 화면이 무거웠다.
        새 값을 지어내는 대신 이미 쓰던 눈금에서 골랐다: 지어낸 값은 나머지 색과
        온도가 어긋나기 쉽고, "이 값은 어디서 왔나"에 답할 수 없다. */
-    --bg: #0f172a;
-    --card: #1c2740;
-    --fill: #273350;
-    --text: #e2e8f0;
-    --text-2: #cbd5e1;
-    --muted: #adbacb;
-    --border: #334155;
-    --border-strong: #475569;
-    --control-border: #74849e;
-    --focus-ring: #e2e8f0;
+    --bg: #191838;
+    --card: #22214f;
+    --fill: #2d2b63;
+    --text: #f1f0ff;
+    --text-2: #d8d6f2;
+    --muted: #b9b6e3;
+    --border: #3b3976;
+    --border-strong: #56539a;
+    --control-border: #817ec4;
+    --focus-ring: #f1f0ff;
 
-    --primary: #818cf8;
-    --primary-dark: #a5b4fc;
-    --primary-soft: #262052;
-    --primary-border: #4338ca;
+    --primary: #b9b4ff;
+    --primary-dark: #d6d2ff;
+    --primary-soft: #33307a;
+    --primary-border: #5b57b0;
     /* 라이트와 반대다 — 밝은 면 위에는 어두운 글자. --bg와 같은 값을 쓰는 것은 우연이 아니라
        "가장 어두운 면"이 곧 이 팔레트에서 가장 진한 색이기 때문이다. */
-    --on-primary: #0f172a;
+    --on-primary: #14142e;
     /* 다크에서는 셋 다 밝은 채색이라 어두운 글자 하나로 통한다(6.3~10.7:1). */
-    --on-review: #0f172a;
-    --on-correct: #0f172a;
-    --on-wrong: #0f172a;
+    --on-review: #14142e;
+    --on-correct: #14142e;
+    --on-wrong: #14142e;
     /* 판이 아주 어두워서 면색을 그대로 글자로 써도 넉넉하다(7.69 / 5.36) */
     --correct-fg: #34d399;
     --wrong-fg: #fca5a5;   /* 오류 <글자>. #f87171은 --wrong-bg 위에서 5.36:1이라 한 단계 밝혔다(7.81:1) */
@@ -372,12 +381,12 @@
     --danger-solid: #f87171;
 
     --review: #fbbf24;
-    --review-soft: #422006;
+    --review-soft: #45301a;
 
     --correct: #34d399;
     --wrong: #f87171;
-    --correct-bg: #052e22;
-    --wrong-bg: #4c1414;
+    --correct-bg: #10352f;
+    --wrong-bg: #4c1830;
 
     /* [색 있는 배경은 <아주 어둡게>, 글자는 <아주 밝게>]
      * 처음에는 라이트의 배지 색을 그대로 어둡게만 한 중간톤(#7f1d1d 위에 #f87171)을 썼다.
@@ -387,13 +396,14 @@
      *
      * --lv*-solid만 중간톤을 유지한다. 이건 글자가 아니라 <막대·점>에 쓰는 면색이라
      * 대비 기준이 다르고(3:1), 너무 밝으면 진도 막대가 눈을 찌른다. */
-    --ed1-bg: #343075; --ed1-fg: #a5b4fc; --ed2-bg: #4338ca; --ed2-fg: #e0e7ff;
-    --lv1-bg: #052e22; --lv1-fg: #6ee7b7; --lv1-solid: #34d399;
-    --lv2-bg: #422006; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
-    --doc-em: #e0e7ff; --doc-key-ink: #eef2ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(165, 180, 252, .32);
-    --lv3-bg: #4c1414; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
+    --ed1-bg: #33307a; --ed1-fg: #c9c5ff; --ed2-bg: #5b57b0; --ed2-fg: #f1f0ff;
+    --lv1-bg: #10352f; --lv1-fg: #6ee7b7; --lv1-solid: #34d399;
+    --lv2-bg: #45301a; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
+    --doc-em: #e0ddff; --doc-key-ink: #f1f0ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(185, 180, 255, .32);
+    --lv3-bg: #4c1830; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
 
     --overlay-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+    --led: #10102a;
   }
 }
 
@@ -716,6 +726,9 @@ body {
 .shell-head { grid-area: head; display: none; }   /* 넓은 화면의 헤더. 폰에서는 안 쓴다 */
 .shell-tabs { grid-area: tabs; }
 
+/* 화면 제목만 표지판 글꼴. 문서와 문제의 제목은 길어서 본문 글꼴로 둔다 */
+main > h1, .my-body > h1 { font-family: var(--font-sign); font-weight: 400; }
+
 /* ── 폰: 위쪽 얇은 바 ──
  * 여기에 메뉴를 담지 않는다. 담을 곳은 아래 탭바이고, 이 바가 하는 일은
  * <지금 어느 화면인가>와 로그인 상태를 알리는 것뿐이다. */
@@ -723,8 +736,12 @@ body {
   display: flex; align-items: center; gap: 12px;
   height: var(--shell-top-h); padding: 0 16px;
   background: var(--card);
-  border-bottom: 1px solid var(--border);
   position: sticky; top: 0; z-index: 50;
+}
+/* 점자블록 — 머리글과 승강장의 경계. 높이를 바꾸지 않게 머리글 안쪽 아래에 깐다 */
+.shell-top::after, .shell-head::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; pointer-events: none;
+  background: radial-gradient(circle, var(--go-dot) 1.6px, transparent 2px) 0 0 / 8px 8px var(--go);
 }
 /* 바 안의 링크는 <바 높이만큼> 누를 수 있게 한다.
  * 글자 높이대로 두면 표적이 21~28px이라 44px 하한에 한참 못 미친다. 글자를 키우는 대신
@@ -738,8 +755,7 @@ body {
   color: var(--text-2); text-decoration: none; font-size: var(--fs-2); white-space: nowrap;
 }
 .shell-top .brand {
-  font-weight: 800; font-size: var(--fs-4); color: var(--primary);
-  letter-spacing: -.02em; flex: none;
+  font-family: var(--font-sign); font-size: var(--fs-4) !important; color: var(--text) !important; flex: none;
 }
 /* 화면 이름은 꺾이지 않는다. 아이콘이 셋으로 늘면서 375px에서 "커뮤니티"가 두 줄이 됐다 —
    모자란 자리는 아이디가 줄여서 낸다(말줄임). 아이디는 마이페이지에도 있지만 화면 이름은 여기뿐이다. */
@@ -889,7 +905,6 @@ body {
   .shell-head {
     display: block;
     background: var(--card);
-    border-bottom: 1px solid var(--border);
     /* 화면에 붙어 있다 — 긴 문서를 읽다가도 메뉴가 손에 닿게(기둥이 하던 일이다). */
     position: sticky; top: 0; z-index: 50;
   }
@@ -902,8 +917,8 @@ body {
     padding: 0 32px;
   }
   .shell-head .brand {
-    font-size: var(--fs-5); font-weight: 800; color: var(--primary);
-    text-decoration: none; letter-spacing: -.02em; margin-right: 20px; flex: none;
+    font-family: var(--font-sign); font-size: var(--fs-5); color: var(--text); line-height: 1.2;
+    padding: 1px 12px; border: 3px solid var(--text); border-radius: 999px; text-decoration: none; margin-right: 16px; flex: none;
   }
   .shell-head .spacer { flex: 1; }
 
@@ -916,7 +931,7 @@ body {
     border-bottom: 2px solid transparent; margin-bottom: -1px;   /* 헤더의 아랫선 위에 겹친다 */
   }
   .shell-nav-link:hover { color: var(--text); }
-  .shell-nav-link.active { color: var(--primary-dark); border-bottom-color: var(--primary); }
+  .shell-nav-link.active { color: var(--text); border-bottom-color: var(--go); border-bottom-width: 4px; }
 
   /* 관리 콘솔로 가는 문. 폰 상단 바의 것(.shell-top .shell-door)과 같은 칩이다. */
   .shell-head .shell-door {
@@ -1435,7 +1450,7 @@ input.invalid:focus { outline-color: var(--wrong); }
 }
 
 button, .btn {
-  background: var(--primary); color: var(--on-primary);
+  background: var(--go); color: var(--on-go);
   border: none; border-radius: var(--radius);
   padding: 10px 20px; font-size: var(--fs-2); font-weight: 600;
   /* 44px은 손가락 표적의 하한. 버튼은 이 앱에서 가장 많이 눌리는 것이라
@@ -1449,13 +1464,13 @@ button, .btn {
  *
  * 터치에서는 탭한 뒤 :hover가 그대로 남는다. 이 전역 규칙이 특히 위험한 이유는
  * <b>보기 버튼(.opt)도 button</b>이라 함께 걸리기 때문이다 — 보기를 하나 누르면 그 보기가
- * 진한 남색으로 칠해진 채 남아, 선택 표시(.opt.selected의 옅은 보라)와 전혀 다른 색이 된다.
+ * 진한 색으로 칠해진 채 남아, 선택 표시(.opt.selected의 옅은 보라)와 전혀 다른 색이 된다.
  * 실제로 .opt:hover만 막았다가 이 전역 규칙이 드러나 그 상태를 만들었다(2026-08-20 실측). */
 @media (hover: hover) {
-  button:hover, .btn:hover { background: var(--primary-dark); }
+  button:hover, .btn:hover { background: var(--go-dark); }
 }
 button:active, .btn:active { transform: scale(.98); }   /* 눌리는 느낌 */
-button:disabled { background: var(--border-strong); cursor: default; transform: none; }
+button:disabled { background: var(--border-strong); color: var(--text-2); cursor: default; transform: none; }
 /* 글자는 --primary가 아니라 --primary-dark다. 테두리와 글자를 같은 값으로 두면
    "테두리가 잘 보이는 굵기"와 "글자가 잘 읽히는 진하기"가 한 값에 묶인다 —
    둘은 다른 요구다. 테두리는 --primary로 두고 글자만 한 단계 진하게 한다.
@@ -1465,6 +1480,7 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
 .btn-lg { padding: 14px 30px; font-size: var(--fs-4); border-radius: var(--radius-lg); }  /* 시작하기 등 핵심 동작 */
 /* 본론 옆에 딸린 작은 동작(제보 보내기 등). 기본 버튼과 같은 무게로 두면 화면의 주된 행동이
    무엇인지 흐려진다 — .btn-lg의 반대쪽 눈금이다. */
+.btn, .btn-outline, .btn-lg, .player-actions button { border-radius: 999px; }
 .btn-sm { padding: 6px 14px; font-size: var(--fs-2); }
 
 /* ── 가입 폼의 두 줄 (signup.html) ── 2026-09-08 ──────────────────────
@@ -3132,7 +3148,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
    * 않는다. 예전에는 58px을 직접 적었는데, 그 숫자는 옛 가로바의 높이였다. 값이 아니라
    * 이름을 쓰면 상단 바 높이를 바꿀 때 이 자리를 잊지 않는다. */
   .play-sticky {
-    position: sticky; top: var(--shell-top-h); z-index: 40;
+    position: sticky; top: calc(var(--shell-top-h) + 8px); z-index: 40;
     background: var(--bg);
     /* 좌우로 넘겨 화면 끝까지 칠한다 — 아래로 지나가는 글자가 옆으로 비치면
        "떠 있는 줄"이 아니라 "겹친 줄"로 보인다. */
