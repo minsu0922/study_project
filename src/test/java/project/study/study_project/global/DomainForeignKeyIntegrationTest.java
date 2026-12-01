@@ -28,14 +28,15 @@ class DomainForeignKeyIntegrationTest {
     JdbcTemplate jdbc;
 
     @Test
-    @DisplayName("다섯 표 모두 domain_setting을 외래키로 가리킨다")
+    @DisplayName("분야를 쓰는 여섯 표 모두 domain_setting을 외래키로 가리킨다")
     void foreignKeysExist() {
         List<String> tables = jdbc.queryForList("""
                 SELECT TABLE_NAME FROM information_schema.KEY_COLUMN_USAGE
                 WHERE TABLE_SCHEMA = DATABASE() AND COLUMN_NAME = 'domain'
                   AND REFERENCED_TABLE_NAME = 'domain_setting'""", String.class);
         assertThat(tables).containsExactlyInAnyOrder(
-                "problem", "document", "generated_problem_draft", "generated_document_draft", "topic_queue");
+                "problem", "document", "generated_problem_draft", "generated_document_draft", "topic_queue",
+                "line_clear");
     }
 
     @Test

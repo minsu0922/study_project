@@ -48,6 +48,7 @@ public class QuizService {
     private final SubmissionRepository submissionRepository;
     /** 복습 사다리(docs/10)와 오늘의 퀴즈(docs/12). 서로 순서에 기대지 않는다. */
     private final List<SubmissionListener> submissionListeners;
+    private final StationRecorder stationRecorder;
     /** 근거 문서 링크의 실재 확인용(docs/15 3단계) — 죽은 링크를 학습자에게 보여주지 않기 위해. */
     private final DocumentRepository documentRepository;
 
@@ -145,6 +146,7 @@ public class QuizService {
         // ReviewItem의 유일한 쓰기 경로다(갱신 규칙의 정합성 관리 지점 최소화).
         // 세트에 없는 문제면 데일리 쪽이 조용히 무시하므로 일반 풀이 경로에 영향 없다.
         submissionListeners.forEach(listener -> listener.onSubmission(userId, submission));
+        stationRecorder.record(userId, submission);
 
         // 보기별 결과는 객관식에만 있다. OX·단답형에서 빈 목록을 내리는 것은 null보다 낫다 —
         // 화면이 유형마다 다른 검사를 하지 않고 "비었으면 안 그린다" 하나로 끝난다.

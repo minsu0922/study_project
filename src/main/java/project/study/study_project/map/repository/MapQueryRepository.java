@@ -21,7 +21,7 @@ public interface MapQueryRepository extends Repository<Document, Long> {
     String ADVANCED = "case when locate(:mark, d.contentMd) > 0 or locate(:legacyMark, d.contentMd) > 0 "
             + "then true else false end as advanced ";
 
-    @Query("select d.topicId as topicId, d.slug as slug, d.title as title, " + ADVANCED
+    @Query("select d.topicId as topicId, d.id as id, d.slug as slug, d.title as title, " + ADVANCED
             + "from Document d where d.hidden = false and d.topicId in :topicIds order by d.id asc")
     List<DocRow> linkedDocuments(@Param("topicIds") Collection<Long> topicIds,
                                  @Param("mark") String mark, @Param("legacyMark") String legacyMark);
@@ -42,8 +42,6 @@ public interface MapQueryRepository extends Repository<Document, Long> {
                                      @Param("mark") String mark, @Param("legacyMark") String legacyMark);
 
     interface LooseDocRow extends DocText {
-        Long getId();
-
         DomainCode getDomain();
     }
 
@@ -63,6 +61,8 @@ public interface MapQueryRepository extends Repository<Document, Long> {
 
     /** 주제와 이어졌든 아니든 역에 붙는 문서 한 편 */
     interface DocText {
+        Long getId();
+
         String getSlug();
 
         String getTitle();
