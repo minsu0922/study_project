@@ -22,19 +22,22 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** 내가 켠 역과 레벨. 기록만 읽는다 — 켜는 일은 {@link StationLightService}가 한다. */
+/** 내가 켠 역과 레벨. 켜는 일은 {@link StationLightService}가 한다. */
 @Service
 @RequiredArgsConstructor
 public class MyStationService {
 
+    private final StationLightService lightService;
     private final StationCatalog stationCatalog;
     private final DomainCatalog domainCatalog;
     private final MapQueryRepository mapRepository;
     private final DocumentClearRepository clearRepository;
     private final LineClearRepository lineClearRepository;
 
-    @Transactional(readOnly = true)
+    /** 읽기 전에 예전에 마친 편을 기록한다. 안 하면 노선도는 켜져 있는데 레벨은 0으로 보인다 */
+    @Transactional
     public MyStationsResponse mine(Long userId) {
+        lightService.settle(userId);
         List<DocumentClear> records = clearRepository.findAllByUserId(userId);
         Map<Long, DocumentClear> clears = records.stream().filter(c -> c.getDocumentId() != null)
                 .collect(Collectors.toMap(DocumentClear::getDocumentId, Function.identity()));

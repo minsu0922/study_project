@@ -53,6 +53,17 @@ public class StationLightService implements StationRecorder {
         if (!submission.isCorrect()) {
             return Optional.empty();
         }
+        return settle(userId, submission.getProblem().getDocumentSlug());
+    }
+
+    /** 예전에 마친 편을 기록만 한다. 이 기능이 나가기 전에 푼 사람이 홈을 열 때 레벨과 노선도를 맞춘다 */
+    @Transactional
+    public void settle(Long userId) {
+        settle(userId, null);
+    }
+
+    /** @param slug 방금 푼 문제의 문서. 지난 편이 함께 기록돼도 알리는 것은 이 편뿐이다 */
+    private Optional<StationArrival> settle(Long userId, String slug) {
         List<Finished> finished = clearRepository.findFinishedWithoutRecord(userId);
         if (finished.isEmpty()) {
             return Optional.empty();   // 대부분의 제출이 여기서 끝난다
@@ -60,8 +71,6 @@ public class StationLightService implements StationRecorder {
         finished.forEach(f -> clearRepository.record(userId, f.getDocumentId(), f.getClearedAt()));
         Set<Long> finishedIds = finished.stream().map(Finished::getDocumentId).collect(Collectors.toSet());
 
-        // 지난 편이 함께 기록돼도 알리는 것은 방금 푼 문제의 편뿐이다
-        String slug = submission.getProblem().getDocumentSlug();
         Map<Long, DocumentClear> clears = clearRepository.findAllByUserId(userId).stream()
                 .filter(c -> c.getDocumentId() != null)   // 지워진 문서의 줄
                 .collect(Collectors.toMap(DocumentClear::getDocumentId, Function.identity()));

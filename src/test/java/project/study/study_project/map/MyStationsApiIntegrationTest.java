@@ -98,6 +98,16 @@ class MyStationsApiIntegrationTest {
     }
 
     @Test
+    @DisplayName("예전에 다 맞힌 역은 홈을 열 때 기록된다")
+    void oldProgressIsSettled() throws Exception {
+        User me = fixtures.user(Role.USER);
+        fixtures.solve(me, problem(doc(topic(TestDomains.NETWORK, "옛 역"))));
+
+        mine(me).andExpect(jsonPath("$.data.litCount").value(1))
+                .andExpect(jsonPath("$.data.stamps[0].stationName").value("옛 역"));
+    }
+
+    @Test
     @DisplayName("문서가 지워진 역은 도장에서 빠지고 켠 수에는 남는다")
     void deletedStationKeepsCount() throws Exception {
         User me = fixtures.user(Role.USER);
