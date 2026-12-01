@@ -75,6 +75,7 @@
 | `stamps[]` | `{stationId, stationName, lineCode, lineLabel, colorNo, litAt}`. 최근 것이 먼저 |
 
 문서가 지워졌거나 분야가 꺼진 기록은 도장에 안 나오고 `litCount`에는 남는다.
+읽기 전에 예전에 마친 편을 기록한다. 안 하면 노선도에는 켜진 역이 있는데 레벨은 0으로 보인다. 오늘의 퀴즈도 조회할 때 만든다.
 
 ## 풀이와 문서
 

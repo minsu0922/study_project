@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선도 — csquiz</title>
+<title>모든 노선 — csquiz</title>
 <script>
 /* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다(이유는 review.html의 같은 자리 주석). */
 try {
@@ -17,10 +17,8 @@ try {
 <div id="shell"></div>
 
 <main class="container roadmap">
-  <h1>로드맵</h1>
-  <nav class="rm-tabs" aria-label="로드맵 보기">
-    <a href="/paths.html">코스</a><a href="/map.html" aria-current="page">노선도</a>
-  </nav>
+  <h1>모든 노선</h1>
+  <p class="rm-sub"><a class="map-back" href="/">← 노선도</a></p>
 
   <div id="message"></div>
   <div id="mapLegend" class="map-legend" hidden></div>
@@ -32,7 +30,9 @@ try {
 <script src="/js/shell.js"></script>
 <script>
 /* 셸은 화면마다 HTML에서 부른다(StaticPageStructureTest가 지킨다). 그리기는 map.js */
-renderShell({ active: "paths", title: "로드맵" });
+renderShell({ active: isLoggedIn() ? "today" : "paths", title: "모든 노선" });
+// 비로그인의 첫 화면은 소개라 돌아갈 노선도가 없다
+if (!isLoggedIn()) Object.assign(document.querySelector(".map-back"), { href: "/paths.html", textContent: "← 코스" });
 </script>
 <script src="/js/map-course.js"></script>
 <script src="/js/map.js"></script>

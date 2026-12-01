@@ -144,9 +144,10 @@ function startPlayer(mountEl, problems, opts = {}) {
      * state.score는 그 결과 화면이 계속 쓴다. */
     mountEl.innerHTML = `
       <div class="play-sticky">
-        <div class="play-rail" role="progressbar" aria-label="퀴즈 진행률"
+        ${total <= TRAIN_MAX ? trainHtml(total, state.idx + offset, state.idx + offset, "퀴즈 진행률")
+          : `<div class="play-rail" role="progressbar" aria-label="퀴즈 진행률"
              aria-valuenow="${state.idx + offset}" aria-valuemin="0" aria-valuemax="${total}"
-          ><i style="width:${progressPct}%"></i></div>
+          ><i style="width:${progressPct}%"></i></div>`}
         <div class="play-head">
           <span class="badge">${escapeHtml(domainLabel(p.domain))}</span>
           ${difficultyBadge(p.difficulty)}

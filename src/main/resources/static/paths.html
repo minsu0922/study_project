@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>로드맵 — csquiz</title>
+<title>코스 — csquiz</title>
 <script>
 /* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다(이유는 review.html의 같은 자리 주석). */
 try {
@@ -17,10 +17,8 @@ try {
 <div id="shell"></div>
 
 <main class="container roadmap">
-  <h1>로드맵</h1>
-  <nav class="rm-tabs" aria-label="로드맵 보기">
-    <a href="/paths.html" aria-current="page">코스</a><a href="/map.html">노선도</a>
-  </nav>
+  <h1>코스</h1>
+  <p class="rm-sub"><a href="/map.html">모든 노선 보기 →</a></p>
   <div id="message"></div>
   <div id="groups"></div>
 </main>
@@ -28,9 +26,9 @@ try {
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
 <script>
-/* 로드맵 목록 — GET /api/learning-paths (공개, 로그인했으면 내 진도가 실린다). 설계는 docs/26.
+/* 코스 목록 — GET /api/learning-paths (공개, 로그인했으면 내 진도가 실린다). 설계는 docs/26.
  * 진도는 "맞힌 문제 / 문제 수"로 적는다. 퍼센트는 쓰지 않는다(분모가 매일 늘어 가만히 있어도 줄어든다). */
-renderShell({ active: "paths", title: "로드맵" });
+renderShell({ active: "paths", title: "코스" });
 
 loadPaths();
 

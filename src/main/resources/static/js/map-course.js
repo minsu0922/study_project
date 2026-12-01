@@ -50,7 +50,7 @@ function closeCourse() {
   pickedStep = null;
   syncAddress();
   redraw();
-  document.querySelector(".rm-tabs [aria-current]").focus({ preventScroll: true });   // 누른 단추가 사라진다
+  document.querySelector(".map-back").focus({ preventScroll: true });   // 누른 단추가 사라진다
 }
 
 const stepTopic = s => (s.documentSlug && topicBySlug.get(s.documentSlug)) || null;

@@ -92,8 +92,8 @@ const ROLE_RANK = { public: 0, user: 1, admin: 2 };
 /**
  * 비로그인일 때만 다르게 부르는 메뉴 이름 — 2026-09-08.
  *
- * <p>"오늘"은 로그인한 사람의 화면 이름이다. 그 자리에 뜨는 것이 <b>오늘 할 일</b>이라서
- * 그렇게 지었는데, 비로그인에게 같은 주소가 보여 주는 것은 소개 화면이다. 메뉴는 "오늘"이라
+ * <p>"노선도"는 로그인한 사람의 화면 이름이다. 그 자리에 뜨는 것이 <b>내 노선도</b>라서
+ * 그렇게 지었는데, 비로그인에게 같은 주소가 보여 주는 것은 소개 화면이다. 메뉴는 "노선도"라
  * 적힌 채 굵게 켜져 있고 본문은 서비스 소개인, <b>이름과 내용이 어긋난</b> 상태였다.
  *
  * <p>메뉴를 하나 더 만들지 않고 이름만 가는 이유: 주소도 화면도 하나다. 항목을 나누면
@@ -163,12 +163,12 @@ function hasRole(need) {
  * 학습 메뉴를 두지 않는다.
  */
 const MENUS = [
-  { key: "today", label: "오늘", href: "/", need: "public", tab: true, icon: "sun" },
+  { key: "today", label: "노선도", href: "/", need: "public", tab: true, icon: "route" },
   // 문제 목록은 비로그인에게도 연다(2026-10-18). 내 기록 칸만 감춘 카탈로그로 보인다(problems.html anon)
   { key: "problems", label: "문제", href: "/problems.html", need: "public", tab: true, icon: "list" },
-  // 학습 로드맵(2026-10-20, docs/26). 코스와 단계는 비로그인에게도 보인다.
-  // 노선도(map.html)는 이 메뉴 안의 탭이다. 따로 두면 같은 코스가 두 메뉴에 나온다
-  { key: "paths", label: "로드맵", href: "/paths.html", need: "public", tab: true, icon: "route" },
+  // 코스(2026-10-20, docs/26). 코스와 단계는 비로그인에게도 보인다.
+  // 모든 노선(map.html)은 메뉴에 없다. 홈과 이 화면에서 간다
+  { key: "paths", label: "코스", href: "/paths.html", need: "public", tab: true, icon: "flag" },
   // 배지는 "오늘 복습할 게 남았다"를 어느 화면에서든 보이게 하는 장치(loadReviewBadge)
   { key: "review", label: "복습", href: "/review.html", need: "user", badge: "reviewBadge", tab: true, icon: "repeat" },
   { key: "docs", label: "개념 문서", href: "/documents.html", need: "public", tab: true, icon: "book" },
@@ -388,6 +388,7 @@ function sessionExpiredNote(main) {
 const MY_MENUS = [
   { group: "학습", items: [
     { key: "me",            label: "내 기록",   href: "/me.html",            icon: "chart" },
+    { key: "stamps",        label: "도장첩",    href: "/stamps.html",        icon: "flag" },
     { key: "history",       label: "풀이 이력", href: "/history.html",       icon: "clock" },
     { key: "wrong",         label: "오답노트",  href: "/review.html#list",    icon: "noteX" },
     { key: "bookmarks",     label: "북마크",    href: "/bookmarks.html",     icon: "star" },
@@ -458,7 +459,7 @@ function footerHtml() {
       </div>
       <nav class="shell-foot-links" aria-label="바로가기">
         <span class="shell-foot-label">바로가기</span>
-        <a href="/">${isLoggedIn() ? "오늘" : "소개"}</a>
+        <a href="/">${isLoggedIn() ? "노선도" : "소개"}</a>
         <a href="/documents.html">개념 문서</a>
         <a href="/community.html">커뮤니티</a>
       </nav>

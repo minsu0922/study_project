@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도장첩 — csquiz</title>
+<script>
+/* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — FOUC 방지(review.html의 같은 주석 참고). */
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="shell"></div>
+
+<main class="container my-layout">
+  <nav class="my-side" id="mySide" aria-label="내 메뉴"></nav>
+  <div class="my-body">
+  <h1>도장첩</h1>
+  <div id="message"></div>
+  <div id="stampHead"></div>
+  <div id="stampLines"></div>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/buu.js"></script>
+<script>
+/* 도장첩 — 켠 역은 도장으로, 켤 수 있지만 아직인 역은 점선 원으로(설계 2026-12-01-subway-home).
+ * 역 목록은 노선도가, 켠 날짜는 내 기록이 준다. 준비 중인 역은 넣지 않는다. */
+renderShell({ active: "me", title: "도장첩" });
+renderMySide("stamps");
+
+const messageEl = document.getElementById("message");
+if (!isLoggedIn()) {
+  messageEl.innerHTML = `<div class="alert info">도장첩은 <b>내 계정의 기록</b>이라 로그인이 필요합니다.
+     <a href="/login.html">로그인하기</a></div>`;
+} else {
+  loadStamps();
+}
+
+async function loadStamps() {
+  showLoading(messageEl);
+  try {
+    // 내 기록을 먼저 받는다. 예전에 마친 편을 기록하는 일이 여기서 일어난다
+    const me = await api("/api/me/stations");
+    const map = await api("/api/map");
+    renderHead(me);
+    renderLines(me, map);
+  } catch (e) {
+    showErrorAlert(messageEl, e, "도장첩을 불러오지 못했습니다");
+  } finally {
+    clearLoading(messageEl);
+  }
+}
+
+function renderHead(me) {
+  const next = me.nextLevelAt ? `${me.nextLevelAt - me.litCount}역에 더 불을 켜면 ${
+    BUU_LEVEL_NAMES[BUU_LEVELS[BUU_LEVELS.indexOf(me.level) + 1]]}가 돼요.` : "마지막 레벨이에요. 노선을 다 켜서 목도리를 모아요.";
+  document.getElementById("stampHead").innerHTML = `<section class="stamp-head">
+    ${buuSvg(me.level, me.litCount ? "happy" : "hello", me.scarf)}
+    <div><b>${BUU_LEVEL_NAMES[me.level]}</b><p>불 켠 역 ${me.litCount}</p><p>${next}</p>
+      <p>${me.scarf.length ? `목도리 ${me.scarf.length}칸` : "역이 다섯 곳 이상인 노선을 다 켜면 목도리를 둘러요."}</p></div>
+  </section>`;
+}
+
+function renderLines(me, map) {
+  const litAt = new Map(me.stamps.map(s => [s.stationId, s.litAt]));
+  document.getElementById("stampLines").innerHTML = map.domains.map(d => {
+    const open = d.topics.filter(t => t.light === "FULL" || t.problemTotal > 0);
+    if (open.length === 0) return "";
+    const lit = open.filter(t => t.light === "FULL").length;
+    return `<section class="stamp-line" style="--c:var(--line-${d.colorNo})">
+      <h2><span>${escapeHtml(d.label)}</span><small>${open.length}역 중 ${lit}역</small></h2>
+      <ul>${open.map(t => {
+        const on = t.light === "FULL", at = litAt.get(t.id);
+        return `<li><a class="${on ? "on" : ""}" href="/map.html#${encodeURIComponent(d.code)}-${t.id}">
+          <b>${escapeHtml(t.shortName)}</b><span>${on ? (at ? escapeHtml(shortDay(at.slice(0, 10))) : "불 켬") : t.light === "HALF" ? "반 켜짐" : "아직"}</span></a></li>`;
+      }).join("")}</ul></section>`;
+  }).join("");
+}
+</script>
+</body>
+</html>

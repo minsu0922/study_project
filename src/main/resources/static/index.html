@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오늘 — csquiz</title>
+<title>노선도 — csquiz</title>
 <!-- 검색 결과와 링크 미리보기가 읽는 설명. 아래 소개 화면의 문구와 같은 약속만 적는다 —
      화면에 없는 말을 여기서 하면 들어온 사람이 다른 곳에 온 줄 안다. -->
 <meta name="description" content="CS 면접을 매일 조금씩. 매일 10문제가 준비되고, 틀린 문제는 하루·사흘·일주일 뒤에 다시 나옵니다. 가입 없이 풀어볼 수 있습니다.">
@@ -72,36 +72,39 @@ try {
     </div>
   </section>
 
-  <!-- ═══ 로그인: 오늘 할 일 ═══
-       두 칸이다(2026-10-05). 왼쪽은 <내 것> — 히어로(오늘 할 일) / 통계 넷 / 분야별 진도.
-       오른쪽은 <가만히 둬도 늘어나는 것> — 커뮤니티 새 글과 최근 개념 문서, 곧 새 소식이다.
-
-       [왜 두 칸인가] 본문이 860px 한 칸이고 내용이 650px쯤에서 끝나, 넓은 화면에서는
-       좌우 426px씩과 아래 35%가 비어 있었다. 채울 것을 지어내지 않고, 이미 있는데 이 화면에
-       한 줄도 안 나오던 커뮤니티 글을 옆에 둔다. 좁은 화면에서는 한 칸으로 쌓인다(style.css). -->
+  <!-- ═══ 로그인: 노선도 ═══
+       오늘의 열차(할 일) → 노선 하나 → 새 소식 순서다. 분야별 진도는 노선 고르기가 대신하고 「내 기록」에 남아 있다. -->
   <section id="today" hidden>
+    <h1 class="visually-hidden">노선도</h1>
+    <div id="led"></div>
+
+    <div id="homeMap" hidden>
+      <div class="hm-tabs" id="hmTabs" role="group" aria-label="노선 고르기"></div>
+      <div class="hm-grid">
+        <div>
+          <div class="hm-map" id="hmMap"></div>
+          <div class="hm-legend" aria-hidden="true">
+            <span><i class="is-full"></i>불 켜진 역</span><span><i class="is-half"></i>반만 켜진 역</span>
+            <span><i class="is-none"></i>아직 어두운 역</span><span><i class="is-build"></i>공사 중</span>
+          </div>
+        </div>
+        <aside class="hm-side" id="hmSide" aria-label="고른 역" aria-live="polite"></aside>
+      </div>
+    </div>
+    <div id="mapMessage"></div>
+
     <div class="home-grid">
       <div class="home-main">
-        <!-- 히어로가 통째로 상황을 말한다(할 일 있음 / 오늘 몫 끝 / 첫날).
-             화면 제목 <h1>도 이 안에 있다 — 상황마다 문구가 달라지기 때문이다. -->
-        <div id="hero"></div>
-
-        <!-- 첫날에는 감춘다. 0이 넷 뜨는 것보다 히어로 안의 "여기 있는 것"이 맞는 정보다. -->
+        <!-- 첫날에는 감춘다. 0이 넷 뜨면 아무것도 없다는 말로 읽힌다 -->
         <div class="stat-row" id="stats" hidden></div>
 
-        <!-- 학습 로드맵(docs/26). 시작한 코스가 있으면 "이어서 하기"를 맨 위에, 그 아래 추천 코스 카드 -->
+        <!-- 코스(docs/26). 시작한 코스가 있으면 "이어서 하기"를 맨 위에, 그 아래 추천 코스 카드 -->
         <div class="section-label" id="pathLabel" hidden>
-          <span>학습 로드맵</span>
+          <span>코스</span>
           <a href="/paths.html">전체 보기 →</a>
         </div>
         <div id="pathBox"></div>
         <div class="lp-grid home-recs" id="pathRecs" hidden></div>
-
-        <div class="section-label" id="progLabel" hidden>
-          <span>분야별 진도</span>
-          <a href="/me.html">전체 보기 →</a>
-        </div>
-        <div class="progress-grid" id="progList" hidden></div>
       </div>
 
       <aside class="home-side" aria-label="새 소식">
@@ -123,34 +126,17 @@ try {
 
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
+<script src="/js/buu.js"></script>
+<script src="/js/train.js"></script>
+<script src="/js/home-map.js"></script>
 <script>
-/* 첫 화면 — "홈"이 아니라 "오늘"이다(2026-08-29에 바꿨고, 2026-09-06에 다시 짰다).
- *
- * [왜 광고가 아닌가]
- * 예전 홈은 큰 문구 + 시작 버튼 + 바로가기 카드였다. 처음 온 사람에게는 친절하지만
- * <매일 오는 사람에게는 매일 같은 광고>다. 이 앱의 약속이 "매일 조금씩"이라
- * 첫 화면이 답해야 하는 질문은 "이게 뭐 하는 곳인가"가 아니라 <오늘 뭐부터 하지>다.
- * 개편 시안에서 색이 찬 큰 판이 후보로 올라왔을 때 그것을 접은 근거도 이 문단이다.
- *
- * [세 덩이로 합쳤다]
- * 예전에는 컴포넌트가 넷이었다 — 할 일 줄, 첫 방문 안내, 분야 추천 줄, 통계 세 칸.
- * 넷이 "누가 어느 자리를 차지하나"를 서로 조건문으로 나눠 갖고 있었다.
- * 지금은 히어로 하나 / 통계 넷 / 진도 여섯이고, 앞의 둘은 히어로의 세 얼굴이 됐다.
- * "무엇을 보여 줄까"의 판단이 renderHero 한 곳에 모인다.
- *
- * [요청 둘을 나란히 보낸다]
- * 오늘의 퀴즈와 학습 요약은 히어로가 함께 봐야 해서 같이 보내고, 먼저 오는 쪽을
- * 기다리지 않는다(Promise.allSettled). 하나가 실패해도 나머지는 그린다 —
- * 첫 화면이 통째로 비면 앱이 죽은 것처럼 보인다.
- *
- * [진도의 분모는 이번에 서버에 생겼다]
- * study-summary의 domains[].total. 뒤집은 판단이라 사연이 길다 — StudySummaryResponse
- * 주석 참고. 화면 쪽 결론만 적으면 <절대값이 주인공이고 퍼센트는 안 쓴다>. */
+/* 첫 화면 — 로그인하면 노선도, 아니면 소개다. 같은 주소에서 갈린다(설계 2026-12-01-subway-home).
+ * 요청은 나란히 보내고 하나가 실패해도 나머지를 그린다. 첫 화면이 통째로 비면 앱이 죽은 것처럼 보인다. */
 // 폰 상단 바의 화면 이름도 로그인 여부로 갈린다 — 기둥 메뉴가 "소개"로 뜨는데
-// 상단 바만 "오늘"이면 같은 화면을 두 이름으로 부르게 된다(shell.js ANON_LABELS).
-renderShell({ active: "today", title: isLoggedIn() ? "오늘" : "소개" });
+// 상단 바만 "노선도"면 같은 화면을 두 이름으로 부르게 된다(shell.js ANON_LABELS).
+renderShell({ active: "today", title: isLoggedIn() ? "노선도" : "소개" });
 
-/* 새 소식 칸의 줄 수. 왼쪽 칸(히어로·통계·진도)과 높이가 맞도록 잡았다 — 늘리면 오른쪽만 길게 처진다.
+/* 새 소식 칸의 줄 수. 왼쪽 칸(통계·코스)과 높이가 맞도록 잡았다 — 늘리면 오른쪽만 길게 처진다.
    아래 loadRecentDocs가 선언 전에 읽으면 오류라(let·const) 부르는 곳보다 위에 둔다. */
 const HOME_POSTS = 3;
 const HOME_DOC_TOPICS = 3;
@@ -163,7 +149,6 @@ if (!isLoggedIn()) {
   // 두 칸을 담을 만큼 본문을 넓힌다. 비로그인 소개 화면은 읽는 화면이라 860px 그대로 둔다.
   document.querySelector("main").classList.add("home-wide");
   loadHome();
-  loadCurrentPath();
   loadRecentPosts();
   loadRecentDocs();
 }
@@ -302,141 +287,47 @@ function wireSample(p) {
   });
 }
 
-/** 오늘 화면의 세 덩이를 그린다. 두 요청을 나란히 보내고 결과를 나눠 쓴다. */
+/** 열차, 노선도, 통계, 코스를 그린다. 코스는 노선도의 처음 노선을 고르는 데도 쓴다. */
 async function loadHome() {
-  const [dailyRes, summaryRes] = await Promise.allSettled([
-    api("/api/me/daily-quiz"),
-    api("/api/me/study-summary"),
+  const value = r => r.status === "fulfilled" ? r.value : null;
+  const currentReq = api("/api/me/learning-paths/current");
+  loadCurrentPath(currentReq);
+  const [daily, summary, map, me, current] = await Promise.allSettled([
+    api("/api/me/daily-quiz"), api("/api/me/study-summary"), api("/api/map"), api("/api/me/stations"), currentReq,
   ]);
-  const daily = dailyRes.status === "fulfilled" ? dailyRes.value : null;
-  const summary = summaryRes.status === "fulfilled" ? summaryRes.value : null;
-
-  renderHero(daily, summary);
-  if (summary) {
-    // 첫날에는 통계를 감춘다. 히어로가 이미 "여기 있는 것"(문제 N개·분야 M개·문서 K편)을
-    // 말하고 있는데 그 아래에 0이 넷 더 뜨면, 같은 화면이 "많다"와 "없다"를 동시에 말한다.
-    if (summary.stats.attemptedTotal > 0) renderStats(summary.stats);
-    renderProgress(summary.domains);
-  }
+  renderLed(value(daily), value(summary));
+  // 첫날에는 통계를 감춘다
+  if (value(summary) && value(summary).stats.attemptedTotal > 0) renderStats(value(summary).stats);
+  if (value(map)) startHomeMap(value(map), value(me), value(current) && value(current).key);
+  else showErrorAlert(document.getElementById("mapMessage"), map.reason, "노선도를 불러오지 못했습니다");
 }
 
 /**
- * 히어로 — 상황이 문구·색·버튼을 다 정한다.
- *
- * <p>[왜 한 함수가 세 얼굴을 다 그리나] 셋은 <같은 자리에 번갈아> 뜬다. 함수를 셋으로
- * 나누면 "지금 어느 것이 떠 있나"를 부르는 쪽이 관리하게 되고, 둘이 동시에 뜨거나
- * 하나도 안 뜨는 상태가 생길 자리가 만들어진다. 한 함수가 innerHTML을 통째로 쓰면
- * 그런 상태 자체가 있을 수 없다.
- *
- * <p>[순서가 곧 우선순위다] 첫날 → 오늘 몫 끝 → 할 일 있음 → 못 불러옴.
- * 첫날이 맨 앞인 이유: 기록이 0인 사람에게는 "6문제 남았어요"보다 "여기가 뭐 하는
- * 곳인지"가 먼저다. 이 화면을 여는 것이 곧 세트 생성이라(지연 생성, docs/12)
- * 첫날에도 daily는 정상적으로 온다 — 그래서 데이터로는 안 갈리고 순서로 갈라야 한다.
+ * 오늘의 열차 — 상황이 문구와 단추를 정한다. 순서가 곧 우선순위다: 다 풂 → 첫날 → 남음 → 못 불러옴.
+ * 한 문제를 풀고 틀린 사람에게 "첫 열차"라고 하지 않도록 맞힌 수가 아니라 푼 수로 첫날을 가른다.
  */
-function renderHero(daily, summary) {
-  const el = document.getElementById("hero");
+function renderLed(daily, summary) {
   const due = summary ? summary.stats.reviewDue : 0;
-  const reviewBtn = due > 0
-    ? `<a class="btn btn-outline" href="/review.html">복습 ${due}개 ↻</a>` : "";
-
-  /* ① 첫날 — 아직 아무 기록이 없다
-   *
-   * <attemptedTotal>으로 가른다. 예전에는 solvedTotal(맞힌 수)을 봤는데, 그러면
-   * 한 문제를 풀고 틀린 사람에게 이 문구가 뜬다 — 오늘의 퀴즈는 "1 / 10"이라 하고
-   * 오답노트에는 그 문제가 들어가 있는데도 홈만 "첫 문제를 풀어볼까요"라고 한다.
-   * 방금 한 일이 없던 일이 되고, 초보자일수록 첫 문제를 틀린다. */
-  if (summary && summary.stats.attemptedTotal === 0) {
-    el.innerHTML = heroHtml({
-      eyebrow: todayLabel(),
-      title: "첫 문제를 풀어볼까요",
-      lead: "오늘의 퀴즈 10문제면 첫 기록이 남고, 내일부터 복습이 붙습니다.",
-      actions: `<a class="btn" href="/daily.html?start=1">오늘의 퀴즈 시작 →</a>`,
-    });
-    renderFacts(summary.domains.length);
-    return;
+  const total = daily ? daily.progress.total : 0, solved = daily ? daily.progress.solved : 0;
+  const left = Math.max(total - solved, 0);
+  let title, btn = `<a class="btn" href="/daily.html?start=1">${solved > 0 ? "이어서 풀기" : "열차 타기"}</a>`;
+  if (!daily) {
+    title = "오늘의 퀴즈를 불러오지 못했어요";
+    btn = `<a class="btn" href="/daily.html">오늘의 퀴즈로</a>`;
+  } else if (daily.completed || left === 0) {
+    title = "오늘 열차는 종점까지 왔어요";
+    btn = `<a class="btn" href="/quiz.html">더 풀어보기</a>`;
+  } else if (summary && summary.stats.attemptedTotal === 0) {
+    title = "첫 열차를 타 볼까요";
+  } else {
+    title = `오늘의 퀴즈, ${left}칸 남았어요`;
   }
-
-  // ② 오늘 몫을 끝낸 날 — 색과 문구가 함께 바뀐다(✓는 색으로만 알리지 않기 위한 것이다)
-  if (daily && (daily.completed || daily.progress.solved >= daily.progress.total)) {
-    el.innerHTML = heroHtml({
-      cls: "done",
-      eyebrow: todayLabel(),
-      title: "오늘 몫은 끝났어요 ✓",
-      lead: `${daily.progress.total}문제 전부 · 내일 아침에 새 문제가 준비돼요`,
-      actions: `<a class="btn btn-outline" href="/quiz.html">더 풀어보기</a>${reviewBtn}`,
-    });
-    return;
-  }
-
-  // ③ 할 일이 남았다
-  if (daily) {
-    const total = daily.progress.total;
-    const solved = daily.progress.solved;
-    const left = Math.max(total - solved, 0);
-    el.innerHTML = heroHtml({
-      eyebrow: `${todayLabel()} · 오늘의 퀴즈`,
-      title: `${left}문제 남았어요`,
-      lead: "10분이면 끝나요.",
-      bar: total > 0 ? Math.round(solved / total * 100) : 0,
-      barNow: solved,
-      barMax: total,
-      actions: `<a class="btn" href="/daily.html?start=1">${solved > 0 ? "이어서 풀기" : "시작하기"} →</a>${reviewBtn}`,
-    });
-    return;
-  }
-
-  // ④ 오늘 세트를 못 불러왔다 — 그래도 들어갈 문은 남긴다.
-  //    이 앱에서 매일 하는 행동이라 링크가 사라지면 화면이 고장 난 것으로 읽힌다.
-  el.innerHTML = heroHtml({
-    eyebrow: todayLabel(),
-    title: "오늘의 퀴즈",
-    lead: "지금은 진행 상황을 불러오지 못했어요.",
-    actions: `<a class="btn" href="/daily.html">오늘의 퀴즈로</a>${reviewBtn}`,
-  });
-}
-
-/** 히어로 마크업 한 벌. bar가 있으면 진행 바를 함께 그린다. */
-function heroHtml({ cls = "", eyebrow, title, lead, bar, barNow, barMax, actions }) {
-  return `<div class="hero-card ${cls}">
-    <div class="eyebrow">${escapeHtml(eyebrow)}</div>
-    <h1>${escapeHtml(title)}</h1>
-    <p class="lead">${escapeHtml(lead)}</p>
-    ${bar === undefined ? "" : `<div class="bar" role="progressbar"
-         aria-label="오늘의 퀴즈 진행률"
-         aria-valuenow="${barNow}" aria-valuemin="0" aria-valuemax="${barMax}"
-      ><i style="width:${bar}%"></i></div>`}
-    <div class="actions">${actions}</div>
-  </div>`;
-}
-
-/**
- * 첫날 히어로 안의 "여기 있는 것" 숫자 — 문제 N개 · 분야 M개 · 문서 K편.
- *
- * <p><b>왜 필요한가.</b> 통계는 "0 / 0 / 아직 기록 없음"으로 시작한다. 숫자로는 맞지만
- * 처음 온 사람에게 0 셋은 <이 앱에 아무것도 없다>로 읽힌다. 실제로는 문제 백 개가
- * 이미 있다. 그래서 첫날에는 "내가 쌓은 것"이 아니라 "여기 있는 것"을 센다.
- *
- * <p>예전에는 목록 API 둘을 {@code size=1}로 불러 {@code totalElements}만 빌려 썼다.
- * 이번 개편에서 랜딩용으로 만든 {@code GET /api/stats}가 같은 숫자를 한 번에 주므로
- * 요청 둘이 하나가 됐다 — 세는 것만을 위한 API를 새로 만든 게 아니라 이미 만든 것을
- * 여기서도 쓴다.
- *
- * <p>실패하면 이 줄만 안 뜬다. 히어로 본문은 이미 그려져 있다.
- */
-async function renderFacts(domainCount) {
-  try {
-    const s = await api("/api/stats");
-    const facts = [
-      [s.problemCount, "문제"],
-      [domainCount || s.domainCount, "분야"],
-      [s.documentCount, "편의 개념 문서"],
-    ];
-    const card = document.querySelector("#hero .hero-card");
-    if (!card) return;
-    card.insertAdjacentHTML("beforeend",
-      `<div class="facts">${facts.map(([v, label]) =>
-        `<div><b>${v}</b>${escapeHtml(label)}</div>`).join("")}</div>`);
-  } catch (e) { /* 숫자를 못 세면 그 줄만 없다 */ }
+  document.getElementById("led").innerHTML = `<section class="led" aria-label="오늘의 열차">
+    <div class="led-text"><span>이번 열차 · ${escapeHtml(todayLabel())}</span><b>${escapeHtml(title)}</b></div>
+    ${daily && total > 0 && total <= TRAIN_MAX ? trainHtml(total, solved, -1, "오늘의 퀴즈 진행률") : ""}
+    ${btn}
+    ${due > 0 ? `<a class="led-next" href="/review.html">다음 열차 <b>복습 ${due}문제</b></a>` : `<span class="led-next">복습 열차는 쉬어요</span>`}
+  </section>`;
 }
 
 /**
@@ -472,50 +363,7 @@ function renderStats(s) {
   box.hidden = false;
 }
 
-/**
- * 분야별 진도 — 여섯 줄.
- *
- * <p><b>왜 여섯만.</b> 분야가 열둘인데 홈에 다 깔면 스크롤이 한 판 더 는다. 홈이 답해야
- * 하는 질문은 "오늘 뭐부터 하지"이지 "나 얼마나 왔지"가 아니다. 뒤쪽 질문은 내 기록
- * 화면이 맡고, 여기에는 [전체 보기 →]만 둔다.
- *
- * <p><b>왜 많이 푼 순인가.</b> 적게 푼 순도 후보였다("다음에 뭘 할까"에 답한다). 그런데
- * 그러면 <매일 0에 가까운 분야가 첫 줄>이라 화면이 매일 똑같다 — 숫자가 바뀌는 것이
- * 이 목록의 값어치인데 그게 사라진다. "다음에 뭘 할까"는 내 기록 화면의 "약한 곳"이 맡는다.
- *
- * <p>첫날에는 전부 0이라 정렬이 무의미한데, 자바스크립트 sort는 안정 정렬이라 서버가
- * 준 순서(domain_setting의 sortOrder = 관리자가 화면에서 정한 순환 순서)가 그대로 남는다.
- */
-function renderProgress(domains) {
-  if (!domains || domains.length === 0) return;
-
-  // 문제가 아직 한 개도 없는 분야는 뺀다. "0 / 0"은 진도가 아니라 <빈 서랍>이라,
-  // 홈처럼 여섯 자리뿐인 곳에서는 실제로 풀 수 있는 분야의 자리를 빼앗는다.
-  // (내 기록 화면은 열둘을 다 보여 준다 — 거기는 "여기가 아직 비어 있다"도 정보다.)
-  const usable = domains.filter(d => d.total > 0);
-  if (usable.length === 0) return;
-
-  const top = usable.sort((a, b) => b.solved - a.solved).slice(0, 6);
-
-  document.getElementById("progList").innerHTML = top.map(d => {
-    // 분모가 0이면 막대를 0으로 둔다. 0으로 나누면 NaN이 style에 들어가 막대가 사라진다.
-    const pct = d.total > 0 ? Math.round(d.solved / d.total * 100) : 0;
-    return `<div class="progress-item">
-      <div class="row">
-        <span class="name">${escapeHtml(d.label)}</span>
-        <span class="num">${d.solved} <span class="of">/ ${d.total}</span></span>
-      </div>
-      <div class="bar" role="progressbar" aria-label="${escapeHtml(d.label)} 진도"
-           aria-valuenow="${d.solved}" aria-valuemin="0" aria-valuemax="${d.total}"
-        ><i style="width:${pct}%"></i></div>
-    </div>`;
-  }).join("");
-
-  document.getElementById("progLabel").hidden = false;
-  document.getElementById("progList").hidden = false;
-}
-
-/** "9월 6일 토요일" — 히어로 맨 윗줄. 매일 오는 화면이라 날짜가 바뀌는 것 자체가 정보다. */
+/** "9월 6일 토요일" — 전광판의 첫 줄. 매일 오는 화면이라 날짜가 바뀌는 것 자체가 정보다. */
 function todayLabel() {
   return new Date().toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" });
 }
@@ -531,13 +379,13 @@ function todayLabel() {
  * 날짜만 적는다 — 나중에 문서를 손보면 어긋날 표기라 문구로 약속하지 않는다.
  */
 /**
- * 학습 로드맵 칸 — 위에 "이어서 하기"(GET /api/me/learning-paths/current), 아래에 추천 코스 카드.
+ * 코스 칸 — 위에 "이어서 하기"(GET /api/me/learning-paths/current), 아래에 추천 코스 카드.
  * 추천은 이어서 하기가 있으면 둘, 없으면 셋이다. 둘 다 실패하면 칸을 통째로 비운다(첫 화면을 막지 않는다).
  */
-async function loadCurrentPath() {
+async function loadCurrentPath(currentReq) {
   const box = document.getElementById("pathBox");
   const [curRes, recRes] = await Promise.allSettled([
-    api("/api/me/learning-paths/current"),
+    currentReq,
     api("/api/me/learning-paths/recommended?size=3"),
   ]);
   const c = curRes.status === "fulfilled" ? curRes.value : null;
@@ -547,7 +395,7 @@ async function loadCurrentPath() {
   // 다 푼 코스는 이어서 할 것이 없어 추천 자리를 줄이지 않는다
   renderPathRecs(recs.slice(0, c && c.nextSeq ? 2 : 3));
   if (!c) {
-    // 추천 카드가 있으면 그것이 곧 시작할 곳이다. 없을 때만 로드맵으로 가는 한 줄을 둔다
+    // 추천 카드가 있으면 그것이 곧 시작할 곳이다. 없을 때만 코스 목록으로 가는 한 줄을 둔다
     box.innerHTML = recs.length ? "" : `<a class="card lp-card" href="/paths.html">
         <b class="lp-title">순서대로 공부하고 싶다면</b>
         <span class="meta">입문자 코스·분야별 코스를 골라 한 단계씩 읽고 풀어요.</span></a>`;
