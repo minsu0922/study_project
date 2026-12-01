@@ -33,6 +33,6 @@ public record MapResponse(List<DomainNode> domains, List<LinkNode> links) {
     }
 
     /** @param edition "BEGINNER" 또는 "ADVANCED" */
-    public record DocLink(String slug, String title, String edition) {
+    public record DocLink(String slug, String title, String edition, long problemTotal, long solved) {
     }
 }

@@ -101,7 +101,8 @@ public class MapService {
                     complete++;
                 }
             }
-            links.add(new DocLink(d.slug(), d.title(), d.advanced() ? "ADVANCED" : "BEGINNER"));
+            links.add(new DocLink(d.slug(), d.title(), d.advanced() ? "ADVANCED" : "BEGINNER",
+                    docTotal, p == null ? 0 : p.getSolved()));
         }
         boolean lit = litAt != null || (required > 0 && complete == required);
         return new TopicNode(s.id(), s.title(), s.shortName(), s.description(), links, total, attempted, solved,
