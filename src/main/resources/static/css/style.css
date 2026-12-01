@@ -1951,6 +1951,68 @@ button:disabled { background: var(--border-strong); cursor: default; transform: 
 .score-board .sub { color: var(--muted); font-size: var(--fs-2); margin-top: 4px; }
 .score-board .actions { margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
+/* ── 역에 불이 켜진 도착 화면(js/arrival.js) ──
+ * 색은 이 화면 안에서만 쓴다. 사이트 색으로 옮기는 일은 지하철 콘셉트 2단계에서 한다. */
+.arrival {
+  --ar-night: #191838; --ar-lit: #f2c94c; --ar-dot: #ffc91f; --ar-dot-edge: #1b1a3a;
+  margin-bottom: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  word-break: keep-all;
+}
+:root[data-theme="dark"] .arrival { --ar-lit: #7d6420; --ar-dot-edge: #eef2f7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .arrival { --ar-lit: #7d6420; --ar-dot-edge: #eef2f7; } }
+.ar-scene { position: relative; padding: 0 20px; background: var(--ar-lit); border-bottom: 14px solid #ffc91f; }
+.arrival.is-half .ar-scene { background: linear-gradient(90deg, var(--ar-lit) 50%, var(--ar-night) 50%); }
+.ar-lamps { display: flex; justify-content: space-around; margin: 0 -20px; padding-top: 22px; background: #10102a; }
+.ar-lamps i { width: 54px; height: 12px; border-radius: 0 0 8px 8px; background: #fff6d2; box-shadow: 0 10px 30px 10px rgba(255, 246, 210, .5); }
+.arrival.is-half .ar-lamps i:nth-child(n + 3) { background: #34326a; box-shadow: none; }
+.ar-sign { position: relative; max-width: 420px; margin: 26px auto 0; overflow: hidden; border-radius: 14px; background: #fff; color: #1b1a3a; text-align: center; }
+.ar-sign span { display: block; padding: 3px 12px; background: var(--c); color: var(--line-plate); font-size: var(--fs-2); font-weight: 700; }
+.ar-sign b { display: block; padding: 12px 14px 14px; font-size: var(--fs-6); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ar-cast { position: relative; display: flex; justify-content: center; max-width: 420px; margin: 8px auto 0; }
+.ar-cast .buu { display: block; width: 210px; height: auto; overflow: visible; margin-left: 12px; }
+/* 남색 제복이 밤 바탕에 묻히지 않게 테두리를 밝힌다 */
+.arrival.is-half .buu, :root[data-theme="dark"] .arrival .buu { filter: drop-shadow(0 0 1px #c9c6f5) drop-shadow(0 0 1px #c9c6f5) drop-shadow(0 0 1px #c9c6f5); }
+.ar-stamp {
+  position: absolute; right: 0; bottom: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 104px; height: 104px; padding: 8px; border: 5px double #1d5fa8; border-radius: 50%; background: #fff; color: #1d5fa8;
+  font-size: var(--fs-1); line-height: 1.25; text-align: center; transform: rotate(-12deg);
+}
+.ar-stamp b { font-size: var(--fs-2); line-height: 1.2; max-height: 2.4em; overflow: hidden; overflow-wrap: anywhere; }
+.ar-body { padding: 20px 24px 24px; text-align: center; }
+.ar-body h2 { margin: 0 0 6px; font-size: var(--fs-5); }
+.ar-body p { margin: 0 0 6px; color: var(--text-2); }
+.ar-body .ar-news { color: var(--text); font-size: var(--fs-4); font-weight: 800; }
+.ar-dots { position: relative; display: flex; justify-content: space-between; max-width: 420px; margin: 12px auto 0; }
+.ar-dots::before { content: ""; position: absolute; left: 8px; right: 8px; top: 6px; height: 4px; background: var(--c); }
+.ar-dots i { position: relative; width: 16px; height: 16px; border: 3px solid var(--c); border-radius: 50%; background: var(--card); }
+.ar-dots i.on { border-color: var(--ar-dot-edge); background: var(--ar-dot); }
+.ar-dots:has(i:only-child)::before { display: none; }
+.ar-dots i:only-child { margin: 0 auto; }
+.ar-rest { list-style: none; margin: 14px 0 0; padding: 0; color: var(--text-2); font-size: var(--fs-3); }
+.ar-body .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.fb-lit { margin-top: 10px; padding: 8px 12px; border-radius: var(--radius); background: #ffe9a8; color: #1b1a3a; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .arrival.is-full .ar-scene { animation: ar-light 1s .25s backwards; }
+  .arrival.is-full .ar-lamps i { animation: ar-lamp .3s backwards; }
+  .arrival.is-full .ar-lamps i:nth-child(1) { animation-delay: .25s; } .arrival.is-full .ar-lamps i:nth-child(2) { animation-delay: .45s; }
+  .arrival.is-full .ar-lamps i:nth-child(3) { animation-delay: .65s; } .arrival.is-full .ar-lamps i:nth-child(4) { animation-delay: .85s; }
+  .ar-stamp { animation: ar-stamp .35s 1.2s backwards; }
+}
+@keyframes ar-light { from { background: var(--ar-night); } }
+@keyframes ar-lamp { from { background: #34326a; box-shadow: none; } }
+@keyframes ar-stamp { from { opacity: 0; transform: rotate(12deg) scale(1.6); } }
+/* 기기 설정으로 어두울 때도 부우의 테두리를 밝힌다 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .arrival .buu { filter: drop-shadow(0 0 1px #c9c6f5) drop-shadow(0 0 1px #c9c6f5) drop-shadow(0 0 1px #c9c6f5); }
+}
+@media (max-width: 420px) {
+  .ar-cast { justify-content: flex-start; }
+  .ar-cast .buu { width: 188px; margin-left: 0; }
+  .ar-stamp { width: 96px; height: 96px; }
+  .ar-dots i { width: 13px; height: 13px; border-width: 2.5px; }
+  .ar-dots::before { top: 5px; height: 3px; }
+}
+
 /* 결과 화면의 오답 복기 목록 — 문제·내 답·정답·해설을 한 카드에 */
 .review-list h2 { font-size: var(--fs-4); margin: 26px 0 12px; }
 .miss-item .q { font-weight: 600; margin-bottom: 6px; }

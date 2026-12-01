@@ -50,6 +50,7 @@ function startPlayer(mountEl, problems, opts = {}) {
     selected: null,          // 현재 문제에서 고른 답(제출 전)
     answered: false,         // 현재 문제 채점 완료 여부(Enter 키의 의미가 제출→다음으로 바뀜)
     submitting: false,       // 제출 API 진행 중 — 더블클릭/Enter 연타로 중복 제출 방지
+    arrivals: [],            // 이번 풀이에서 불이 켜진 역(js/arrival.js)
     misses: [],              // 틀린 문제 기록(결과 화면 복기용) {q, my, ans, exp}
     finished: false,
     // 순서 배열 — 누른 순서대로 담기는 보기 id. 순서를 배열의 위치로만 표현해서
@@ -507,6 +508,7 @@ function startPlayer(mountEl, problems, opts = {}) {
   /** 채점 결과를 점수·복기 목록·화면에 반영한다. 서버가 채점한 것과 스스로 채점한 것이 같은 길로 온다. */
   function applyResult(p, r) {
     state.answered = true;
+    if (r.arrival) state.arrivals.push(r.arrival);
     if (r.correct) state.score++;
     else state.misses.push({
       q: p.question,
@@ -752,6 +754,7 @@ function startPlayer(mountEl, problems, opts = {}) {
           ${r.correct || !r.correctAnswer ? "" : `<div class="answer-line">정답: <b>${escapeHtml(r.correctAnswer)}</b></div>`}
         </div>
         <div class="fb-body">
+          ${arrivalNote(r.arrival)}
           ${explain.html ? `<div class="explain">${explain.html}</div>` : ""}
           ${explain.reread && !r.documentSlug ? `<div class="fb-note">다시 읽을 곳: ${escapeHtml(explain.reread)}</div>` : ""}
           ${wrongAnalysis(p, r)}
@@ -858,6 +861,7 @@ function startPlayer(mountEl, problems, opts = {}) {
       : `<button id="retryBtn" class="btn-outline">같은 문제 다시 풀기</button>`;
 
     mountEl.innerHTML = `
+      ${arrivalHtml(state.arrivals)}
       <div class="card score-board fade-in">
         <div class="big">${score}<small> / ${total}</small></div>
         <div class="msg">${msg}</div>
@@ -877,6 +881,7 @@ function startPlayer(mountEl, problems, opts = {}) {
       if (opts.onExit) opts.onExit();
     });
 
+    announceArrival(mountEl);
     loadReviewBadge();             // 방금 틀린 문제로 복습 개수가 바뀌었을 수 있다 — 배지 갱신
     if (opts.onFinish) opts.onFinish(score, total, state.misses);
     window.scrollTo({ top: 0 });
