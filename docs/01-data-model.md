@@ -358,6 +358,8 @@
 | ReviewItem → User·Problem | `CASCADE` | 문제가 사라지면 복습할 것도 없다 |
 | DailyQuiz → User | `CASCADE` | |
 | Submission → User·Problem | `RESTRICT` | 제출 이력은 보존 |
+| DocumentClear → User | `CASCADE` | 마친 편의 기록(V56). 노선을 다 켠 LineClear도 같다 |
+| DocumentClear → Document | `SET NULL` | 문서를 지워도 켠 역의 수가 줄지 않아야 한다 |
 | DailyQuizItem → Problem·Submission | `RESTRICT` | 세트에 들어간 것은 함부로 못 지운다 |
 | 초안 → problem·document | **FK 없음** | 이력이라 원본이 사라져도 남아야 한다 |
 | `problem.document_slug` → `document.slug` | **FK 없음** | 문제가 문서보다 먼저 승인될 수 있다 |

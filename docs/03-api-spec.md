@@ -373,9 +373,21 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
   "correctAnswer": "전송 계층",
   "explanation": "TCP/UDP는 전송(Transport) 계층 프로토콜이다.",
   "submissionId": 5001,
-  "documentSlug": "osi-7-layer"
+  "documentSlug": "osi-7-layer",
+  "arrival": {
+    "light": "FULL",
+    "stationId": 1107, "stationName": "HTTP 메서드",
+    "lineCode": "NETWORK", "lineLabel": "네트워크", "colorNo": 1,
+    "clearedEdition": "ADVANCED",
+    "lineLit": 7, "lineTotal": 15,
+    "litCount": 10, "level": "DRIVER", "levelUp": false, "nextLevelAt": 15,
+    "lineCleared": false, "scarf": [],
+    "next": { "id": 1108, "name": "쿠키", "slug": "http-cookie" }
+  }
 }
 ```
+- `arrival`: 이 정답으로 노선도의 역에 불이 켜졌을 때만 온다. 아니면 `null`이다. 편 하나의 문제를 다 맞히면 `HALF`,
+  공개된 편을 다 마치면 `FULL`. 설계는 `superpowers/specs/2026-12-01-station-light-design.md`
 - `correctAnswer`: 객관식=정답 Choice text, OX=`O`/`X`, 단답형=대표 정답(첫 `|` 토큰),
   짝짓기=`"왼쪽 → 오른쪽"` 쌍을 **줄바꿈**으로 이은 것, 순서 배열=항목 글을 `" → "`로 이은 것.
   저장값(`"3|2|1|4"`, 토큰)을 그대로 내보내면 학습자가 읽을 수 없어 서버가 글자로 되돌린다.

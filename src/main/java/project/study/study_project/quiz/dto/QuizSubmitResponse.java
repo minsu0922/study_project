@@ -22,6 +22,7 @@ import java.util.List;
  *                      여기 실린 것은 "왜 그 오답이 틀렸는가"다. 옛 문제는 오답 설명이 통짜
  *                      해설 안에 녹아 있어 {@code rationale}이 전부 {@code null}로 오고,
  *                      화면은 그것을 보고 옛 형식으로 그린다(V15)
+ * @param arrival       이 정답으로 역에 불이 켜졌으면 그 소식, 아니면 null. 기록 없는 채점은 늘 null이다
  */
 public record QuizSubmitResponse(
         Long problemId,
@@ -30,6 +31,7 @@ public record QuizSubmitResponse(
         String explanation,
         Long submissionId,
         String documentSlug,
-        List<QuizChoiceResult> choices
+        List<QuizChoiceResult> choices,
+        StationArrival arrival
 ) {
 }

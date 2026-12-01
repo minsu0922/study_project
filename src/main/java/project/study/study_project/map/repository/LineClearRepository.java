@@ -4,6 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.map.domain.LineClear;
 
 import java.time.LocalDateTime;
@@ -19,6 +20,8 @@ public interface LineClearRepository extends JpaRepository<LineClear, Long> {
             """, nativeQuery = true)
     void record(@Param("userId") Long userId, @Param("domain") String domain,
                 @Param("clearedAt") LocalDateTime clearedAt);
+
+    boolean existsByUserIdAndDomain(Long userId, DomainCode domain);
 
     List<LineClear> findAllByUserIdOrderByClearedAtAscIdAsc(Long userId);
 }

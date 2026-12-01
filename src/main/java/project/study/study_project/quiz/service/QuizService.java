@@ -18,6 +18,7 @@ import project.study.study_project.quiz.dto.QuizProblemItem;
 import project.study.study_project.quiz.dto.QuizResponse;
 import project.study.study_project.quiz.dto.QuizSubmitRequest;
 import project.study.study_project.quiz.dto.QuizSubmitResponse;
+import project.study.study_project.quiz.dto.StationArrival;
 import project.study.study_project.quiz.repository.ProblemRepository;
 import project.study.study_project.quiz.repository.SubmissionRepository;
 import project.study.study_project.quiz.support.MatchToken;
@@ -146,7 +147,7 @@ public class QuizService {
         // ReviewItem의 유일한 쓰기 경로다(갱신 규칙의 정합성 관리 지점 최소화).
         // 세트에 없는 문제면 데일리 쪽이 조용히 무시하므로 일반 풀이 경로에 영향 없다.
         submissionListeners.forEach(listener -> listener.onSubmission(userId, submission));
-        stationRecorder.record(userId, submission);
+        StationArrival arrival = stationRecorder.record(userId, submission).orElse(null);
 
         // 보기별 결과는 객관식에만 있다. OX·단답형에서 빈 목록을 내리는 것은 null보다 낫다 —
         // 화면이 유형마다 다른 검사를 하지 않고 "비었으면 안 그린다" 하나로 끝난다.
@@ -158,7 +159,7 @@ public class QuizService {
         return new QuizSubmitResponse(
                 problem.getId(), result.correct(), result.correctAnswer(),
                 problem.getExplanation(), submission.getId(),
-                existingDocumentSlug(problem.getDocumentSlug()), choiceResults);
+                existingDocumentSlug(problem.getDocumentSlug()), choiceResults, arrival);
     }
 
     /**
@@ -205,7 +206,7 @@ public class QuizService {
         return new QuizSubmitResponse(
                 problem.getId(), result.correct(), result.correctAnswer(),
                 problem.getExplanation(), null,
-                existingDocumentSlug(problem.getDocumentSlug()), choiceResults);
+                existingDocumentSlug(problem.getDocumentSlug()), choiceResults, null);
     }
 
     /**
