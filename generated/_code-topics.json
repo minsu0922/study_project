@@ -34,6 +34,7 @@
     "domain" : "LANGUAGE_RUNTIME",
     "topic" : "리스트 순회 중 수정과 ConcurrentModificationException"
   }, {
+    "id" : 1151,
     "domain" : "LANGUAGE_RUNTIME",
     "topic" : "==과 equals, Integer 캐시"
   } ]
