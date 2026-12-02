@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="csquiz">
 <meta property="og:title" content="csquiz — 어두운 역에 불을 켜며 배우는 CS">
-<meta property="og:description" content="글을 읽고 문제를 맞히면 역에 불이 켜져요. 매일 10문제, 틀린 문제는 복습 열차로 돌아옵니다.">
+<meta property="og:description" content="글을 읽고 문제를 맞히면 역에 불이 켜져요. 매일 10문제, 틀린 문제는 복습으로 다시 만나요.">
 <script>
 /* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — 이 화면들에서 유일하게 인라인인 코드다.
    shell.js는 <body> 끝에서 도는데 거기서 붙이면 다크를 고른 사람도 첫 그림이 라이트로
@@ -39,7 +39,7 @@ try {
           <p class="land-lead">글을 읽고 문제를 맞히면 역에 불이 켜져요.<span id="landCount"></span></p>
           <!-- 가입 없이 풀어 보는 길은 바로 옆 맛보기 문제가 맡는다. 단추 둘이 같은 말을 하지 않게 둘째 단추는 노선도로 보낸다 -->
           <div class="land-cta">
-            <a href="/signup.html" class="btn btn-lg">가입하고 출발하기</a>
+            <a href="/signup.html" class="btn btn-lg">가입하고 시작하기</a>
             <a href="/map.html" class="btn btn-lg land-ghost">노선도 둘러보기</a>
           </div>
           <div class="land-buu"><div id="landBuu" aria-hidden="true"></div><p id="landTalk" aria-live="polite">먼저 한 문제 풀어 볼래요? 가입 없이 채점해요.</p></div>
@@ -54,8 +54,8 @@ try {
       <div class="land-steps">
         <div><div class="land-pic is-read"><div class="land-page" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div data-buu="DRIVER focus"></div></div>
           <h3>글을 읽고</h3><p>역마다 입문편과 심화편이 있어요. 비유와 그림으로 처음부터 풀어 써요.</p></div>
-        <div><div class="land-pic is-ride"><b>오늘의 열차, 네 칸 남았어요</b><div id="landTrain"></div></div>
-          <h3>매일 열 칸을 풀면</h3><p>하루 열 문제, 10분이면 끝나요. 틀린 문제는 하루, 사흘, 일주일 뒤 복습 열차로 돌아와요.</p></div>
+        <div><div class="land-pic is-ride"><b>오늘의 퀴즈, 네 문제 남았어요</b><div id="landTrain"></div></div>
+          <h3>매일 열 문제를 풀면</h3><p>하루 열 문제, 10분이면 끝나요. 틀린 문제는 하루, 사흘, 일주일 뒤 복습으로 다시 나와요.</p></div>
         <div><div class="land-pic is-stamp"><div data-buu="DRIVER happy"></div><span class="land-stamp" aria-hidden="true">불 켬<b>DNS</b></span></div>
           <h3>역에 불이 켜져요</h3><p>켜진 역은 꺼지지 않아요. 도장첩에 날짜와 함께 남아요.</p></div>
       </div>
@@ -81,13 +81,13 @@ try {
     </section>
 
     <section class="land-go">
-      <h2>첫 열차가 곧 출발해요</h2>
-      <a href="/signup.html" class="btn btn-lg">가입하고 출발하기</a>
+      <h2>첫 역에 불을 켜 볼까요</h2>
+      <a href="/signup.html" class="btn btn-lg">가입하고 시작하기</a>
     </section>
   </section>
 
   <!-- ═══ 로그인: 노선도 ═══
-       오늘의 열차(할 일) → 노선 하나 → 공부하던 코스 순서다. 통계와 분야별 진도는 「내 기록」에 있다. -->
+       오늘의 퀴즈(할 일) → 노선 하나 → 공부하던 코스 순서다. 통계와 분야별 진도는 「내 기록」에 있다. -->
   <section id="today" hidden>
     <h1 class="visually-hidden">노선도</h1>
     <div id="led"></div>
@@ -151,7 +151,7 @@ async function loadLanding() {
     const [level, mood] = el.dataset.buu.split(" ");
     el.innerHTML = buuSvg(level, mood);
   });
-  document.getElementById("landTrain").innerHTML = trainHtml(10, 6, -1, "오늘의 열차 견본");
+  document.getElementById("landTrain").innerHTML = trainHtml(10, 6, -1, "오늘의 퀴즈 견본");
   setLandBuu("point");
 
   const [mapRes, statsRes] = await Promise.allSettled([api("/api/map"), api("/api/stats")]);
@@ -290,7 +290,7 @@ function wireSample(p, at) {
         hint.textContent = "등 하나가 켜졌어요. 가입하면 기록이 남아요.";
       } else {
         setLandBuu("oops", right ? "아쉬워요. 초록 칸이 정답이에요. 다시 탈 수 있어요." : "아쉬워요. 다시 탈 수 있어요.");
-        hint.textContent = "가입하면 틀린 문제가 복습 열차로 돌아와요.";
+        hint.textContent = "가입하면 틀린 문제가 복습으로 다시 나와요.";
       }
       more.innerHTML = r.explanation ? `<details><summary>해설 보기</summary><p>${escapeHtml(r.explanation)}</p></details>` : "";
       submitBtn.textContent = "다시 풀기";
