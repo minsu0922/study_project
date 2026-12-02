@@ -387,22 +387,18 @@ function sessionExpiredNote(main) {
  */
 const MY_MENUS = [
   { group: "학습", items: [
+    // 마이페이지가 「나」의 첫 화면이다(2026-12-02). 직급·바로가기·최근 켠 역·계정이 한 화면에 있다
+    { key: "mypage",        label: "마이페이지", href: "/mypage.html",       icon: "user" },
     { key: "me",            label: "내 기록",   href: "/me.html",            icon: "chart" },
     { key: "stamps",        label: "도장첩",    href: "/stamps.html",        icon: "flag" },
     { key: "history",       label: "풀이 이력", href: "/history.html",       icon: "clock" },
     { key: "wrong",         label: "오답노트",  href: "/review.html#list",    icon: "noteX" },
     { key: "bookmarks",     label: "북마크",    href: "/bookmarks.html",     icon: "star" },
   ] },
-  { group: "활동", items: [
-    { key: "notifications", label: "알림",      href: "/notifications.html", icon: "bell" },
-  ] },
+  // 계정 일 넷(닉네임·비밀번호·복구 코드·탈퇴)은 마이페이지 아래 「계정」 줄에서 펼친다
   { group: "계정", items: [
-    { key: "profile",       label: "프로필",    href: "/mypage.html#profile",  icon: "user" },
-    { key: "password",      label: "비밀번호",  href: "/mypage.html#password", icon: "key" },
-    { key: "recovery",      label: "복구 코드", href: "/mypage.html#recovery", icon: "shield" },
-    { key: "leave",         label: "회원 탈퇴", href: "/mypage.html#leave",    icon: "logout" },
-  ] },
-  { group: "설정", items: [
+    { key: "notifications", label: "알림",      href: "/notifications.html", icon: "bell" },
+    { key: "account",       label: "계정 설정", href: "/mypage.html#account", icon: "key" },
     { key: "settings",      label: "화면 설정", href: "/settings.html",      icon: "sliders" },
   ] },
 ];

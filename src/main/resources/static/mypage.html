@@ -24,150 +24,158 @@ try {
   <nav class="my-side" id="mySide" aria-label="내 메뉴"></nav>
   <div class="my-body">
   <h1>마이페이지</h1>
-  <p class="meta">이 계정에 대한 것만 모여 있습니다.</p>
-  <!-- 글쓰기 정지 안내. 토론방에 가서 글을 쓰려다 알게 하지 않고, 계정 화면에서 먼저 보인다.
-       어느 칸을 열어도 보이게 칸 밖에 둔다. -->
+  <!-- 글쓰기 정지 안내. 토론방에 가서 글을 쓰려다 알게 하지 않고, 이 화면에 들어오면 먼저 보인다 -->
   <div id="suspensionNotice" role="status"></div>
 
-  <!-- 칸 넷 — 사이드바의 프로필·비밀번호·복구 코드·회원 탈퇴. 한 번에 하나만 보인다(#주소) -->
-  <section data-panel="profile">
-  <div class="section-label"><span>계정</span></div>
-  <div class="setting-row" style="border-top:0">
-    <div id="accountLine"></div>
-    <!-- id가 아니라 data-action이다. 로그아웃이 놓이는 자리가 여럿이라(여기 · 콘솔 띠)
-         id로 잡으면 문서에 같은 id가 둘 이상 생기고, getElementById가 그중 하나만
-         돌려주는 바람에 <보이는 버튼이 안 눌리는> 일이 실제로 있었다(shell.js 주석). -->
-    <button class="btn btn-outline" data-action="logout">로그아웃</button>
-  </div>
+  <!-- 「나」의 첫 화면(2026-12-02 시안 「7 마이페이지 A안」): 부우 카드 → 바로가기 넷 → 최근 불 켠 역 → 계정 -->
+  <section class="mp-buu" id="buuCard" aria-label="내 직급" hidden></section>
+  <nav class="mp-tiles" id="tiles" aria-label="바로가기"></nav>
 
-  <!-- 펼쳐 둔다 — 2026-09-08. 처음에는 <details>로 접어 뒀는데(설정 화면에 얹혀 있던
-       시절의 모양이다), 화면이 갈라진 뒤로는 접을 이유가 없어졌다. 이 화면에 있는 것은
-       계정에 대한 셋뿐이고, 여기 온 사람은 그중 하나를 하러 온 것이다.
-       접힌 칸은 <무엇이 있는지 보려면 한 번 더 눌러야> 하고, 그 한 번이 목록을 훑는 것을
-       막는다. 접기는 항목이 많아 시야가 넘칠 때 쓰는 장치다. -->
-  <!-- 닉네임(V21). 비밀번호보다 위에 두는 이유: 셋 중 가장 자주 만지고 가장 덜 위험하다. -->
-  <div class="setting-row stacked" id="nickPanel">
-    <b class="setting-head">닉네임</b>
-    <div class="meta">토론에서 글쓴이로 보이는 이름입니다. 로그인 아이디는 다른 사람에게 보이지 않습니다.</div>
-    <div id="nickMessage" role="alert" aria-live="assertive"></div>
-    <form id="nickForm" style="margin-top:10px; max-width:420px">
-      <div class="field">
-        <label for="nickInput">닉네임 (2~12자, 한글·영문·숫자·밑줄)</label>
-        <input type="text" id="nickInput" required minlength="2" maxlength="12"
-               pattern="[가-힣A-Za-z0-9_]{2,12}" autocomplete="nickname">
-      </div>
-      <button type="submit" id="nickSubmit">닉네임 저장</button>
-    </form>
-  </div>
+  <section id="stampSec" hidden>
+    <h2 class="mp-h2">최근 불 켠 역</h2>
+    <div class="mp-stamps" id="stampList"></div>
   </section>
 
-  <section data-panel="password" hidden>
-  <div class="setting-row stacked" id="pwPanel">
-    <b class="setting-head">비밀번호 변경</b>
-    <div id="pwMessage" role="alert" aria-live="assertive"></div>
-    <form id="pwForm" style="margin-top:10px; max-width:420px">
-      <div class="field">
-        <label for="curPw">지금 비밀번호</label>
-        <input type="password" id="curPw" required autocomplete="current-password">
+  <section id="account" aria-labelledby="accountTitle">
+    <h2 class="mp-h2" id="accountTitle">계정</h2>
+    <div class="mp-rows">
+      <div class="mp-row">
+        <b>아이디</b><span class="mp-val" id="accountLine"></span>
+        <!-- id가 아니라 data-action이다. 로그아웃이 놓이는 자리가 여럿이라(여기 · 콘솔 띠)
+             id로 잡으면 문서에 같은 id가 둘 이상 생기고, getElementById가 그중 하나만
+             돌려주는 바람에 <보이는 버튼이 안 눌리는> 일이 실제로 있었다(shell.js 주석). -->
+        <button class="btn btn-outline btn-sm" data-action="logout">로그아웃</button>
       </div>
-      <div class="field">
-        <label for="newPw">새 비밀번호 (8자 이상, 영문+숫자 포함)</label>
-        <input type="password" id="newPw" required autocomplete="new-password"
-               pattern="(?=.*[A-Za-z])(?=.*\d).{8,}"
-               title="8자 이상이며 영문과 숫자를 포함해야 합니다">
-      </div>
-      <div class="field">
-        <label for="newPw2">새 비밀번호 확인</label>
-        <input type="password" id="newPw2" required autocomplete="new-password">
-        <div class="field-error" id="pw2Error" hidden>비밀번호가 서로 다릅니다.</div>
-      </div>
-      <!-- 가입·로그인 화면과 같은 장치다(그쪽 주석 참고). 여기서는 칸이 셋이라
-           오타 한 번의 값이 가장 크다 — 지금 비밀번호를 틀리면 아무것도 안 바뀌고,
-           새 비밀번호를 잘못 치면 <다음 로그인에서야> 알게 된다. -->
-      <label class="pw-reveal">
-        <input type="checkbox" id="pwReveal"> 비밀번호 보기
-      </label>
-      <button type="submit" id="pwSubmit">비밀번호 바꾸기</button>
-    </form>
 
-  </div>
-  </section>
-
-  <section data-panel="recovery" hidden>
-  <!-- 복구 코드(V32). 비밀번호를 잊으면 이 코드로만 다시 정할 수 있다. -->
-  <div class="setting-row stacked" id="recoveryPanel">
-    <b class="setting-head">복구 코드</b>
-    <div class="meta">비밀번호를 잊었을 때 로그인 화면에서 이 코드로 다시 정합니다.
-      코드는 서버에 원문이 남지 않아 다시 보여 드릴 수 없습니다 — 잃어버렸다면 새로 받으세요.</div>
-    <div class="meta" id="recoveryStatus" style="margin-top:6px"></div>
-    <div id="recoveryMessage" role="alert" aria-live="assertive"></div>
-    <form id="recoveryForm" style="margin-top:10px; max-width:420px">
-      <div class="field">
-        <label for="recoveryPw">지금 비밀번호</label>
-        <input type="password" id="recoveryPw" required autocomplete="current-password">
+      <!-- 줄마다 [바꾸기]를 누르면 그 줄 아래에 입력 칸이 펼쳐진다. 한 번에 하나만 열린다(openRow) -->
+      <div class="mp-row">
+        <b>닉네임</b><span class="mp-val" id="nickNow"></span>
+        <button class="btn btn-outline btn-sm" data-open="profile" aria-expanded="false" aria-controls="nickPanel">바꾸기</button>
       </div>
-      <button type="submit" id="recoverySubmit">복구 코드 새로 받기</button>
-    </form>
-    <div class="recovery-code" id="recoveryCode" hidden></div>
-  </div>
-  </section>
-
-  <section data-panel="leave" hidden>
-  <div class="section-label"><span>위험한 일</span></div>
-  <div class="setting-row stacked" style="border-top:0" id="byePanel">
-    <b class="setting-head">회원 탈퇴</b>
-    <p class="meta" style="margin-top:8px">
-      계정과 <b>내 학습 기록이 전부 사라집니다</b> — 풀이 기록, 복습 일정, 오답노트,
-      오늘의 퀴즈, 보낸 제보까지. <b>되돌릴 수 없고</b> 되살려 줄 방법도 없습니다.
-    </p>
-    <div id="byeMessage" role="alert" aria-live="assertive"></div>
-    <form id="byeForm" style="margin-top:10px; max-width:420px">
-      <div class="field">
-        <label for="byePw">확인을 위해 비밀번호를 입력하세요</label>
-        <input type="password" id="byePw" required autocomplete="current-password">
+      <div class="mp-panel" id="nickPanel" data-panel="profile" hidden>
+        <div class="meta">토론에서 글쓴이로 보이는 이름입니다. 로그인 아이디는 다른 사람에게 보이지 않습니다.</div>
+        <div id="nickMessage" role="alert" aria-live="assertive"></div>
+        <form id="nickForm">
+          <div class="field">
+            <label for="nickInput">닉네임 (2~12자, 한글·영문·숫자·밑줄)</label>
+            <input type="text" id="nickInput" required minlength="2" maxlength="12"
+                   pattern="[가-힣A-Za-z0-9_]{2,12}" autocomplete="nickname">
+          </div>
+          <button type="submit" id="nickSubmit">닉네임 저장</button>
+        </form>
       </div>
-      <!-- 두 번 눌러야 지워진다(armedAction과 같은 생각). 첫 누름은 "정말?"이고
-           둘째 누름이 진짜다 — confirm 창을 띄우는 것보다 되돌리기 쉽다. -->
-      <button type="submit" class="danger" id="byeSubmit">탈퇴하기</button>
-    </form>
-  </div>
+
+      <div class="mp-row">
+        <b>비밀번호</b><span class="mp-val" aria-hidden="true">••••••••</span>
+        <button class="btn btn-outline btn-sm" data-open="password" aria-expanded="false" aria-controls="pwPanel">바꾸기</button>
+      </div>
+      <div class="mp-panel" id="pwPanel" data-panel="password" hidden>
+        <div id="pwMessage" role="alert" aria-live="assertive"></div>
+        <form id="pwForm">
+          <div class="field">
+            <label for="curPw">지금 비밀번호</label>
+            <input type="password" id="curPw" required autocomplete="current-password">
+          </div>
+          <div class="field">
+            <label for="newPw">새 비밀번호 (8자 이상, 영문+숫자 포함)</label>
+            <input type="password" id="newPw" required autocomplete="new-password"
+                   pattern="(?=.*[A-Za-z])(?=.*\d).{8,}"
+                   title="8자 이상이며 영문과 숫자를 포함해야 합니다">
+          </div>
+          <div class="field">
+            <label for="newPw2">새 비밀번호 확인</label>
+            <input type="password" id="newPw2" required autocomplete="new-password">
+            <div class="field-error" id="pw2Error" hidden>비밀번호가 서로 다릅니다.</div>
+          </div>
+          <!-- 가입·로그인 화면과 같은 장치다(그쪽 주석 참고). 여기서는 칸이 셋이라
+               오타 한 번의 값이 가장 크다 — 지금 비밀번호를 틀리면 아무것도 안 바뀌고,
+               새 비밀번호를 잘못 치면 <다음 로그인에서야> 알게 된다. -->
+          <label class="pw-reveal">
+            <input type="checkbox" id="pwReveal"> 비밀번호 보기
+          </label>
+          <button type="submit" id="pwSubmit">비밀번호 바꾸기</button>
+        </form>
+      </div>
+
+      <!-- 복구 코드(V32). 비밀번호를 잊으면 이 코드로만 다시 정할 수 있다. -->
+      <div class="mp-row">
+        <b>복구 코드</b><span class="mp-val" id="recoveryShort">비밀번호를 잊었을 때 쓰는 코드</span>
+        <button class="btn btn-outline btn-sm" data-open="recovery" aria-expanded="false" aria-controls="recoveryPanel">새로 받기</button>
+      </div>
+      <div class="mp-panel" id="recoveryPanel" data-panel="recovery" hidden>
+        <div class="meta">비밀번호를 잊었을 때 로그인 화면에서 이 코드로 다시 정합니다.
+          코드는 서버에 원문이 남지 않아 다시 보여 드릴 수 없습니다 — 잃어버렸다면 새로 받으세요.</div>
+        <div class="meta" id="recoveryStatus" style="margin-top:6px"></div>
+        <div id="recoveryMessage" role="alert" aria-live="assertive"></div>
+        <form id="recoveryForm">
+          <div class="field">
+            <label for="recoveryPw">지금 비밀번호</label>
+            <input type="password" id="recoveryPw" required autocomplete="current-password">
+          </div>
+          <button type="submit" id="recoverySubmit">복구 코드 새로 받기</button>
+        </form>
+        <div class="recovery-code" id="recoveryCode" hidden></div>
+      </div>
+
+      <div class="mp-row">
+        <b>회원 탈퇴</b><span class="mp-val">기록과 글이 모두 지워져요</span>
+        <button class="btn btn-outline btn-sm mp-danger" data-open="leave" aria-expanded="false" aria-controls="byePanel">탈퇴하기</button>
+      </div>
+      <div class="mp-panel" id="byePanel" data-panel="leave" hidden>
+        <p class="meta">
+          계정과 <b>내 학습 기록이 전부 사라집니다</b> — 풀이 기록, 복습 일정, 오답노트,
+          오늘의 퀴즈, 보낸 제보까지. <b>되돌릴 수 없고</b> 되살려 줄 방법도 없습니다.
+        </p>
+        <div id="byeMessage" role="alert" aria-live="assertive"></div>
+        <form id="byeForm">
+          <div class="field">
+            <label for="byePw">확인을 위해 비밀번호를 입력하세요</label>
+            <input type="password" id="byePw" required autocomplete="current-password">
+          </div>
+          <!-- 두 번 눌러야 지워진다(armedAction과 같은 생각). 첫 누름은 "정말?"이고
+               둘째 누름이 진짜다 — confirm 창을 띄우는 것보다 되돌리기 쉽다. -->
+          <button type="submit" class="danger" id="byeSubmit">탈퇴하기</button>
+        </form>
+      </div>
+    </div>
   </section>
   </div>
 </main>
 
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
+<script src="/js/buu.js"></script>
 <script>
-/* 마이페이지 — <b>계정</b>을 다루는 화면. 2026-09-08 신설.
+/* 마이페이지 — 「나」 구역의 첫 화면. 내 상태(부우·숫자 넷·최근 켠 역)를 보이고, 계정 일은 맨 아래 줄에서 한다.
  *
- * [왜 화면이 따로인가]
- * 이 항목들은 원래 설정 화면에 있었다. 설정은 <이 브라우저에 저장되는 취향>을 고르는
- * 자리인데, 비밀번호 변경과 탈퇴는 서버의 내 계정을 바꾼다 — 되돌리는 방법도, 잘못
- * 눌렀을 때의 대가도 전혀 다른 일이다.
+ * [2026-12-02 개편] 예전에는 계정 일 넷만 있는 화면이었고, 사이드바의 프로필·비밀번호·복구 코드·탈퇴가
+ * #주소로 칸을 하나씩 열었다. 지금은 계정 줄 아래에 그 자리에서 펼친다. 닉네임을 바꾸러 온 사람 눈앞에
+ * 탈퇴 폼이 서 있지 않도록 한 번에 한 칸만 연다. 옛 주소(#profile·#password·#recovery·#leave)는 그 칸을 연다.
  *
- * 한 번은 "내 기록"(me.html) 안으로 옮겨 봤다. 화면 수를 안 늘리려는 선택이었는데,
- * 실제로 띄워 보니 <통계·진도를 보러 온 화면 아래에 탈퇴 폼이 붙어> 있었다.
- * 성격이 다른 것을 한 화면에 넣은 문제가 그대로 옮겨 온 셈이라, 화면을 갈랐다.
- * 지금은 셋이 각자 한 가지만 한다 — 내 기록은 <학습 데이터>, 마이페이지는 <계정>,
- * 설정은 <취향>.
- *
- * [탭바에 없다]
- * 폰 탭은 다섯이 상한이고 학습 화면이 다 쓴다(shell.js MENUS). 좁은 화면에서 여기로
- * 오는 길은 <상단 바의 아이콘>이다 — 한때 내 기록 화면 안에 입구를 뒀는데, 메뉴에 이미
- * 있는 화면을 본문에서 또 가리키는 모양이라 걷어냈다. 길은 셸이 낸다.
- *
- * [칸을 하나씩 연다 — 2026-10-17]
- * 예전에는 네 가지를 한 줄로 펼쳐 두었다. "나" 구역 사이드바(shell.js renderMySide)가 생기며
- * 네 가지를 사이드바 항목으로 갈랐다. 닉네임을 바꾸러 온 사람 눈앞에 탈퇴 폼이 함께 서 있지 않다.
- * 주소의 #profile·#password·#recovery·#leave가 칸을 정한다 — 새로고침해도 같은 칸이 열린다. */
+ * [내 기록과 나누는 것] 통계와 진도는 내 기록(me.html)이 맡는다. 여기 숫자 넷은 <눌러서 갈 곳>이다.
+ * 숫자 하나가 실패해도 그 칸만 비고 나머지는 선다. */
 const PANELS = ["profile", "password", "recovery", "leave"];
 
-/** #주소에 맞는 칸 하나만 보이고, 사이드바 표시도 옮긴다. 모르는 주소면 프로필을 연다. */
-function showPanel() {
-  const key = PANELS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "profile";
-  document.querySelectorAll("[data-panel]").forEach(s => { s.hidden = s.dataset.panel !== key; });
-  renderMySide(key);
+/** 줄 하나를 연다(같은 줄을 다시 누르면 닫는다). 열린 줄의 첫 입력 칸에 초점을 둔다 */
+function openRow(key, focus = true) {
+  document.querySelectorAll("[data-panel]").forEach(p => {
+    const on = p.dataset.panel === key && p.hidden;
+    p.hidden = !on;
+    document.querySelector(`[data-open="${p.dataset.panel}"]`).setAttribute("aria-expanded", String(on));
+    if (on && focus) p.querySelector("input")?.focus();
+  });
 }
+
+/** 주소로 들어온 칸. #account면 계정 줄로, 옛 칸 주소면 그 칸을 연다 */
+function followHash() {
+  const key = location.hash.slice(1);
+  renderMySide(key === "account" || PANELS.includes(key) ? "account" : "mypage");
+  if (PANELS.includes(key)) {
+    openRow(key, false);
+    document.getElementById("account").scrollIntoView({ block: "start" });
+  }
+}
+
 if (!isLoggedIn()) {
   // 남의 계정을 다룰 화면이 아니다. 비로그인으로 오면 로그인부터.
   // href가 아니라 replace다. 이 화면이 방문 기록에 남으면 로그인 화면에서 뒤로 가기를
@@ -175,21 +183,82 @@ if (!isLoggedIn()) {
   location.replace("/login.html");
 } else {
   renderShell({ active: "mypage", title: "마이페이지" });
-  showPanel();
-  window.addEventListener("hashchange", showPanel);
+  followHash();
+  window.addEventListener("hashchange", followHash);
+  document.querySelectorAll("[data-open]").forEach(btn =>
+    btn.addEventListener("click", () => openRow(btn.dataset.open)));
 
-  document.getElementById("accountLine").innerHTML =
-    `<b>${escapeHtml(localStorage.getItem(USERNAME_KEY) || "")}</b>
-     <div class="meta">${isAdmin() ? "관리자" : "일반 사용자"}</div>`;
+  document.getElementById("accountLine").textContent =
+    `${localStorage.getItem(USERNAME_KEY) || ""} · ${isAdmin() ? "관리자" : "일반 회원"}`;
 
   // 로그아웃은 셸과 <같은 함수>를 쓴다. 복사해 두면 서버 토큰 폐기가 빠진 사본이 생겨,
   // 이 화면에서 로그아웃했을 때만 서버에 14일짜리 출입증이 남는 상태가 된다.
   wireLogout();
   showSuspension();
+  loadBuu();
+  loadTiles();
   wireNickname();
   wirePasswordChange();
   wireRecoveryCode();
   wireWithdraw();
+}
+
+/* 직급마다 필요한 불 켠 역 수. 서버 StationLevel과 같다 — 칸 수를 그리는 데만 쓴다 */
+const LEVEL_FROM = { APPRENTICE: 0, ASSISTANT: 1, DRIVER: 5, CHIEF: 15 };
+
+/** 부우 카드와 최근 불 켠 역. 못 받으면 둘 다 비운다 — 계정 일은 그대로 할 수 있다 */
+async function loadBuu() {
+  let me;
+  try { me = await api("/api/me/stations"); } catch (e) { return; }
+  const nick = localStorage.getItem(NICKNAME_KEY) || localStorage.getItem(USERNAME_KEY) || "";
+  const nextName = BUU_LEVEL_NAMES[BUU_LEVELS[BUU_LEVELS.indexOf(me.level) + 1]];
+  let lamps = "", next;
+  if (me.nextLevelAt) {
+    const from = LEVEL_FROM[me.level] ?? 0, total = me.nextLevelAt - from, on = me.litCount - from;
+    lamps = `<div class="mp-lamps" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < on ? "on" : ""}"></i>`).join("")}</div>`;
+    next = `${me.nextLevelAt - me.litCount}역만 더 켜면 <b>${escapeHtml(nextName)}</b>가 돼요`;
+  } else {
+    next = "가장 높은 직급이에요. 노선을 다 켜서 목도리를 모아요";
+  }
+  const card = document.getElementById("buuCard");
+  card.innerHTML = `<div class="mp-buu-pic" aria-hidden="true">${buuSvg(me.level, me.litCount ? "happy" : "hello", me.scarf)}</div>
+    <div class="mp-buu-text"><span>${escapeHtml(BUU_LEVEL_NAMES[me.level] || "")} · ${escapeHtml(nick)}</span>
+      <b>불 켠 역 ${me.litCount}곳</b>${lamps}<p>${next}</p></div>
+    <a class="mp-buu-go" href="/stamps.html">도장첩 보기 →</a>`;
+  card.hidden = false;
+
+  const recent = me.stamps.slice(0, 3);
+  if (!recent.length) return;
+  document.getElementById("stampList").innerHTML = recent.map(st => `
+    <a class="mp-stamp" href="/stamps.html" style="--c:var(--line-${st.colorNo})"><i aria-hidden="true"></i>
+      <span><b>${escapeHtml(st.stationName)}</b><span class="meta">${escapeHtml(st.lineLabel)} · ${escapeHtml(shortDay(st.litAt))}</span></span></a>`).join("");
+  document.getElementById("stampSec").hidden = false;
+}
+
+/**
+ * 바로가기 넷 — 오늘 복습·오답노트·북마크·새 알림. 칸마다 따로 묻고, 실패한 칸은 숫자 없이 이름만 둔다.
+ * 오답노트 수는 한 번이라도 틀려 복습에 오른 문제 수다(복습 중 + 졸업). 북마크는 문제와 문서를 더한다.
+ */
+async function loadTiles() {
+  const tiles = [
+    ["오늘 복습", "/review.html", "복습하기", api("/api/me/study-summary").then(s => s.stats.reviewDue), true],
+    ["오답노트", "/review.html#list", "모아 보기", api("/api/me/reviews/counts").then(c => c.learning + c.graduated)],
+    ["북마크", "/bookmarks.html", "모아 보기", Promise.all(["PROBLEM", "DOCUMENT"].map(t =>
+      api(`/api/me/bookmarks?type=${t}&size=1`).then(p => p.totalElements))).then(([a, b]) => a + b)],
+    ["새 알림", "/notifications.html", "알림 보기", api("/api/me/notifications/unread-count").then(r => r.count)],
+  ];
+  const box = document.getElementById("tiles");
+  const draw = values => {
+    box.innerHTML = tiles.map(([label, href, go, , warm], i) => {
+      const v = values[i];
+      return `<a class="mp-tile" href="${href}"><span>${label}</span>
+        <b class="${v == null ? "none" : warm && v > 0 ? "warm" : ""}">${v == null ? "–" : v}</b>
+        <span class="mp-tile-go">${go} →</span></a>`;
+    }).join("");
+  };
+  draw([]);
+  const got = await Promise.allSettled(tiles.map(t => t[3]));
+  draw(got.map(r => r.status === "fulfilled" ? r.value : null));
 }
 
 /** 복구 코드(V32) — 발급 여부를 보여 주고, 새로 받으면 그 자리에서 한 번 보여 준다. */
@@ -201,6 +270,7 @@ async function wireRecoveryCode() {
   const btn = document.getElementById("recoverySubmit");
   try {
     const { issued } = await api("/api/me/recovery-code");
+    if (!issued) document.getElementById("recoveryShort").textContent = "아직 받지 않았어요. 받아 두세요";
     status.innerHTML = issued
       ? "지금 쓸 수 있는 코드가 있습니다. 새로 받으면 전 코드는 통하지 않습니다."
       : `<b>아직 복구 코드가 없습니다.</b> 이 기능이 생기기 전에 가입한 계정입니다 — 지금 받아 두세요.`;
@@ -251,6 +321,7 @@ async function wireNickname() {
       const { nickname } = await api("/api/me/nickname", {
         method: "PUT", body: JSON.stringify({ nickname: input.value }) });
       input.value = nickname;
+      document.getElementById("nickNow").textContent = nickname;
       // 헤더의 이름도 바로 바꾼다. 적어 둔 값만 고치면 다음 화면부터 바뀌어 "저장이 안 됐나" 한다.
       localStorage.setItem(NICKNAME_KEY, nickname);
       const shown = document.getElementById("accountName");
@@ -267,6 +338,7 @@ async function wireNickname() {
   try {
     const { nickname } = await api("/api/me/nickname");
     input.value = nickname || "";
+    document.getElementById("nickNow").textContent = nickname || "";
   } catch (e) {
     showErrorAlert(msg, e);
   }
