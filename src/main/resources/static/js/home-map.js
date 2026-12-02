@@ -224,7 +224,7 @@ async function toggleWatch(btn) {
     document.querySelector("#hmSide [data-watch]").focus();
   } catch (e) {
     btn.disabled = false;
-    showErrorAlert(document.getElementById("hmError"), e, "알림 신청을 바꾸지 못했습니다");
+    showErrorAlert(document.getElementById("hmError"), e, "알림 신청을 바꾸지 못했어요");
   }
 }
 
@@ -245,6 +245,6 @@ async function goSolve(btn) {
     location.href = `/path.html?key=${encodeURIComponent(key)}&solve=${step.seq}`;
   } catch (e) {
     btn.disabled = false;
-    showErrorAlert(document.getElementById("hmError"), e, "문제를 열지 못했습니다");
+    showErrorAlert(document.getElementById("hmError"), e, "문제를 열지 못했어요");
   }
 }

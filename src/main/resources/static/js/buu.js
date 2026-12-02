@@ -7,6 +7,32 @@ const BUU_BODY = "#5b57b0";
 /** 서버의 StationLevel 이름과 같아야 한다 */
 const BUU_LEVELS = ["APPRENTICE", "ASSISTANT", "DRIVER", "CHIEF"];
 const BUU_LEVEL_NAMES = { APPRENTICE: "견습", ASSISTANT: "부기관사", DRIVER: "기관사", CHIEF: "수석 기관사" };
+/* 직급마다 필요한 불 켠 역 수. 서버 StationLevel과 같다 — 부우 카드의 칸 수를 그리는 데만 쓴다 */
+const BUU_LEVEL_FROM = { APPRENTICE: 0, ASSISTANT: 1, DRIVER: 5, CHIEF: 15 };
+
+/**
+ * 부우 카드의 안쪽 — 그림, 직급과 이름, 불 켠 역 수, 다음 직급까지 남은 칸. 마이페이지와 도장첩이 같이 쓴다.
+ * 바깥 상자(section.mp-buu)는 부르는 쪽이 둔다.
+ *
+ * @param me  GET /api/me/stations
+ * @param opt link: 오른쪽 위 링크 HTML, note: 맨 아래 한 줄(글자)
+ */
+function buuCardHtml(me, opt = {}) {
+  const nick = localStorage.getItem(NICKNAME_KEY) || localStorage.getItem(USERNAME_KEY) || "";
+  const nextName = BUU_LEVEL_NAMES[BUU_LEVELS[BUU_LEVELS.indexOf(me.level) + 1]];
+  let lamps = "", next;
+  if (me.nextLevelAt) {
+    const from = BUU_LEVEL_FROM[me.level] ?? 0, total = me.nextLevelAt - from, on = me.litCount - from;
+    lamps = `<div class="mp-lamps" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < on ? "on" : ""}"></i>`).join("")}</div>`;
+    next = `${me.nextLevelAt - me.litCount}역만 더 켜면 <b>${escapeHtml(nextName)}</b>가 돼요`;
+  } else {
+    next = "가장 높은 직급이에요. 노선을 다 켜서 목도리를 모아요";
+  }
+  return `<div class="mp-buu-pic" aria-hidden="true">${buuSvg(me.level, me.litCount ? "happy" : "hello", me.scarf)}</div>
+    <div class="mp-buu-text"><span>${escapeHtml(BUU_LEVEL_NAMES[me.level] || "")} · ${escapeHtml(nick)}</span>
+      <b>불 켠 역 ${me.litCount}곳</b>${lamps}<p>${next}</p>${opt.note ? `<p>${escapeHtml(opt.note)}</p>` : ""}</div>
+    ${opt.link || ""}`;
+}
 
 /**
  * @param level 레벨 이름

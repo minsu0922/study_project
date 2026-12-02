@@ -27,7 +27,7 @@ try {
     <!-- "자유"가 이름에 들어가는 이유: 오늘의 퀴즈(시스템이 골라줌)와의 차이를
          이름만으로 설명하기 위함(UX 1단계 개편). 아래 안내 한 줄이 그 차이를 굳힌다. -->
     <h1>자유 퀴즈</h1>
-    <p class="meta" style="margin-top:-6px">분야·난이도를 직접 골라 원하는 만큼 풉니다 —
+    <p class="meta" style="margin-top:-6px">분야·난이도를 직접 골라 원하는 만큼 풀어요 —
       매일 추천 세트는 <a href="/daily.html">오늘의 퀴즈</a>에서.</p>
     <div id="loginNotice"></div>
 
@@ -122,7 +122,7 @@ document.getElementById("fSize").value = getPref("csquiz_quizsize");
 if (!isLoggedIn()) {
   document.getElementById("loginNotice").innerHTML =
     `<div class="alert info">가입 없이 풀고 채점까지 볼 수 있어요.
-     <b>기록과 복습</b>은 로그인해야 남습니다. <a href="/signup.html">가입하기</a></div>`;
+     <b>기록과 복습</b>은 로그인해야 남아요. <a href="/signup.html">가입하기</a></div>`;
 }
 
 const setupEl = document.getElementById("setup");
@@ -203,7 +203,7 @@ async function start() {
     }
     const data = await api("/api/quiz?" + params);
     if (data.problems.length === 0) {
-      msg.innerHTML = `<div class="alert info">조건에 맞는 문제가 없습니다. 필터를 바꿔 보세요.</div>`;
+      msg.innerHTML = `<div class="alert info">조건에 맞는 문제가 없어요. 필터를 바꿔 보세요.</div>`;
       return;
     }
     // 설정 화면 → 플레이어 화면 전환
@@ -219,7 +219,7 @@ async function start() {
       },
     });
   } catch (e) {
-    showErrorAlert(msg, e, "문제를 불러오지 못했습니다");
+    showErrorAlert(msg, e, "문제를 불러오지 못했어요");
   }
 }
 </script>

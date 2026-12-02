@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>설정 — csquiz</title>
+<title>화면 설정 — csquiz</title>
 <script>
 /* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — 이 화면들에서 유일하게 인라인인 코드다.
    shell.js는 <body> 끝에서 도는데 거기서 붙이면 다크를 고른 사람도 첫 그림이 라이트로
@@ -23,14 +23,14 @@ try {
   <!-- "나" 구역 사이드바 — 내 기록·풀이 이력·북마크·알림·계정·설정을 오간다(shell.js renderMySide) -->
   <nav class="my-side" id="mySide" aria-label="내 메뉴"></nav>
   <div class="my-body">
-  <h1>설정</h1>
-  <p class="meta">이 설정은 지금 쓰는 브라우저에만 저장됩니다.</p>
+  <h1>화면 설정</h1>
+  <p class="meta">이 설정은 지금 쓰는 브라우저에만 저장돼요.</p>
 
   <div class="section-label"><span>화면</span></div>
   <div class="setting-row" style="border-top:0">
     <div>
       <b>테마</b>
-      <div class="meta">기기 설정을 따르거나 직접 고릅니다</div>
+      <div class="meta">기기 설정을 따르거나 직접 골라요</div>
     </div>
     <span class="seg" data-pref="csquiz_theme">
       <button class="seg-btn" data-value="auto">자동</button>
@@ -41,7 +41,7 @@ try {
   <div class="setting-row">
     <div>
       <b>글자 크기</b>
-      <div class="meta">문제 지문에 적용됩니다</div>
+      <div class="meta">문제 지문에 적용돼요</div>
     </div>
     <span class="seg" data-pref="csquiz_fontsize">
       <button class="seg-btn" data-value="small">작게</button>
@@ -102,7 +102,7 @@ if (!isLoggedIn()) {
   // 눌렀을 때 여기로 돌아와 다시 로그인으로 튕긴다.
   location.replace("/login.html");
 } else {
-  renderShell({ active: "settings", title: "설정" });
+  renderShell({ active: "settings", title: "화면 설정" });
   renderMySide("settings");
   markCurrent();
 

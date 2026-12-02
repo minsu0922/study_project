@@ -21,7 +21,7 @@ async function loadCourse() {
     detail = await api(`/api/learning-paths/${encodeURIComponent(key)}`);
   } catch (e) {
     if (!String(e.code || "").startsWith("PATH_")) {
-      courseAlert(e, "코스를 불러오지 못했습니다");
+      courseAlert(e, "코스를 불러오지 못했어요");
       addRetry($("courseAlert"), e, loadCourse);
       return;
     }

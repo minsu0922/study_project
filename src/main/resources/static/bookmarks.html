@@ -21,7 +21,7 @@ try {
   <nav class="my-side" id="mySide" aria-label="내 메뉴"></nav>
   <div class="my-body">
   <h1>북마크</h1>
-  <p class="meta">다시 보려고 담아 둔 문제와 문서입니다. 최근에 담은 것이 위에 옵니다.</p>
+  <p class="meta">다시 보려고 담아 둔 문제와 문서예요. 최근에 담은 것이 위에 와요.</p>
 
   <!-- 문제와 문서를 한 목록에 섞지 않는다. 누르면 가는 곳이 다르고(풀이 화면 / 읽는 화면),
        한쪽만 찾으러 온 사람이 다른 쪽을 건너뛰며 훑어야 한다. -->
@@ -54,7 +54,7 @@ renderMySide("bookmarks");
 
 if (!isLoggedIn()) {
   document.getElementById("message").innerHTML =
-    `<div class="alert info">북마크는 <b>내 계정의 기록</b>이라 로그인이 필요합니다.
+    `<div class="alert info">북마크는 <b>내 계정의 기록</b>이라 로그인이 필요해요.
      <a href="/login.html">로그인하기</a></div>`;
 } else {
   init();
@@ -94,10 +94,10 @@ async function init() {
       const data = await api(`/api/me/bookmarks?type=${type}&page=${page}` + (filters.toString() ? "&" + filters : ""));
       if (data.content.length === 0) {
         showEmpty(list, filters.toString()
-          ? "검색어에 맞는 북마크가 없습니다 — 필터를 지우면 전체가 보입니다."
+          ? "검색어에 맞는 북마크가 없어요 — 필터를 지우면 전체가 보여요."
           : type === "PROBLEM"
-          ? "담아 둔 문제가 없습니다. 문제를 풀고 채점 결과 아래의 ☆ 북마크를 눌러 보세요."
-          : "담아 둔 문서가 없습니다. 문서 제목 아래의 ☆ 북마크를 눌러 보세요.");
+          ? "담아 둔 문제가 없어요. 문제를 풀고 채점 결과 아래의 ☆ 북마크를 눌러 보세요."
+          : "담아 둔 문서가 없어요. 문서 제목 아래의 ☆ 북마크를 눌러 보세요.");
       } else {
         list.innerHTML = data.content.map(row).join("");
       }
@@ -105,7 +105,7 @@ async function init() {
       list.querySelectorAll("[data-bookmark]").forEach(b => paintBookmark(b, true));
       pager.update(data);
     } catch (e) {
-      showErrorAlert(msg, e, "불러오지 못했습니다");
+      showErrorAlert(msg, e, "불러오지 못했어요");
     } finally {
       clearLoading(list);
     }

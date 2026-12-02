@@ -43,7 +43,7 @@ try {
              숫자만 두면 "네트워크 0"이 <문제가 0개>로 읽힌다(실제로는 35개가 있다).
              분모를 붙이지 않기로 한 결정은 그대로다(renderDomains 주석: 배치가 매일 문제를
              더하므로 분수는 어제 40%가 오늘 37%가 된다). 분모 대신 <이름>을 붙인다. -->
-        <h2>노선 <span class="pl-unit" id="lineUnit">맞힌 수</span></h2>
+        <h2>분야 <span class="pl-unit" id="lineUnit">맞힌 수</span></h2>
         <div class="pl-domains" id="domains"></div>
         <!-- 노선을 고르면 그 노선의 역이 선다(설계 2026-12-02 「5 노선 느낌 더하기」). 역을 누르면 그 역 문제만 -->
         <h2 class="second" id="stopsHead" hidden>역</h2>
@@ -184,7 +184,7 @@ const anon = !isLoggedIn();
 if (anon) {
   document.querySelector("main").classList.add("pl-anon");
   document.getElementById("message").innerHTML =
-    `<div class="alert info">로그인하면 맞힌 문제·틀린 문제·복습 차례가 목록에 함께 보입니다.
+    `<div class="alert info">로그인하면 맞힌 문제·틀린 문제·복습 차례가 목록에 함께 보여요.
      <a href="/login.html">로그인하기</a></div>`;
 }
 document.getElementById("ui").hidden = false;
@@ -224,7 +224,7 @@ function renderStats() {
   const s = summary?.stats;
   const box = document.getElementById("stats");
   if (!s) {
-    box.innerHTML = `<div class="pl-stat"><div class="num none">통계를 불러오지 못했습니다</div></div>`;
+    box.innerHTML = `<div class="pl-stat"><div class="num none">통계를 불러오지 못했어요</div></div>`;
     return;
   }
   const cards = [
@@ -233,12 +233,13 @@ function renderStats() {
     [String(s.attemptedTotal), "푼 문제"],
     [s.correctRate === null ? null : s.correctRate + "%", "정답률"],
     [String(s.solvedThisWeek), "이번 주"],
-    [String(s.reviewDue), "복습 대기"],
+    [String(s.reviewDue), "복습 대기", s.reviewDue > 0 ? " due" : ""],
   ];
-  box.innerHTML = cards.map(([value, label]) => `
+  // 이름을 숫자 위에 둔다 — 내 기록·마이페이지의 숫자 칸과 같은 순서다
+  box.innerHTML = cards.map(([value, label, extra = ""]) => `
     <div class="pl-stat">
-      <div class="num${value === null ? " none" : ""}">${value === null ? "아직 기록 없음" : escapeHtml(value)}</div>
       <div class="label">${label}</div>
+      <div class="num${value === null ? " none" : extra}">${value === null ? "아직 기록 없음" : escapeHtml(value)}</div>
     </div>`).join("");
 }
 
@@ -280,7 +281,7 @@ function renderDomains() {
 
 /** 노선 목록 — 색 띠와 이름, 로그인하면 그 노선 역들에서 맞힌 수. 노선도를 못 받았으면 위의 분야 목록이 대신한다 */
 function renderLines() {
-  document.getElementById("lineUnit").textContent = anon ? "역" : "맞힌 수";
+  document.getElementById("lineUnit").textContent = anon ? "역 수" : "맞힌 수";
   document.getElementById("domains").innerHTML = mapLines.map(d => {
     const open = d.topics.filter(t => t.problemTotal > 0);
     const n = anon ? open.length : open.reduce((sum, t) => sum + t.solved, 0);
@@ -336,7 +337,7 @@ async function solveStation(btn, line, t) {
     location.href = `/path.html?key=${encodeURIComponent(key)}&solve=${step.seq}`;
   } catch (e) {
     btn.disabled = false;
-    showErrorAlert(document.getElementById("stationError"), e, "문제를 열지 못했습니다");
+    showErrorAlert(document.getElementById("stationError"), e, "문제를 열지 못했어요");
   }
 }
 
@@ -490,7 +491,7 @@ async function loadList() {
     data = await api("/api/problems?" + params.toString());
   } catch (e) {
     document.getElementById("list").innerHTML =
-      `<div class="pl-empty">목록을 불러오지 못했습니다.<br><span class="meta">${escapeHtml(e.message)}</span></div>`;
+      `<div class="pl-empty">목록을 불러오지 못했어요.<br><span class="meta">${escapeHtml(e.message)}</span></div>`;
     pager.hide();
     return;
   } finally {
@@ -519,7 +520,7 @@ function renderList(rows, data) {
       <span class="pl-state">${stateIcon(p.state)}</span>
       <span class="pl-title">${stationTag(p)}${p.title
         ? escapeHtml(p.title)
-        : `<span style="color:var(--muted)">(제목 없음 — 관리 화면에서 채울 수 있습니다)</span>`}<span
+        : `<span style="color:var(--muted)">(제목 없음 — 관리 화면에서 채울 수 있어요)</span>`}<span
           class="pl-comments" data-comments-of="${p.id}"></span></span>
       <span class="pl-type">${escapeHtml(typeLabel(p.type))}</span>
       <span class="pl-lv"><span class="pl-badge" data-lv="${p.difficulty}">${lvLabel}</span></span>
@@ -533,8 +534,8 @@ function renderList(rows, data) {
   if (selectedLevels.size > 1) {
     box.insertAdjacentHTML("afterbegin",
       `<div class="pl-empty" style="padding:8px 14px; text-align:left">
-         <span class="meta">난이도를 둘 이상 골라 이 쪽에서만 걸렀습니다 —
-         쪽 수는 전체(${data.totalElements}건) 기준입니다.</span>
+         <span class="meta">난이도를 둘 이상 골라 이 쪽에서만 걸렀어요 —
+         쪽 수는 전체(${data.totalElements}건) 기준이에요.</span>
        </div>`);
   }
   fillCommentCounts(rows);
@@ -605,7 +606,7 @@ function emptyStateHtml() {
      사람이 무엇을 지워야 할지 안다. 검색어를 그대로 보여 주는 것도 그래서다 —
      오타로 못 찾은 것인지 정말 없는 것인지는 친 말을 봐야 안다. */
   if (keyword) {
-    return `<div class="pl-empty">'${escapeHtml(keyword)}'로 찾은 문제가 없습니다
+    return `<div class="pl-empty">'${escapeHtml(keyword)}'로 찾은 문제가 없어요
       <div class="act"><button class="btn-outline" id="resetBtn">검색·필터 지우기</button></div></div>`;
   }
   if (selectedState === "DUE") {
@@ -614,16 +615,16 @@ function emptyStateHtml() {
        채점 화면은 이미 "내일 다시 만나요"라고 말하는데(player.js) 이 화면만 아무 설명 없이
        비어 있어서, 사다리가 고장 난 것처럼 보였다. 푼 적이 있으면 그 사정을 적는다. */
     const 푼적있음 = (summary?.stats?.attemptedTotal || 0) > 0;
-    return `<div class="pl-empty">오늘 복습할 문제가 없습니다
-      ${푼적있음 ? `<div class="meta" style="margin-top:6px">틀린 문제는 <b>하루 뒤</b>부터 복습 차례가 됩니다 —
+    return `<div class="pl-empty">오늘 복습할 문제가 없어요
+      ${푼적있음 ? `<div class="meta" style="margin-top:6px">틀린 문제는 <b>하루 뒤</b>부터 복습 차례가 돼요 —
         맞힐수록 다음 차례가 점점 멀어져요.</div>` : ""}
       <div class="act"><a class="btn" href="/quiz.html?start=1">새 문제 풀기</a></div></div>`;
   }
   if (selectedDomain || selectedLevels.size > 0 || selectedState) {
-    return `<div class="pl-empty">조건에 맞는 문제가 없습니다
+    return `<div class="pl-empty">조건에 맞는 문제가 없어요
       <div class="act"><button class="btn-outline" id="resetBtn">필터 초기화</button></div></div>`;
   }
-  return `<div class="pl-empty">이 분야는 아직 문제를 만들지 않았습니다</div>`;
+  return `<div class="pl-empty">이 분야는 아직 문제를 만들지 않았어요</div>`;
 }
 
 /** 기둥의 분야·난이도와 상태 칩, 검색어를 모두 푼다. 필터 줄의 "필터 지우기"와 빈 상태의 단추가 쓴다. */

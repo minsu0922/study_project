@@ -171,7 +171,7 @@ async function drawTrend() {
   }
   const total = days.reduce((a, d) => a + d.attempts, 0);
   if (total === 0) {
-    el.innerHTML = `<p class="meta">최근 30일 동안 푼 기록이 없어요.</p>`;
+    showEmpty(el, "최근 30일 동안 푼 기록이 없어요.");
     return;
   }
   const correct = days.reduce((a, d) => a + d.correct, 0);
@@ -181,7 +181,7 @@ async function drawTrend() {
 
   el.innerHTML = `
     <div class="trend" role="img"
-         aria-label="최근 30일 동안 ${activeDays}일 풀었고, ${total}번 제출해 ${correct}번 맞혔습니다">
+         aria-label="최근 30일 동안 ${activeDays}일 풀었고, ${total}번 제출해 ${correct}번 맞혔어요">
       ${days.map(d => {
         const h = Math.round(d.attempts / max * 100);
         const ok = d.attempts > 0 ? Math.round(d.correct / d.attempts * 100) : 0;

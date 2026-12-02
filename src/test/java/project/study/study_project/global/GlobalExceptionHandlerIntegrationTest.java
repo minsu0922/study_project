@@ -102,7 +102,7 @@ class GlobalExceptionHandlerIntegrationTest {
         mockMvc.perform(get("/no-such-page.html").accept("text/html"))
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentTypeCompatibleWith("text/html"))
-                .andExpect(content().string(containsString("없는 주소입니다")));
+                .andExpect(content().string(containsString("없는 주소예요")));
     }
 
     /** 확장자 없는 주소는 예전에 인증 규칙에 먼저 걸려 401 JSON이 나갔다(SecurityConfig의 anyRequest). */
@@ -149,7 +149,7 @@ class GlobalExceptionHandlerIntegrationTest {
     void errorPathOpenedDirectly() throws Exception {
         mockMvc.perform(get("/error").accept("text/html"))
                 .andExpect(status().isNotFound())
-                .andExpect(content().string(containsString("없는 주소입니다")));
+                .andExpect(content().string(containsString("없는 주소예요")));
     }
 
     /** MockMvc는 ERROR 디스패치를 재현하지 않으므로, 컨테이너가 넣어 주는 속성을 손으로 넣는다. */

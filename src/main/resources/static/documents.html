@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개념 문서 — csquiz</title>
-<meta name="description" content="백엔드 CS 개념을 입문편과 심화편으로 나눠 정리한 문서 목록입니다. 네트워크·운영체제·데이터베이스·보안·스프링을 다루고, 문서마다 그 내용으로 만든 문제가 붙어 있습니다.">
+<meta name="description" content="백엔드 CS 개념을 입문편과 심화편으로 나눠 정리한 문서 목록이에요. 네트워크·운영체제·데이터베이스·보안·스프링을 다루고, 문서마다 그 내용으로 만든 문제가 붙어 있어요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="csquiz">
 <meta property="og:title" content="개념 문서 — csquiz">
-<meta property="og:description" content="백엔드 CS 개념을 입문편과 심화편으로 나눠 정리한 문서 목록입니다.">
+<meta property="og:description" content="백엔드 CS 개념을 입문편과 심화편으로 나눠 정리한 문서 목록이에요.">
 <script>
 /* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — 이 화면들에서 유일하게 인라인인 코드다.
    shell.js는 <body> 끝에서 도는데 거기서 붙이면 다크를 고른 사람도 첫 그림이 라이트로
@@ -33,7 +33,7 @@ try {
        같은 것을 다시 누르면 풀린다. 좁은 화면에서는 목록 위의 가로 줄이 된다 -->
   <div class="pl-body">
     <aside class="pl-side" aria-label="분야와 태그">
-      <h2>노선 <span class="pl-unit">문서 수</span></h2>
+      <h2>분야 <span class="pl-unit">문서 수</span></h2>
       <div class="pl-domains" id="domains"></div>
       <h2 class="second">태그</h2>
       <div class="pl-tags" id="tags"></div>
@@ -120,7 +120,7 @@ function renderSide() {
   document.getElementById("tags").innerHTML = tags.length
     ? tags.map(t => `<button class="pl-level" data-tag="${escapeHtml(t.name)}"
         aria-pressed="${activeTag === t.name}">#${escapeHtml(t.name)} <span class="n">${t.count}</span></button>`).join("")
-    : `<span class="meta">태그가 없습니다</span>`;
+    : `<span class="meta">태그가 없어요</span>`;
 }
 
 /** 태그를 주소에 적는다 — 상세 화면의 배지로 들어온 주소와 같은 꼴이라 북마크해도 그대로 열린다. */
@@ -218,10 +218,10 @@ async function loadDocs() {
     if (data.content.length === 0) {
       // 왜 없는지를 상황마다 다르게 말한다 — 검색어가 먼저다(방금 친 것이므로).
       showEmpty(list, keyword
-        ? `'${escapeHtml(keyword)}'로 찾은 문서가 없습니다.`
+        ? `'${escapeHtml(keyword)}'로 찾은 문서가 없어요.`
         : activeTag
-        ? `#${escapeHtml(activeTag)} 태그가 달린 문서가 없습니다. <a href="/documents.html">전체 문서 보기</a>`
-        : "문서가 없습니다.");
+        ? `#${escapeHtml(activeTag)} 태그가 달린 문서가 없어요. <a href="/documents.html">전체 문서 보기</a>`
+        : "문서가 없어요.");
     } else {
       // 목록은 본문(contentMd) 없이 요약만 온다 — 본문은 클릭해서 상세에서 읽는다(docs/03)
       //
@@ -306,7 +306,7 @@ async function loadDocs() {
     // 페이지 버튼: 전체가 1페이지면 숨긴다(불필요한 UI 제거)
     pager.update(data);
   } catch (e) {
-    showErrorAlert(msg, e, "문서를 불러오지 못했습니다");
+    showErrorAlert(msg, e, "문서를 불러오지 못했어요");
   } finally {
     clearLoading(list);
   }

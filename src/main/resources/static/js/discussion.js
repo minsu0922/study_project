@@ -76,7 +76,7 @@ function renderDiscussion(box) {
     <h2 class="disc-head">댓글 <span class="meta">${d.total}</span></h2>
     <div class="disc-list">${d.comments.length
       ? d.comments.map(c => commentHtml(c, d.canWrite, false)).join("")
-      : `<div class="meta">아직 댓글이 없습니다.</div>`}</div>
+      : `<div class="empty-state">아직 댓글이 없어요.</div>`}</div>
     ${d.hasNext ? `<button type="button" class="btn-sm btn-outline" data-disc-more>더 보기</button>` : ""}
     ${writeAreaHtml(d, box.dataset.problem)}
     <div class="disc-msg" hidden></div>`;
@@ -87,11 +87,11 @@ function writeAreaHtml(d, problemId) {
   const solve = problemId
     ? `<a href="/quiz.html?problemId=${encodeURIComponent(problemId)}">문제를 풀면</a>` : "문제를 풀면";
   if (!isLoggedIn()) {
-    return `<div class="disc-note"><a href="/login.html">로그인</a>하고 ${solve} 참여할 수 있습니다.</div>`;
+    return `<div class="disc-note"><a href="/login.html">로그인</a>하고 ${solve} 참여할 수 있어요.</div>`;
   }
   // 정지 중이면 풀었어도 못 쓴다. 서버가 준 안내(풀리는 날짜와 사유)를 그대로 적는다.
   if (d.suspensionNotice) return `<div class="disc-note">${escapeHtml(d.suspensionNotice)}</div>`;
-  if (!d.canWrite) return `<div class="disc-note">${solve} 참여할 수 있습니다.</div>`;
+  if (!d.canWrite) return `<div class="disc-note">${solve} 참여할 수 있어요.</div>`;
   return formHtml("data-disc-form", "", "", "댓글을 남겨 보세요 (1,000자까지)", "등록", false);
 }
 
@@ -108,7 +108,7 @@ function formHtml(kind, id, value, placeholder, label, cancellable) {
 function commentHtml(c, canWrite, isReply) {
   const replies = (c.replies || []).map(r => commentHtml(r, canWrite, true)).join("");
   if (c.status !== "VISIBLE") {
-    const text = c.status === "HIDDEN" ? "관리자가 가린 댓글입니다" : "삭제된 댓글입니다";
+    const text = c.status === "HIDDEN" ? "관리자가 가린 댓글이에요" : "삭제된 댓글이에요";
     return `<div class="disc-item ${isReply ? "reply" : ""} gone" data-comment="${c.id}">
       <div class="meta">${text}</div>${replies}</div>`;
   }
@@ -241,7 +241,7 @@ async function postComment(box, parentId, body) {
     const el = box.querySelector(".disc-msg");
     el.hidden = false;
     el.classList.add("error");
-    el.innerHTML = `닉네임이 없는 계정입니다. <a href="/mypage.html" target="_blank" rel="noopener">마이페이지</a>에서
+    el.innerHTML = `닉네임이 없는 계정이에요. <a href="/mypage.html" target="_blank" rel="noopener">마이페이지</a>에서
       닉네임을 정한 뒤 다시 등록해 주세요.`;
   }
 }
@@ -273,7 +273,7 @@ async function sendCommentReport(form) {
       commentId: Number(form.dataset.id),
       reason: form.querySelector("select").value,
       detail: form.querySelector("input").value }) });
-    slot.innerHTML = `<div class="meta">신고를 보냈습니다. 확인하겠습니다.</div>`;
+    slot.innerHTML = `<div class="meta">신고를 보냈어요. 확인할게요.</div>`;
   } catch (err) {
     if (err.code !== "DISCUSSION_007") throw err;
     slot.innerHTML = `<div class="meta">${escapeHtml(err.message)}</div>`;

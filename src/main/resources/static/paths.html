@@ -53,7 +53,7 @@ async function loadPaths() {
       + (domains.length ? `<div class="section-label"><span>분야 코스 <small>한 분야를 처음부터 끝까지</small></span></div>
           <ul class="lp-rows">${domains.map(rowHtml).join("")}</ul>` : "");
   } catch (e) {
-    showErrorAlert(document.getElementById("message"), e, "코스를 불러오지 못했습니다");
+    showErrorAlert(document.getElementById("message"), e, "코스를 불러오지 못했어요");
   } finally {
     clearLoading(el);
   }

@@ -97,7 +97,7 @@ async function api(path, options = {}) {
   } catch (e) {
     // 응답이 아예 없다(연결 끊김·서버 꺼짐). fetch가 던지는 것은 "Failed to fetch" 같은
     // 브라우저 문구라, 그대로 두면 e.message를 띄우는 화면에 영어가 뜬다.
-    const err = new Error("서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+    const err = new Error("서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
     err.code = "NETWORK";
     err.status = 0;
     err.fieldErrors = [];
@@ -126,12 +126,12 @@ async function api(path, options = {}) {
     if (token) onSessionExpired(options.method);
   }
   if (!res.ok || !body || body.success === false) {
-    const errInfo = (body && body.error) || { code: "HTTP_" + res.status, message: "요청에 실패했습니다." };
+    const errInfo = (body && body.error) || { code: "HTTP_" + res.status, message: "요청에 실패했어요." };
     // 서버 문구("인증 정보가 유효하지 않습니다")는 무엇을 하라는 말이 없다. 여기서 바꿔 두면
     // 오류를 e.message로 띄우는 화면 전부가 고치지 않아도 같은 안내를 한다.
     // 토큰을 들고 있었으면 만료, 처음부터 없었으면 로그인한 적이 없는 것이다.
     const message = !needLogin ? errInfo.message
-      : token ? "로그인이 만료됐습니다. 다시 로그인해 주세요." : "로그인이 필요합니다.";
+      : token ? "로그인이 만료됐어요. 다시 로그인해 주세요." : "로그인이 필요해요.";
     const err = new Error(message);
     err.code = errInfo.code;
     err.status = res.status;
@@ -525,6 +525,24 @@ function showResetWhenActive(resetId, isActive) {
  */
 function sideDomains(counts, selected) {
   return counts ? DOMAINS.filter(([code]) => counts.get(code) > 0 || code === selected) : DOMAINS;
+}
+
+/**
+ * 분야 코드 → 노선 색 번호. 옆 기둥의 분야마다 노선 색 점을 단다(문제·개념 문서·커뮤니티·복습이 같은 모양).
+ * 노선도를 한 번만 받고, 못 받으면 빈 표라 점 없이 그린다.
+ */
+let lineColorsReq = null;
+function lineColors() {
+  if (!lineColorsReq) {
+    lineColorsReq = api("/api/map").then(m => new Map(m.domains.map(d => [d.code, d.colorNo]))).catch(() => new Map());
+  }
+  return lineColorsReq;
+}
+
+/** 분야 색 점. 색을 모르면 빈 문자열 */
+function swatchHtml(colors, code) {
+  const n = colors && colors.get(code);
+  return n ? `<i class="pl-swatch" aria-hidden="true" style="--c:var(--line-${n})"></i>` : "";
 }
 
 /**

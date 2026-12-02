@@ -58,7 +58,7 @@ function reportBlock(problemId) {
             `<button type="button" class="chip" data-report-reason="${code}">${escapeHtml(label)}</button>`).join("")}
         </div>
         <input class="report-detail" type="text" maxlength="500"
-               placeholder="한 줄 덧붙이면 고치는 데 큰 도움이 됩니다 (선택)">
+               placeholder="한 줄 덧붙이면 고치는 데 큰 도움이 돼요 (선택)">
         <div class="report-actions">
           <button type="button" class="btn-sm" data-report-send>보내기</button>
           <button type="button" class="btn-sm btn-outline" data-report-cancel>취소</button>
@@ -145,7 +145,7 @@ async function sendReport(box) {
         detail: box.querySelector(".report-detail").value,
       }),
     });
-    box.innerHTML = `<div class="report-done">제보를 보냈습니다. 확인하고 고치겠습니다.</div>`;
+    box.innerHTML = `<div class="report-done">제보를 보냈어요. 확인하고 고칠게요.</div>`;
   } catch (err) {
     sendBtn.disabled = false;
     // REPORT_001(이미 제보함)은 실패가 아니라 <상태 안내>다. 서버가 준 문장을 그대로 쓰되

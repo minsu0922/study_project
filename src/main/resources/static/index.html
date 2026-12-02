@@ -6,7 +6,7 @@
 <title>노선도 — csquiz</title>
 <!-- 검색 결과와 링크 미리보기가 읽는 설명. 아래 소개 화면의 문구와 같은 약속만 적는다 —
      화면에 없는 말을 여기서 하면 들어온 사람이 다른 곳에 온 줄 안다. -->
-<meta name="description" content="글을 읽고 문제를 맞히면 역에 불이 켜지는 CS 공부. 매일 10문제가 준비되고, 틀린 문제는 하루·사흘·일주일 뒤에 다시 나옵니다. 가입 없이 한 문제 풀어 볼 수 있습니다.">
+<meta name="description" content="글을 읽고 문제를 맞히면 역에 불이 켜지는 CS 공부. 매일 10문제가 준비되고, 틀린 문제는 하루·사흘·일주일 뒤에 다시 나와요. 가입 없이 한 문제 풀어 볼 수 있어요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="csquiz">
 <meta property="og:title" content="csquiz — 어두운 역에 불을 켜며 배우는 CS">
@@ -312,7 +312,7 @@ async function loadHome() {
   ]);
   renderLed(value(daily), value(summary));
   if (value(map)) startHomeMap(value(map), value(me), value(current) && value(current).key);
-  else showErrorAlert(document.getElementById("mapMessage"), map.reason, "노선도를 불러오지 못했습니다");
+  else showErrorAlert(document.getElementById("mapMessage"), map.reason, "노선도를 불러오지 못했어요");
 }
 
 /**

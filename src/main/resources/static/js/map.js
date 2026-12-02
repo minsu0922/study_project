@@ -102,7 +102,7 @@ async function loadMap() {
     data = await api("/api/map");
   } catch (e) {
     clearLoading(message);
-    showErrorAlert(message, e, "노선도를 불러오지 못했습니다");
+    showErrorAlert(message, e, "노선도를 불러오지 못했어요");
     addRetry(message, e, loadMap);
     return;
   }
@@ -124,7 +124,7 @@ async function loadMap() {
     renderLegend();
     ensureShown(selected);
     if (!loggedIn) {
-      message.innerHTML = `<div class="alert info">로그인하면 진도가 칠해집니다 <a href="/login.html">로그인하기</a></div>`;
+      message.innerHTML = `<div class="alert info">로그인하면 진도가 칠해져요 <a href="/login.html">로그인하기</a></div>`;
     }
     wire();
     render();
@@ -132,7 +132,7 @@ async function loadMap() {
     await loadCourse();
     if (selected) stopOf(selected).scrollIntoView({ block: "center", behavior: "instant" });
   } catch (e) {
-    showErrorAlert(message, e, "노선도를 불러오지 못했습니다");
+    showErrorAlert(message, e, "노선도를 불러오지 못했어요");
   } finally {
     clearLoading(message);
   }

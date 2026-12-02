@@ -183,7 +183,7 @@ const MENUS = [
   // 화면 끝에 탈퇴 폼이 달려 있었기 때문이다 — 설정 화면이 겪던 문제를 그대로 옮긴 셈이었다.
   // 지금은 셋이 각자 한 가지만 한다: 내 기록=학습 데이터, 마이페이지=계정, 설정=취향.
   { key: "mypage", label: "마이페이지", href: "/mypage.html", need: "user", icon: "user" },
-  { key: "settings", label: "설정", href: "/settings.html", need: "user", icon: "sliders" },
+  { key: "settings", label: "화면 설정", href: "/settings.html", need: "user", icon: "sliders" },
   // 관리 콘솔은 "다른 영역으로 나간다"는 뜻이라 화살표를 붙여 다른 메뉴와 구분한다.
   //
   // need:"admin"이라 <관리자에게만> 보인다. 일반 사용자에게는 이 항목 자체가 안 그려지고,
@@ -380,10 +380,11 @@ function sessionExpiredNote(main) {
  *
  * <p>예전에는 이 화면들이 서로 이어지지 않았다. 마이페이지는 계정 일 넷을 한 줄로 쌓아 두었고,
  * 풀이 이력·북마크는 내 기록 화면 맨 아래 "열기" 단추로만 갔다. 관리 콘솔의 기둥처럼 묶어서
- * 어느 화면에서든 옆 화면으로 바로 간다. 계정 일 넷은 마이페이지 안에서 #주소로 하나씩 연다.
+ * 어느 화면에서든 옆 화면으로 바로 간다. 계정 일 넷은 마이페이지 아래 「계정」 줄에서 펼친다.
  *
  * <p>위 헤더 메뉴(MENUS)와 따로 둔다. 헤더는 앱 전체의 길이고, 이것은 "나" 구역 안의 길이다.
- * 오답노트는 링크만 둔다. 2026-10-20부터 복습 화면의 "틀린 문제" 목록이라 그 자리(#list)로 보낸다.
+ * 오답노트는 여기 두지 않는다. 복습 화면의 「틀린 문제」 목록이라 누르면 사이드바 없는 화면으로 나갔다.
+ * 마이페이지의 오답노트 칸이 그 자리(review.html#list)로 보낸다.
  */
 const MY_MENUS = [
   { group: "학습", items: [
@@ -392,7 +393,6 @@ const MY_MENUS = [
     { key: "me",            label: "내 기록",   href: "/me.html",            icon: "chart" },
     { key: "stamps",        label: "도장첩",    href: "/stamps.html",        icon: "flag" },
     { key: "history",       label: "풀이 이력", href: "/history.html",       icon: "clock" },
-    { key: "wrong",         label: "오답노트",  href: "/review.html#list",    icon: "noteX" },
     { key: "bookmarks",     label: "북마크",    href: "/bookmarks.html",     icon: "star" },
   ] },
   // 계정 일 넷(닉네임·비밀번호·복구 코드·탈퇴)은 마이페이지 아래 「계정」 줄에서 펼친다
@@ -450,7 +450,7 @@ function footerHtml(items) {
     <div class="shell-foot-inner">
       <div class="shell-foot-about">
         <div class="brand">csquiz</div>
-        <div>CS 면접 문제를 매일 조금씩 풀고, 틀린 문제는 잊을 때쯤 다시 만나는 학습 사이트입니다.</div>
+        <div>CS 면접 문제를 매일 조금씩 풀고, 틀린 문제는 잊을 때쯤 다시 만나는 학습 사이트예요.</div>
         <div id="footStats"></div>
       </div>
       <nav class="shell-foot-links" aria-label="바로가기">

@@ -37,7 +37,7 @@ renderMySide("stamps");
 
 const messageEl = document.getElementById("message");
 if (!isLoggedIn()) {
-  messageEl.innerHTML = `<div class="alert info">도장첩은 <b>내 계정의 기록</b>이라 로그인이 필요합니다.
+  messageEl.innerHTML = `<div class="alert info">도장첩은 <b>내 계정의 기록</b>이라 로그인이 필요해요.
      <a href="/login.html">로그인하기</a></div>`;
 } else {
   loadStamps();
@@ -52,20 +52,17 @@ async function loadStamps() {
     renderHead(me);
     renderLines(me, map);
   } catch (e) {
-    showErrorAlert(messageEl, e, "도장첩을 불러오지 못했습니다");
+    showErrorAlert(messageEl, e, "도장첩을 불러오지 못했어요");
   } finally {
     clearLoading(messageEl);
   }
 }
 
+/** 머리의 부우 카드 — 마이페이지와 같은 카드(buu.js buuCardHtml)에 목도리 줄을 더한다 */
 function renderHead(me) {
-  const next = me.nextLevelAt ? `${me.nextLevelAt - me.litCount}역에 더 불을 켜면 ${
-    BUU_LEVEL_NAMES[BUU_LEVELS[BUU_LEVELS.indexOf(me.level) + 1]]}가 돼요.` : "마지막 레벨이에요. 노선을 다 켜서 목도리를 모아요.";
-  document.getElementById("stampHead").innerHTML = `<section class="stamp-head">
-    ${buuSvg(me.level, me.litCount ? "happy" : "hello", me.scarf)}
-    <div><b>${BUU_LEVEL_NAMES[me.level]}</b><p>불 켠 역 ${me.litCount}</p><p>${next}</p>
-      <p>${me.scarf.length ? `목도리 ${me.scarf.length}칸` : "역이 다섯 곳 이상인 노선을 다 켜면 목도리를 둘러요."}</p></div>
-  </section>`;
+  const note = me.scarf.length ? `목도리 ${me.scarf.length}칸` : "역이 다섯 곳 이상인 노선을 다 켜면 목도리를 둘러요";
+  document.getElementById("stampHead").innerHTML =
+    `<section class="mp-buu stamp-buu" aria-label="내 직급">${buuCardHtml(me, { note })}</section>`;
 }
 
 function renderLines(me, map) {

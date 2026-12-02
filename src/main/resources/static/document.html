@@ -130,8 +130,8 @@ function renderEdition(d) {
     `<span class="label">${advanced ? "기초부터 다시" : "이어서 읽기"}</span>` +
     `<span class="name">${escapeHtml(d.title)} · ${escapeHtml(otherName)}</span>` +
     `<span class="hint">${advanced
-      ? "이 글이 어려우면 개념부터 설명하는 입문편이 있습니다."
-      : "같은 주제가 실무에서 어떻게 깨지는지, 면접에서 어떻게 물어보는지를 다룹니다."}</span>`;
+      ? "이 글이 어려우면 개념부터 설명하는 입문편이 있어요."
+      : "같은 주제가 실무에서 어떻게 깨지는지, 면접에서 어떻게 물어보는지를 다뤄요."}</span>`;
   next.hidden = false;
 }
 
@@ -246,7 +246,7 @@ async function loadDoc() {
   const slug = new URLSearchParams(location.search).get("slug");
   const msg = document.getElementById("message");
   if (!slug) {
-    msg.innerHTML = `<div class="alert error">문서 주소가 올바르지 않습니다. <a href="/documents.html">목록으로</a></div>`;
+    msg.innerHTML = `<div class="alert error">문서 주소가 올바르지 않아요. <a href="/documents.html">목록으로</a></div>`;
     return;
   }
   try {
@@ -313,7 +313,7 @@ async function loadDoc() {
         `출처: <a href="${escapeHtml(d.source)}" target="_blank" rel="noopener">${escapeHtml(d.source)}</a>`;
     }
   } catch (e) {
-    const text = e.code === "DOC_001" ? "존재하지 않는 문서입니다." : e.message;
+    const text = e.code === "DOC_001" ? "존재하지 않는 문서예요." : e.message;
     msg.innerHTML = `<div class="alert error">${escapeHtml(text)} <a href="/documents.html">목록으로</a></div>`;
   }
 }
@@ -660,7 +660,7 @@ async function renderPracticeLink(d) {
     document.getElementById("practice").innerHTML = `
       <a class="btn btn-outline" href="/quiz.html">문제 풀어보기 →</a>
       <div class="meta" style="margin-top:8px">가입 없이 풀 수 있어요.
-        로그인하면 이 문서로 만든 문제만 골라 풀 수 있습니다.</div>`;
+        로그인하면 이 문서로 만든 문제만 골라 풀 수 있어요.</div>`;
     document.getElementById("practice").hidden = false;
     return;
   }

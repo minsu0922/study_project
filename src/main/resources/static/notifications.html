@@ -21,7 +21,7 @@ try {
   <nav class="my-side" id="mySide" aria-label="내 메뉴"></nav>
   <div class="my-body">
   <h1>알림</h1>
-  <p class="meta">내 글에 댓글이 달리거나, 보낸 문제 오류 제보가 판정되면 여기에 쌓입니다.</p>
+  <p class="meta">내 글에 댓글이 달리거나, 보낸 문제 오류 제보가 판정되면 여기에 쌓여요.</p>
 
   <div style="margin-bottom:12px">
     <button id="readAllBtn" class="btn-outline" hidden>모두 읽음으로</button>
@@ -43,7 +43,7 @@ const ICONS = { POST_COMMENT: "message", COMMENT_REPLY: "reply", REPORT_ACCEPTED
 
 if (!isLoggedIn()) {
   document.getElementById("message").innerHTML =
-    `<div class="alert info">알림은 <b>내 계정의 기록</b>이라 로그인이 필요합니다.
+    `<div class="alert info">알림은 <b>내 계정의 기록</b>이라 로그인이 필요해요.
      <a href="/login.html">로그인하기</a></div>`;
 } else {
   init();
@@ -62,7 +62,7 @@ function init() {
       const data = await api("/api/me/notifications?page=" + page);
       readAllBtn.hidden = !data.content.some(n => !n.read);
       if (data.content.length === 0) {
-        showEmpty(list, "아직 알림이 없습니다.");
+        showEmpty(list, "아직 알림이 없어요.");
       } else list.innerHTML = data.content.map(n => `
           <a class="list-row noti-item${n.read ? "" : " unread"}" href="${escapeHtml(n.link ?? "#")}"
              data-id="${n.id}" data-read="${n.read}">
@@ -71,7 +71,7 @@ function init() {
           </a>`).join("");
       pager.update(data);
     } catch (e) {
-      showErrorAlert(msg, e, "불러오지 못했습니다");
+      showErrorAlert(msg, e, "불러오지 못했어요");
     } finally {
       clearLoading(list);
     }
@@ -96,7 +96,7 @@ function init() {
       location.reload();   // 헤더의 종 배지까지 함께 지운다
     } catch (e) {
       document.getElementById("message").innerHTML =
-        `<div class="alert error">처리하지 못했습니다: ${escapeHtml(e.message)}</div>`;
+        `<div class="alert error">처리하지 못했어요: ${escapeHtml(e.message)}</div>`;
     }
   });
 

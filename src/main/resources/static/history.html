@@ -22,7 +22,7 @@ try {
   <div class="my-body">
   <h1>풀이 이력</h1>
   <!-- 오답노트와 다른 점을 첫 줄에 말한다. 둘 다 "지난 풀이"라 이름만으로는 안 갈린다. -->
-  <p class="meta">맞힌 것까지 포함해 내가 낸 답을 최근 순으로 보여 줍니다.
+  <p class="meta">맞힌 것까지 포함해 내가 낸 답을 최근 순으로 보여 줘요.
     틀린 문제의 해설을 다시 읽으려면 <a href="/review.html#list">복습 화면의 틀린 문제</a>에서 펼쳐 보세요.</p>
 
   <!-- 필터 줄은 모든 목록이 같은 모양이다(api.js wireFilterBar): 검색 → 고르기 → 필터 지우기.
@@ -56,7 +56,7 @@ renderMySide("history");
 
 if (!isLoggedIn()) {
   document.getElementById("message").innerHTML =
-    `<div class="alert info">풀이 이력은 <b>내 계정의 기록</b>이라 로그인이 필요합니다.
+    `<div class="alert info">풀이 이력은 <b>내 계정의 기록</b>이라 로그인이 필요해요.
      <a href="/login.html">로그인하기</a></div>`;
 } else {
   init();
@@ -81,8 +81,8 @@ async function init() {
       const data = await api("/api/me/submissions?" + params);
       if (data.content.length === 0) {
         showEmpty(list, filters.toString()
-          ? "조건에 맞는 기록이 없습니다 — 필터를 지우면 전체가 보입니다."
-          : `아직 기록이 없습니다. <a href="/quiz.html">퀴즈를 풀러 가볼까요?</a>`);
+          ? "조건에 맞는 기록이 없어요 — 필터를 지우면 전체가 보여요."
+          : `아직 기록이 없어요. <a href="/quiz.html">퀴즈를 풀러 가볼까요?</a>`);
       } else list.innerHTML = data.content.map(s => `
           <a class="list-row split" href="/quiz.html?problemId=${s.problemId}">
             <span class="list-row-main">
@@ -96,7 +96,7 @@ async function init() {
           </a>`).join("");
       pager.update(data);
     } catch (e) {
-      showErrorAlert(msg, e, "불러오지 못했습니다");
+      showErrorAlert(msg, e, "불러오지 못했어요");
     } finally {
       clearLoading(list);
     }

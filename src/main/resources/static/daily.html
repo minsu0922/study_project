@@ -75,15 +75,15 @@ async function load() {
     statusBody.innerHTML = `
       <div class="alert info">오늘의 퀴즈는 <b>어제까지의 내 기록</b>으로 고른 세트라 로그인이 필요해요.
         <a href="/login.html">로그인하기</a></div>
-      <p class="meta">아직 계정이 없다면 <a href="/quiz.html">자유 퀴즈</a>로 먼저 풀어봐도 됩니다 —
-        가입은 나중에 해도 그때부터 기록이 쌓입니다.</p>`;
+      <p class="meta">아직 계정이 없다면 <a href="/quiz.html">자유 퀴즈</a>로 먼저 풀어봐도 돼요 —
+        가입은 나중에 해도 그때부터 기록이 쌓여요.</p>`;
     return;
   }
   try {
     const data = await api("/api/me/daily-quiz");
     render(data);
   } catch (e) {
-    showErrorAlert(statusBody, e, "오늘의 퀴즈를 불러오지 못했습니다");
+    showErrorAlert(statusBody, e, "오늘의 퀴즈를 불러오지 못했어요");
   }
 }
 

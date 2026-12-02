@@ -20,8 +20,8 @@ try {
   <h1>커뮤니티</h1>
   <!-- 글쓰기 버튼이 여기 없는 이유를 미리 말한다. 글은 문제의 토론방에 쓰는데,
        이 화면만 본 사람은 어디서 쓰는지 알 길이 없다. -->
-  <p class="meta">문제마다 토론방이 있습니다. 여기에는 모든 토론방의 글이 모입니다.
-    글은 문제를 푼 뒤 그 문제의 토론방에서 씁니다.</p>
+  <p class="meta">문제마다 토론방이 있어요. 여기에는 모든 토론방의 글이 모여요.
+    글은 문제를 푼 뒤 그 문제의 토론방에서 써요.</p>
 
   <!-- 탭 셋. 분야와 말머리는 탭이 아니라 아래 걸러 보기로 둔다 — 분야만 11개라 탭으로 두면 줄이 넘친다.
        탭은 <무엇을 보러 왔는가>로 나눈다: 다 보기 / 방으로 들어가기 / 내 것 보기.
@@ -151,14 +151,18 @@ function syncControls() {
   });
 }
 
+/* 분야 색 점. 노선도를 받으면 기둥을 다시 그린다 */
+let sideColors = null;
+lineColors().then(c => { sideColors = c; renderSideDomains(); });
+
 /* 옆 기둥의 분야. 내 활동 탭은 분야로 거르지 않으므로 눌린 것을 두지 않는다. */
 function renderSideDomains() {
   const counts = domainCounts && new Map(domainCounts.map(d => [d.domain, d.count]));
   document.getElementById("domains").innerHTML = sideDomains(counts, state.domain).map(([code, label]) => {
     const on = uses("domain") && state.domain === code;
     const n = counts ? `<span class="n">${counts.get(code) ?? 0}</span>` : "";
-    return `<button type="button" class="pl-domain" data-domain="${code}" aria-pressed="${on}">
-      <span class="row"><span class="name">${escapeHtml(label)}</span>${n}</span></button>`;
+    return `<button type="button" class="pl-domain pl-line" data-domain="${code}" aria-pressed="${on}">
+      <span class="row">${swatchHtml(sideColors, code)}<span class="name">${escapeHtml(label)}</span>${n}</span></button>`;
   }).join("");
 }
 
@@ -171,7 +175,7 @@ async function loadSideRooms() {
       ? data.rooms.map(r => `<a class="pl-room" href="/discussion.html?problemId=${r.problemId}">
           <span class="name">${escapeHtml(r.problemTitle)}</span>
           <span class="meta">${escapeHtml(domainLabel(r.domain))} · 글 ${r.postCount}</span></a>`).join("")
-      : `<span class="meta">아직 열린 방이 없습니다</span>`;
+      : `<span class="meta">아직 열린 방이 없어요</span>`;
   } catch (e) {
     box.innerHTML = "";   // 곁들이는 정보라 실패를 따로 알리지 않는다
   }
@@ -253,14 +257,14 @@ async function fetchTab() {
 
 /* 목록이 비었을 때의 말. "글이 없다"와 "조건에 맞는 글이 없다"와 "여기는 원래 이런 곳이다"를 가른다. */
 function emptyText() {
-  if (state.page > 0) return "이 쪽에는 더 없습니다.";
-  if (filtered()) return "조건에 맞는 것이 없습니다. 검색어를 줄이거나 분야를 바꿔 보세요.";
-  if (state.tab === "rooms") return "아직 열린 토론방이 없습니다. 문제를 풀고 첫 글을 쓰면 그 문제의 방이 열립니다.";
+  if (state.page > 0) return "이 쪽에는 더 없어요.";
+  if (filtered()) return "조건에 맞는 것이 없어요. 검색어를 줄이거나 분야를 바꿔 보세요.";
+  if (state.tab === "rooms") return "아직 열린 토론방이 없어요. 문제를 풀고 첫 글을 쓰면 그 문제의 방이 열려요.";
   if (state.tab === "mine") {
-    if (state.kind === "comments") return "아직 쓴 댓글이 없습니다.";
-    return state.kind === "written" ? "아직 쓴 글이 없습니다." : "아직 댓글을 단 글이 없습니다.";
+    if (state.kind === "comments") return "아직 쓴 댓글이 없어요.";
+    return state.kind === "written" ? "아직 쓴 글이 없어요." : "아직 댓글을 단 글이 없어요.";
   }
-  return `아직 글이 없습니다. <a href="/problems.html">문제</a>를 풀고 첫 글을 남겨 보세요.`;
+  return `아직 글이 없어요. <a href="/problems.html">문제</a>를 풀고 첫 글을 남겨 보세요.`;
 }
 
 async function load() {
@@ -273,7 +277,7 @@ async function load() {
     info.hidden = true;
     pager.hide();
     list.innerHTML = `<div class="card meta"><a href="/login.html">로그인</a>하면 내가 쓴 글과
-      내가 댓글 단 글을 여기서 모아 볼 수 있습니다.</div>`;
+      내가 댓글 단 글을 여기서 모아 볼 수 있어요.</div>`;
     return;
   }
 
@@ -297,7 +301,7 @@ async function load() {
     const clear = stateToParams();
     ["q", "domain", "category", "page"].forEach(k => clear.delete(k));
     const clearHref = clear.toString() ? "?" + clear : location.pathname;
-    info.innerHTML = `${escapeHtml(parts.join(" · "))} 조건으로 걸러 본 목록입니다.
+    info.innerHTML = `${escapeHtml(parts.join(" · "))} 조건으로 걸러 본 목록이에요.
       <a href="${clearHref}">조건 지우기</a>`;
   }
 

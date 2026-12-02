@@ -58,7 +58,7 @@ document.addEventListener("click", async e => {
     await api(`/api/me/bookmarks/${type}/${id}`, { method: on ? "DELETE" : "PUT" });
     paintBookmark(btn, !on);
   } catch (err) {
-    btn.title = "저장하지 못했습니다: " + err.message;
+    btn.title = "저장하지 못했어요: " + err.message;
   } finally {
     btn.disabled = false;
   }

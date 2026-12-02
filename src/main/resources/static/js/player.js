@@ -208,7 +208,7 @@ function startPlayer(mountEl, problems, opts = {}) {
    */
   function shortcutHint(type) {
     // 서술형은 Enter가 줄바꿈이라 단축키가 없다. 없는 기능을 안내하지 않는다.
-    if (type === "ESSAY") return `답을 적고 모범 답안과 견줘 스스로 채점합니다`;
+    if (type === "ESSAY") return `답을 적고 모범 답안과 견줘 스스로 채점해요`;
     const enter = `<kbd>Enter</kbd> 제출/다음`;
     if (type === "MATCHING" || type === "SHORT_ANSWER" || type === "ORDERING") return enter;
     return `<kbd>1</kbd>~<kbd>9</kbd> 보기 선택 · ${enter}`;
@@ -305,7 +305,7 @@ function startPlayer(mountEl, problems, opts = {}) {
         return `<li class="order-slot${next ? " next" : ""}"><span class="key">${i + 1}</span>
           <span>${next ? "아래에서 고르세요" : ""}</span></li>`;
       }
-      return `<li><button class="opt selected" data-order="${id}" aria-label="${i + 1}번째 ${textOf(id)}, 누르면 뺍니다">
+      return `<li><button class="opt selected" data-order="${id}" aria-label="${i + 1}번째 ${textOf(id)}, 누르면 빠져요">
         <span class="key">${i + 1}</span><span>${textOf(id)}</span><span class="order-undo">빼기</span>
       </button></li>`;
     }).join("");
@@ -352,7 +352,7 @@ function startPlayer(mountEl, problems, opts = {}) {
         <div class="match-col match-right" role="group" aria-labelledby="matchRightTitle">
           <div class="match-title" id="matchRightTitle">② 짝 고르기</div>${right}</div>
       </div>
-      <div class="kbd-hint">이어진 것을 다시 누르면 풀립니다.</div>`;
+      <div class="kbd-hint">이어진 것을 다시 누르면 풀려요.</div>`;
   }
 
   /** 보기 선택(채점 전) — 선택 표시를 바꾸고 제출 버튼을 활성화한다. */
@@ -497,7 +497,7 @@ function startPlayer(mountEl, problems, opts = {}) {
     } catch (e) {
       // 실패하면 다시 제출할 수 있게 잠금을 되돌린다(answered로 만들지 않음)
       const text = e.status === 401
-        ? `로그인이 만료됐습니다. <a href="/login.html">다시 로그인</a> 후 제출해 주세요.`
+        ? `로그인이 만료됐어요. <a href="/login.html">다시 로그인</a> 후 제출해 주세요.`
         : escapeHtml(e.message);
       feedbackEl.innerHTML = `<div class="alert error">${text}</div>`;
       if (submitBtn) submitBtn.disabled = false;
@@ -580,7 +580,7 @@ function startPlayer(mountEl, problems, opts = {}) {
       applyResult(p, r);
     } catch (e) {
       const text = e.status === 401
-        ? `로그인이 만료됐습니다. <a href="/login.html">다시 로그인</a> 후 제출해 주세요.`
+        ? `로그인이 만료됐어요. <a href="/login.html">다시 로그인</a> 후 제출해 주세요.`
         : escapeHtml(e.message);
       mountEl.querySelector("#feedback").insertAdjacentHTML("beforeend", `<div class="alert error">${text}</div>`);
       buttons.forEach(b => { b.disabled = false; });
@@ -623,7 +623,7 @@ function startPlayer(mountEl, problems, opts = {}) {
   function anonNote() {
     if (isLoggedIn()) return "";
     return `<div class="fb-note">`
-      + `가입하면 이 기록이 남고, 틀린 문제는 복습으로 돌아옵니다. `
+      + `가입하면 이 기록이 남고, 틀린 문제는 복습으로 돌아와요. `
       + `<a href="/signup.html">가입하기</a></div>`;
   }
 
@@ -751,7 +751,7 @@ function startPlayer(mountEl, problems, opts = {}) {
         <div class="fb-head">
           <span class="verdict">${p.type === "ESSAY"
             ? (r.correct ? "✓ 맞게 썼다고 기록했어요" : "다시 볼 문제로 기록했어요")
-            : (r.correct ? "✓ 정답입니다" : "✕ 아쉬워요, 오답입니다")}</span>
+            : (r.correct ? "✓ 정답이에요" : "✕ 아쉬워요, 오답이에요")}</span>
           ${r.correct || !r.correctAnswer ? "" : `<div class="answer-line">정답: <b>${escapeHtml(r.correctAnswer)}</b></div>`}
         </div>
         <div class="fb-body">
@@ -851,7 +851,7 @@ function startPlayer(mountEl, problems, opts = {}) {
           ? `<p class="meta">틀린 문제는 <a href="/review.html">복습</a> 사다리에 자동으로 올라갔어요 —
                내일 "오늘의 복습"에서 다시 만나요.</p>`
           : `<p class="meta">지금은 기록이 남지 않았어요. <a href="/signup.html">가입하면</a>
-               틀린 문제가 복습 사다리에 올라가 내일 다시 나옵니다.</p>`}
+               틀린 문제가 복습 사다리에 올라가 내일 다시 나와요.</p>`}
       </div>`;
 
     // 다시 풀기를 감출 수 있게 한다(opts.retry === false) — 2026-09-09.
