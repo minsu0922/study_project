@@ -716,7 +716,7 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
     public GeneratedDocumentItem generateAdvanced(DomainCode domain, GeneratedDocumentItem beginner,
                                                   TopicBrief brief, List<String> preferredTags) {
         if (beginner == null || beginner.contentMd() == null || beginner.contentMd().isBlank()) {
-            throw new BusinessException(ErrorCode.LLM_003, "심화편을 만들려면 입문편 본문이 필요합니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "심화편을 만들려면 입문편 본문이 필요해요.");
         }
         GeneratedDocumentItem item = call(ADVANCED_SYSTEM_PROMPT,
                 buildAdvancedPrompt(domain, beginner, brief, preferredTags),
@@ -772,14 +772,14 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
             return java.util.Optional.ofNullable(ClaudeCalls.create(
                             "문서 생성(" + edition.getDisplayName() + ")", params).value())
                     .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003,
-                            "모델 응답에 문서가 없습니다(%s).".formatted(edition.getDisplayName())));
+                            "모델 응답에 문서가 없어요(%s).".formatted(edition.getDisplayName())));
         } catch (AnthropicServiceException e) {
             log.warn("Claude API 호출 실패(문서 생성 {}): status={}, message={}",
                     edition, e.statusCode(), e.getMessage());
             throw new BusinessException(ErrorCode.LLM_003, "Claude API 오류: " + e.getMessage());
         } catch (AnthropicIoException e) {
             log.warn("Claude API 네트워크 오류(문서 생성 {}): {}", edition, e.getMessage());
-            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 문서 생성에 실패했습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 문서 생성에 실패했어요.");
         }
     }
 

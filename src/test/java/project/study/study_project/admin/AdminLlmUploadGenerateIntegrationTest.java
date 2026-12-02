@@ -105,7 +105,7 @@ class AdminLlmUploadGenerateIntegrationTest {
                         .header(HttpHeaders.AUTHORIZATION, fixtures.bearer(Role.ADMIN)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.message").value(
-                        org.hamcrest.Matchers.containsString("너무 깁니다")));
+                        org.hamcrest.Matchers.containsString("너무 길어요")));
     }
 
     /** 메모장이 저장한 CP949 파일 — 이 서비스에서 가장 흔한 업로드 사고다. */

@@ -36,22 +36,22 @@ import java.util.List;
  */
 public record AdminProblemRequest(
 
-        @NotNull(message = "domain은 필수입니다.")
+        @NotNull(message = "domain은 필수예요.")
         DomainCode domain,
 
-        @NotNull(message = "difficulty는 필수입니다.")
+        @NotNull(message = "difficulty는 필수예요.")
         Difficulty difficulty,
 
-        @NotNull(message = "type은 필수입니다.")
+        @NotNull(message = "type은 필수예요.")
         ProblemType type,
 
-        @Size(max = 120, message = "title은 120자 이하여야 합니다.") // DB VARCHAR(120)
+        @Size(max = 120, message = "title은 120자 이하여야 해요.") // DB VARCHAR(120)
         String title,
 
-        @NotBlank(message = "question은 필수입니다.")
+        @NotBlank(message = "question은 필수예요.")
         String question,
 
-        @Size(max = 500, message = "answer는 500자 이하여야 합니다.") // DB VARCHAR(500)
+        @Size(max = 500, message = "answer는 500자 이하여야 해요.") // DB VARCHAR(500)
         String answer,
 
         String explanation,
@@ -59,14 +59,14 @@ public record AdminProblemRequest(
         @Valid // 중첩 객체(보기)의 애너테이션 검증까지 타고 들어가게 한다
         List<ChoiceItem> choices,
 
-        @Size(max = 150, message = "documentSlug는 150자 이하여야 합니다.") // DB VARCHAR(150)
+        @Size(max = 150, message = "documentSlug는 150자 이하여야 해요.") // DB VARCHAR(150)
         String documentSlug,
 
         // 코드 문제에만 채운다(V39). 화면 한 장에 들어올 길이로 묶는다 — 긴 코드는 문제가 아니라 과제다
-        @Size(max = 4000, message = "code는 4000자 이하여야 합니다.")
+        @Size(max = 4000, message = "code는 4000자 이하여야 해요.")
         String code,
 
-        @Size(max = 20, message = "codeLanguage는 20자 이하여야 합니다.") // DB VARCHAR(20)
+        @Size(max = 20, message = "codeLanguage는 20자 이하여야 해요.") // DB VARCHAR(20)
         String codeLanguage,
 
         // 화면이 강조할 줄(V42). 코드 범위를 벗어난 값은 서비스가 버린다
@@ -94,8 +94,8 @@ public record AdminProblemRequest(
 
     /** 보기 입력 항목 — 객관식의 보기, 짝짓기의 한 쌍, 순서 배열의 한 항목이 모두 이 모양이다. */
     public record ChoiceItem(
-            @NotBlank(message = "보기 내용은 필수입니다.")
-            @Size(max = 500, message = "보기는 500자 이하여야 합니다.")
+            @NotBlank(message = "보기 내용은 필수예요.")
+            @Size(max = 500, message = "보기는 500자 이하여야 해요.")
             String text,
 
             boolean correct,
@@ -108,7 +108,7 @@ public record AdminProblemRequest(
              * 여기서 막으면 옛 초안이 <b>승인 순간 400으로 튕긴다</b> — 검수함에 쌓인 것을
              * 못 내보내게 된다. 품질 기준은 {@code ProblemItemRule}이 경고로 알린다.
              */
-            @Size(max = 1000, message = "오답 설명은 1000자 이하여야 합니다.") // DB VARCHAR(1000)
+            @Size(max = 1000, message = "오답 설명은 1000자 이하여야 해요.") // DB VARCHAR(1000)
             String rationale,
 
             /**
@@ -120,7 +120,7 @@ public record AdminProblemRequest(
              * 끼우면 {@code new ChoiceItem(text, correct, rationale)} 자리가 전부 어긋나는데,
              * 그중에는 <b>인자 개수는 맞고 뜻만 바뀌는</b> 호출이 섞여 컴파일러가 잡아 주지 않는다.
              */
-            @Size(max = 500, message = "짝 설명은 500자 이하여야 합니다.") // DB VARCHAR(500)
+            @Size(max = 500, message = "짝 설명은 500자 이하여야 해요.") // DB VARCHAR(500)
             String matchText
     ) {
         /**

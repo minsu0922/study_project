@@ -51,7 +51,7 @@ class LlmDocumentBulkApproverTest {
                 new LlmDocumentBulkApproveResponse.Approved(3L, 13L, "tcp-advanced"));
         assertThat(result.failed()).hasSize(1);
         assertThat(result.failed().get(0).draftId()).isEqualTo(2L);
-        assertThat(result.failed().get(0).message()).isEqualTo("이미 사용 중인 slug입니다.");
+        assertThat(result.failed().get(0).message()).isEqualTo("이미 사용 중인 slug예요.");
         assertThat(result.allSucceeded()).isFalse();
     }
 

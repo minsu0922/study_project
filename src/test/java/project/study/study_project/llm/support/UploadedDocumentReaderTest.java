@@ -84,7 +84,7 @@ class UploadedDocumentReaderTest {
 
         assertThatThrownBy(() -> UploadedDocumentReader.fromText("   \n\n  "))
                 .isInstanceOf(BusinessException.class)
-                .hasMessageContaining("비어 있습니다");
+                .hasMessageContaining("비어 있어요");
 
         assertThatThrownBy(() -> UploadedDocumentReader.fromText(null))
                 .isInstanceOf(BusinessException.class);
@@ -101,7 +101,7 @@ class UploadedDocumentReaderTest {
 
         assertThatThrownBy(() -> UploadedDocumentReader.fromText(tooLong))
                 .isInstanceOf(BusinessException.class)
-                .hasMessageContaining("너무 깁니다");
+                .hasMessageContaining("너무 길어요");
     }
 
     @Test

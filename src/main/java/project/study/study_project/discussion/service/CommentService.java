@@ -175,11 +175,11 @@ public class CommentService {
         String link = "/post.html?id=" + post.getId();
         if (parentAuthorId != null) {
             notificationService.notify(parentAuthorId, writer.getId(), NotificationType.COMMENT_REPLY,
-                    writer.getNickname() + "님이 내 댓글에 답글을 달았습니다: " + post.getTitle(), link);
+                    writer.getNickname() + "님이 내 댓글에 답글을 달았어요: " + post.getTitle(), link);
         }
         if (post.getUserId() != null && !post.getUserId().equals(parentAuthorId)) {
             notificationService.notify(post.getUserId(), writer.getId(), NotificationType.POST_COMMENT,
-                    writer.getNickname() + "님이 내 글에 댓글을 달았습니다: " + post.getTitle(), link);
+                    writer.getNickname() + "님이 내 글에 댓글을 달았어요: " + post.getTitle(), link);
         }
     }
 

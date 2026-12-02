@@ -35,7 +35,7 @@ public final class FindingList {
         try {
             return objectMapper.readValue(json, type);
         } catch (JsonProcessingException e) {
-            throw new BusinessException(ErrorCode.COMMON_001, label + "을 읽지 못했습니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, label + "을 읽지 못했어요.");
         }
     }
 
@@ -46,11 +46,11 @@ public final class FindingList {
      */
     public static <T> T requireOpen(List<T> findings, int index, Function<T, String> resolutionOf) {
         if (findings == null || index < 0 || index >= findings.size()) {
-            throw new BusinessException(ErrorCode.COMMON_001, "그런 지적이 없습니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "그런 지적이 없어요.");
         }
         T finding = findings.get(index);
         if (resolutionOf.apply(finding) != null) {
-            throw new BusinessException(ErrorCode.COMMON_001, "이미 처리한 지적입니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "이미 처리한 지적이에요.");
         }
         return finding;
     }

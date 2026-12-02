@@ -137,7 +137,7 @@ public class AdminUserService {
     @Transactional
     public AdminUserItem suspend(Long userId, AdminSuspendRequest request) {
         if (request.days() != null && !ALLOWED_DAYS.contains(request.days())) {
-            throw new BusinessException(ErrorCode.COMMON_001, "정지 기간은 1일·7일·30일·무기한 가운데 하나입니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "정지 기간은 1일·7일·30일·무기한 가운데 하나예요.");
         }
         User user = requireUser(userId);
         if (user.getRole() == Role.ADMIN) {
@@ -185,7 +185,7 @@ public class AdminUserService {
             }
             candidate = PLACEHOLDER_PREFIX + ThreadLocalRandom.current().nextLong(PLACEHOLDER_MODULUS);
         }
-        throw new BusinessException(ErrorCode.COMMON_001, "바꿔 줄 닉네임을 정하지 못했습니다. 다시 눌러 주세요.");
+        throw new BusinessException(ErrorCode.COMMON_001, "바꿔 줄 닉네임을 정하지 못했어요. 다시 눌러 주세요.");
     }
 
     /**

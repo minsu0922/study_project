@@ -25,11 +25,11 @@ import jakarta.validation.constraints.Size;
  */
 public record QuizSubmitRequest(
 
-        @NotNull(message = "problemId는 필수입니다.")
+        @NotNull(message = "problemId는 필수예요.")
         Long problemId,
 
-        @NotBlank(message = "userAnswer는 필수입니다.")
-        @Size(max = 500, message = "답안은 500자 이하여야 합니다.") // DB 컬럼(VARCHAR 500) 초과 방지
+        @NotBlank(message = "userAnswer는 필수예요.")
+        @Size(max = 500, message = "답안은 500자 이하여야 해요.") // DB 컬럼(VARCHAR 500) 초과 방지
         String userAnswer,
 
         /**

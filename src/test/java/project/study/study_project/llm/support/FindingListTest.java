@@ -30,9 +30,9 @@ class FindingListTest {
 
         assertThat(FindingList.requireOpen(notes, 0, Note::resolution).text()).isEqualTo("a");
         assertThatThrownBy(() -> FindingList.requireOpen(notes, 2, Note::resolution))
-                .isInstanceOf(BusinessException.class).hasMessageContaining("그런 지적이 없습니다");
+                .isInstanceOf(BusinessException.class).hasMessageContaining("그런 지적이 없어요");
         assertThatThrownBy(() -> FindingList.requireOpen(notes, 1, Note::resolution))
-                .isInstanceOf(BusinessException.class).hasMessageContaining("이미 처리한 지적입니다");
+                .isInstanceOf(BusinessException.class).hasMessageContaining("이미 처리한 지적이에요");
         assertThatThrownBy(() -> FindingList.requireOpen(null, 0, Note::resolution))
                 .isInstanceOf(BusinessException.class);
     }
@@ -58,6 +58,6 @@ class FindingListTest {
         assertThat(FindingList.read(mapper, null, new TypeReference<List<Note>>() {
         }, "지적")).isNull();
         assertThatThrownBy(() -> FindingList.read(mapper, "{깨짐", new TypeReference<List<Note>>() {
-        }, "사실 검수 지적")).isInstanceOf(BusinessException.class).hasMessageContaining("사실 검수 지적을 읽지 못했습니다");
+        }, "사실 검수 지적")).isInstanceOf(BusinessException.class).hasMessageContaining("사실 검수 지적을 읽지 못했어요");
     }
 }

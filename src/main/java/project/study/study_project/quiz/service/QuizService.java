@@ -132,7 +132,7 @@ public class QuizService {
         GradingResult result;
         if (problem.getType() == ProblemType.ESSAY) {
             if (request.selfCorrect() == null) {
-                throw new BusinessException(ErrorCode.COMMON_001, "서술형은 스스로 매긴 결과(selfCorrect)가 필요합니다.");
+                throw new BusinessException(ErrorCode.COMMON_001, "서술형은 스스로 매긴 결과(selfCorrect)가 필요해요.");
             }
             result = new GradingResult(request.selfCorrect(), null);
         } else {

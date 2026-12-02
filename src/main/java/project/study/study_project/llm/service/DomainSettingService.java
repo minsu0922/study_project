@@ -524,8 +524,8 @@ public class DomainSettingService implements DomainCatalog {
             // 고정해도 문법이 어긋나지 않는다. 그 "이"(조사) 다음의 "이 분야"는 지시대명사 "이"다
             // — 글자는 같지만 역할이 다른 두 "이"가 나란히 온다(브리핑 예시 문구 그대로).
             throw new BusinessException(ErrorCode.DOMAIN_005,
-                    "'" + setting.getDisplayName() + "'를 지울 수 없습니다 — " + usage
-                            + "이 이 분야를 씁니다. 순환에서만 빼려면 체크를 끄세요.");
+                    "'" + setting.getDisplayName() + "'를 지울 수 없어요 — " + usage
+                            + "이 이 분야를 써요. 순환에서만 빼려면 체크를 끄세요.");
         }
         repository.delete(setting);
         log.info("분야 설정: [{}] 행을 지웠습니다(관리자 삭제) — 커밋해야 다음 배치부터 반영됩니다", domain);

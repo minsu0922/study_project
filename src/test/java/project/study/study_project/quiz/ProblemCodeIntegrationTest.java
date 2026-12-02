@@ -142,7 +142,7 @@ class ProblemCodeIntegrationTest {
         org.assertj.core.api.Assertions.assertThatThrownBy(() -> adminProblemService.create(
                         request("![없는 그림](/images/problems/no-such-figure.svg)", null)))
                 .isInstanceOf(project.study.study_project.global.exception.BusinessException.class)
-                .hasMessageContaining("그림 파일이 없습니다");
+                .hasMessageContaining("그림 파일이 없어요");
     }
 
     @Test

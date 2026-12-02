@@ -90,7 +90,7 @@ public class LearningPathService {
     public QuizResponse stepProblems(Long userId, String rawKey, int seq) {
         Course course = courseOf(rawKey);
         Course.Step step = course.steps().stream().filter(s -> s.seq() == seq).findFirst()
-                .orElseThrow(() -> new BusinessException(ErrorCode.PATH_001, "없는 단계입니다."));
+                .orElseThrow(() -> new BusinessException(ErrorCode.PATH_001, "없는 단계예요."));
 
         List<Problem> problems = step.isDocument()
                 ? statsRepository.findStepProblemsBySlug(step.documentSlug())

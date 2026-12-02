@@ -13,7 +13,7 @@ import jakarta.validation.constraints.NotBlank;
  * 맞는지 아닌지는 서비스가 판단하고, 틀리면 한 가지 답만 준다.
  */
 public record WithdrawRequest(
-        @NotBlank(message = "비밀번호는 필수입니다.")
+        @NotBlank(message = "비밀번호는 필수예요.")
         String password
 ) {
 }

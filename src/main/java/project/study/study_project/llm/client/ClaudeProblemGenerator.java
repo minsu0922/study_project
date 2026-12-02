@@ -177,7 +177,7 @@ public class ClaudeProblemGenerator implements ProblemGenerator {
             ClaudeCalls.Result<GeneratedProblemItem.Batch> result = ClaudeCalls.create("문제 생성", params);
             List<GeneratedProblemItem> problems = java.util.Optional.ofNullable(result.value())
                     .map(GeneratedProblemItem.Batch::problems)
-                    .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003, "모델 응답에 문제 목록이 없습니다."));
+                    .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003, "모델 응답에 문제 목록이 없어요."));
             logThinkingWhenShort(problems, count, result.thinking());
             return normalizeTypes(problems, mix);
         } catch (AnthropicServiceException e) {
@@ -187,7 +187,7 @@ public class ClaudeProblemGenerator implements ProblemGenerator {
         } catch (AnthropicIoException e) {
             // 네트워크 단절·타임아웃 — 재시도하면 성공할 수 있는 일시 장애
             log.warn("Claude API 네트워크 오류: {}", e.getMessage());
-            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 생성에 실패했습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 생성에 실패했어요.");
         }
     }
 
@@ -858,7 +858,7 @@ public class ClaudeProblemGenerator implements ProblemGenerator {
                             + "answer에는 정답 순서를 <choices의 번호>로 적는다. 예: choices가 [ㄱ,ㄴ,ㄷ,ㄹ]이고 "
                             + "정답이 ㄹ→ㄴ→ㄱ→ㄷ이면 answer는 \"4|2|1|3\"";
             case ESSAY -> throw new BusinessException(ErrorCode.QUIZ_002,
-                    "서술형(ESSAY)은 자동채점 미지원이라 생성 대상이 아닙니다.");
+                    "서술형(ESSAY)은 자동채점 미지원이라 생성 대상이 아니에요.");
         };
     }
 }

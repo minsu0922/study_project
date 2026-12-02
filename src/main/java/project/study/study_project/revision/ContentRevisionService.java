@@ -63,11 +63,11 @@ public class ContentRevisionService {
     public <T> T read(RevisionTarget targetType, Long targetId, Long revisionId, Class<T> type) {
         ContentRevision revision = revisionRepository
                 .findByIdAndTargetTypeAndTargetId(revisionId, targetType, targetId)
-                .orElseThrow(() -> new BusinessException(ErrorCode.COMMON_001, "수정 이력을 찾을 수 없습니다."));
+                .orElseThrow(() -> new BusinessException(ErrorCode.COMMON_001, "수정 이력을 찾을 수 없어요."));
         try {
             return objectMapper.readValue(revision.getSnapshotJson(), type);
         } catch (JsonProcessingException e) {
-            throw new BusinessException(ErrorCode.COMMON_001, "수정 이력을 읽을 수 없습니다. 형식이 달라졌습니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "수정 이력을 읽을 수 없어요. 형식이 달라졌어요.");
         }
     }
 

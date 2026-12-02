@@ -86,12 +86,12 @@ public class TopicLinkService {
     @Transactional
     public Long linkByHand(Long one, Long other, String reason) {
         if (one.equals(other)) {
-            throw new BusinessException(ErrorCode.LINK_002, "같은 주제끼리는 이을 수 없습니다.");
+            throw new BusinessException(ErrorCode.LINK_002, "같은 주제끼리는 이을 수 없어요.");
         }
         TopicLink existing = linkRepository.findByTopicAIdAndTopicBId(Math.min(one, other), Math.max(one, other))
                 .orElse(null);
         if (existing != null && existing.getStatus() == TopicLinkStatus.APPROVED) {
-            throw new BusinessException(ErrorCode.LINK_002, "이미 이어진 주제입니다.");
+            throw new BusinessException(ErrorCode.LINK_002, "이미 이어진 주제예요.");
         }
         requireConnectable(one, other);
         if (existing != null) {
@@ -183,16 +183,16 @@ public class TopicLinkService {
         TopicQueueItem a = topic(one);
         TopicQueueItem b = topic(other);
         if (a.getKind() != TopicKind.CONCEPT || b.getKind() != TopicKind.CONCEPT) {
-            throw new BusinessException(ErrorCode.LINK_002, "개념 문서 주제끼리만 이을 수 있습니다.");
+            throw new BusinessException(ErrorCode.LINK_002, "개념 문서 주제끼리만 이을 수 있어요.");
         }
         if (a.getDomain().equals(b.getDomain())) {
-            throw new BusinessException(ErrorCode.LINK_002, "분야가 같은 주제는 이을 수 없습니다. 이미 같은 노선에 있습니다.");
+            throw new BusinessException(ErrorCode.LINK_002, "분야가 같은 주제는 이을 수 없어요. 이미 같은 노선에 있어요.");
         }
         Map<Long, Integer> approved = approvedCounts(linkRepository.findAll());
         for (TopicQueueItem t : List.of(a, b)) {
             if (approved.getOrDefault(t.getId(), 0) >= MAX_PER_TOPIC) {
                 throw new BusinessException(ErrorCode.LINK_002, "「" + StationNames.of(t) + "」은(는) 이어진 주제가 이미 "
-                        + MAX_PER_TOPIC + "곳입니다. 하나를 거절한 뒤 다시 이으세요.");
+                        + MAX_PER_TOPIC + "곳이에요. 하나를 거절한 뒤 다시 이으세요.");
             }
         }
     }

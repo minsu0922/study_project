@@ -776,7 +776,7 @@ public class TopicQueueService {
      */
     private void requireRegisteredDomain(DomainCode domain) {
         if (!domainCatalog.exists(domain)) {
-            throw new BusinessException(ErrorCode.DOMAIN_003, "등록되지 않은 분야입니다: " + domain);
+            throw new BusinessException(ErrorCode.DOMAIN_003, "등록되지 않은 분야예요: " + domain);
         }
     }
 

@@ -23,7 +23,7 @@ import java.util.List;
 public record LlmBulkApproveRequest(
 
         @NotEmpty(message = "승인할 초안을 하나 이상 선택해 주세요.")
-        @Size(max = 50, message = "한 번에 최대 50건까지 승인할 수 있습니다.")
+        @Size(max = 50, message = "한 번에 최대 50건까지 승인할 수 있어요.")
         List<Long> ids
 ) {
 }

@@ -54,13 +54,13 @@ public class ClaudeCodeProblemGenerator {
         try {
             return java.util.Optional.ofNullable(ClaudeCalls.create("코드 문제 생성", params).value())
                     .map(CodeProblem.Batch::problems)
-                    .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003, "모델 응답에 문제 목록이 없습니다."));
+                    .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003, "모델 응답에 문제 목록이 없어요."));
         } catch (AnthropicServiceException e) {
             log.warn("Claude API 호출 실패(코드 문제 생성): status={}, message={}", e.statusCode(), e.getMessage());
             throw new BusinessException(ErrorCode.LLM_003, "Claude API 오류: " + e.getMessage());
         } catch (AnthropicIoException e) {
             log.warn("Claude API 네트워크 오류(코드 문제 생성): {}", e.getMessage());
-            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 생성에 실패했습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 생성에 실패했어요.");
         }
     }
 

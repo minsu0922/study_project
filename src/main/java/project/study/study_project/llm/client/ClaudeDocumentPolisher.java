@@ -42,14 +42,14 @@ public class ClaudeDocumentPolisher implements DocumentPolisher {
             throw new BusinessException(ErrorCode.LLM_003, "Claude API 오류: " + e.getMessage());
         } catch (AnthropicIoException e) {
             log.warn("Claude API 네트워크 오류(문서 윤문 {}): {}", edition, e.getMessage());
-            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 문서 윤문에 실패했습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 문서 윤문에 실패했어요.");
         }
         if (result.truncated()) {
             throw new BusinessException(ErrorCode.LLM_003, "윤문 응답이 MAX_TOKENS에서 잘렸습니다.");
         }
         String body = result.value() == null ? null : result.value().contentMd();
         if (body == null || body.isBlank()) {
-            throw new BusinessException(ErrorCode.LLM_003, "윤문 응답에 본문이 없습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "윤문 응답에 본문이 없어요.");
         }
         return body;
     }

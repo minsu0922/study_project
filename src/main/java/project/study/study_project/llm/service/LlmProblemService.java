@@ -172,7 +172,7 @@ public class LlmProblemService {
         // ESSAY 방어 — 자동채점 불가 유형은 생성 자체를 거부(등록 화면과 같은 규칙)
         ProblemType type = request.type() != null ? request.type() : ProblemType.MULTIPLE_CHOICE;
         if (type == ProblemType.ESSAY) {
-            throw new BusinessException(ErrorCode.QUIZ_002, "서술형(ESSAY)은 자동채점 미지원이라 생성할 수 없습니다.");
+            throw new BusinessException(ErrorCode.QUIZ_002, "서술형(ESSAY)은 자동채점 미지원이라 생성할 수 없어요.");
         }
 
         // 도메인·난이도를 지정하지 않으면 "가장 부족한 칸"을 고른다(빈 칸 채우기 전략, docs/13)
@@ -189,7 +189,7 @@ public class LlmProblemService {
         // 바뀌어도(예: 빈 목록 폴백) 이 안전망이 그대로 남는다. Claude 호출(요금 발생) 전에
         // 걸러야 잘못된 분야로 돈을 쓰지 않는다.
         if (!domainSettingService.exists(domain)) {
-            throw new BusinessException(ErrorCode.DOMAIN_003, "등록되지 않은 분야입니다: " + domain);
+            throw new BusinessException(ErrorCode.DOMAIN_003, "등록되지 않은 분야예요: " + domain);
         }
 
         List<String> avoid = buildAvoidList(domain);
@@ -225,7 +225,7 @@ public class LlmProblemService {
     public SourceDocument findRegisteredDocument(String slug) {
         Document document = documentRepository.findBySlug(slug)
                 .orElseThrow(() -> new BusinessException(ErrorCode.DOC_001,
-                        "근거로 삼을 문서를 찾을 수 없습니다: " + slug));
+                        "근거로 삼을 문서를 찾을 수 없어요: " + slug));
         return new SourceDocument(document.getSlug(), document.getTitle(), document.getContentMd());
     }
 
@@ -266,13 +266,13 @@ public class LlmProblemService {
     public List<LlmDraftResponse> generateFromDocument(LlmDocumentGenerateRequest request, SourceDocument document) {
         ProblemType type = request.type() != null ? request.type() : ProblemType.MULTIPLE_CHOICE;
         if (type == ProblemType.ESSAY) {
-            throw new BusinessException(ErrorCode.QUIZ_002, "서술형(ESSAY)은 자동채점 미지원이라 생성할 수 없습니다.");
+            throw new BusinessException(ErrorCode.QUIZ_002, "서술형(ESSAY)은 자동채점 미지원이라 생성할 수 없어요.");
         }
         // 5번 작업: 이 경로는 분야를 사람이 직접 고른다(@NotNull, 자동 선택 없음 — 클래스
         // 주석 참고). 형식은 맞지만 등록되지 않은 분야(오타·지운 분야)가 그대로 넘어올 수 있어
         // 여기서 먼저 막는다. Claude를 부르기(요금 발생) 전에 걸러야 한다.
         if (!domainSettingService.exists(request.domain())) {
-            throw new BusinessException(ErrorCode.DOMAIN_003, "등록되지 않은 분야입니다: " + request.domain());
+            throw new BusinessException(ErrorCode.DOMAIN_003, "등록되지 않은 분야예요: " + request.domain());
         }
 
         // 문서에 이 유형을 낼 재료가 있는지 <호출 전에> 본다(2026-09-01). 배치(DraftGeneratorCli)와
@@ -777,7 +777,7 @@ public class LlmProblemService {
         DraftAiFinding finding = findings.get(findingIndex);
         ProblemReview.Suggestion suggestion = finding.suggestion();
         if (suggestion == null) {
-            throw new BusinessException(ErrorCode.COMMON_001, "적용할 제안이 없습니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "적용할 제안이 없어요.");
         }
         editAndResolve(draft, findings, findingIndex, suggestion.target(), suggestion.choiceIndex(),
                 suggestion.text(), "제안 적용");
@@ -804,7 +804,7 @@ public class LlmProblemService {
                     FindingList.write(objectMapper, FindingList.resolve(findings, findingIndex, "문제 영향 없음")));
         } else {
             if (text == null || text.isBlank()) {
-                throw new BusinessException(ErrorCode.COMMON_001, "고친 글이 비어 있습니다.");
+                throw new BusinessException(ErrorCode.COMMON_001, "고친 글이 비어 있어요.");
             }
             editAndResolve(draft, findings, findingIndex, target, choiceIndex, text.strip(), "직접 수정");
         }
@@ -850,11 +850,11 @@ public class LlmProblemService {
                 // 코드 문제의 보기 글은 배치가 실행해서 정답을 확인한 값이다. 앱은 다시 실행하지 않으므로 고치지 못하게 한다
                 if (target == ProblemReview.FixTarget.CHOICE && draft.getCodeKind() != null) {
                     throw new BusinessException(ErrorCode.COMMON_001,
-                            "코드 문제는 보기 글을 고칠 수 없습니다. 보기를 바꾸면 실행 검증을 다시 해야 합니다. 보기가 틀렸으면 거절해 주세요.");
+                            "코드 문제는 보기 글을 고칠 수 없어요. 보기를 바꾸면 실행 검증을 다시 해야 해요. 보기가 틀렸으면 거절해 주세요.");
                 }
                 List<AdminProblemRequest.ChoiceItem> choices = new ArrayList<>(readChoices(choicesJson));
                 if (choiceIndex == null || choiceIndex < 0 || choiceIndex >= choices.size()) {
-                    throw new BusinessException(ErrorCode.COMMON_001, "고칠 보기가 없습니다.");
+                    throw new BusinessException(ErrorCode.COMMON_001, "고칠 보기가 없어요.");
                 }
                 AdminProblemRequest.ChoiceItem c = choices.get(choiceIndex);
                 boolean onRationale = target == ProblemReview.FixTarget.RATIONALE;
@@ -864,7 +864,7 @@ public class LlmProblemService {
                         onRationale ? text : c.rationale(), c.matchText()));
                 choicesJson = writeJson(choices);
             }
-            default -> throw new BusinessException(ErrorCode.COMMON_001, "고칠 수 없는 칸입니다.");
+            default -> throw new BusinessException(ErrorCode.COMMON_001, "고칠 수 없는 칸이에요.");
         }
         // 기록은 화면에 한 줄로 그린다. 해설처럼 여러 줄인 글은 한 줄로 펴서 적는다
         String record = "%s: 「%s」 → 「%s」".formatted(how,

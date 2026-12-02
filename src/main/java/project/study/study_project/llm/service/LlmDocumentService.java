@@ -184,7 +184,7 @@ public class LlmDocumentService {
         long open = openFactFindings(draft);
         if (open > 0) {
             throw new BusinessException(ErrorCode.LLM_005,
-                    "승인 불가: 처리하지 않은 AI 지적이 %d건 있습니다. 「고침」이나 「헛경보」로 처리하세요.".formatted(open));
+                    "승인 불가: 처리하지 않은 AI 지적이 %d건 있어요. 「고침」이나 「헛경보」로 처리하세요.".formatted(open));
         }
 
         DocumentDetailResponse created = adminDocumentService.create(new AdminDocumentRequest(
@@ -405,13 +405,13 @@ public class LlmDocumentService {
         DraftReaderFinding stored = FindingList.requireOpen(findings, findingIndex, DraftReaderFinding::resolution);
         ReaderFinding.Suggestion s = stored.finding().suggestion();
         if (s == null || s.op() == null || s.op() == ReaderFinding.Op.NEED_HUMAN) {
-            throw new BusinessException(ErrorCode.COMMON_001, "사람 확인이 필요한 지적은 수락할 수 없습니다. 넘김으로 처리하세요.");
+            throw new BusinessException(ErrorCode.COMMON_001, "사람 확인이 필요한 지적은 수락할 수 없어요. 넘김으로 처리하세요.");
         }
         String before = draft.getContentMd();
         int[] at = TextSpans.locateOnce(before, s.target())
-                .orElseThrow(() -> new BusinessException(ErrorCode.COMMON_001, "제안한 문장이 본문에서 바뀌었습니다."));
+                .orElseThrow(() -> new BusinessException(ErrorCode.COMMON_001, "제안한 문장이 본문에서 바뀌었어요."));
         if (SuggestionZones.forbidden(before, at[0], at[1], s.op(), s.text())) {
-            throw new BusinessException(ErrorCode.COMMON_001, "제목·코드·그림·표·결론 상자는 제안으로 고치지 않습니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "제목·코드·그림·표·결론 상자는 제안으로 고치지 않아요.");
         }
         String old = before.substring(at[0], at[1]);
         String text = s.text() == null ? "" : s.text().strip();
@@ -422,7 +422,7 @@ public class LlmDocumentService {
             case NEED_HUMAN -> throw new IllegalStateException("사람 확인 지적은 위에서 걸렀다");
         };
         if (blockingCount(draft, after) > blockingCount(draft, before)) {
-            throw new BusinessException(ErrorCode.COMMON_001, "제안을 넣으면 문서 검증에 걸립니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "제안을 넣으면 문서 검증에 걸려요.");
         }
         String synced = documentFileSync.replaceContent(draft.getSlug(), before, after)
                 .map(name -> "배치 파일 " + name + "도 고침")
@@ -452,19 +452,19 @@ public class LlmDocumentService {
         String before = draft.getContentMd();
         String paragraph = paragraphOf(before, stored.finding().quote());
         if (paragraph == null) {
-            throw new BusinessException(ErrorCode.COMMON_001, "지적된 문장이 본문에 없습니다. 이미 고친 문단입니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "지적된 문장이 본문에 없어요. 이미 고친 문단이에요.");
         }
         String replaced = Texts.trimToNull(text);
         if (replaced == null) {
-            throw new BusinessException(ErrorCode.COMMON_001, "고친 문단이 비어 있습니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "고친 문단이 비어 있어요.");
         }
         if (replaced.equals(paragraph)) {
-            throw new BusinessException(ErrorCode.COMMON_001, "바뀐 곳이 없습니다. 고치지 않을 지적은 넘김으로 처리하세요.");
+            throw new BusinessException(ErrorCode.COMMON_001, "바뀐 곳이 없어요. 고치지 않을 지적은 넘김으로 처리하세요.");
         }
         int at = before.indexOf(paragraph);
         String after = before.substring(0, at) + replaced + before.substring(at + paragraph.length());
         if (blockingCount(draft, after) > blockingCount(draft, before)) {
-            throw new BusinessException(ErrorCode.COMMON_001, "고친 글이 문서 검증에 걸립니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "고친 글이 문서 검증에 걸려요.");
         }
         String synced = documentFileSync.replaceContent(draft.getSlug(), before, after)
                 .map(name -> "배치 파일 " + name + "도 고침")
@@ -555,13 +555,13 @@ public class LlmDocumentService {
         DraftFactFinding finding = FindingList.requireOpen(findings, findingIndex, DraftFactFinding::resolution);
         String before = draft.getContentMd();
         if (!factAcceptable(before, finding)) {
-            throw new BusinessException(ErrorCode.COMMON_001, "이 제안은 본문에 바로 넣을 수 없습니다. 문단을 직접 고치세요.");
+            throw new BusinessException(ErrorCode.COMMON_001, "이 제안은 본문에 바로 넣을 수 없어요. 문단을 직접 고치세요.");
         }
         int[] at = TextSpans.locateOnce(before, finding.quote()).orElseThrow();
         String text = finding.correction().strip();
         String after = before.substring(0, at[0]) + text + before.substring(at[1]);
         if (blockingCount(draft, after) > blockingCount(draft, before)) {
-            throw new BusinessException(ErrorCode.COMMON_001, "제안을 넣으면 문서 검증에 걸립니다.");
+            throw new BusinessException(ErrorCode.COMMON_001, "제안을 넣으면 문서 검증에 걸려요.");
         }
         String synced = documentFileSync.replaceContent(draft.getSlug(), before, after)
                 .map(name -> "배치 파일 " + name + "도 고침")
@@ -629,15 +629,15 @@ public class LlmDocumentService {
         } else {
             String paragraph = paragraphOf(content, finding.quote());
             if (paragraph == null) {
-                throw new BusinessException(ErrorCode.COMMON_001, "지적된 문장이 본문에 없습니다. 이미 고친 문단입니다.");
+                throw new BusinessException(ErrorCode.COMMON_001, "지적된 문장이 본문에 없어요. 이미 고친 문단이에요.");
             }
             String replaced = text.strip();
             if (replaced.isEmpty()) {
-                throw new BusinessException(ErrorCode.COMMON_001, "고친 문단이 비어 있습니다.");
+                throw new BusinessException(ErrorCode.COMMON_001, "고친 문단이 비어 있어요.");
             }
             if (ClaudeDocumentFactChecker.normalize(replaced).contains(ClaudeDocumentFactChecker.normalize(finding.quote()))) {
                 throw new BusinessException(ErrorCode.COMMON_001,
-                        "지적받은 문장이 고친 문단에 그대로 남아 있습니다. 문장을 고치거나, 지적이 틀렸으면 헛경보로 처리하세요.");
+                        "지적받은 문장이 고친 문단에 그대로 남아 있어요. 문장을 고치거나, 지적이 틀렸으면 헛경보로 처리하세요.");
             }
             int at = content.indexOf(paragraph);
             String before = content;

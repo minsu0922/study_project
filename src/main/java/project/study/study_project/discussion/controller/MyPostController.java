@@ -48,7 +48,7 @@ public class MyPostController {
             case "written" -> PostFilter.writtenBy(userId);
             case "commented" -> PostFilter.commentedBy(userId);
             default -> throw new BusinessException(ErrorCode.COMMON_001,
-                    "kind는 written과 commented 가운데 하나입니다.");
+                    "kind는 written과 commented 가운데 하나예요.");
         };
         return ApiResponse.ok(postService.recent(filter, page));
     }

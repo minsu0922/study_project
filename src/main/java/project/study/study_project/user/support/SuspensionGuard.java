@@ -35,8 +35,8 @@ public final class SuspensionGuard {
             return null;
         }
         String period = user.isSuspendedIndefinitely()
-                ? "무기한 정지입니다."
-                : user.getSuspendedUntil().toLocalDate() + "까지 쓸 수 없습니다.";
-        return "글쓰기가 정지된 계정입니다. " + period + " 사유: " + user.getSuspendedReason();
+                ? "무기한 정지예요."
+                : user.getSuspendedUntil().toLocalDate() + "까지 쓸 수 없어요.";
+        return "글쓰기가 정지된 계정이에요. " + period + " 사유: " + user.getSuspendedReason();
     }
 }

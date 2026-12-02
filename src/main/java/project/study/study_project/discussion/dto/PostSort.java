@@ -24,6 +24,6 @@ public enum PostSort {
                 return sort;
             }
         }
-        throw new BusinessException(ErrorCode.COMMON_001, "정렬은 latest, comments, likes 가운데 하나입니다.");
+        throw new BusinessException(ErrorCode.COMMON_001, "정렬은 latest, comments, likes 가운데 하나예요.");
     }
 }

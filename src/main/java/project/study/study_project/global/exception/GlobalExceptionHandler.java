@@ -69,7 +69,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiResponse<Void>> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
-        FieldError fieldError = new FieldError(e.getName(), "허용되지 않는 값입니다: " + e.getValue());
+        FieldError fieldError = new FieldError(e.getName(), "허용되지 않는 값이에요: " + e.getValue());
         ApiError error = ApiError.of(
                 ErrorCode.VALIDATION_ERROR.getCode(),
                 ErrorCode.VALIDATION_ERROR.getDefaultMessage(),
@@ -87,7 +87,7 @@ public class GlobalExceptionHandler {
     /** 필수 쿼리 파라미터 누락 → VALIDATION_ERROR. 어느 칸이 빠졌는지 fieldErrors로 알려 준다. */
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<ApiResponse<Void>> handleMissingParameter(MissingServletRequestParameterException e) {
-        FieldError fieldError = new FieldError(e.getParameterName(), "필수 값입니다.");
+        FieldError fieldError = new FieldError(e.getParameterName(), "필수 값이에요.");
         ApiError error = ApiError.of(
                 ErrorCode.VALIDATION_ERROR.getCode(),
                 ErrorCode.VALIDATION_ERROR.getDefaultMessage(),

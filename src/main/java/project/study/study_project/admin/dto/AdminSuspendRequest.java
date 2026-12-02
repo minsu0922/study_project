@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 public record AdminSuspendRequest(
         Integer days,
         @NotBlank(message = "정지 사유를 적어 주세요.")
-        @Size(max = 200, message = "정지 사유는 200자를 넘을 수 없습니다.")
+        @Size(max = 200, message = "정지 사유는 200자를 넘을 수 없어요.")
         String reason
 ) {
 }

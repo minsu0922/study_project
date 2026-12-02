@@ -80,7 +80,7 @@ public final class MatchToken {
         try {
             return MessageDigest.getInstance("SHA-256").digest(input);
         } catch (NoSuchAlgorithmException e) {
-            throw new BusinessException(ErrorCode.COMMON_500, "SHA-256을 쓸 수 없는 환경입니다.");
+            throw new BusinessException(ErrorCode.COMMON_500, "SHA-256을 쓸 수 없는 환경이에요.");
         }
     }
 }

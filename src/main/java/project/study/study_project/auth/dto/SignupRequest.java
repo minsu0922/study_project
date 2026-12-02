@@ -24,20 +24,20 @@ import jakarta.validation.constraints.Pattern;
  */
 public record SignupRequest(
 
-        @NotBlank(message = "아이디는 필수입니다.")
+        @NotBlank(message = "아이디는 필수예요.")
         @Pattern(regexp = USERNAME_PATTERN, message = USERNAME_MESSAGE)
         String username,
 
-        @NotBlank(message = "비밀번호는 필수입니다.")
+        @NotBlank(message = "비밀번호는 필수예요.")
         @Pattern(
                 regexp = "^(?=.*[A-Za-z])(?=.*\\d).{8,}$",
-                message = "비밀번호는 8자 이상이며 영문과 숫자를 포함해야 합니다."
+                message = "비밀번호는 8자 이상이며 영문과 숫자를 포함해야 해요."
         )
         String password,
 
         // 토론에서 글쓴이로 보이는 이름(V21). 가입할 때 받는다 — 글을 쓰다 말고 정하게 하면
         // 흐름이 끊기고, 닉네임 없는 계정이 계속 쌓인다. 규칙은 NicknameRequest와 같다.
-        @NotBlank(message = "닉네임은 필수입니다.")
+        @NotBlank(message = "닉네임은 필수예요.")
         @Pattern(regexp = NICKNAME_PATTERN, message = NICKNAME_MESSAGE)
         String nickname
 ) {
@@ -48,7 +48,7 @@ public record SignupRequest(
      * 했는데 가입은 거절하는 값이 생긴다.
      */
     public static final String USERNAME_PATTERN = "^[A-Za-z0-9_]{4,20}$";
-    public static final String USERNAME_MESSAGE = "아이디는 영문·숫자·밑줄(_)로 4~20자여야 합니다.";
+    public static final String USERNAME_MESSAGE = "아이디는 영문·숫자·밑줄(_)로 4~20자여야 해요.";
     public static final String NICKNAME_PATTERN = "^[가-힣A-Za-z0-9_]{2,12}$";
-    public static final String NICKNAME_MESSAGE = "닉네임은 2~12자의 한글·영문·숫자·밑줄만 쓸 수 있습니다.";
+    public static final String NICKNAME_MESSAGE = "닉네임은 2~12자의 한글·영문·숫자·밑줄만 쓸 수 있어요.";
 }

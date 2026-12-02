@@ -57,13 +57,13 @@ public class ClaudeDocumentReaderCheck implements DocumentReaderCheck {
             var response = ClaudeCalls.create("독자 점검(" + edition.getDisplayName() + ")", params);
             raw = java.util.Optional.ofNullable(response.value())
                     .map(ReaderFinding.Result::findings)
-                    .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003, "모델 응답에 독자 점검 결과가 없습니다."));
+                    .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003, "모델 응답에 독자 점검 결과가 없어요."));
         } catch (AnthropicServiceException e) {
             log.warn("Claude API 호출 실패(독자 점검): status={}, message={}", e.statusCode(), e.getMessage());
             throw new BusinessException(ErrorCode.LLM_003, "Claude API 오류: " + e.getMessage());
         } catch (AnthropicIoException e) {
             log.warn("Claude API 네트워크 오류(독자 점검): {}", e.getMessage());
-            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 독자 점검에 실패했습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 독자 점검에 실패했어요.");
         }
         return sanitize(raw == null ? List.of() : raw, contentMd);
     }

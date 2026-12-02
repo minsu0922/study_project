@@ -204,7 +204,7 @@ public final class ClaudeCalls {
         try {
             return MAPPER.readValue(json, type);
         } catch (Exception e) {
-            throw new BusinessException(ErrorCode.LLM_003, "모델 응답을 읽지 못했습니다: " + e.getMessage());
+            throw new BusinessException(ErrorCode.LLM_003, "모델 응답을 읽지 못했어요: " + e.getMessage());
         }
     }
 

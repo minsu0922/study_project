@@ -102,7 +102,7 @@ class TopicQueueServiceTest {
 
         assertThatThrownBy(() -> service.add(new AdminTopicQueueRequest(TestDomains.OS, "메모리 관리", null)))
                 .isInstanceOf(BusinessException.class)
-                .hasMessageContaining("이미 있습니다");
+                .hasMessageContaining("이미 있어요");
         verify(repository, never()).save(any());
     }
 
@@ -208,7 +208,7 @@ class TopicQueueServiceTest {
         assertThatThrownBy(() -> service.update(3L,
                 new AdminTopicQueueRequest(TestDomains.OS, "남의 제목", null)))
                 .isInstanceOf(BusinessException.class)
-                .hasMessageContaining("이미 있습니다");
+                .hasMessageContaining("이미 있어요");
     }
 
     /**

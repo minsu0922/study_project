@@ -24,10 +24,10 @@ public record AdminTopicQueueRequest(
         DomainCode domain,
 
         @NotBlank(message = "주제를 입력해 주세요.")
-        @Size(max = 200, message = "주제는 200자를 넘을 수 없습니다.")
+        @Size(max = 200, message = "주제는 200자를 넘을 수 없어요.")
         String topic,
 
-        @Size(max = 500, message = "메모는 500자를 넘을 수 없습니다.")
+        @Size(max = 500, message = "메모는 500자를 넘을 수 없어요.")
         String memo,
 
         // 비우면 개념 문서 주제다. 수정 요청에서는 읽지 않는다 — 종류는 추가할 때만 정한다

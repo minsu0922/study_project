@@ -204,7 +204,7 @@ function suspensionHtml(u, admin) {
         <button class="btn-outline" onclick="unsuspendUser(this)">정지 해제</button>
       </div>`;
   }
-  if (admin) return `<div class="meta">관리자 계정은 정지할 수 없습니다.</div>`;
+  if (admin) return `<div class="meta">관리자 계정은 정지할 수 없어요.</div>`;
   return `
     <div class="filters" style="margin:10px 0 0">
       <div class="field" style="flex:0 0 110px; min-width:110px">
@@ -244,7 +244,7 @@ function resetNickname(btn) {
 
 function removeHtml(u, admin) {
   if (admin) {
-    return `<div class="meta">관리자 계정은 탈퇴시킬 수 없습니다. 먼저 사용자로 내려 주세요.</div>`;
+    return `<div class="meta">관리자 계정은 탈퇴시킬 수 없어요. 먼저 사용자로 내려 주세요.</div>`;
   }
   return `
     <p class="meta">계정과 학습 기록(풀이·복습·오늘의 퀴즈)을 지웁니다. <b>되돌릴 수 없습니다.</b>

@@ -184,7 +184,7 @@ public class AdminProblemService {
     private static void requireProblemImage(AdminProblemRequest request) {
         String path = FigureRequests.problemImagePathOf(codeOf(request));
         if (path != null && AdminProblemService.class.getClassLoader().getResource("static" + path) == null) {
-            throw new BusinessException(ErrorCode.QUIZ_004, "그림 파일이 없습니다: " + path);
+            throw new BusinessException(ErrorCode.QUIZ_004, "그림 파일이 없어요: " + path);
         }
     }
 
@@ -253,7 +253,7 @@ public class AdminProblemService {
      */
     private void requireRegisteredDomain(DomainCode domain) {
         if (!domainCatalog.exists(domain)) {
-            throw new BusinessException(ErrorCode.DOMAIN_003, "등록되지 않은 분야입니다: " + domain);
+            throw new BusinessException(ErrorCode.DOMAIN_003, "등록되지 않은 분야예요: " + domain);
         }
     }
 
@@ -268,29 +268,29 @@ public class AdminProblemService {
         switch (r.type()) {
             case MULTIPLE_CHOICE -> {
                 if (!hasChoices || r.choices().size() < 2) {
-                    throw new BusinessException(ErrorCode.QUIZ_004, "객관식은 보기를 2개 이상 입력해야 합니다.");
+                    throw new BusinessException(ErrorCode.QUIZ_004, "객관식은 보기를 2개 이상 입력해야 해요.");
                 }
                 long correctCount = r.choices().stream().filter(AdminProblemRequest.ChoiceItem::correct).count();
                 if (correctCount != 1) {
                     throw new BusinessException(ErrorCode.QUIZ_004,
-                            "객관식은 정답 보기가 정확히 1개여야 합니다. (현재 " + correctCount + "개)");
+                            "객관식은 정답 보기가 정확히 1개여야 해요. (현재 " + correctCount + "개)");
                 }
                 if (hasAnswer) {
                     throw new BusinessException(ErrorCode.QUIZ_004,
-                            "객관식은 answer를 비워야 합니다. 정답은 보기의 정답 체크로 지정합니다.");
+                            "객관식은 answer를 비워야 해요. 정답은 보기의 정답 체크로 지정해요.");
                 }
             }
             case OX -> {
                 requireNoChoices(hasChoices, "OX");
                 if (!hasAnswer || !r.answer().trim().toUpperCase().matches("[OX]")) {
-                    throw new BusinessException(ErrorCode.QUIZ_004, "OX 문제의 answer는 O 또는 X여야 합니다.");
+                    throw new BusinessException(ErrorCode.QUIZ_004, "OX 문제의 answer는 O 또는 X여야 해요.");
                 }
             }
             case SHORT_ANSWER -> {
                 requireNoChoices(hasChoices, "단답형");
                 if (!hasAnswer) {
                     throw new BusinessException(ErrorCode.QUIZ_004,
-                            "단답형은 answer가 필수입니다. 복수 정답은 |로 구분하세요. (예: arp|address resolution protocol)");
+                            "단답형은 answer가 필수예요. 복수 정답은 |로 구분하세요. (예: arp|address resolution protocol)");
                 }
             }
             case MATCHING -> validateMatching(r, hasChoices, hasAnswer);
@@ -300,7 +300,7 @@ public class AdminProblemService {
                 requireNoChoices(hasChoices, "서술형");
                 if (r.explanation() == null || r.explanation().isBlank()) {
                     throw new BusinessException(ErrorCode.QUIZ_004,
-                            "서술형은 해설 칸에 모범 답안을 적어야 합니다. 학습자가 자기 답과 견줄 기준입니다.");
+                            "서술형은 해설 칸에 모범 답안을 적어야 해요. 학습자가 자기 답과 견줄 기준이에요.");
                 }
             }
         }
@@ -321,16 +321,16 @@ public class AdminProblemService {
     private void validateMatching(AdminProblemRequest r, boolean hasChoices, boolean hasAnswer) {
         if (!hasChoices || r.choices().size() < PAIR_MIN) {
             throw new BusinessException(ErrorCode.QUIZ_004,
-                    "짝짓기는 쌍을 " + PAIR_MIN + "개 이상 입력해야 합니다.");
+                    "짝짓기는 쌍을 " + PAIR_MIN + "개 이상 입력해야 해요.");
         }
         if (hasAnswer) {
             throw new BusinessException(ErrorCode.QUIZ_004,
-                    "짝짓기는 answer를 비워야 합니다. 정답은 각 쌍의 왼쪽·오른쪽으로 지정합니다.");
+                    "짝짓기는 answer를 비워야 해요. 정답은 각 쌍의 왼쪽·오른쪽으로 지정해요.");
         }
         for (AdminProblemRequest.ChoiceItem item : r.choices()) {
             if (item.matchText() == null || item.matchText().isBlank()) {
                 throw new BusinessException(ErrorCode.QUIZ_004,
-                        "짝짓기는 모든 쌍에 오른쪽 항목이 있어야 합니다. (\"" + item.text() + "\"의 짝이 비었습니다)");
+                        "짝짓기는 모든 쌍에 오른쪽 항목이 있어야 해요. (\"" + item.text() + "\"의 짝이 비었어요)");
             }
         }
         requireDistinct(r.choices(), AdminProblemRequest.ChoiceItem::text, "왼쪽 항목");
@@ -349,11 +349,11 @@ public class AdminProblemService {
     private void validateOrdering(AdminProblemRequest r, boolean hasChoices, boolean hasAnswer) {
         if (!hasChoices || r.choices().size() < ORDER_MIN) {
             throw new BusinessException(ErrorCode.QUIZ_004,
-                    "순서 배열은 항목을 " + ORDER_MIN + "개 이상 입력해야 합니다.");
+                    "순서 배열은 항목을 " + ORDER_MIN + "개 이상 입력해야 해요.");
         }
         if (!hasAnswer) {
             throw new BusinessException(ErrorCode.QUIZ_004,
-                    "순서 배열은 answer에 정답 순서를 적어야 합니다. (예: 3|2|1|4 — 입력한 항목의 번호)");
+                    "순서 배열은 answer에 정답 순서를 적어야 해요. (예: 3|2|1|4 — 입력한 항목의 번호)");
         }
         int size = r.choices().size();
         Set<Integer> seen = new HashSet<>();
@@ -363,16 +363,16 @@ public class AdminProblemService {
                 seq = Integer.parseInt(token.trim());
             } catch (NumberFormatException e) {
                 throw new BusinessException(ErrorCode.QUIZ_004,
-                        "순서 배열의 answer는 항목 번호만 |로 이어 적습니다. (\"" + token.trim() + "\"은 숫자가 아닙니다)");
+                        "순서 배열의 answer는 항목 번호만 |로 이어 적어요. (\"" + token.trim() + "\"은 숫자가 아니에요)");
             }
             if (seq < 1 || seq > size || !seen.add(seq)) {
                 throw new BusinessException(ErrorCode.QUIZ_004,
-                        "순서 배열의 answer는 1부터 " + size + "까지를 한 번씩 써야 합니다. (\"" + r.answer() + "\")");
+                        "순서 배열의 answer는 1부터 " + size + "까지를 한 번씩 써야 해요. (\"" + r.answer() + "\")");
             }
         }
         if (seen.size() != size) {
             throw new BusinessException(ErrorCode.QUIZ_004,
-                    "순서 배열의 answer에 빠진 번호가 있습니다. 항목 " + size + "개를 모두 적으세요. (\"" + r.answer() + "\")");
+                    "순서 배열의 answer에 빠진 번호가 있어요. 항목 " + size + "개를 모두 적으세요. (\"" + r.answer() + "\")");
         }
     }
 
@@ -385,14 +385,14 @@ public class AdminProblemService {
             String value = field.apply(item).trim();
             if (!seen.add(value)) {
                 throw new BusinessException(ErrorCode.QUIZ_004,
-                        columnName + "이 겹칩니다. 서로 다르게 적어야 짝이 하나로 정해집니다. (\"" + value + "\")");
+                        columnName + "이 겹쳐요. 서로 다르게 적어야 짝이 하나로 정해져요. (\"" + value + "\")");
             }
         }
     }
 
     private void requireNoChoices(boolean hasChoices, String typeName) {
         if (hasChoices) {
-            throw new BusinessException(ErrorCode.QUIZ_004, typeName + " 문제는 보기(choices)를 입력하지 않습니다.");
+            throw new BusinessException(ErrorCode.QUIZ_004, typeName + " 문제는 보기(choices)를 입력하지 않아요.");
         }
     }
 

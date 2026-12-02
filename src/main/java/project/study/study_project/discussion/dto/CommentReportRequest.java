@@ -9,7 +9,7 @@ public record CommentReportRequest(
         Long commentId,
         @NotNull(message = "신고 사유를 골라 주세요.")
         CommentReportReason reason,
-        @Size(max = 500, message = "상세 내용은 500자를 넘을 수 없습니다.")
+        @Size(max = 500, message = "상세 내용은 500자를 넘을 수 없어요.")
         String detail
 ) {
 }

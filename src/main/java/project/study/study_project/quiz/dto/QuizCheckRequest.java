@@ -20,8 +20,8 @@ import jakarta.validation.constraints.Size;
  */
 public record QuizCheckRequest(
 
-        @NotBlank(message = "userAnswer는 필수입니다.")
-        @Size(max = 500, message = "답안은 500자 이하여야 합니다.")
+        @NotBlank(message = "userAnswer는 필수예요.")
+        @Size(max = 500, message = "답안은 500자 이하여야 해요.")
         String userAnswer
 ) {
 }

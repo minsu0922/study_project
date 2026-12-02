@@ -219,7 +219,7 @@ class AuthFlowIntegrationTest {
 
         mockMvc.perform(get("/api/auth/availability").param("username", username))
                 .andExpect(jsonPath("$.data.available").value(false))
-                .andExpect(jsonPath("$.data.reason").value("이미 사용 중인 아이디입니다."));
+                .andExpect(jsonPath("$.data.reason").value("이미 사용 중인 아이디예요."));
         // 가입은 아이디를 소문자로 낮춰 저장한다. 대문자로 물어도 같은 답이어야 한다.
         mockMvc.perform(get("/api/auth/availability").param("username", username.toUpperCase()))
                 .andExpect(jsonPath("$.data.available").value(false));
@@ -238,11 +238,11 @@ class AuthFlowIntegrationTest {
 
         mockMvc.perform(get("/api/auth/availability").param("nickname", nickname))
                 .andExpect(jsonPath("$.data.available").value(false))
-                .andExpect(jsonPath("$.data.reason").value("이미 쓰는 닉네임입니다."));
+                .andExpect(jsonPath("$.data.reason").value("이미 쓰는 닉네임이에요."));
         mockMvc.perform(get("/api/auth/availability").param("nickname", "관리자"))
                 .andExpect(jsonPath("$.data.available").value(false))
                 .andExpect(jsonPath("$.data.reason").value(
-                        "운영진으로 보일 수 있는 닉네임은 쓸 수 없습니다. 다른 닉네임을 골라 주세요."));
+                        "운영진으로 보일 수 있는 닉네임은 쓸 수 없어요. 다른 닉네임을 골라 주세요."));
     }
 
     /** 가입이 거절할 값을 여기서 "가능"이라고 답하면 화면이 거짓말을 하게 된다. */
@@ -252,10 +252,10 @@ class AuthFlowIntegrationTest {
         mockMvc.perform(get("/api/auth/availability").param("username", "ab"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.available").value(false))
-                .andExpect(jsonPath("$.data.reason").value("아이디는 영문·숫자·밑줄(_)로 4~20자여야 합니다."));
+                .andExpect(jsonPath("$.data.reason").value("아이디는 영문·숫자·밑줄(_)로 4~20자여야 해요."));
         mockMvc.perform(get("/api/auth/availability").param("nickname", "공백 있음"))
                 .andExpect(jsonPath("$.data.available").value(false))
-                .andExpect(jsonPath("$.data.reason").value("닉네임은 2~12자의 한글·영문·숫자·밑줄만 쓸 수 있습니다."));
+                .andExpect(jsonPath("$.data.reason").value("닉네임은 2~12자의 한글·영문·숫자·밑줄만 쓸 수 있어요."));
 
         mockMvc.perform(get("/api/auth/availability")).andExpect(status().isBadRequest());
         mockMvc.perform(get("/api/auth/availability").param("username", "abcd").param("nickname", "가나"))

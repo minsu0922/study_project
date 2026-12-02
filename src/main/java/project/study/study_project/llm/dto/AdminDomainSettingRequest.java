@@ -23,11 +23,11 @@ public record AdminDomainSettingRequest(
 
         boolean enabled,
 
-        @NotBlank(message = "화면 이름은 비울 수 없습니다.")
-        @Size(max = 40, message = "화면 이름은 40자를 넘을 수 없습니다.")
+        @NotBlank(message = "화면 이름은 비울 수 없어요.")
+        @Size(max = 40, message = "화면 이름은 40자를 넘을 수 없어요.")
         String displayName,
 
-        @Size(max = 500, message = "힌트는 500자를 넘을 수 없습니다.")
+        @Size(max = 500, message = "힌트는 500자를 넘을 수 없어요.")
         String hint
 ) {
 

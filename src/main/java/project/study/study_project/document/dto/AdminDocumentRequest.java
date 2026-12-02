@@ -17,23 +17,23 @@ import java.util.List;
  */
 public record AdminDocumentRequest(
 
-        @NotNull(message = "domain은 필수입니다.")
+        @NotNull(message = "domain은 필수예요.")
         DomainCode domain,
 
-        @NotBlank(message = "title은 필수입니다.")
-        @Size(max = 200, message = "title은 200자 이하여야 합니다.")
+        @NotBlank(message = "title은 필수예요.")
+        @Size(max = 200, message = "title은 200자 이하여야 해요.")
         String title,
 
-        @NotBlank(message = "slug는 필수입니다.")
-        @Size(max = 150, message = "slug는 150자 이하여야 합니다.")
+        @NotBlank(message = "slug는 필수예요.")
+        @Size(max = 150, message = "slug는 150자 이하여야 해요.")
         @Pattern(regexp = "^[a-z0-9]++(?:-[a-z0-9]++)*+$",
-                message = "slug는 영문 소문자·숫자·하이픈만 가능합니다. (예: tcp-3-way-handshake)")
+                message = "slug는 영문 소문자·숫자·하이픈만 가능해요. (예: tcp-3-way-handshake)")
         String slug,
 
-        @NotBlank(message = "본문(contentMd)은 필수입니다.")
+        @NotBlank(message = "본문(contentMd)은 필수예요.")
         String contentMd,
 
-        @Size(max = 500, message = "source는 500자 이하여야 합니다.")
+        @Size(max = 500, message = "source는 500자 이하여야 해요.")
         String source,
 
         List<String> tags

@@ -134,7 +134,7 @@ public class ProblemReportService {
         report.accept(Texts.trimToNull(adminNote));
         eventPublisher.publishEvent(ReviewCompleted.problem());
         log.info("제보 인정: id={} problemId={}", id, report.getProblem().getId());
-        notifyResolved(report, NotificationType.REPORT_ACCEPTED, "제보한 문제 오류가 인정됐습니다.");
+        notifyResolved(report, NotificationType.REPORT_ACCEPTED, "제보한 문제 오류가 인정됐어요.");
         return ProblemReportItem.from(report);
     }
 
@@ -150,7 +150,7 @@ public class ProblemReportService {
         ProblemReport report = findPending(id);
         report.dismiss(Texts.trimToNull(adminNote));
         log.info("제보 기각: id={} problemId={}", id, report.getProblem().getId());
-        notifyResolved(report, NotificationType.REPORT_DISMISSED, "제보한 문제 오류가 받아들여지지 않았습니다.");
+        notifyResolved(report, NotificationType.REPORT_DISMISSED, "제보한 문제 오류가 받아들여지지 않았어요.");
         return ProblemReportItem.from(report);
     }
 

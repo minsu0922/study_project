@@ -327,7 +327,7 @@ public class GeneratedProblemDraft {
     public void restore() {
         if (this.status != DraftStatus.REJECTED) {
             throw new BusinessException(ErrorCode.LLM_002,
-                    "거절된 초안만 검수 대기로 되돌릴 수 있습니다. 현재 상태: " + this.status);
+                    "거절된 초안만 검수 대기로 되돌릴 수 있어요. 현재 상태: " + this.status);
         }
         this.status = DraftStatus.PENDING;
         this.reviewedAt = null; // 아직 처리되지 않은 상태로 되돌아간다(NULL = 미처리)

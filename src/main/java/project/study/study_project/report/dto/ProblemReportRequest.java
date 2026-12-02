@@ -19,13 +19,13 @@ import project.study.study_project.report.domain.ReportReason;
  *               500자는 컬럼 길이와 같은 값이다(넘치면 DB가 아니라 검증에서 걸려야 한다)
  */
 public record ProblemReportRequest(
-        @NotNull(message = "제보할 문제를 알 수 없습니다.")
+        @NotNull(message = "제보할 문제를 알 수 없어요.")
         Long problemId,
 
         @NotNull(message = "사유를 골라 주세요.")
         ReportReason reason,
 
-        @Size(max = 500, message = "상세 설명은 500자까지 쓸 수 있습니다.")
+        @Size(max = 500, message = "상세 설명은 500자까지 쓸 수 있어요.")
         String detail
 ) {
 }

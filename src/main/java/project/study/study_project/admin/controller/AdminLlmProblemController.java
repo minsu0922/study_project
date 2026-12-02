@@ -113,7 +113,7 @@ public class AdminLlmProblemController {
                 document = UploadedDocumentReader.fromFile(file.getBytes(), file.getOriginalFilename());
             } catch (IOException e) {
                 // 업로드 스트림을 읽다 끊긴 경우 — 사용자가 고칠 수 있는 문제라 400으로 돌려준다.
-                throw new BusinessException(ErrorCode.VALIDATION_ERROR, "업로드 파일을 읽지 못했습니다. 다시 시도해 주세요.");
+                throw new BusinessException(ErrorCode.VALIDATION_ERROR, "업로드 파일을 읽지 못했어요. 다시 시도해 주세요.");
             }
         } else {
             document = UploadedDocumentReader.fromText(request.text());
@@ -215,7 +215,7 @@ public class AdminLlmProblemController {
         try {
             return RejectType.valueOf(raw.strip());
         } catch (IllegalArgumentException e) {
-            throw new BusinessException(ErrorCode.VALIDATION_ERROR, "모르는 거절 유형입니다: " + raw);
+            throw new BusinessException(ErrorCode.VALIDATION_ERROR, "모르는 거절 유형이에요: " + raw);
         }
     }
 

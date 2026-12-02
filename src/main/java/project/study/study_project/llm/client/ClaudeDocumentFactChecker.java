@@ -117,13 +117,13 @@ public class ClaudeDocumentFactChecker implements DocumentFactChecker {
             }
             raw = java.util.Optional.ofNullable(response.value())
                     .map(FactCheckFinding.Result::findings)
-                    .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003, "모델 응답에 검수 결과가 없습니다."));
+                    .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003, "모델 응답에 검수 결과가 없어요."));
         } catch (AnthropicServiceException e) {
             log.warn("Claude API 호출 실패(사실 검수): status={}, message={}", e.statusCode(), e.getMessage());
             throw new BusinessException(ErrorCode.LLM_003, "Claude API 오류: " + e.getMessage());
         } catch (AnthropicIoException e) {
             log.warn("Claude API 네트워크 오류(사실 검수): {}", e.getMessage());
-            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 사실 검수에 실패했습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 사실 검수에 실패했어요.");
         }
 
         List<FactCheckFinding> kept = keepQuotedInDocument(raw == null ? List.of() : raw, contentMd);

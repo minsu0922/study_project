@@ -156,7 +156,7 @@ class CodeProblemWiringTest {
         org.assertj.core.api.Assertions.assertThatThrownBy(
                         () -> llmProblemService.resolveAiFinding(id, 0, ProblemReview.FixTarget.CHOICE, 1, "100"))
                 .isInstanceOf(project.study.study_project.global.exception.BusinessException.class)
-                .hasMessageContaining("보기 글을 고칠 수 없습니다");
+                .hasMessageContaining("보기 글을 고칠 수 없어요");
         assertThat(myDrafts().get(0).choices().get(1).text()).isEqualTo("10");
 
         LlmDraftResponse after = llmProblemService.resolveAiFinding(id, 1, ProblemReview.FixTarget.RATIONALE, 1, "고친 오답 이유");

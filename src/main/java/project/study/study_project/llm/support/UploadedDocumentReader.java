@@ -61,14 +61,14 @@ public final class UploadedDocumentReader {
      */
     public static SourceDocument fromFile(byte[] bytes, String originalName) {
         if (bytes == null || bytes.length == 0) {
-            throw new BusinessException(ErrorCode.VALIDATION_ERROR, "빈 파일입니다. 내용이 있는 문서를 올려 주세요.");
+            throw new BusinessException(ErrorCode.VALIDATION_ERROR, "빈 파일이에요. 내용이 있는 문서를 올려 주세요.");
         }
         String text = new String(bytes, StandardCharsets.UTF_8);
         // U+FFFD(대체 문자)는 UTF-8이 아닌 바이트를 UTF-8로 읽었다는 신호다. 한 글자만 나와도
         // 문서 전체가 CP949일 가능성이 크므로 거부한다 — 깨진 채로 문제를 만드는 것보다 낫다.
         if (text.indexOf('�') >= 0) {
             throw new BusinessException(ErrorCode.VALIDATION_ERROR,
-                    "UTF-8로 읽을 수 없는 파일입니다. 편집기에서 UTF-8로 다시 저장한 뒤 올려 주세요.");
+                    "UTF-8로 읽을 수 없는 파일이에요. 편집기에서 UTF-8로 다시 저장한 뒤 올려 주세요.");
         }
         return build(text, titleFromFileName(originalName));
     }
@@ -83,11 +83,11 @@ public final class UploadedDocumentReader {
     private static SourceDocument build(String rawText, String fileNameTitle) {
         String text = rawText.strip();
         if (text.isEmpty()) {
-            throw new BusinessException(ErrorCode.VALIDATION_ERROR, "내용이 비어 있습니다.");
+            throw new BusinessException(ErrorCode.VALIDATION_ERROR, "내용이 비어 있어요.");
         }
         if (text.length() > MAX_LENGTH) {
             throw new BusinessException(ErrorCode.VALIDATION_ERROR,
-                    "문서가 너무 깁니다: %,d자 (상한 %,d자). 나눠서 올려 주세요.".formatted(text.length(), MAX_LENGTH));
+                    "문서가 너무 길어요: %,d자 (상한 %,d자). 나눠서 올려 주세요.".formatted(text.length(), MAX_LENGTH));
         }
 
         String title = resolveTitle(text, fileNameTitle);

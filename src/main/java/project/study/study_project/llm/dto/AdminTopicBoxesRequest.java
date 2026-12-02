@@ -12,10 +12,10 @@ import jakarta.validation.constraints.Size;
  * @param advanced 심화편 상자 본문
  */
 public record AdminTopicBoxesRequest(
-        @Size(max = 3000, message = "입문편 글의 주제는 3,000자를 넘을 수 없습니다.")
+        @Size(max = 3000, message = "입문편 글의 주제는 3,000자를 넘을 수 없어요.")
         String beginner,
 
-        @Size(max = 3000, message = "심화편 글의 주제는 3,000자를 넘을 수 없습니다.")
+        @Size(max = 3000, message = "심화편 글의 주제는 3,000자를 넘을 수 없어요.")
         String advanced
 ) {
 }

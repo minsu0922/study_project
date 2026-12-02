@@ -17,13 +17,13 @@ import jakarta.validation.constraints.Pattern;
  * 것보다 각자 적혀 있는 편이 안전하다.)
  */
 public record ChangePasswordRequest(
-        @NotBlank(message = "지금 비밀번호는 필수입니다.")
+        @NotBlank(message = "지금 비밀번호는 필수예요.")
         String currentPassword,
 
-        @NotBlank(message = "새 비밀번호는 필수입니다.")
+        @NotBlank(message = "새 비밀번호는 필수예요.")
         @Pattern(
                 regexp = "^(?=.*[A-Za-z])(?=.*\\d).{8,}$",
-                message = "비밀번호는 8자 이상이며 영문과 숫자를 포함해야 합니다."
+                message = "비밀번호는 8자 이상이며 영문과 숫자를 포함해야 해요."
         )
         String newPassword
 ) {

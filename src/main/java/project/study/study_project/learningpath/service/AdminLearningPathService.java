@@ -81,12 +81,12 @@ public class AdminLearningPathService {
     public List<AdminPathDocumentOption> saveDomainOrder(DomainCode domain, List<Long> ids) {
         requireDomain(domain);
         if (new HashSet<>(ids).size() != ids.size()) {
-            throw new BusinessException(ErrorCode.PATH_002, "같은 문서를 두 자리에 넣을 수 없습니다.");
+            throw new BusinessException(ErrorCode.PATH_002, "같은 문서를 두 자리에 넣을 수 없어요.");
         }
         Set<Long> domainDocs = statsRepository.findAllDocumentsForAdmin().stream()
                 .filter(d -> d.getDomain().equals(domain)).map(AdminDocumentRow::getId).collect(Collectors.toSet());
         if (!domainDocs.containsAll(ids)) {
-            throw new BusinessException(ErrorCode.PATH_002, "이 분야의 문서가 아닌 것이 들어 있습니다.");
+            throw new BusinessException(ErrorCode.PATH_002, "이 분야의 문서가 아닌 것이 들어 있어요.");
         }
         orderRepository.deleteByDomain(domain);
         for (int i = 0; i < ids.size(); i++) {
@@ -153,12 +153,12 @@ public class AdminLearningPathService {
     /** 요청 순서를 지켜 문서를 읽는다. 없는 id·같은 문서 두 번은 PATH_002 */
     private List<Document> documentsInOrder(List<Long> ids) {
         if (new HashSet<>(ids).size() != ids.size()) {
-            throw new BusinessException(ErrorCode.PATH_002, "같은 문서를 두 단계에 넣을 수 없습니다.");
+            throw new BusinessException(ErrorCode.PATH_002, "같은 문서를 두 단계에 넣을 수 없어요.");
         }
         Map<Long, Document> found = documentRepository.findAllById(ids).stream()
                 .collect(Collectors.toMap(Document::getId, Function.identity()));
         if (found.size() != ids.size()) {
-            throw new BusinessException(ErrorCode.PATH_002, "없는 문서가 단계에 들어 있습니다.");
+            throw new BusinessException(ErrorCode.PATH_002, "없는 문서가 단계에 들어 있어요.");
         }
         return ids.stream().map(found::get).toList();
     }

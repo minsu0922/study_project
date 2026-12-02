@@ -422,13 +422,13 @@ public class ClaudeCodeProblemReviewer {
             inputTokens += response.inputTokens();
             outputTokens += response.outputTokens();
             return java.util.Optional.ofNullable(response.value())
-                    .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003, "모델 응답에 검수 결과가 없습니다."));
+                    .orElseThrow(() -> new BusinessException(ErrorCode.LLM_003, "모델 응답에 검수 결과가 없어요."));
         } catch (AnthropicServiceException e) {
             log.warn("Claude API 호출 실패(코드 문제 검수): status={}, message={}", e.statusCode(), e.getMessage());
             throw new BusinessException(ErrorCode.LLM_003, "Claude API 오류: " + e.getMessage());
         } catch (AnthropicIoException e) {
             log.warn("Claude API 네트워크 오류(코드 문제 검수): {}", e.getMessage());
-            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 코드 문제 검수에 실패했습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 코드 문제 검수에 실패했어요.");
         }
     }
 }

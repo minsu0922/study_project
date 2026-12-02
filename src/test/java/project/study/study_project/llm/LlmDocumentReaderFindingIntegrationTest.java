@@ -121,7 +121,7 @@ class LlmDocumentReaderFindingIntegrationTest {
         String first = llmDocumentService.acceptReaderFinding(draft.getId(), 0).contentMd();
 
         assertThatThrownBy(() -> llmDocumentService.acceptReaderFinding(draft.getId(), 1))
-                .isInstanceOf(BusinessException.class).hasMessageContaining("제안한 문장이 본문에서 바뀌었습니다");
+                .isInstanceOf(BusinessException.class).hasMessageContaining("제안한 문장이 본문에서 바뀌었어요");
         assertThat(draftRepository.findById(draft.getId()).orElseThrow().getContentMd()).isEqualTo(first);
     }
 
@@ -141,7 +141,7 @@ class LlmDocumentReaderFindingIntegrationTest {
 
         assertThat(llmDocumentService.getDraft(draft.getId()).readerFindings().get(0).acceptable()).isFalse();
         assertThatThrownBy(() -> llmDocumentService.acceptReaderFinding(draft.getId(), 0))
-                .isInstanceOf(BusinessException.class).hasMessageContaining("제안으로 고치지 않습니다");
+                .isInstanceOf(BusinessException.class).hasMessageContaining("제안으로 고치지 않아요");
     }
 
     @Test
@@ -150,7 +150,7 @@ class LlmDocumentReaderFindingIntegrationTest {
         GeneratedDocumentDraft draft = draftWith(BODY, finding(Op.REPLACE, "캐시는 빠르다.", "캐시는 <b>빠르다</b>."));
 
         assertThatThrownBy(() -> llmDocumentService.acceptReaderFinding(draft.getId(), 0))
-                .isInstanceOf(BusinessException.class).hasMessageContaining("문서 검증에 걸립니다");
+                .isInstanceOf(BusinessException.class).hasMessageContaining("문서 검증에 걸려요");
     }
 
     @Test
@@ -199,11 +199,11 @@ class LlmDocumentReaderFindingIntegrationTest {
         String before = draft.getContentMd();
 
         assertThatThrownBy(() -> llmDocumentService.editReaderFinding(draft.getId(), 0, "  "))
-                .isInstanceOf(BusinessException.class).hasMessageContaining("비어 있습니다");
+                .isInstanceOf(BusinessException.class).hasMessageContaining("비어 있어요");
         assertThatThrownBy(() -> llmDocumentService.editReaderFinding(draft.getId(), 0, BODY))
-                .isInstanceOf(BusinessException.class).hasMessageContaining("바뀐 곳이 없습니다");
+                .isInstanceOf(BusinessException.class).hasMessageContaining("바뀐 곳이 없어요");
         assertThatThrownBy(() -> llmDocumentService.editReaderFinding(draft.getId(), 0, "캐시는 <b>빠르다</b>."))
-                .isInstanceOf(BusinessException.class).hasMessageContaining("문서 검증에 걸립니다");
+                .isInstanceOf(BusinessException.class).hasMessageContaining("문서 검증에 걸려요");
         assertThat(draftRepository.findById(draft.getId()).orElseThrow().getContentMd()).isEqualTo(before);
     }
 

@@ -52,7 +52,7 @@ public class ClaudeTopicLinkFinder implements TopicLinkFinder {
             throw new BusinessException(ErrorCode.LLM_003, "Claude API 오류: " + e.getMessage());
         } catch (AnthropicIoException e) {
             log.warn("Claude API 네트워크 오류(이어지는 주제 후보): {}", e.getMessage());
-            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 이어지는 주제를 찾지 못했습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 이어지는 주제를 찾지 못했어요.");
         }
     }
 

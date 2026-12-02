@@ -163,7 +163,7 @@ public class AdminDomainSettingController {
             @RequestParam(defaultValue = "" + DEFAULT_PREVIEW_DAYS) int days) {
         if (days < 1 || days > MAX_PREVIEW_DAYS) {
             throw new BusinessException(ErrorCode.VALIDATION_ERROR,
-                    "days는 1~" + MAX_PREVIEW_DAYS + " 사이여야 합니다: " + days);
+                    "days는 1~" + MAX_PREVIEW_DAYS + " 사이여야 해요: " + days);
         }
         // 빈 원소를 먼저 걷어낸다(최종 리뷰 Minor 4). ?domains=NETWORK,,OS처럼 쉼표가 겹치면
         // 스프링 변환기가 그 빈 조각을 null 원소로 넣어 주는데, 그대로 두면 preview가
