@@ -23,13 +23,17 @@ public record RecentPostItem(
         LocalDateTime createdAt,
         Long problemId,
         String problemTitle,
-        String domain
+        String domain,
+        /** 토론방 문제의 역을 노선도에서 찾는 열쇠(근거 문서, 코드 주제). 홈의 「승강장 게시판」이 쓴다. 없으면 null */
+        String problemDocumentSlug,
+        Long problemTopicId
 ) {
 
     public static RecentPostItem of(Post post, String nickname, long commentCount, long likeCount,
-                                    Long problemId, String problemTitle, String domain) {
+                                    Long problemId, String problemTitle, String domain,
+                                    String problemDocumentSlug, Long problemTopicId) {
         return new RecentPostItem(post.getId(), post.getCategory(), post.getCategory().getLabel(),
                 post.getTitle(), nickname, commentCount, likeCount,
-                post.getCreatedAt(), problemId, problemTitle, domain);
+                post.getCreatedAt(), problemId, problemTitle, domain, problemDocumentSlug, problemTopicId);
     }
 }

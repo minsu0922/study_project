@@ -129,7 +129,8 @@ public class PostService {
                         nicknames.get(row.getPost().getUserId()),
                         commentCounts.getOrDefault(row.getPost().getId(), 0L),
                         likeCounts.getOrDefault(row.getPost().getId(), 0L),
-                        row.getProblemId(), row.getProblemTitle(), row.getDomain().value()))
+                        row.getProblemId(), row.getProblemTitle(), row.getDomain().value(),
+                        row.getProblemDocumentSlug(), row.getProblemTopicId()))
                 .toList();
         return new RecentPostResponse(rows.hasNext(), items);
     }

@@ -62,7 +62,8 @@ public interface PostRepository extends JpaRepository<Post, Long> {
      * 전문 검색 인덱스로 바꾼다.
      */
     String RECENT_FROM_WHERE = """
-            select p as post, d.problemId as problemId, pr.title as problemTitle, pr.domain as domain
+            select p as post, d.problemId as problemId, pr.title as problemTitle, pr.domain as domain,
+                   pr.documentSlug as problemDocumentSlug, pr.topicId as problemTopicId
             from Post p
               join Discussion d on d.id = p.discussionId
               join Problem pr on pr.id = d.problemId
@@ -200,6 +201,10 @@ public interface PostRepository extends JpaRepository<Post, Long> {
         String getProblemTitle();
 
         DomainCode getDomain();
+
+        String getProblemDocumentSlug();
+
+        Long getProblemTopicId();
     }
 
     /** 문제별 보이는 글 수 — 문제 목록이 한 쪽(20건)의 수를 한 번에 묻는다. 글이 없는 문제는 결과에 없다. */
