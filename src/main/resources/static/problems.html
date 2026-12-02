@@ -468,7 +468,7 @@ function syncQuickStart() {
   const n = getPref("csquiz_quizsize");     // 설정에서 정한 한 판 문제 수(기본 10)
   const 조건있음 = Boolean(selectedDomain || lv);
   btn.href = "/quiz.html?" + params.toString();
-  btn.textContent = 조건있음 ? `고른 조건으로 열차 타기 · ${n}칸 →` : `무작위 열차 타기 · ${n}칸 →`;
+  btn.textContent = 조건있음 ? `고른 조건으로 ${n}문제 풀기 →` : `무작위 ${n}문제 풀기 →`;
 }
 
 async function loadList() {

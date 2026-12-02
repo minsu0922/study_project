@@ -62,7 +62,6 @@ function renderBanner() {
   const eds = t.documents.map(x => x.edition);
   const edText = t.code ? "코드 문제" : eds.length > 1 ? "입문편과 심화편" : eds[0] === "ADVANCED" ? "심화편" : "입문편";
   box.innerHTML = `<section class="hm-newbar" aria-label="새 역 소식">
-    <div class="hm-newbar-buu" aria-hidden="true">${buuSvg(hmMe ? hmMe.level : "APPRENTICE", "work", hmMe ? hmMe.scarf : [])}</div>
     <div class="hm-newbar-text"><b>${escapeHtml(d.label)} 노선에 새 역이 열렸어요</b>
       <span>${escapeHtml(t.shortName)} · ${edText}${t.problemTotal ? `, 문제 ${t.problemTotal}개` : ""}${fresh.length > 1 ? ` · 그 밖에 ${fresh.length - 1}곳` : ""}</span></div>
     <button type="button" data-new-go="${escapeHtml(d.code)}-${t.id}">가 보기</button>
@@ -116,7 +115,7 @@ function drawLine() {
   const box = document.getElementById("hmMap"), topics = hmLine.topics, g = hmGrid(box.clientWidth, topics.length);
   const at = k => {
     const row = Math.floor(k / g.cols), col = k % g.cols;
-    return { x: g.x0 + g.dx * (row % 2 ? g.cols - 1 - col : col), y: 92 + row * g.row };
+    return { x: g.x0 + g.dx * (row % 2 ? g.cols - 1 - col : col), y: 44 + row * g.row };
   };
   const rows = Math.ceil(topics.length / g.cols), lastX = g.x0 + g.dx * (g.cols - 1);
   let html = "";
@@ -131,16 +130,9 @@ function drawLine() {
     html += `<button type="button" class="hm-stop is-${look.toLowerCase()}${fresh ? " is-fresh" : ""}${part ? " is-part" : ""}" data-topic="${t.id}" aria-pressed="${on}"
       style="left:${p.x}%;top:${p.y - g.r}px;width:${g.dx - 1}%${part ? `;--p:${Math.round(t.solved / t.problemTotal * 360)}deg` : ""}" aria-label="${escapeHtml(`${t.shortName}, ${fresh ? "새 역, " : ""}${HM_STATE[look]}`)}"><i style="width:${g.r * 2}px;height:${g.r * 2}px"></i><span>${escapeHtml(t.shortName)}</span>${fresh ? hmNew : ""}</button>`;
   });
-  const here = at(topics.indexOf(hmTopic));
-  html += `<div class="hm-train" aria-hidden="true" style="left:${here.x}%;top:${here.y - g.r}px"><div>${buuSvg(hmMe ? hmMe.level : "APPRENTICE", "hello")}</div></div>`;
-  const build = topics.findIndex(t => hmLook(t) === "BUILD" && t !== hmTopic);
-  if (build >= 0) {
-    const p = at(build);
-    html += `<div class="hm-work" aria-hidden="true" style="left:${p.x}%;top:${p.y - g.r}px">${buuSvg(hmMe ? hmMe.level : "APPRENTICE", "work")}</div>`;
-  }
   box.style.setProperty("--c", `var(--line-${hmLine.colorNo})`);
   // 「새 역」 표시가 역 이름 아래에 한 줄 더 붙는다. 맨 아랫줄에서 잘리지 않게 자리를 둔다
-  box.style.height = `${92 + (rows - 1) * g.row + 84 + (topics.some(hmFresh) ? 28 : 0)}px`;
+  box.style.height = `${44 + (rows - 1) * g.row + 84 + (topics.some(hmFresh) ? 28 : 0)}px`;
   box.innerHTML = html;
 }
 
@@ -236,12 +228,10 @@ async function toggleWatch(btn) {
   }
 }
 
+/** 고른 역 표시를 옮긴다. 고른 역은 역 이름이 어두운 띠로 바뀐다(aria-pressed) */
 function moveTrain() {
-  const box = document.getElementById("hmMap"), train = box.querySelector(".hm-train");
+  const box = document.getElementById("hmMap");
   box.querySelectorAll(".hm-stop").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.topic) === hmTopic.id)));
-  const stop = box.querySelector(`[data-topic="${hmTopic.id}"]`);
-  train.style.left = stop.style.left;
-  train.style.top = stop.style.top;
 }
 
 /** 그 편의 문제는 분야 코스의 단계로 푼다. 코드 역은 자바 코드 코스의 단계 하나다. 단계 번호는 코스에 물어야 안다 */

@@ -78,7 +78,7 @@ const SIDE_TAG_LIMIT = 12;
 
 let page = 0; // 0부터 시작 (백엔드 Pageable 규칙과 동일)
 
-/* 노선도 — 문서마다 역명판을 붙이고, 노선을 고르면 문서를 역 순서로 세운다(2026-12-02 「5 노선 느낌 더하기」).
+/* 노선도 — 문서마다 분야 색 점을 붙이고, 노선을 고르면 문서를 노선도 순서로 세운다.
  * 못 받으면 예전 목록 그대로 그린다 */
 let mapLines = [];
 const stationBySlug = new Map();
@@ -147,12 +147,12 @@ document.getElementById("tags").addEventListener("click", e => {
   loadDocs();
 });
 
-/** 역명판 — 노선 색 띠와 역 이름. 불이 켜진 역은 노랗다 */
+/** 분야 색 점. 불이 켜진 주제는 노랗게 채운다. 노선도에 없는 문서는 자리만 둔다 */
 function signHtml(at) {
-  if (!at) return `<span class="doc-sign is-none" aria-hidden="true"></span>`;
+  if (!at) return `<span class="doc-dot is-none" aria-hidden="true"></span>`;
   const lit = isLoggedIn() && at.topic.light === "FULL";
-  return `<span class="doc-sign${lit ? " is-lit" : ""}" style="--c:var(--line-${at.line.colorNo})"><b>${escapeHtml(at.topic.shortName)}</b>${
-    lit ? `<span class="visually-hidden">, 불 켜짐</span>` : ""}</span>`;
+  return `<span class="doc-dot${lit ? " is-lit" : ""}" style="--c:var(--line-${at.line.colorNo})">${
+    lit ? `<span class="visually-hidden">불 켜짐</span>` : ""}</span>`;
 }
 
 /** 편 단추에 붙는 내 진도 — 다 맞히면 ✓, 하다 만 편은 맞힌 수 */
@@ -169,8 +169,8 @@ function renderLineView(line) {
   const open = line.topics.filter(t => t.documents.length);
   const lit = open.filter(t => t.light === "FULL").length;
   const href = slug => `/document.html?slug=${encodeURIComponent(slug)}`;
-  list.innerHTML = `<div class="doc-line-head" style="--c:var(--line-${line.colorNo})"><span>${escapeHtml(line.label)} 노선</span>
-      <span class="meta">출발역부터 · ${isLoggedIn() ? `${open.length}역 중 ${lit}역 불 켜짐` : `${open.length}역`}</span></div>`
+  list.innerHTML = `<div class="doc-line-head" style="--c:var(--line-${line.colorNo})"><span>${escapeHtml(line.label)}</span>
+      <span class="meta">${isLoggedIn() ? `주제 ${open.length}개 중 ${lit}개 불 켜짐` : `주제 ${open.length}개`}</span></div>`
     + open.map(t => {
       const docs = [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"));
       const first = docs[0];

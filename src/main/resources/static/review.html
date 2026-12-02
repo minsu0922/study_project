@@ -135,14 +135,14 @@ async function loadToday() {
     showStatusBlock(true);
     const inSession = data.content.length;
     const rest = data.totalElements - inSession;
-    // 홈의 「오늘의 열차」와 같은 전광판이다. 칸은 열 칸까지만 그린다(train.js TRAIN_MAX)
+    // 홈의 「오늘의 퀴즈」와 같은 전광판이다. 칸은 열 칸까지만 그린다(train.js TRAIN_MAX)
     box.innerHTML = `
-      <section class="led" aria-label="오늘의 복습 열차">
-        <div class="led-text"><span>복습 열차 · ${escapeHtml(new Date().toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" }))}</span>
-          <b>오늘 다시 탈 문제 ${inSession}칸</b></div>
+      <section class="led" aria-label="오늘의 복습">
+        <div class="led-text"><span>오늘의 복습 · ${escapeHtml(new Date().toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" }))}</span>
+          <b>오늘 복습할 문제 ${inSession}개</b></div>
         ${inSession <= TRAIN_MAX ? trainHtml(inSession, 0, -1, "오늘의 복습 진행률") : ""}
-        <button id="startReviewBtn" class="btn">복습 출발</button>
-        <span class="led-next">${rest > 0 ? `남은 ${rest}문제는 이 열차가 끝나면 이어서 타요` : "오래 밀린 문제부터 타요"}</span>
+        <button id="startReviewBtn" class="btn">복습 시작</button>
+        <span class="led-next">${rest > 0 ? `남은 ${rest}문제는 이번 복습이 끝나면 이어서 나와요` : "오래 밀린 문제부터 나와요"}</span>
       </section>`;
     document.getElementById("startReviewBtn").addEventListener("click", () => {
       overviewEl.hidden = true;
@@ -364,16 +364,16 @@ async function loadCounts() {
   renderLadder();
 }
 
-const LADDER = ["1일역", "3일역", "7일역", "14일역", "30일역"];
+const LADDER = ["1일 뒤", "3일 뒤", "7일 뒤", "14일 뒤", "30일 뒤"];
 
-/** 복습 노선 — 단계가 역이고 졸업이 종점이다. 한 번도 틀린 적이 없으면 그리지 않는다 */
+/** 복습 단계 — 다시 보는 간격이 한 단계씩 길어진다. 한 번도 틀린 적이 없으면 그리지 않는다 */
 function renderLadder() {
   const box = document.getElementById("ladder");
   if (!counts || !counts.stages || counts.learning + counts.graduated === 0) { box.innerHTML = ""; return; }
   const stops = [...LADDER.map((name, i) => [name, counts.stages[i] || 0, false]), ["졸업", counts.graduated, true]];
-  box.innerHTML = `<section class="rv-line" aria-label="복습 노선">
-    <div class="rv-line-head"><b>복습 노선</b><span class="meta">맞히면 다음 역으로, 틀리면 한 역 뒤로 가요. 30일역을 지나면 졸업이에요.</span></div>
-    <ol>${stops.map(([name, n, end]) => `<li class="${end ? "is-end" : n ? "is-on" : ""}"><i aria-hidden="true"></i><b>${name}</b>
+  box.innerHTML = `<section class="rv-line" aria-label="복습 단계">
+    <div class="rv-line-head"><b>복습 단계</b><span class="meta">맞히면 다음 단계로, 틀리면 한 단계 뒤로 가요. 30일 단계를 맞히면 졸업이에요.</span></div>
+    <ol>${stops.map(([name, n, end]) => `<li class="${end && n ? "is-end" : !end && n ? "is-on" : ""}"><i aria-hidden="true"></i><b>${name}</b>
       <span>${end ? `${n}문제 졸업` : `${n}문제`}</span></li>`).join("")}</ol></section>`;
 }
 
@@ -383,7 +383,7 @@ function stationTag(r) {
   return at ? `<span class="pl-tag" style="--c:var(--line-${at.line.colorNo})">${escapeHtml(at.topic.shortName)}</span>` : "";
 }
 
-/** 복습 노선에서 이 문제가 선 역. 졸업하면 종점이다 */
+/** 이 문제의 복습 단계. 졸업하면 마지막 점이다 */
 function stageDots(r) {
   const at = r.status === "GRADUATED" ? LADDER.length : r.stage;
   return `<span class="rv-dots" role="img" aria-label="${r.status === "GRADUATED" ? "졸업" : LADDER[r.stage] || ""}">${

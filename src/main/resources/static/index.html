@@ -87,7 +87,7 @@ try {
   </section>
 
   <!-- ═══ 로그인: 노선도 ═══
-       오늘의 열차(할 일) → 노선 하나 → 타고 있는 코스 순서다. 통계와 분야별 진도는 「내 기록」에 있다. -->
+       오늘의 열차(할 일) → 노선 하나 → 공부하던 코스 순서다. 통계와 분야별 진도는 「내 기록」에 있다. -->
   <section id="today" hidden>
     <h1 class="visually-hidden">노선도</h1>
     <div id="led"></div>
@@ -109,7 +109,7 @@ try {
     <div id="mapMessage"></div>
 
     <!-- 홈은 노선도만 둔다. 통계는 「내 기록」, 새 문서는 새 역 띠와 개념 문서, 새 글은 커뮤니티가 맡는다.
-         타고 있는 코스만 한 줄 남긴다 — 다음에 탈 역은 홈에서 바로 눌러야 쓸모 있다 -->
+         공부하던 코스만 한 줄 남긴다 — 다음 단계는 홈에서 바로 눌러야 쓸모 있다 -->
     <a class="home-ride" id="rideLine" hidden></a>
   </section>
 </main>
@@ -119,7 +119,6 @@ try {
 <script src="/js/buu.js"></script>
 <script src="/js/train.js"></script>
 <script src="/js/home-map.js"></script>
-<script src="/js/line-parts.js"></script>
 <script>
 /* 첫 화면 — 로그인하면 노선도, 아니면 소개다. 같은 주소에서 갈린다(설계 2026-12-01-subway-home).
  * 요청은 나란히 보내고 하나가 실패해도 나머지를 그린다. 첫 화면이 통째로 비면 앱이 죽은 것처럼 보인다. */
@@ -127,9 +126,7 @@ try {
 // 상단 바만 "노선도"면 같은 화면을 두 이름으로 부르게 된다(shell.js ANON_LABELS).
 renderShell({ active: "today", title: isLoggedIn() ? "노선도" : "소개" });
 
-/* 노선도는 위 노선도와 아래 코스 한 줄(다음 역 이름)이 함께 쓴다. 한 번만 받는다 */
 const homeMapReq = isLoggedIn() ? api("/api/map") : null;
-const homeIndexReady = homeMapReq ? homeMapReq.then(indexLines).catch(() => {}) : Promise.resolve();
 
 if (!isLoggedIn()) {
   document.getElementById("intro").hidden = false;
@@ -326,23 +323,23 @@ function renderLed(daily, summary) {
   const due = summary ? summary.stats.reviewDue : 0;
   const total = daily ? daily.progress.total : 0, solved = daily ? daily.progress.solved : 0;
   const left = Math.max(total - solved, 0);
-  let title, btn = `<a class="btn" href="/daily.html?start=1">${solved > 0 ? "이어서 풀기" : "열차 타기"}</a>`;
+  let title, btn = `<a class="btn" href="/daily.html?start=1">${solved > 0 ? "이어서 풀기" : "시작하기"}</a>`;
   if (!daily) {
     title = "오늘의 퀴즈를 불러오지 못했어요";
     btn = `<a class="btn" href="/daily.html">오늘의 퀴즈로</a>`;
   } else if (daily.completed || left === 0) {
-    title = "오늘 열차는 종점까지 왔어요";
+    title = "오늘의 퀴즈를 다 풀었어요";
     btn = `<a class="btn" href="/quiz.html">더 풀어보기</a>`;
   } else if (summary && summary.stats.attemptedTotal === 0) {
-    title = "첫 열차를 타 볼까요";
+    title = "첫 문제를 풀어 볼까요";
   } else {
-    title = `오늘의 퀴즈, ${left}칸 남았어요`;
+    title = `오늘의 퀴즈, ${left}문제 남았어요`;
   }
-  document.getElementById("led").innerHTML = `<section class="led" aria-label="오늘의 열차">
-    <div class="led-text"><span>이번 열차 · ${escapeHtml(todayLabel())}</span><b>${escapeHtml(title)}</b></div>
+  document.getElementById("led").innerHTML = `<section class="led" aria-label="오늘의 퀴즈">
+    <div class="led-text"><span>오늘의 퀴즈 · ${escapeHtml(todayLabel())}</span><b>${escapeHtml(title)}</b></div>
     ${daily && total > 0 && total <= TRAIN_MAX ? trainHtml(total, solved, -1, "오늘의 퀴즈 진행률") : ""}
     ${btn}
-    ${due > 0 ? `<a class="led-next" href="/review.html">다음 열차 <b>복습 ${due}문제</b></a>` : `<span class="led-next">복습 열차는 쉬어요</span>`}
+    ${due > 0 ? `<a class="led-next" href="/review.html">복습할 문제 <b>${due}개</b></a>` : `<span class="led-next">복습할 문제 없음</span>`}
   </section>`;
 }
 
@@ -352,24 +349,24 @@ function todayLabel() {
 }
 
 /**
- * 타고 있는 코스 한 줄 — 「코스 이름 · 10역 중 3역 지남 · 다음 역 DNS」. 누르면 코스 상세로 간다.
- * 타는 코스가 없거나 못 불러오면 줄을 비운다. 추천은 코스 목록이 맡는다(홈에 두 번 세우지 않는다).
+ * 공부하던 코스 한 줄 — 「코스 이름 · 10단계 중 3단계 · 다음은 DNS」. 누르면 코스 상세로 간다.
+ * 공부하던 코스가 없거나 못 불러오면 줄을 비운다. 추천은 코스 목록이 맡는다(홈에 두 번 세우지 않는다).
  */
 async function loadRide(currentReq) {
-  let current, detail;
+  let current;
   try {
     current = await currentReq;
-    if (!current) return;
-    await homeIndexReady;
-    detail = await api(`/api/learning-paths/${encodeURIComponent(current.key)}`);
   } catch (e) {
     return;
   }
-  const t = courseTrackHtml(detail);
-  const parts = [`${t.total}역 중 ${t.done}역 지남`, t.nextName ? `다음 역 ${t.nextName}` : "종점까지 왔어요"];
+  if (!current) return;
+  // nextSeq가 없으면 모든 단계를 풀었다
+  const parts = current.nextSeq
+    ? [`${current.stepCount}단계 중 ${current.nextSeq}단계`, `다음은 ${current.nextStepTitle}`]
+    : [`${current.stepCount}단계`, "모든 단계를 풀었어요"];
   const el = document.getElementById("rideLine");
   el.href = `/path.html?key=${encodeURIComponent(current.key)}`;
-  el.innerHTML = `<span class="home-ride-label">타고 있는 코스</span><b>${escapeHtml(current.title)}</b>
+  el.innerHTML = `<span class="home-ride-label">공부하던 코스</span><b>${escapeHtml(current.title)}</b>
     <span class="meta">${parts.map(escapeHtml).join(" · ")}</span><span class="home-ride-go" aria-hidden="true">→</span>`;
   el.hidden = false;
 }

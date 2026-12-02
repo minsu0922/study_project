@@ -726,8 +726,8 @@ body {
 .shell-head { grid-area: head; display: none; }   /* 넓은 화면의 헤더. 폰에서는 안 쓴다 */
 .shell-tabs { grid-area: tabs; }
 
-/* 화면 제목만 표지판 글꼴. 문서와 문제의 제목은 길어서 본문 글꼴로 둔다 */
-main > h1, .my-body > h1 { font-family: var(--font-sign); font-weight: 400; }
+/* 표지판 글꼴(도현체)은 노선도와 도장첩에만 쓴다. 다른 화면 제목까지 쓰면 비유가 과해진다 */
+.sign-title { font-family: var(--font-sign); font-weight: 400; }
 
 /* ── 폰: 위쪽 얇은 바 ──
  * 여기에 메뉴를 담지 않는다. 담을 곳은 아래 탭바이고, 이 바가 하는 일은
@@ -3928,13 +3928,6 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .hm-stop span { padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 .hm-stop[aria-pressed="true"] span { background: var(--text); color: var(--bg); font-weight: 700; }
 @media (hover: hover) { .hm-stop:hover { background: none; } .hm-stop:hover span { outline: 2px solid var(--text); } }
-/* 열차와 공사 표시는 역의 원 위에 선다. 누르는 자리를 가리지 않는다 */
-.hm-train, .hm-work { position: absolute; transform: translate(-50%, calc(-100% - 6px)); pointer-events: none; }
-.hm-train { width: 58px; overflow: hidden; border: 3px solid #14142e; border-radius: 17px 17px 8px 8px; background: #fff; transition: left .5s, top .5s; }
-.hm-train div { height: 36px; margin: 4px 4px 3px; overflow: hidden; border-radius: 9px; background: #ffe9a8; }
-.hm-train::after { content: ""; display: block; height: 7px; margin-bottom: 5px; background: var(--c); }
-.hm-train .buu, .hm-work .buu { display: block; width: 100%; height: auto; }
-.hm-work { width: 62px; }
 .hm-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 4px 0; color: var(--text-2); font-size: var(--fs-2); }
 .hm-legend span { display: inline-flex; align-items: center; gap: 8px; }
 .hm-legend i { width: 16px; height: 16px; border-width: 3px; }
@@ -3985,7 +3978,6 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .hm-buu p { flex: 1; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--led); color: #fff; font-size: var(--fs-2); word-break: keep-all; }
 :root[data-theme="dark"] .buu { filter: drop-shadow(0 0 1px #c9c6f5) drop-shadow(0 0 1px #c9c6f5); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .buu { filter: drop-shadow(0 0 1px #c9c6f5) drop-shadow(0 0 1px #c9c6f5); } }
-.hm-train .buu { filter: none !important; }
 .hm-level { color: var(--text-2); font-size: var(--fs-2); }
 .hm-level a { margin-left: 6px; font-weight: 700; }
 #today .home-grid { margin-top: 28px; }
@@ -4001,7 +3993,6 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   .hm-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 12px; padding: 2px 16px 4px; scrollbar-width: none; }
   .hm-tabs > * { flex: none; white-space: nowrap; }
   .hm-stop { font-size: var(--fs-1); }
-  .hm-train { width: 46px; } .hm-train div { height: 27px; } .hm-work { width: 50px; }
   /* 고른 역은 지도 아래에 붙어 따라온다. 단추까지 손이 닿게 한 줄로 줄인다 */
   .hm-side { position: sticky; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 30; padding: 10px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: var(--overlay-shadow); gap: 8px; }
   .hm-side .sign { border-width: 3px; }
@@ -4143,11 +4134,9 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 
 /* 새 역 — 홈 노선도 위 띠, 「새 역」 표시, 공사 중 역의 알림 신청(설계 2026-12-02-new-station) */
 .hm-newbar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: 16px; padding: 10px 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: 16px; padding: 12px 18px;
   border: 2px solid var(--go); border-radius: 16px; background: color-mix(in srgb, var(--go) 20%, var(--card));
 }
-.hm-newbar-buu { width: 92px; flex: none; }
-.hm-newbar-buu .buu { display: block; width: 100%; height: auto; }
 .hm-newbar-text { flex: 1 1 260px; min-width: 0; }
 .hm-newbar-text b { display: block; word-break: keep-all; font-family: var(--font-sign); font-size: 1.5rem; font-weight: 400; line-height: 1.25; }
 .hm-newbar-text span { color: var(--text-2); }
@@ -4304,8 +4293,7 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 }
 @media (max-width: 640px) {
   .hm-newbar { gap: 8px 12px; }
-  .hm-newbar-buu { width: 64px; }
-  .hm-newbar-text { flex: 1 1 calc(100% - 76px); }
+  .hm-newbar-text { flex: 1 1 100%; }
   .hm-newbar-text b { font-size: 1.25rem; }
   .hm-newbar [data-new-go] { flex: 1; }
 }
@@ -4403,51 +4391,23 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   .rv-line ol::before { top: 10px; height: 6px; }
 }
 
-/* 코스 목록 — 급행 코스의 역 점과 노선 코스(paths.html) */
+/* 코스 목록(paths.html) */
 .section-label small { margin-left: 6px; font-size: var(--fs-1); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-2); }
 .lp-card.is-code { border: 2px solid var(--line-10); }
-.lp-track-box { display: block; margin: 6px 0 2px; }
-.lp-track { position: relative; display: flex; justify-content: space-between; align-items: center; height: 20px; }
-.lp-track::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: 4px; background: var(--rail); }
-/* 역이 많으면 점이 줄어든다. 줄지 않으면 좁은 화면에서 카드가 옆으로 넘친다 */
-.lp-track { gap: 2px; min-width: 0; }
-.lp-track i { position: relative; box-sizing: border-box; flex: 0 1 16px; min-width: 6px; aspect-ratio: 1; border: 4px solid var(--c); border-radius: 50%; background: var(--card); }
-@media (max-width: 560px) { .lp-track i { border-width: 3px; } }
-.lp-track i.done { border-color: var(--text); background: var(--go); }
-.lp-track i.next { box-shadow: 0 0 0 4px color-mix(in srgb, var(--go) 60%, transparent); }
-.lp-next { display: block; margin-top: 6px; color: var(--text); font-size: var(--fs-1); font-weight: 700; }
-.lp-line-row { display: grid !important; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
-.lp-plate { padding: 4px 10px; background: var(--c); color: var(--line-plate); font-size: var(--fs-2); font-weight: 700; }
-.lp-stops { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: min(100%, calc(var(--n) * 26px)); }
-.lp-stops::before { content: ""; position: absolute; top: 50%; left: calc(50% / var(--n)); right: calc(50% / var(--n)); height: 4px; background: var(--c); transform: translateY(-50%); }
-.lp-stops i { position: relative; box-sizing: border-box; justify-self: center; width: min(14px, 100%); aspect-ratio: 1; border: 3px solid var(--c); border-radius: 50%; background: var(--card); }
-.lp-stops i.full { border-color: var(--text); background: var(--go); }
-.lp-stops i.half { border-color: var(--text); background: linear-gradient(90deg, var(--go) 50%, var(--card) 50%); }
-.lp-stops i.build { border: 2px dashed var(--muted); }
-.lp-count { color: var(--text-2); font-size: var(--fs-2); white-space: nowrap; }
-.lp-count b { color: var(--text); }
-@media (max-width: 560px) {
-  .lp-line-row { grid-template-columns: minmax(0, 1fr) auto; }
-  .lp-stops { grid-column: 1 / -1; grid-row: 2; width: min(100%, calc(var(--n) * 18px)); }
-  .lp-stops i { border-width: 2px; }
-}
 
-/* 개념 문서 목록 — 역명판(documents.html) */
-.doc-station { display: grid !important; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; }
+/* 개념 문서 목록 — 줄 앞의 분야 색 점(documents.html). 불이 켜진 주제는 노랗게 채운다 */
+.doc-station { display: grid !important; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; }
 .doc-station-body { min-width: 0; }
-.doc-sign { display: block; overflow: hidden; border: 3px solid var(--c); border-radius: 10px; background: var(--card); text-align: center; }
-.doc-sign::before { content: ""; display: block; height: 6px; background: var(--c); }
-.doc-sign b { display: block; padding: 3px 6px 4px; font-family: var(--font-sign); font-size: 1.0625rem; font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; }
-.doc-sign.is-lit { border-color: var(--text); background: var(--go); color: var(--on-go); }
-.doc-sign.is-none { visibility: hidden; }
+.doc-dot { box-sizing: border-box; width: 14px; height: 14px; border: 3px solid var(--c); border-radius: 50%; background: var(--card); }
+.doc-dot.is-lit { border-color: var(--text); background: var(--go); }
+.doc-dot.is-none { visibility: hidden; }
 .doc-editions { display: flex; gap: 6px; }
 .doc-station .edition.is-done { border-color: var(--text); background: var(--go); color: var(--on-go); }
 .doc-line-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 4px; }
 .doc-line-head > span:first-child { padding: 3px 12px; background: var(--c); color: var(--line-plate); font-size: var(--fs-2); font-weight: 700; }
 @media (max-width: 560px) {
-  .doc-station { grid-template-columns: 96px minmax(0, 1fr); }
+  .doc-station { grid-template-columns: 14px minmax(0, 1fr); }
   .doc-editions { grid-column: 2; }
-  .doc-sign b { font-size: .9375rem; }
 }
 @media (max-width: 760px) {
   /* 휴대폰에서는 역을 세로 노선 대신 줄바꿈하는 칩으로 둔다. 세로로 두면 목록이 열다섯 줄 아래로 밀린다 */
