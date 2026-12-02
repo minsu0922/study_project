@@ -294,7 +294,7 @@ function infoHtml(id) {
     body = `<p class="meta">${t.code ? "이 역의 코드 문제는 준비 중이에요." : "이 역의 문서는 준비 중이에요."}</p>`;
   } else if (t.code) {
     body = `<p class="meta">${loggedIn ? `${t.light === "FULL" ? "불 켜짐 · " : ""}${t.problemTotal}문제 중 ${t.solved}문제 맞힘` : `문제 ${t.problemTotal}개`}</p>
-      <ul class="map-docs"><li><a href="/#${encodeURIComponent(domain.code)}-${t.id}"><span class="badge">코드</span><span>${escapeHtml(t.title)}</span><b>문제 풀기</b></a></li></ul>`;
+      <ul class="map-docs"><li><a href="/#${encodeURIComponent(domain.code)}-${t.id}"><span class="badge">코드</span><span>코드 문제 ${t.problemTotal}개</span><b>문제 풀기</b></a></li></ul>`;
   } else {
     const num = t.problemTotal === 0 ? "이 역의 문제는 준비 중이에요"
       : loggedIn ? `${STATE_LABEL[look]}${t.litAt ? ` (${shortDay(t.litAt.slice(0, 10))})` : ""} · ${t.problemTotal}문제 중 ${t.solved}문제 맞힘${

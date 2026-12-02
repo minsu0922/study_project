@@ -114,7 +114,7 @@ function render() {
     <div class="st-row${s === selected ? " is-on" : ""}" data-pick="${s.id}" tabindex="0" role="button" aria-pressed="${s === selected}" style="--c:var(--line-${s.colorNo})">
       <div><b>${escapeHtml(s.name)}</b><span class="st-tag">${escapeHtml(s.lineLabel)}</span></div>
       ${trackHtml(s)}
-      <span class="st-wait">${s.waiting}명</span>
+      <span class="st-wait"><span class="st-wait-label">기다림 </span>${s.waiting}명</span>
       ${nextHtml(s)}
     </div>`).join("");
   $("stationList").querySelectorAll("[data-pick]").forEach(row => row.addEventListener("keydown", e => {
