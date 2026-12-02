@@ -4379,3 +4379,101 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   .st-row { grid-template-columns: minmax(0, 1fr) auto; }
   .st-track { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* 문제 목록 — 노선과 역으로 고르기(problems.html, 2026-12-02 「5 노선 느낌 더하기」) */
+.pl-line .row { display: flex; align-items: center; gap: 8px; }
+.pl-swatch { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--c); }
+.pl-line .name { flex: 1; }
+.pl-stops { position: relative; display: flex; flex-direction: column; padding-left: 4px; }
+.pl-stops:not(:empty)::before { content: ""; position: absolute; left: 13px; top: 18px; bottom: 18px; width: 6px; background: var(--c, var(--text)); }
+.pl-stop { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 6px 0 0; border: 0; border-radius: 0; background: none; color: var(--text); font-size: var(--fs-2); font-weight: 500; text-align: left; }
+.pl-stop:hover { background: none; }
+.pl-stop i { position: relative; box-sizing: border-box; flex: none; width: 22px; height: 22px; border: 4px solid var(--c); border-radius: 50%; background: var(--card); }
+.pl-stop.is-full i { border-color: var(--text); background: var(--go); }
+.pl-stop.is-half i { border-color: var(--text); background: linear-gradient(90deg, var(--go) 50%, var(--card) 50%); }
+.pl-stop span:first-of-type { padding: 1px 6px; border-radius: 6px; }
+.pl-stop[aria-pressed="true"] span:first-of-type { background: var(--text); color: var(--bg); font-weight: 700; }
+.pl-stop .n { margin-left: auto; color: var(--text-2); font-size: var(--fs-1); }
+.pl-station { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; padding: 12px 16px; border: 4px solid var(--c); border-radius: 16px; background: var(--card); }
+.pl-sign { flex: none; min-width: 140px; text-align: center; }
+.pl-sign span { display: block; padding: 1px 10px; border-radius: 6px 6px 0 0; background: var(--c); color: var(--line-plate); font-size: var(--fs-1); font-weight: 700; }
+.pl-sign b { display: block; font-family: var(--font-sign); font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
+.pl-station-text { flex: 1 1 200px; }
+.pl-station-text b, .pl-station-text span { display: block; }
+.pl-station-go { display: flex; gap: 8px; }
+.pl-station-go .btn, .pl-station-go button { border-radius: 999px; }
+.pl-tag { flex: none; display: inline-block; margin-right: 8px; padding: 0 8px; border: 2px solid var(--c); border-radius: 999px; color: var(--text); font-size: var(--fs-1); font-weight: 700; line-height: 1.5; vertical-align: 1px; }
+
+/* 복습 — 복습 노선과 줄의 역 점(review.html) */
+.rv-line { margin-top: 16px; padding: 16px 20px 12px; border-radius: 16px; background: var(--fill); }
+.rv-line-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.rv-line ol { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 16px 0 0; padding: 0; list-style: none; text-align: center; }
+.rv-line ol::before { content: ""; position: absolute; left: 8.33%; right: 8.33%; top: 13px; height: 8px; background: var(--primary); }
+.rv-line li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: var(--fs-2); }
+.rv-line li i { box-sizing: border-box; width: 34px; height: 34px; border: 5px solid var(--primary); border-radius: 50%; background: var(--fill); }
+.rv-line li.is-on i { background: var(--card); }
+.rv-line li.is-end i { border-color: var(--text); background: var(--go); }
+.rv-line li span { color: var(--text-2); font-size: var(--fs-1); }
+.rv-line li.is-on span, .rv-line li.is-end span { color: var(--text); font-weight: 700; }
+.rv-dots { display: inline-flex; align-items: center; gap: 3px; margin: 0 8px 0 6px; vertical-align: middle; }
+.rv-dots i { box-sizing: border-box; width: 9px; height: 9px; border: 2px solid var(--muted); border-radius: 50%; background: var(--card); }
+.rv-dots i.past { background: var(--muted); }
+.rv-dots i.now { width: 15px; height: 15px; border: 4px solid var(--text); background: var(--go); }
+@media (max-width: 560px) {
+  .rv-line { padding: 14px 10px 10px; }
+  .rv-line li b { font-size: .75rem; }
+  .rv-line li i { width: 26px; height: 26px; border-width: 4px; }
+  .rv-line ol::before { top: 10px; height: 6px; }
+}
+
+/* 코스 목록 — 급행 코스의 역 점과 노선 코스(paths.html) */
+.section-label small { margin-left: 6px; font-size: var(--fs-1); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-2); }
+.lp-card.is-code { border: 2px solid var(--line-10); }
+.lp-track-box { display: block; margin: 6px 0 2px; }
+.lp-track { position: relative; display: flex; justify-content: space-between; align-items: center; height: 20px; }
+.lp-track::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: 4px; background: var(--rail); }
+.lp-track i { position: relative; box-sizing: border-box; flex: none; width: 16px; height: 16px; border: 4px solid var(--c); border-radius: 50%; background: var(--card); }
+.lp-track i.done { border-color: var(--text); background: var(--go); }
+.lp-track i.next { box-shadow: 0 0 0 4px color-mix(in srgb, var(--go) 60%, transparent); }
+.lp-next { display: block; margin-top: 6px; color: var(--text); font-size: var(--fs-1); font-weight: 700; }
+.lp-line-row { display: grid !important; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.lp-plate { padding: 4px 10px; background: var(--c); color: var(--line-plate); font-size: var(--fs-2); font-weight: 700; }
+.lp-stops { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: min(100%, calc(var(--n) * 26px)); }
+.lp-stops::before { content: ""; position: absolute; top: 50%; left: calc(50% / var(--n)); right: calc(50% / var(--n)); height: 4px; background: var(--c); transform: translateY(-50%); }
+.lp-stops i { position: relative; box-sizing: border-box; justify-self: center; width: min(14px, 100%); aspect-ratio: 1; border: 3px solid var(--c); border-radius: 50%; background: var(--card); }
+.lp-stops i.full { border-color: var(--text); background: var(--go); }
+.lp-stops i.half { border-color: var(--text); background: linear-gradient(90deg, var(--go) 50%, var(--card) 50%); }
+.lp-stops i.build { border: 2px dashed var(--muted); }
+.lp-count { color: var(--text-2); font-size: var(--fs-2); white-space: nowrap; }
+.lp-count b { color: var(--text); }
+@media (max-width: 560px) {
+  .lp-line-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .lp-stops { grid-column: 1 / -1; grid-row: 2; width: min(100%, calc(var(--n) * 18px)); }
+  .lp-stops i { border-width: 2px; }
+}
+
+/* 개념 문서 목록 — 역명판(documents.html) */
+.doc-station { display: grid !important; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; }
+.doc-station-body { min-width: 0; }
+.doc-sign { display: block; overflow: hidden; border: 3px solid var(--c); border-radius: 10px; background: var(--card); text-align: center; }
+.doc-sign::before { content: ""; display: block; height: 6px; background: var(--c); }
+.doc-sign b { display: block; padding: 3px 6px 4px; font-family: var(--font-sign); font-size: 1.0625rem; font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; }
+.doc-sign.is-lit { border-color: var(--text); background: var(--go); color: var(--on-go); }
+.doc-sign.is-none { visibility: hidden; }
+.doc-editions { display: flex; gap: 6px; }
+.doc-station .edition.is-done { border-color: var(--text); background: var(--go); color: var(--on-go); }
+.doc-line-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 4px; }
+.doc-line-head > span:first-child { padding: 3px 12px; background: var(--c); color: var(--line-plate); font-size: var(--fs-2); font-weight: 700; }
+@media (max-width: 560px) {
+  .doc-station { grid-template-columns: 96px minmax(0, 1fr); }
+  .doc-editions { grid-column: 2; }
+  .doc-sign b { font-size: .9375rem; }
+}
+@media (max-width: 760px) {
+  /* 휴대폰에서는 역을 세로 노선 대신 줄바꿈하는 칩으로 둔다. 세로로 두면 목록이 열다섯 줄 아래로 밀린다 */
+  .pl-stops { flex-direction: row; flex-wrap: wrap; gap: 6px; padding-left: 0; }
+  .pl-stops:not(:empty)::before { display: none; }
+  .pl-stop { width: auto; min-height: 36px; padding: 0 10px 0 6px; border: 1px solid var(--border); border-radius: 999px; }
+  .pl-stop i { width: 16px; height: 16px; border-width: 3px; }
+  .pl-stop .n { display: none; }
+}

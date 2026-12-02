@@ -32,6 +32,8 @@ try {
 
     <div id="message"></div>
     <div id="todayBox"></div>
+    <!-- 복습 단계를 역으로 그린 「복습 노선」(2026-12-02 「5 노선 느낌 더하기」). 수는 /api/me/reviews/counts의 stages -->
+    <div id="ladder"></div>
 
     <!-- 로그인해야 내용이 생기는 구역이라 비로그인에는 통째로 감춘다 -->
     <div class="review-list" id="statusBlock" hidden>
@@ -96,6 +98,13 @@ let scrollToListOnce = location.hash === "#list";
 /* 한 판에 내보내는 복습 문제 수. 서버 상한은 50이지만
    상한을 다 쓰는 것과 사람이 한자리에서 풀 수 있는 양은 다른 문제다. */
 const SESSION_SIZE = 20;
+/* 줄마다 역 이름표를 붙이려고 노선도를 받는다. 못 받으면 이름표 없이 그린다 */
+const stationBySlug = new Map();
+const stationById = new Map();
+const mapReady = isLoggedIn() ? api("/api/map").then(m => m.domains.forEach(line => line.topics.forEach(topic => {
+  stationById.set(topic.id, { line, topic });
+  topic.documents.forEach(d => stationBySlug.set(d.slug, { line, topic }));
+}))).catch(() => {}) : Promise.resolve();
 /** 목록 한 쪽에 10문제. 접힌 줄 10개가 한 화면에 들어와 아래 쪽 번호까지 보인다 */
 const PAGE_SIZE = 10;
 
@@ -126,13 +135,15 @@ async function loadToday() {
     showStatusBlock(true);
     const inSession = data.content.length;
     const rest = data.totalElements - inSession;
+    // 홈의 「오늘의 열차」와 같은 전광판이다. 칸은 열 칸까지만 그린다(train.js TRAIN_MAX)
     box.innerHTML = `
-      <div class="card" style="text-align:center;padding:28px">
-        <b>오늘 복습할 문제 ${inSession}개를 골랐어요</b>
-        <div class="meta" style="margin-top:4px">오래 밀린 문제부터 차례로 나와요${
-          rest > 0 ? `<br>남은 ${rest}개는 이 판을 끝내면 이어서 나와요 — 한 번에 다 안 해도 돼요` : ""}</div>
-        <button id="startReviewBtn" class="btn-lg" style="margin-top:12px">복습 시작 →</button>
-      </div>`;
+      <section class="led" aria-label="오늘의 복습 열차">
+        <div class="led-text"><span>복습 열차 · ${escapeHtml(new Date().toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" }))}</span>
+          <b>오늘 다시 탈 문제 ${inSession}칸</b></div>
+        ${inSession <= TRAIN_MAX ? trainHtml(inSession, 0, -1, "오늘의 복습 진행률") : ""}
+        <button id="startReviewBtn" class="btn">복습 출발</button>
+        <span class="led-next">${rest > 0 ? `남은 ${rest}문제는 이 열차가 끝나면 이어서 타요` : "오래 밀린 문제부터 타요"}</span>
+      </section>`;
     document.getElementById("startReviewBtn").addEventListener("click", () => {
       overviewEl.hidden = true;
       playerEl.hidden = false;
@@ -248,9 +259,7 @@ function whenOf(r) {
 }
 
 function rowHtml(r, w) {
-  const stageBadge = r.status === "GRADUATED"
-    ? `<span class="badge green">졸업</span>`
-    : `<span class="badge orange">${r.stage + 1}단계</span>`;
+  const stageBadge = stageDots(r);
   const { ready, text } = whenOf(r);
   // 예정일 전에 맞히면 단계는 그대로다. 단추 이름이 그 차이를 미리 말한다
   const solve = `<a class="btn" href="/quiz.html?problemId=${r.problemId}"
@@ -277,7 +286,7 @@ function rowHtml(r, w) {
     <details class="list-row wa-item${ready ? " ready" : ""}">
       <summary>
         <!-- 제목이 있으면 제목. 옛 문제는 제목이 없어 지문으로 대신한다(docs/18) -->
-        <span class="list-row-title wa-title">${escapeHtml(r.title || r.question)}</span>
+        <span class="list-row-title wa-title">${stationTag(r)}${escapeHtml(r.title || r.question)}</span>
         <span class="meta"><span class="list-row-domain">${escapeHtml(r.domainLabel)}</span>${
           w ? difficultyBadge(w.difficulty) : ""}${stageBadge}<span class="rv-when">${text}</span></span>
       </summary>
@@ -303,7 +312,7 @@ async function loadStatus() {
     filters.forEach((v, k) => params.set(k, v));
     const data = await api("/api/me/reviews?" + params);
     // 줄을 그리기 전에 펼칠 내용까지 받는다. 나중에 채우면 배지가 덜컥거리며 나타난다
-    const cards = await loadWrongCards(data.content.map(r => r.problemId));
+    const [cards] = await Promise.all([loadWrongCards(data.content.map(r => r.problemId)), mapReady]);
 
     if (data.content.length === 0) {
       showEmpty(list, filters.toString()
@@ -352,6 +361,33 @@ function renderSide() {
 async function loadCounts() {
   try { counts = await api("/api/me/reviews/counts"); } catch (e) { /* 수 없이 이름만 */ }
   renderSide();
+  renderLadder();
+}
+
+const LADDER = ["1일역", "3일역", "7일역", "14일역", "30일역"];
+
+/** 복습 노선 — 단계가 역이고 졸업이 종점이다. 한 번도 틀린 적이 없으면 그리지 않는다 */
+function renderLadder() {
+  const box = document.getElementById("ladder");
+  if (!counts || !counts.stages || counts.learning + counts.graduated === 0) { box.innerHTML = ""; return; }
+  const stops = [...LADDER.map((name, i) => [name, counts.stages[i] || 0, false]), ["졸업", counts.graduated, true]];
+  box.innerHTML = `<section class="rv-line" aria-label="복습 노선">
+    <div class="rv-line-head"><b>복습 노선</b><span class="meta">맞히면 다음 역으로, 틀리면 한 역 뒤로 가요. 30일역을 지나면 졸업이에요.</span></div>
+    <ol>${stops.map(([name, n, end]) => `<li class="${end ? "is-end" : n ? "is-on" : ""}"><i aria-hidden="true"></i><b>${name}</b>
+      <span>${end ? `${n}문제 졸업` : `${n}문제`}</span></li>`).join("")}</ol></section>`;
+}
+
+/** 줄의 역 이름표. 역이 없는 문제는 붙이지 않는다 */
+function stationTag(r) {
+  const at = (r.topicId && stationById.get(r.topicId)) || (r.documentSlug && stationBySlug.get(r.documentSlug));
+  return at ? `<span class="pl-tag" style="--c:var(--line-${at.line.colorNo})">${escapeHtml(at.topic.shortName)}</span>` : "";
+}
+
+/** 복습 노선에서 이 문제가 선 역. 졸업하면 종점이다 */
+function stageDots(r) {
+  const at = r.status === "GRADUATED" ? LADDER.length : r.stage;
+  return `<span class="rv-dots" role="img" aria-label="${r.status === "GRADUATED" ? "졸업" : LADDER[r.stage] || ""}">${
+    [...LADDER, "졸업"].map((_, i) => `<i class="${i === at ? "now" : i < at ? "past" : ""}"></i>`).join("")}</span>`;
 }
 
 document.getElementById("domains").addEventListener("click", e => {

@@ -36,7 +36,9 @@ async function loadPaths() {
   const el = document.getElementById("groups");
   showLoading(el);
   try {
-    const courses = await api("/api/learning-paths");
+    // 노선도는 역 점을 칠하는 데만 쓴다. 못 받으면 점 없이 그린다
+    const [courses, map] = await Promise.all([api("/api/learning-paths"), api("/api/map").catch(() => null)]);
+    indexMap(map);
     if (courses.length === 0) {
       showEmpty(el, "아직 공개된 코스가 없어요.");
       return;
@@ -48,10 +50,11 @@ async function loadPaths() {
     const picks = rest.filter(c => c.kind !== "DOMAIN");
     const domains = rest.filter(c => c.kind === "DOMAIN");
     el.innerHTML = (now ? nowHtml(now) : "")
-      + (picks.length ? `<div class="section-label"><span>추천 코스</span></div>
+      + (picks.length ? `<div class="section-label"><span>급행 코스 <small>여러 노선의 역을 골라 순서대로 서요</small></span></div>
           <div class="lp-grid lp-recs">${picks.map(cardHtml).join("")}</div>` : "")
-      + (domains.length ? `<div class="section-label"><span>분야별 코스</span></div>
+      + (domains.length ? `<div class="section-label"><span>노선 코스 <small>노선 하나를 출발역부터 종점까지</small></span></div>
           <ul class="lp-rows">${domains.map(rowHtml).join("")}</ul>` : "");
+    fillCourseTracks(picks);
   } catch (e) {
     showErrorAlert(document.getElementById("message"), e, "코스를 불러오지 못했습니다");
   } finally {
@@ -60,6 +63,39 @@ async function loadPaths() {
 }
 
 const pathUrl = c => `/path.html?key=${encodeURIComponent(c.key)}`;
+
+/* 노선도 색인 — 문서 슬러그와 코드 주제로 역을 찾는다(2026-12-02 「5 노선 느낌 더하기」) */
+const stationBySlug = new Map();
+const stationById = new Map();
+let mapLines = [];
+
+function indexMap(map) {
+  if (!map) return;
+  mapLines = map.domains;
+  mapLines.forEach(line => line.topics.forEach(topic => {
+    stationById.set(topic.id, { line, topic });
+    topic.documents.forEach(d => stationBySlug.set(d.slug, { line, topic }));
+  }));
+}
+
+/** 급행 코스 카드에 단계마다 역 점을 그린다. 단계는 코스 상세에 있어 카드마다 한 번씩 묻는다 */
+async function fillCourseTracks(picks) {
+  await Promise.all(picks.map(async c => {
+    const box = document.querySelector(`[data-track="${CSS.escape(c.key)}"]`);
+    try {
+      const detail = await api(`/api/learning-paths/${encodeURIComponent(c.key)}`);
+      const steps = detail.steps.map(s => {
+        const at = (s.topicId && stationById.get(s.topicId)) || (s.documentSlug && stationBySlug.get(s.documentSlug));
+        return { s, at, color: at ? `var(--line-${at.line.colorNo})` : "var(--muted)" };
+      });
+      const next = isLoggedIn() ? steps.find(x => !x.s.done) : null;
+      box.innerHTML = `<span class="lp-track" aria-hidden="true" style="--rail:linear-gradient(90deg, ${steps.map((x, i) =>
+        `${x.color} ${i / steps.length * 100}% ${(i + 1) / steps.length * 100}%`).join(", ")})">${steps.map(x =>
+        `<i class="${isLoggedIn() && x.s.done ? "done" : ""}${x === next ? " next" : ""}" style="--c:${x.color}"></i>`).join("")}</span>
+        ${next ? `<span class="lp-next">${next === steps[0] ? "출발역" : "다음 역"} · ${escapeHtml(next.at ? next.at.topic.shortName : next.s.title)}</span>` : ""}`;
+    } catch (e) { box.remove(); }   // 점은 덤이다. 못 그리면 카드만 둔다
+  }));
+}
 
 function barHtml(c) {
   const pct = c.total > 0 ? Math.round(c.solved / c.total * 100) : 0;
@@ -87,9 +123,10 @@ const firstSentence = s => s.split(/(?<=[.!?])\s/)[0];
 function cardHtml(c) {
   const done = isLoggedIn() && c.total > 0 && c.attempted >= c.total;
   return `
-    <a class="card lp-card" href="${pathUrl(c)}">
+    <a class="card lp-card${c.kind === "CODE" ? " is-code" : ""}" href="${pathUrl(c)}">
       <b class="lp-title">${escapeHtml(c.title)}</b>
       <span class="meta">${escapeHtml(firstSentence(c.description))}</span>
+      <span class="lp-track-box" data-track="${escapeHtml(c.key)}"></span>
       <span class="lp-foot">
         <span class="meta">${c.stepCount}단계${done ? ", 모든 단계를 풀었어요" : isLoggedIn() ? "" : `, 문제 ${c.total}개`}</span>
         ${isLoggedIn() ? solvedHtml(c) : ""}
@@ -99,12 +136,24 @@ function cardHtml(c) {
 
 /** 분야별 코스 한 줄. 묶음 제목이 이미 코스라고 말하므로 이름 끝의 "코스"는 뺀다 */
 function rowHtml(c) {
-  const color = c.lineColor ? ` style="--c:var(--line-${c.lineColor})"` : "";
-  return `<li><a class="lp-row${isLoggedIn() ? "" : " is-anon"}" href="${pathUrl(c)}">
-    <span class="c"${color} aria-hidden="true"></span>
-    <b>${escapeHtml(c.title.replace(/ 코스$/, ""))}</b>
-    <span class="meta">${c.stepCount}단계</span>
-    ${isLoggedIn() ? barHtml(c) + solvedHtml(c) : `<span class="num">${c.total}문제</span>`}
+  const line = mapLines.find(d => `domain:${d.code}` === c.key);
+  if (!line) {
+    const color = c.lineColor ? ` style="--c:var(--line-${c.lineColor})"` : "";
+    return `<li><a class="lp-row${isLoggedIn() ? "" : " is-anon"}" href="${pathUrl(c)}">
+      <span class="c"${color} aria-hidden="true"></span>
+      <b>${escapeHtml(c.title.replace(/ 코스$/, ""))}</b>
+      <span class="meta">${c.stepCount}단계</span>
+      ${isLoggedIn() ? barHtml(c) + solvedHtml(c) : `<span class="num">${c.total}문제</span>`}
+    </a></li>`;
+  }
+  // 노선 코스는 단계 대신 역으로 센다. 공사 중인 역은 점선 원이다
+  const open = line.topics.filter(t => t.documents.length);
+  const lit = open.filter(t => t.light === "FULL").length;
+  const look = t => !t.documents.length ? "build" : !isLoggedIn() ? "" : t.light === "FULL" ? "full" : t.light === "HALF" ? "half" : "";
+  return `<li><a class="lp-row lp-line-row" href="${pathUrl(c)}" style="--c:var(--line-${line.colorNo})">
+    <span class="lp-plate">${escapeHtml(line.label)}</span>
+    <span class="lp-stops" aria-hidden="true" style="--n:${line.topics.length}">${line.topics.map(t => `<i class="${look(t)}"></i>`).join("")}</span>
+    <span class="lp-count">${isLoggedIn() ? `<b>${open.length}역 중 ${lit}역</b> · ${c.solved} / ${c.total}문제` : `${open.length}역 · ${c.total}문제`}</span>
   </a></li>`;
 }
 </script>

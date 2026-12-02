@@ -33,7 +33,7 @@ try {
        같은 것을 다시 누르면 풀린다. 좁은 화면에서는 목록 위의 가로 줄이 된다 -->
   <div class="pl-body">
     <aside class="pl-side" aria-label="분야와 태그">
-      <h2>분야 <span class="pl-unit">문서 수</span></h2>
+      <h2>노선 <span class="pl-unit">문서 수</span></h2>
       <div class="pl-domains" id="domains"></div>
       <h2 class="second">태그</h2>
       <div class="pl-tags" id="tags"></div>
@@ -78,6 +78,16 @@ const SIDE_TAG_LIMIT = 12;
 
 let page = 0; // 0부터 시작 (백엔드 Pageable 규칙과 동일)
 
+/* 노선도 — 문서마다 역명판을 붙이고, 노선을 고르면 문서를 역 순서로 세운다(2026-12-02 「5 노선 느낌 더하기」).
+ * 못 받으면 예전 목록 그대로 그린다 */
+let mapLines = [];
+const stationBySlug = new Map();
+const mapReady = api("/api/map").then(m => {
+  mapLines = m.domains;
+  mapLines.forEach(line => line.topics.forEach(topic => topic.documents.forEach(d => stationBySlug.set(d.slug, { line, topic, doc: d }))));
+}).catch(() => {});
+const lineOf = code => mapLines.find(d => d.code === code);
+
 /* 주소로 들어온 태그. 문서 상세에서 배지를 누르면 여기로 온다.
  *
  * 화면 상태를 <주소에> 두는 이유: 그래야 "#java 문서 모음"을 북마크하거나 남에게
@@ -101,9 +111,9 @@ function renderTagFilter() {
 function renderSide() {
   const counts = facets && new Map(facets.domains.map(d => [d.domain, d.count]));
   document.getElementById("domains").innerHTML = sideDomains(counts, selectedDomain).map(([code, label]) => `
-    <button class="pl-domain" data-domain="${code}" aria-pressed="${selectedDomain === code}"
-            aria-label="${escapeHtml(label)}${counts ? `, 문서 ${counts.get(code) ?? 0}편` : ""}">
-      <span class="row"><span class="name">${escapeHtml(label)}</span>${
+    <button class="pl-domain pl-line" data-domain="${code}" aria-pressed="${selectedDomain === code}"
+            aria-label="${escapeHtml(label)}${counts ? `, 문서 ${counts.get(code) ?? 0}편` : ""}"${lineOf(code) ? ` style="--c:var(--line-${lineOf(code).colorNo})"` : ""}>
+      <span class="row">${lineOf(code) ? `<i class="pl-swatch" aria-hidden="true"></i>` : ""}<span class="name">${escapeHtml(label)}</span>${
         counts ? `<span class="n">${counts.get(code) ?? 0}</span>` : ""}</span>
     </button>`).join("");
   const tags = (facets?.tags ?? []).slice(0, SIDE_TAG_LIMIT);
@@ -137,10 +147,54 @@ document.getElementById("tags").addEventListener("click", e => {
   loadDocs();
 });
 
+/** 역명판 — 노선 색 띠와 역 이름. 불이 켜진 역은 노랗다 */
+function signHtml(at) {
+  if (!at) return `<span class="doc-sign is-none" aria-hidden="true"></span>`;
+  const lit = isLoggedIn() && at.topic.light === "FULL";
+  return `<span class="doc-sign${lit ? " is-lit" : ""}" style="--c:var(--line-${at.line.colorNo})"><b>${escapeHtml(at.topic.shortName)}</b>${
+    lit ? `<span class="visually-hidden">, 불 켜짐</span>` : ""}</span>`;
+}
+
+/** 편 단추에 붙는 내 진도 — 다 맞히면 ✓, 하다 만 편은 맞힌 수 */
+function editionProgress(slug) {
+  const d = isLoggedIn() && stationBySlug.get(slug)?.doc;
+  if (!d || !d.problemTotal || !d.solved) return "";
+  return d.solved >= d.problemTotal ? " ✓" : ` ${d.solved}/${d.problemTotal}`;
+}
+const editionDone = slug => { const d = isLoggedIn() && stationBySlug.get(slug)?.doc; return Boolean(d && d.problemTotal && d.solved >= d.problemTotal); };
+
+/** 노선 하나를 골랐고 검색·태그가 없으면 노선도 순서로 세운다. 쪽을 나누지 않는다 — 한 노선은 스무 역 남짓이다 */
+function renderLineView(line) {
+  const list = document.getElementById("docList");
+  const open = line.topics.filter(t => t.documents.length);
+  const lit = open.filter(t => t.light === "FULL").length;
+  const href = slug => `/document.html?slug=${encodeURIComponent(slug)}`;
+  list.innerHTML = `<div class="doc-line-head" style="--c:var(--line-${line.colorNo})"><span>${escapeHtml(line.label)} 노선</span>
+      <span class="meta">출발역부터 · ${isLoggedIn() ? `${open.length}역 중 ${lit}역 불 켜짐` : `${open.length}역`}</span></div>`
+    + open.map(t => {
+      const docs = [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"));
+      const first = docs[0];
+      return `<div class="list-row doc-group doc-station">
+        ${signHtml({ line, topic: t })}
+        <div class="doc-station-body"><h2 class="doc-row-title"><a class="list-row-title" href="${href(first.slug)}">${escapeHtml(first.title)}</a></h2>
+          <span class="meta">문제 ${t.problemTotal}개</span></div>
+        <div class="doc-editions">${docs.map(d => `<a class="edition${d.edition === "ADVANCED" ? " advanced" : ""}${editionDone(d.slug) ? " is-done" : ""}" href="${href(d.slug)}">${
+          d.edition === "ADVANCED" ? "심화편" : "입문편"}${editionProgress(d.slug)}</a>`).join("")}</div>
+      </div>`;
+    }).join("");
+  pager.update({ totalPages: 1, page: 0, totalElements: open.length });
+}
+
 async function loadDocs() {
   const msg = document.getElementById("message");
   msg.innerHTML = "";
   const list = document.getElementById("docList");
+  await mapReady;
+  const line = selectedDomain && !keyword && !activeTag && lineOf(selectedDomain);
+  if (line) {
+    renderLineView(line);
+    return;
+  }
   showLoading(list);
   try {
     const params = new URLSearchParams({ page });
@@ -229,19 +283,22 @@ async function loadDocs() {
 
         // 짝이 없으면 줄 전체가 링크다. 제목은 h2로 둔다 — 화면 제목(h1) 바로 아래 단계라
         // h3이면 스크린리더의 제목 목록에서 한 칸을 건너뛴다.
+        const sign = signHtml(stationBySlug.get(입문.slug));
         if (!심화) {
           return `
-            <a class="list-row" href="${href(입문.slug)}">
-              <h2 class="list-row-title doc-row-title">${escapeHtml(입문.title)}</h2>
-              ${꼬리}
+            <a class="list-row doc-station" href="${href(입문.slug)}">
+              ${sign}
+              <span class="doc-station-body"><h2 class="list-row-title doc-row-title">${escapeHtml(입문.title)}</h2>
+              ${꼬리}</span>
             </a>`;
         }
         return `
-          <div class="list-row doc-group">
-            <h2 class="doc-row-title"><a class="list-row-title" href="${href(입문.slug)}">${escapeHtml(입문.title)}</a>
-              <a class="edition" href="${href(입문.slug)}">입문편</a>
-              <a class="edition advanced" href="${href(심화.slug)}">심화편</a></h2>
-            ${꼬리}
+          <div class="list-row doc-group doc-station">
+            ${sign}
+            <div class="doc-station-body"><h2 class="doc-row-title"><a class="list-row-title" href="${href(입문.slug)}">${escapeHtml(입문.title)}</a>
+              <a class="edition${editionDone(입문.slug) ? " is-done" : ""}" href="${href(입문.slug)}">입문편${editionProgress(입문.slug)}</a>
+              <a class="edition advanced${editionDone(심화.slug) ? " is-done" : ""}" href="${href(심화.slug)}">심화편${editionProgress(심화.slug)}</a></h2>
+            ${꼬리}</div>
           </div>`;
       }).join("");
     }
@@ -278,7 +335,7 @@ const pager = mountPager(document.getElementById("pager"), p => { page = p; load
 // 바뀌는 것보다 잠깐 늦더라도 처음부터 맞는 이름이 낫다(api.js 주석 참고).
 // 수는 목록과 따로 받는다. 늦거나 실패해도 목록은 먼저 뜬다
 (async () => {
-  await domainsReady;
+  await Promise.all([domainsReady, mapReady]);
   renderSide();
   loadDocs();
   try {

@@ -43,8 +43,11 @@ try {
              숫자만 두면 "네트워크 0"이 <문제가 0개>로 읽힌다(실제로는 35개가 있다).
              분모를 붙이지 않기로 한 결정은 그대로다(renderDomains 주석: 배치가 매일 문제를
              더하므로 분수는 어제 40%가 오늘 37%가 된다). 분모 대신 <이름>을 붙인다. -->
-        <h2>분야 <span class="pl-unit">맞힌 수</span></h2>
+        <h2>노선 <span class="pl-unit" id="lineUnit">맞힌 수</span></h2>
         <div class="pl-domains" id="domains"></div>
+        <!-- 노선을 고르면 그 노선의 역이 선다(설계 2026-12-02 「5 노선 느낌 더하기」). 역을 누르면 그 역 문제만 -->
+        <h2 class="second" id="stopsHead" hidden>역</h2>
+        <div class="pl-stops" id="stops"></div>
 
         <h2 class="second">난이도</h2>
         <div class="pl-levels" id="levels"></div>
@@ -59,6 +62,7 @@ try {
         <!-- 문서에서 넘어왔을 때만 뜬다. 걸려 있다는 사실과 푸는 법을 같은 자리에 —
              표시가 없으면 "문제가 왜 이것뿐이지"가 된다(문서 목록의 태그 줄과 같은 판단). -->
         <div id="docFilter" hidden></div>
+        <div id="stationCard" hidden></div>
 
         <!-- 필터 줄은 모든 목록이 같은 모양이다(api.js wireFilterBar). 분야·난이도는 옆 기둥에서 고르고,
              필터 지우기는 그것까지 함께 푼다 -->
@@ -126,6 +130,13 @@ const LEVELS = [["BEGINNER", "초급"], ["INTERMEDIATE", "중급"], ["ADVANCED",
  * 골라야 한다 — 누른 것이 아무 일도 안 한 것처럼 보인다. 받기만 하고 쓰지는 않으므로
  * 위 판단(주소를 상태로 쓰지 않는다)은 그대로다. */
 let selectedDomain = incomingDomain();
+/* 노선과 역 — /api/map에서 받는다. 분야 노선을 고르면 selectedDomain도 같이 걸리고,
+ * 자바 코드 노선은 분야가 아니라서 codeLine으로 거른다 */
+let mapLines = [];
+let selectedLine = selectedDomain;
+let selectedStation = null;
+const stationBySlug = new Map();
+const stationById = new Map();
 let selectedLevels = new Set();
 let selectedState = "";
 let page = 0;
@@ -178,7 +189,14 @@ if (anon) {
 }
 document.getElementById("ui").hidden = false;
 initFilters();
-if (anon) domainsReady.then(renderDomains); else loadSummary();
+const mapReady = api("/api/map").then(m => {
+  mapLines = m.domains;
+  mapLines.forEach(line => line.topics.forEach(topic => {
+    stationById.set(topic.id, { line, topic });
+    topic.documents.forEach(d => stationBySlug.set(d.slug, { line, topic }));
+  }));
+}).catch(() => { /* 노선도를 못 받으면 분야 목록과 역 이름표 없이 그린다 */ });
+if (anon) Promise.all([domainsReady, mapReady]).then(renderDomains); else loadSummary();
 renderDocFilter();
 loadList();
 
@@ -191,6 +209,7 @@ async function loadSummary() {
     // 통계를 못 불러왔다고 목록까지 막지 않는다 — 이 화면의 본체는 목록이다.
     summary = null;
   }
+  await mapReady;
   renderStats();
   renderDomains();
 }
@@ -232,6 +251,10 @@ function renderStats() {
  * (가장 많이 푼 분야를 100%로).
  */
 function renderDomains() {
+  if (mapLines.length) {
+    renderLines();
+    return;
+  }
   // 비로그인은 맞힌 수가 없다. 이름만 둔다(분야 이름은 api.js DOMAINS가 서버에서 받아 둔다).
   if (anon) {
     document.getElementById("domains").innerHTML = DOMAINS.map(([code, label]) => `
@@ -255,6 +278,74 @@ function renderDomains() {
   document.getElementById("domains").innerHTML = html;
 }
 
+/** 노선 목록 — 색 띠와 이름, 로그인하면 그 노선 역들에서 맞힌 수. 노선도를 못 받았으면 위의 분야 목록이 대신한다 */
+function renderLines() {
+  document.getElementById("lineUnit").textContent = anon ? "역" : "맞힌 수";
+  document.getElementById("domains").innerHTML = mapLines.map(d => {
+    const open = d.topics.filter(t => t.problemTotal > 0);
+    const n = anon ? open.length : open.reduce((sum, t) => sum + t.solved, 0);
+    return `<button class="pl-domain pl-line" data-line="${escapeHtml(d.code)}" aria-pressed="${selectedLine === d.code}" style="--c:var(--line-${d.colorNo})">
+      <span class="row"><i class="pl-swatch" aria-hidden="true"></i><span class="name">${escapeHtml(d.label)}</span><span class="n">${n}</span></span></button>`;
+  }).join("");
+  renderStops();
+}
+
+const LIGHT_TEXT = { FULL: "불이 다 켜졌어요", HALF: "반만 켜졌어요", NONE: "아직 어두워요" };
+
+/** 고른 노선의 역. 문제가 있는 역만 세운다 — 공사 중인 역을 누르면 빈 목록만 나온다 */
+function renderStops() {
+  const line = mapLines.find(d => d.code === selectedLine);
+  const stops = line ? line.topics.filter(t => t.problemTotal > 0) : [];
+  document.getElementById("stopsHead").hidden = stops.length === 0;
+  if (line) document.getElementById("stops").style.setProperty("--c", `var(--line-${line.colorNo})`);
+  document.getElementById("stops").innerHTML = stops.map(t => `
+    <button type="button" class="pl-stop is-${anon ? "none" : t.light.toLowerCase()}" data-station="${t.id}" aria-pressed="${selectedStation === t.id}" style="--c:var(--line-${line.colorNo})">
+      <i aria-hidden="true"></i><span>${escapeHtml(t.shortName)}</span><span class="n">${t.problemTotal}</span></button>`).join("");
+  renderStationCard();
+}
+
+/** 고른 역의 역명판 — 불 상태와 맞힌 수, 문서와 이 역 풀기 */
+function renderStationCard() {
+  const box = document.getElementById("stationCard");
+  const at = selectedStation && stationById.get(selectedStation);
+  box.hidden = !at;
+  if (!at) { box.innerHTML = ""; return; }
+  const { line, topic: t } = at;
+  const doc = [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"))[0];
+  box.innerHTML = `<div class="pl-station" style="--c:var(--line-${line.colorNo})">
+    <div class="pl-sign"><span>${escapeHtml(line.label)} 노선</span><b>${escapeHtml(t.shortName)}</b></div>
+    <div class="pl-station-text"><b>${anon ? `문제 ${t.problemTotal}개` : LIGHT_TEXT[t.light] || ""}</b>
+      ${anon ? "" : `<span class="meta">${t.problemTotal}문제 중 ${t.solved}개 맞힘</span>`}</div>
+    <div class="pl-station-go">${doc ? `<a class="btn btn-outline" href="/document.html?slug=${encodeURIComponent(doc.slug)}">문서 읽기</a>` : ""}
+      <button type="button" id="stationSolve">이 역 풀기</button></div></div>
+    <div id="stationError"></div>`;
+  document.getElementById("stationSolve").addEventListener("click", e => solveStation(e.currentTarget, line, t));
+}
+
+/** 역의 문제는 코스의 단계로 푼다 — 분야 역은 분야 코스의 편, 코드 역은 자바 코드 코스의 단계 */
+async function solveStation(btn, line, t) {
+  btn.disabled = true;
+  const code = line.kind === "CODE", key = code ? "code:java" : `domain:${line.code}`;
+  try {
+    const course = await api(`/api/learning-paths/${encodeURIComponent(key)}`);
+    const slugs = t.documents.filter(d => d.problemTotal > 0 && d.solved < d.problemTotal).map(d => d.slug)
+      .concat(t.documents.map(d => d.slug));
+    const step = code ? course.steps.find(s => s.topicId === t.id)
+      : slugs.map(slug => course.steps.find(s => s.documentSlug === slug)).find(Boolean);
+    if (!step) throw new Error("이 역의 문제를 찾지 못했어요");
+    location.href = `/path.html?key=${encodeURIComponent(key)}&solve=${step.seq}`;
+  } catch (e) {
+    btn.disabled = false;
+    showErrorAlert(document.getElementById("stationError"), e, "문제를 열지 못했습니다");
+  }
+}
+
+/** 줄의 역 이름표. 역이 없는 문제(주제 없는 코드 문제 등)는 붙이지 않는다 */
+function stationTag(p) {
+  const at = (p.topicId && stationById.get(p.topicId)) || (p.documentSlug && stationBySlug.get(p.documentSlug));
+  return at ? `<span class="pl-tag" style="--c:var(--line-${at.line.colorNo})">${escapeHtml(at.topic.shortName)}</span>` : "";
+}
+
 function initFilters() {
   document.getElementById("levels").innerHTML = LEVELS.map(([v, l]) =>
     `<button class="pl-level" data-lv="${v}" aria-pressed="false">${l}</button>`).join("");
@@ -264,7 +355,28 @@ function initFilters() {
              aria-checked="${v === selectedState}">${l}</button>`).join("");
 
   // 이벤트 위임 — 사이드바는 다시 그려지므로 버튼마다 붙이면 그릴 때마다 다시 붙여야 한다.
+  document.getElementById("stops").addEventListener("click", e => {
+    const btn = e.target.closest("[data-station]");
+    if (!btn) return;
+    const id = Number(btn.dataset.station);
+    selectedStation = selectedStation === id ? null : id;
+    page = 0;
+    renderStops();
+    loadList();
+  });
+
   document.getElementById("domains").addEventListener("click", e => {
+    const lineBtn = e.target.closest("[data-line]");
+    if (lineBtn) {
+      const line = mapLines.find(d => d.code === lineBtn.dataset.line);
+      selectedLine = selectedLine === line.code ? null : line.code;
+      selectedDomain = selectedLine && line.kind !== "CODE" ? line.code : null;
+      selectedStation = null;
+      page = 0;
+      renderLines();
+      loadList();
+      return;
+    }
     const btn = e.target.closest(".pl-domain");
     if (!btn) return;
     // 같은 분야를 다시 누르면 해제 — 필터를 지우는 별도 버튼 없이 되돌릴 수 있다.
@@ -308,7 +420,7 @@ function initFilters() {
   });
   keyword = document.getElementById("q").value.trim();
   showResetWhenActive("filterResetBtn", () => document.getElementById("q").value.trim() !== ""
-    || Boolean(selectedDomain || selectedState) || selectedLevels.size > 0);
+    || Boolean(selectedLine || selectedDomain || selectedState) || selectedLevels.size > 0);
 }
 
 /* ═══════════ 목록 ═══════════ */
@@ -356,7 +468,7 @@ function syncQuickStart() {
   const n = getPref("csquiz_quizsize");     // 설정에서 정한 한 판 문제 수(기본 10)
   const 조건있음 = Boolean(selectedDomain || lv);
   btn.href = "/quiz.html?" + params.toString();
-  btn.textContent = 조건있음 ? `고른 조건으로 ${n}문제 →` : `무작위로 ${n}문제 →`;
+  btn.textContent = 조건있음 ? `고른 조건으로 열차 타기 · ${n}칸 →` : `무작위 열차 타기 · ${n}칸 →`;
 }
 
 async function loadList() {
@@ -369,6 +481,8 @@ async function loadList() {
   else if (selectedState) params.set("state", selectedState);
   if (keyword) params.set("keyword", keyword);
   if (fromDocument) params.set("documentSlug", fromDocument);
+  if (selectedStation) params.set("station", String(selectedStation));
+  if (selectedLine === "JAVA_CODE") params.set("codeLine", "true");
 
   let data;
   showLoading(document.getElementById("list"));
@@ -403,7 +517,7 @@ function renderList(rows, data) {
     return `
     <a class="pl-row" href="/quiz.html?problemId=${p.id}" data-lv="${p.difficulty}">
       <span class="pl-state">${stateIcon(p.state)}</span>
-      <span class="pl-title">${p.title
+      <span class="pl-title">${stationTag(p)}${p.title
         ? escapeHtml(p.title)
         : `<span style="color:var(--muted)">(제목 없음 — 관리 화면에서 채울 수 있습니다)</span>`}<span
           class="pl-comments" data-comments-of="${p.id}"></span></span>
@@ -515,6 +629,8 @@ function emptyStateHtml() {
 /** 기둥의 분야·난이도와 상태 칩, 검색어를 모두 푼다. 필터 줄의 "필터 지우기"와 빈 상태의 단추가 쓴다. */
 function clearFilters() {
   selectedDomain = null;
+  selectedLine = null;
+  selectedStation = null;
   selectedLevels.clear();
   selectedState = "";
   keyword = "";                                  // 검색어도 함께 지운다
