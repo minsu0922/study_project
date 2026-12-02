@@ -14,8 +14,11 @@ public record MapResponse(List<DomainNode> domains, List<LinkNode> links) {
     public record LinkNode(Long a, Long b, String reason) {
     }
 
-    /** @param colorNo 노선 색 번호(CSS 변수 --line-N) */
-    public record DomainNode(String code, String label, int colorNo, List<TopicNode> topics) {
+    /**
+     * @param colorNo 노선 색 번호(CSS 변수 --line-N)
+     * @param kind    CONCEPT(분야 노선) 또는 CODE(자바 코드 노선, code = JAVA_CODE). 코드 노선의 역은 문서가 없다
+     */
+    public record DomainNode(String code, String label, int colorNo, List<TopicNode> topics, String kind) {
     }
 
     /**

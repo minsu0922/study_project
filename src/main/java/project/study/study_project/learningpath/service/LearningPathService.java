@@ -76,7 +76,7 @@ public class LearningPathService {
         List<LearningPathDetail.StepItem> steps = course.steps().stream().map(s -> {
             CourseProgress.StepProgress p = progress.steps().get(s.seq() - 1);
             return new LearningPathDetail.StepItem(s.seq(), s.title(), s.edition(), s.documentSlug(),
-                    s.difficulty(), p.total(), p.attempted(), p.solved(), p.done());
+                    s.topicId(), p.total(), p.attempted(), p.solved(), p.done());
         }).toList();
         return new LearningPathDetail(summaryOf(course, progress, started, null), steps);
     }
@@ -94,7 +94,8 @@ public class LearningPathService {
 
         List<Problem> problems = step.isDocument()
                 ? statsRepository.findStepProblemsBySlug(step.documentSlug())
-                : statsRepository.findStepCodeProblems(CourseCatalog.CODE_LANGUAGE, step.difficulty());
+                : step.topicId() != null ? statsRepository.findStepCodeProblems(CourseCatalog.CODE_LANGUAGE, step.topicId())
+                : statsRepository.findStepCodeProblemsWithoutTopic(CourseCatalog.CODE_LANGUAGE);
 
         Set<Long> solved = userId == null || problems.isEmpty() ? Set.of()
                 : new HashSet<>(statsRepository.findSolvedProblemIds(userId, problems.stream().map(Problem::getId).toList()));

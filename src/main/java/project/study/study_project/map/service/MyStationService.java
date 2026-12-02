@@ -41,6 +41,8 @@ public class MyStationService {
         List<DocumentClear> records = clearRepository.findAllByUserId(userId);
         Map<Long, DocumentClear> clears = records.stream().filter(c -> c.getDocumentId() != null)
                 .collect(Collectors.toMap(DocumentClear::getDocumentId, Function.identity()));
+        Map<Long, DocumentClear> codeClears = records.stream().filter(c -> c.getTopicId() != null)
+                .collect(Collectors.toMap(DocumentClear::getTopicId, Function.identity()));
         Map<DomainCode, Integer> colors = mapRepository.lineColors().stream()
                 .collect(Collectors.toMap(ColorRow::getDomain, ColorRow::getLineColor));
 
@@ -60,6 +62,17 @@ public class MyStationService {
                         .ifPresent(at -> stamps.add(new Stamp(s.id(), s.shortName(), line.getKey().value(),
                                 domainCatalog.displayName(line.getKey()), colors.getOrDefault(line.getKey(), 1), at)));
             }
+        }
+        for (Station s : stationCatalog.loadCode()) {
+            DocumentClear c = codeClears.get(s.id());
+            if (c == null) {
+                continue;
+            }
+            if (last == null || c.getClearedAt().isAfter(last.getClearedAt())) {
+                last = c;
+                lastLine = CodeLine.CODE;
+            }
+            stamps.add(new Stamp(s.id(), s.shortName(), CodeLine.CODE, CodeLine.LABEL, CodeLine.COLOR_NO, c.getStationLitAt()));
         }
         stamps.sort(Comparator.comparing(Stamp::litAt).reversed());
 

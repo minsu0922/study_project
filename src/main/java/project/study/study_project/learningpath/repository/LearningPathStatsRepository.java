@@ -70,10 +70,24 @@ public interface LearningPathStatsRepository extends Repository<Problem, Long> {
             + "where p.hidden = false and p.documentSlug in :slugs group by p.documentSlug")
     List<KeyCount> countProblemsBySlug(@Param("slugs") Collection<String> slugs);
 
-    /** 코드 코스의 단계마다 문제 수 — 난이도로 묶는다 */
-    @Query("select p.difficulty as difficulty, count(p) as cnt from Problem p "
-            + "where p.hidden = false and p.code is not null and p.codeLanguage = :lang group by p.difficulty")
-    List<DifficultyCount> countCodeProblemsByDifficulty(@Param("lang") String lang);
+    /** 코드 코스의 단계마다 문제 수 — 코드 주제로 묶는다. 주제가 없는 문제는 topicId가 null인 한 줄이다 */
+    @Query("select p.topicId as topicId, count(p) as cnt from Problem p "
+            + "where p.hidden = false and p.code is not null and p.codeLanguage = :lang group by p.topicId")
+    List<TopicCount> countCodeProblemsByTopic(@Param("lang") String lang);
+
+    interface TopicCount {
+        Long getTopicId();
+
+        long getCnt();
+    }
+
+    interface TopicProgress {
+        Long getTopicId();
+
+        long getAttempted();
+
+        long getSolved();
+    }
 
     /**
      * 내 진도 — 단계마다 제출한 문제 수와 맞힌 적 있는 문제 수.
@@ -90,22 +104,26 @@ public interface LearningPathStatsRepository extends Repository<Problem, Long> {
     List<KeyProgress> progressBySlug(@Param("userId") Long userId, @Param("slugs") Collection<String> slugs);
 
     @Query("""
-            select p.difficulty as difficulty,
+            select p.topicId as topicId,
                    count(distinct p.id) as attempted,
                    count(distinct case when s.correct = true then p.id end) as solved
             from Submission s join s.problem p
             where s.userId = :userId and p.hidden = false and p.code is not null and p.codeLanguage = :lang
-            group by p.difficulty
+            group by p.topicId
             """)
-    List<DifficultyProgress> codeProgressByDifficulty(@Param("userId") Long userId, @Param("lang") String lang);
+    List<TopicProgress> codeProgressByTopic(@Param("userId") Long userId, @Param("lang") String lang);
 
     /** 문서 단계의 문제 — 난이도 정렬은 부르는 쪽이 한다(난이도가 문자열로 저장돼 DB 정렬은 알파벳순이다) */
     @Query("select p from Problem p where p.hidden = false and p.documentSlug = :slug order by p.id asc")
     List<Problem> findStepProblemsBySlug(@Param("slug") String slug);
 
     @Query("select p from Problem p where p.hidden = false and p.code is not null "
-            + "and p.codeLanguage = :lang and p.difficulty = :difficulty order by p.id asc")
-    List<Problem> findStepCodeProblems(@Param("lang") String lang, @Param("difficulty") Difficulty difficulty);
+            + "and p.codeLanguage = :lang and p.topicId = :topicId order by p.id asc")
+    List<Problem> findStepCodeProblems(@Param("lang") String lang, @Param("topicId") Long topicId);
+
+    @Query("select p from Problem p where p.hidden = false and p.code is not null "
+            + "and p.codeLanguage = :lang and p.topicId is null order by p.id asc")
+    List<Problem> findStepCodeProblemsWithoutTopic(@Param("lang") String lang);
 
     /** 넘긴 문제 가운데 내가 맞힌 적 있는 것 — 단계 세트에서 아직 못 맞힌 문제를 앞에 세운다 */
     @Query("select distinct s.problem.id from Submission s "

@@ -33,4 +33,13 @@ public interface StationWatchRepository extends JpaRepository<StationWatch, Long
 
     @Query("select count(d) > 0 from Document d where d.topicId = :topicId and d.hidden = false")
     boolean hasPublicDocument(@Param("topicId") Long topicId);
+
+    /** 코드 역은 문제가 있으면 열린다 */
+    @Query("select count(p) > 0 from project.study.study_project.quiz.domain.Problem p "
+            + "where p.topicId = :topicId and p.hidden = false")
+    boolean hasPublicCodeProblem(@Param("topicId") Long topicId);
+
+    /** 역마다 기다리는 사람 수 — 관리 콘솔 「역 공사」 */
+    @Query("select w.topicId as topicId, count(w) as cnt from StationWatch w group by w.topicId")
+    List<project.study.study_project.map.repository.MapQueryRepository.TopicCount> countByTopic();
 }

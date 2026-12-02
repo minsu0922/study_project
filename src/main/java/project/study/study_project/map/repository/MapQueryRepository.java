@@ -26,6 +26,46 @@ public interface MapQueryRepository extends Repository<Document, Long> {
     List<DocRow> linkedDocuments(@Param("topicIds") Collection<Long> topicIds,
                                  @Param("mark") String mark, @Param("legacyMark") String legacyMark);
 
+    /** 코드 역마다 문제 수(problem.topic_id, V58) */
+    @Query("select p.topicId as topicId, count(p) as cnt from project.study.study_project.quiz.domain.Problem p "
+            + "where p.hidden = false and p.topicId in :ids group by p.topicId")
+    List<TopicCount> countProblemsByTopic(@Param("ids") Collection<Long> ids);
+
+    /** 코드 역마다 내 진도. 같은 문제를 여러 번 풀어도 한 번으로 센다 */
+    @Query("""
+            select p.topicId as topicId,
+                   count(distinct p.id) as attempted,
+                   count(distinct case when s.correct = true then p.id end) as solved
+            from project.study.study_project.quiz.domain.Submission s join s.problem p
+            where s.userId = :userId and p.hidden = false and p.topicId in :ids
+            group by p.topicId
+            """)
+    List<TopicProgress> progressByTopic(@Param("userId") Long userId, @Param("ids") Collection<Long> ids);
+
+    /** 주제마다 검수를 기다리는 문서 초안 수 — 관리 콘솔 「역 공사」 */
+    @Query("select d.topicId as topicId, count(d) as cnt from project.study.study_project.llm.domain.GeneratedDocumentDraft d "
+            + "where d.status = project.study.study_project.llm.domain.DraftStatus.PENDING and d.topicId is not null group by d.topicId")
+    List<TopicCount> pendingDocumentDrafts();
+
+    /** 코드 주제마다 검수를 기다리는 문제 초안 수 */
+    @Query("select d.topicId as topicId, count(d) as cnt from project.study.study_project.llm.domain.GeneratedProblemDraft d "
+            + "where d.status = project.study.study_project.llm.domain.DraftStatus.PENDING and d.topicId is not null group by d.topicId")
+    List<TopicCount> pendingProblemDrafts();
+
+    interface TopicCount {
+        Long getTopicId();
+
+        long getCnt();
+    }
+
+    interface TopicProgress {
+        Long getTopicId();
+
+        long getAttempted();
+
+        long getSolved();
+    }
+
     @Query("select s.domain as domain, s.lineColor as lineColor from DomainSetting s")
     List<ColorRow> lineColors();
 

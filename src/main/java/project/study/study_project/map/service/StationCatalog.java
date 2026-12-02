@@ -6,6 +6,8 @@ import project.study.study_project.document.support.DocumentEditions;
 import project.study.study_project.domainsetting.support.DomainCatalog;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.llm.client.ClaudeDocumentGenerator;
+import project.study.study_project.llm.domain.TopicKind;
+import project.study.study_project.llm.repository.TopicQueueItemRepository;
 import project.study.study_project.map.repository.MapQueryRepository;
 import project.study.study_project.map.repository.MapQueryRepository.DocRow;
 import project.study.study_project.map.repository.MapQueryRepository.DocText;
@@ -26,6 +28,7 @@ class StationCatalog {
 
     private final MapQueryRepository mapRepository;
     private final DomainCatalog domainCatalog;
+    private final TopicQueueItemRepository topicRepository;
 
     /** 켜진 분야의 역. 분야는 등록부 순서, 역은 대기열 순서다. 부르는 쪽의 트랜잭션 안에서 읽는다 */
     Map<DomainCode, List<Station>> load() {
@@ -60,6 +63,16 @@ class StationCatalog {
         }
         byDomain.values().removeIf(List::isEmpty);
         return byDomain;
+    }
+
+    /** 자바 코드 노선의 역 — 켜진 분야의 코드 주제, 대기열 순서. 짧은 이름이 있으면 설명 자리에 주제 문장을 둔다. 없으면 같은 문장이 두 번 보인다 */
+    List<Station> loadCode() {
+        List<DomainCode> enabled = domainCatalog.enabled();
+        return topicRepository.findAllByKindOrderBySortOrderAsc(TopicKind.CODE).stream()
+                .filter(t -> enabled.contains(t.getDomain()))
+                .map(t -> new Station(t.getId(), t.getDomain(), t.getTopic(), StationNames.of(t.getShortName(), t.getTopic()),
+                        t.getShortName() == null ? null : t.getTopic(), List.of(), true))
+                .toList();
     }
 
     /** 입문편과 심화편을 한 역으로 묶는다. 짝은 슬러그로 찾는다(DocumentEditions) */

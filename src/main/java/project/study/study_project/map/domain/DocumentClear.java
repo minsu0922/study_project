@@ -33,6 +33,10 @@ public class DocumentClear {
     @Column(name = "document_id")
     private Long documentId;
 
+    /** 자바 코드 노선의 역을 켠 줄이면 그 코드 주제(V58). 이때 document_id는 비어 있고 station_lit_at이 늘 찬다 */
+    @Column(name = "topic_id")
+    private Long topicId;
+
     @Column(name = "cleared_at", nullable = false)
     private LocalDateTime clearedAt;
 

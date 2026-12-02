@@ -43,6 +43,40 @@ public interface DocumentClearRepository extends JpaRepository<DocumentClear, Lo
     void record(@Param("userId") Long userId, @Param("documentId") Long documentId,
                 @Param("clearedAt") LocalDateTime clearedAt);
 
+    /**
+     * 코드 역 가운데 문제를 다 맞혔는데 아직 켠 기록이 없는 역. 문서 역의 쿼리와 같은 방식이다.
+     * clearedAt은 문제마다 처음 맞힌 때 가운데 가장 늦은 때다.
+     */
+    @Query(value = """
+            SELECT p.topic_id AS topicId, MAX(f.first_correct) AS clearedAt
+            FROM problem p
+            LEFT JOIN document_clear c ON c.user_id = :userId AND c.topic_id = p.topic_id
+            LEFT JOIN (SELECT s.problem_id, MIN(s.submitted_at) AS first_correct
+                       FROM submission s
+                       WHERE s.user_id = :userId AND s.is_correct = TRUE
+                       GROUP BY s.problem_id) f ON f.problem_id = p.id
+            WHERE p.hidden = FALSE AND p.topic_id IS NOT NULL AND c.id IS NULL
+            GROUP BY p.topic_id
+            HAVING COUNT(*) = COUNT(f.problem_id)
+            """, nativeQuery = true)
+    List<FinishedCode> findFinishedCodeWithoutRecord(@Param("userId") Long userId);
+
+    /** 코드 역은 편이 없어 마친 때가 곧 켠 때다. 두 창에서 동시에 마쳐도 한 줄만 남는다 */
+    @Modifying(flushAutomatically = true)
+    @Query(value = """
+            INSERT INTO document_clear (user_id, topic_id, cleared_at, station_lit_at)
+            VALUES (:userId, :topicId, :clearedAt, :clearedAt)
+            ON DUPLICATE KEY UPDATE id = id
+            """, nativeQuery = true)
+    void recordCode(@Param("userId") Long userId, @Param("topicId") Long topicId,
+                    @Param("clearedAt") LocalDateTime clearedAt);
+
+    interface FinishedCode {
+        Long getTopicId();
+
+        LocalDateTime getClearedAt();
+    }
+
     List<DocumentClear> findAllByUserId(Long userId);
 
     /** 지금까지 불을 켠 역 수. 문서가 지워진 줄도 센다 */

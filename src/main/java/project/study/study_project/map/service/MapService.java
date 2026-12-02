@@ -18,6 +18,8 @@ import project.study.study_project.map.dto.MapResponse.TopicNode;
 import project.study.study_project.map.repository.DocumentClearRepository;
 import project.study.study_project.map.repository.MapQueryRepository;
 import project.study.study_project.map.repository.MapQueryRepository.ColorRow;
+import project.study.study_project.map.repository.MapQueryRepository.TopicCount;
+import project.study.study_project.map.repository.MapQueryRepository.TopicProgress;
 import project.study.study_project.map.repository.TopicLinkRepository;
 
 import java.time.LocalDateTime;
@@ -29,7 +31,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** 지도 조립 — 쿼리는 열 번(역을 묶는 셋, 문제 수, 내 진도, 내 기록, 노선 색, 이어지는 주제, 새 역 장부, 내 알림 신청)이고 역 수와 상관없다. */
+/** 지도 조립 — 쿼리는 열네 번(역을 묶는 셋, 문제 수, 내 진도, 내 기록, 노선 색, 이어지는 주제, 새 역 장부, 내 알림 신청, 코드 역 넷)이고 역 수와 상관없다. */
 @Service
 @RequiredArgsConstructor
 public class MapService {
@@ -60,14 +62,44 @@ public class MapService {
                         .collect(Collectors.toMap(DocumentClear::getDocumentId, Function.identity()));
         Map<DomainCode, Integer> colors = mapRepository.lineColors().stream()
                 .collect(Collectors.toMap(ColorRow::getDomain, ColorRow::getLineColor));
-        Map<Long, LocalDateTime> opened = openService.sync(lines);
+        List<Station> codeStations = stationCatalog.loadCode();
+        List<Long> codeIds = codeStations.stream().map(Station::id).toList();
+        Map<Long, Long> codeTotals = codeIds.isEmpty() ? Map.of() : mapRepository.countProblemsByTopic(codeIds).stream()
+                .collect(Collectors.toMap(TopicCount::getTopicId, TopicCount::getCnt));
+        Map<Long, TopicProgress> codeMine = userId == null || codeIds.isEmpty() ? Map.of()
+                : mapRepository.progressByTopic(userId, codeIds).stream()
+                        .collect(Collectors.toMap(TopicProgress::getTopicId, Function.identity()));
+        Map<Long, DocumentClear> codeClears = userId == null ? Map.of()
+                : clearRepository.findAllByUserId(userId).stream().filter(c -> c.getTopicId() != null)
+                        .collect(Collectors.toMap(DocumentClear::getTopicId, Function.identity()));
+
+        List<Station> open = new ArrayList<>(lines.values().stream().flatMap(List::stream).filter(s -> !s.docs().isEmpty()).toList());
+        codeStations.stream().filter(s -> codeTotals.getOrDefault(s.id(), 0L) > 0).forEach(open::add);
+        Map<Long, LocalDateTime> opened = openService.sync(open);
         Set<Long> watching = userId == null ? Set.of() : new HashSet<>(openService.watching(userId));
 
         List<DomainNode> result = new ArrayList<>();
         lines.forEach((code, stations) -> result.add(new DomainNode(code.value(), domainCatalog.displayName(code),
                 colors.getOrDefault(code, 1),
-                stations.stream().map(s -> node(s, totalBySlug, mineBySlug, clears, opened.get(s.id()), watching.contains(s.id()))).toList())));
+                stations.stream().map(s -> node(s, totalBySlug, mineBySlug, clears, opened.get(s.id()), watching.contains(s.id()))).toList(),
+                "CONCEPT")));
+        if (!codeStations.isEmpty()) {
+            result.add(new DomainNode(CodeLine.CODE, CodeLine.LABEL, CodeLine.COLOR_NO, codeStations.stream()
+                    .map(s -> codeNode(s, codeTotals.getOrDefault(s.id(), 0L), codeMine.get(s.id()), codeClears.get(s.id()),
+                            opened.get(s.id()), watching.contains(s.id())))
+                    .toList(), "CODE"));
+        }
         return new MapResponse(result, links(lines));
+    }
+
+    /** 코드 역 — 문제를 다 맞히면 켜진다. 반만 켜지는 단계가 없다 */
+    private static TopicNode codeNode(Station s, long total, TopicProgress mine, DocumentClear clear,
+                                      LocalDateTime openedAt, boolean watching) {
+        long attempted = mine == null ? 0 : mine.getAttempted(), solved = mine == null ? 0 : mine.getSolved();
+        LocalDateTime litAt = clear == null ? null : clear.getStationLitAt();
+        boolean lit = litAt != null || (total > 0 && solved == total);
+        return new TopicNode(s.id(), s.title(), s.shortName(), s.description(), List.of(), total, attempted, solved,
+                lit ? "FULL" : "NONE", litAt, lit ? total - solved : 0, openedAt, watching);
     }
 
     /** 두 주제가 모두 지도에 있고 분야가 다른 승인 쌍. 승인한 뒤 분야가 꺼지거나 같아진 쌍은 빠진다 */

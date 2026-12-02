@@ -206,13 +206,15 @@ class MapApiIntegrationTest {
     }
 
     @Test
-    @DisplayName("코드 주제는 지도에 없다")
-    void codeTopicsAreLeftOut() throws Exception {
+    @DisplayName("코드 주제는 분야 노선에 없고 자바 코드 노선에만 선다")
+    void codeTopicsStandOnlyOnCodeLine() throws Exception {
         TopicQueueItem code = topicRepository.save(
                 TopicQueueItem.fresh(TopicKind.CODE, TestDomains.NETWORK, "코드 주제", null, 1000));
 
         mockMvc.perform(get("/api/map")).andExpect(status().isOk())
-                .andExpect(jsonPath(node(code, "id")).isEmpty());
+                .andExpect(jsonPath("$.data.domains[?(@.kind=='CONCEPT')].topics[?(@.id==" + code.getId() + ")]").isEmpty())
+                .andExpect(jsonPath("$.data.domains[?(@.kind=='CODE')].topics[?(@.id==" + code.getId() + ")].id",
+                        org.hamcrest.Matchers.hasItem(code.getId().intValue())));
     }
 
     @Test

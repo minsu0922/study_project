@@ -3,7 +3,7 @@ package project.study.study_project.learningpath.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import project.study.study_project.global.common.Difficulty;
+import java.util.HashMap;
 import project.study.study_project.learningpath.repository.LearningPathStatsRepository;
 import project.study.study_project.learningpath.repository.LearningPathStatsRepository.KeyProgress;
 
@@ -41,14 +41,15 @@ public class CourseProgressService {
                 : statsRepository.progressBySlug(userId, slugs).stream()
                         .collect(Collectors.toMap(KeyProgress::getKey, Function.identity()));
 
-        Map<Difficulty, Long> totalByLevel = new EnumMap<>(Difficulty.class);
-        Map<Difficulty, long[]> mineByLevel = new EnumMap<>(Difficulty.class);
+        // 주제가 없는 코드 문제는 열쇠가 null인 한 줄이다. HashMap은 null 열쇠를 받는다
+        Map<Long, Long> totalByTopic = new HashMap<>();
+        Map<Long, long[]> mineByTopic = new HashMap<>();
         if (hasCode) {
-            statsRepository.countCodeProblemsByDifficulty(CourseCatalog.CODE_LANGUAGE)
-                    .forEach(r -> totalByLevel.put(r.getDifficulty(), r.getCnt()));
+            statsRepository.countCodeProblemsByTopic(CourseCatalog.CODE_LANGUAGE)
+                    .forEach(r -> totalByTopic.put(r.getTopicId(), r.getCnt()));
             if (userId != null) {
-                statsRepository.codeProgressByDifficulty(userId, CourseCatalog.CODE_LANGUAGE)
-                        .forEach(r -> mineByLevel.put(r.getDifficulty(), new long[]{r.getAttempted(), r.getSolved()}));
+                statsRepository.codeProgressByTopic(userId, CourseCatalog.CODE_LANGUAGE)
+                        .forEach(r -> mineByTopic.put(r.getTopicId(), new long[]{r.getAttempted(), r.getSolved()}));
             }
         }
 
@@ -62,8 +63,8 @@ public class CourseProgressService {
                 attempted = mine == null ? 0 : mine.getAttempted();
                 solved = mine == null ? 0 : mine.getSolved();
             } else {
-                long[] mine = mineByLevel.get(s.difficulty());
-                total = totalByLevel.getOrDefault(s.difficulty(), 0L);
+                long[] mine = mineByTopic.get(s.topicId());
+                total = totalByTopic.getOrDefault(s.topicId(), 0L);
                 attempted = mine == null ? 0 : mine[0];
                 solved = mine == null ? 0 : mine[1];
             }

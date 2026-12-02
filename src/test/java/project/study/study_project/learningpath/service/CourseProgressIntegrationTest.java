@@ -13,6 +13,9 @@ import project.study.study_project.global.common.Difficulty;
 import project.study.study_project.global.common.ProblemType;
 import project.study.study_project.learningpath.domain.LearningPath;
 import project.study.study_project.learningpath.domain.PathKey;
+import project.study.study_project.llm.domain.TopicKind;
+import project.study.study_project.llm.domain.TopicQueueItem;
+import project.study.study_project.llm.repository.TopicQueueItemRepository;
 import project.study.study_project.learningpath.repository.LearningPathRepository;
 import project.study.study_project.quiz.domain.Problem;
 import project.study.study_project.quiz.dto.QuizSubmitRequest;
@@ -33,6 +36,8 @@ import static org.assertj.core.api.Assertions.tuple;
 @Transactional
 class CourseProgressIntegrationTest {
 
+    @Autowired
+    private TopicQueueItemRepository topicRepository;
     @Autowired
     private CourseCatalog catalog;
     @Autowired
@@ -105,20 +110,26 @@ class CourseProgressIntegrationTest {
     }
 
     @Test
-    @DisplayName("코드 코스는 난이도 단계이고, 내 코드 문제 풀이가 그 단계에 잡힌다")
-    void codeCourseCountsByDifficulty() {
-        Problem code = problem(null);
-        code.attachCode("class Main { public static void main(String[] a) { System.out.println(1); } }", "java");
+    @DisplayName("코드 코스는 코드 주제마다 한 단계이고, 주제 없는 코드 문제는 맨 끝 단계에 모인다")
+    void codeCourseStepsByTopic() {
+        TopicQueueItem topic = topicRepository.save(TopicQueueItem.fresh(TopicKind.CODE, TestDomains.LANGUAGE_RUNTIME,
+                "코스 테스트 코드 주제", null, 9000));
+        Problem linked = problem(null);
+        linked.attachCode("class Main { public static void main(String[] a) { System.out.println(1); } }", "java");
+        linked.linkTopic(topic.getId());
+        Problem loose = problem(null);
+        loose.attachCode("class Main { public static void main(String[] a) { System.out.println(2); } }", "java");
         problemRepository.flush();
         User me = fixtures.user(Role.USER);
-        submit(me, code, "O");
+        submit(me, linked, "O");
 
         Course course = catalog.find(PathKey.code("java")).orElseThrow();
-        assertThat(course.steps()).extracting(Course.Step::difficulty).contains(Difficulty.BEGINNER);
+        Course.Step step = course.steps().stream().filter(s -> topic.getId().equals(s.topicId())).findFirst().orElseThrow();
+        assertThat(step.title()).isEqualTo("코스 테스트 코드 주제");
+        assertThat(course.steps().get(course.steps().size() - 1).topicId()).as("주제 없는 문제 단계가 끝").isNull();
         CourseProgress progress = progressService.progressOf(me.getId(), course);
-        int beginner = course.steps().stream().filter(s -> s.difficulty() == Difficulty.BEGINNER)
-                .findFirst().orElseThrow().seq();
-        assertThat(progress.steps().get(beginner - 1).solved()).isEqualTo(1);
+        assertThat(progress.steps().get(step.seq() - 1).total()).isEqualTo(1);
+        assertThat(progress.steps().get(step.seq() - 1).solved()).isEqualTo(1);
     }
 
     @Test

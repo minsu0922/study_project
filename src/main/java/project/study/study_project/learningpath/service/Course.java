@@ -1,6 +1,5 @@
 package project.study.study_project.learningpath.service;
 
-import project.study.study_project.global.common.Difficulty;
 import project.study.study_project.learningpath.domain.PathKey;
 
 import java.util.List;
@@ -13,18 +12,19 @@ import java.util.List;
 public record Course(PathKey key, String title, String description, List<Step> steps) {
 
     /**
-     * 단계 하나. 문서 단계면 {@code documentSlug}, 코드 단계면 {@code difficulty}가 차 있다.
+     * 단계 하나. 문서 단계면 {@code documentSlug}가 차 있다. 코드 단계는 코드 주제 하나다(설계 2026-12-02-station-admin-code-line).
      *
      * @param edition 입문편·심화편. 짝 문서가 실제로 있을 때만 붙는다(DocumentEditions)
      */
-    public record Step(int seq, String title, String edition, String documentSlug, Difficulty difficulty) {
+    public record Step(int seq, String title, String edition, String documentSlug, Long topicId) {
 
         public static Step document(int seq, String title, String edition, String slug) {
             return new Step(seq, title, edition, slug, null);
         }
 
-        public static Step code(int seq, Difficulty difficulty) {
-            return new Step(seq, difficulty.getDisplayName() + " 코드 문제", null, null, difficulty);
+        /** @param topicId 코드 주제(자바 코드 노선의 역). null이면 주제가 없는 코드 문제를 모은 단계다 */
+        public static Step code(int seq, Long topicId, String title) {
+            return new Step(seq, title, null, null, topicId);
         }
 
         public boolean isDocument() {

@@ -53,13 +53,57 @@ public class StationLightService implements StationRecorder {
         if (!submission.isCorrect()) {
             return Optional.empty();
         }
-        return settle(userId, submission.getProblem().getDocumentSlug());
+        Long topicId = submission.getProblem().getTopicId();
+        return topicId != null ? settleCode(userId, topicId) : settle(userId, submission.getProblem().getDocumentSlug());
     }
 
     /** 예전에 마친 편을 기록만 한다. 이 기능이 나가기 전에 푼 사람이 홈을 열 때 레벨과 노선도를 맞춘다 */
     @Transactional
     public void settle(Long userId) {
         settle(userId, null);
+        settleCode(userId, null);
+    }
+
+    /**
+     * 자바 코드 노선 — 문제를 다 맞힌 코드 역을 켠다. 목도리는 주지 않는다(분야 노선의 기록이라 분야 외래키가 걸려 있다).
+     *
+     * @param topicId 방금 푼 문제의 코드 역. 그 역이 이번에 켜졌을 때만 알린다
+     */
+    private Optional<StationArrival> settleCode(Long userId, Long topicId) {
+        List<DocumentClearRepository.FinishedCode> finished = clearRepository.findFinishedCodeWithoutRecord(userId);
+        if (finished.isEmpty()) {
+            return Optional.empty();
+        }
+        finished.forEach(f -> clearRepository.recordCode(userId, f.getTopicId(), f.getClearedAt()));
+        if (topicId == null || finished.stream().noneMatch(f -> f.getTopicId().equals(topicId))) {
+            return Optional.empty();
+        }
+        List<Station> line = stationCatalog.loadCode();
+        Optional<Station> station = line.stream().filter(s -> s.id().equals(topicId)).findFirst();
+        if (station.isEmpty()) {
+            return Optional.empty();   // 분야가 꺼진 코드 주제
+        }
+        Set<Long> withProblems = mapRepository.countProblemsByTopic(line.stream().map(Station::id).toList()).stream()
+                .map(MapQueryRepository.TopicCount::getTopicId).collect(Collectors.toSet());
+        Set<Long> lit = clearRepository.findAllByUserId(userId).stream().map(DocumentClear::getTopicId)
+                .filter(Objects::nonNull).collect(Collectors.toSet());
+        List<Station> open = line.stream().filter(s -> withProblems.contains(s.id())).toList();
+        int at = open.indexOf(station.get());
+        Optional<StationArrival.NextStation> next = Stream.concat(open.stream().skip(at + 1), open.stream().limit(Math.max(at, 0)))
+                .filter(s -> !lit.contains(s.id())).findFirst()
+                .map(s -> new StationArrival.NextStation(s.id(), s.shortName(), null));
+
+        long litCount = clearRepository.countByUserIdAndStationLitAtIsNotNull(userId);
+        StationLevel level = StationLevel.of(litCount);
+        Map<DomainCode, Integer> colors = mapRepository.lineColors().stream()
+                .collect(Collectors.toMap(ColorRow::getDomain, ColorRow::getLineColor));
+        List<Integer> scarf = lineClearRepository.findAllByUserIdOrderByClearedAtAscIdAsc(userId).stream()
+                .map(l -> colors.getOrDefault(l.getDomain(), 1)).toList();
+        return Optional.of(new StationArrival("FULL", topicId, station.get().shortName(),
+                CodeLine.CODE, CodeLine.LABEL, CodeLine.COLOR_NO, "CODE",
+                (int) open.stream().filter(s -> lit.contains(s.id())).count(), open.size(),
+                litCount, level.name(), level != StationLevel.of(litCount - finished.size()), level.nextAt(),
+                false, scarf, next.orElse(null)));
     }
 
     /** @param slug 방금 푼 문제의 문서. 지난 편이 함께 기록돼도 알리는 것은 이 편뿐이다 */

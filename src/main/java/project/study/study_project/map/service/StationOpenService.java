@@ -38,16 +38,15 @@ public class StationOpenService {
     private final NotificationService notificationService;
 
     /**
-     * 장부에 없는 열린 역을 적는다. 장부가 비어 있으면 열린 때 없이 적는다 — 안 그러면 기능을 켠 날 모든 역이 새 역이 된다.
+     * 장부에 없는 열린 역을 적는다. 분야 역은 공개 문서가, 코드 역은 문제가 있으면 열린 것이다. 장부가 비어 있으면 열린 때 없이 적는다 — 안 그러면 기능을 켠 날 모든 역이 새 역이 된다.
      *
      * @return 역 번호 → 열린 때. 값이 null이면 장부 전부터 열려 있던 역이다
      */
     @Transactional(propagation = Propagation.MANDATORY)
-    Map<Long, LocalDateTime> sync(Map<DomainCode, List<Station>> lines) {
+    Map<Long, LocalDateTime> sync(List<Station> open) {
         Map<Long, LocalDateTime> ledger = new HashMap<>();
         openRepository.findAll().forEach(o -> ledger.put(o.getStationId(), o.getOpenedAt()));
-        List<Station> fresh = lines.values().stream().flatMap(List::stream)
-                .filter(s -> !s.docs().isEmpty() && !ledger.containsKey(s.id())).toList();
+        List<Station> fresh = open.stream().filter(s -> !ledger.containsKey(s.id())).toList();
         if (fresh.isEmpty()) {
             return ledger;   // 거의 모든 요청이 여기서 끝난다
         }
@@ -67,8 +66,9 @@ public class StationOpenService {
         if (s.id() < 0) {
             return;   // 주제 없는 문서의 역은 공사 중이던 적이 없어 신청할 수 없었다
         }
-        String message = "%s 노선에 %s역이 열렸어요".formatted(domainCatalog.displayName(s.domain()), s.shortName());
-        String link = "/#%s-%d".formatted(s.domain().value(), s.id());
+        String line = s.code() ? CodeLine.LABEL : domainCatalog.displayName(s.domain());
+        String message = "%s 노선에 %s역이 열렸어요".formatted(line, s.shortName());
+        String link = "/#%s-%d".formatted(s.code() ? CodeLine.CODE : s.domain().value(), s.id());
         watchRepository.userIdsOf(s.id())
                 .forEach(userId -> notificationService.notify(userId, null, NotificationType.STATION_OPENED, message, link));
         watchRepository.deleteAllByTopic(s.id());
@@ -77,9 +77,9 @@ public class StationOpenService {
     /** 공사 중 역의 알림 신청. 이미 열린 역은 기다릴 것이 없어 막는다 */
     @Transactional
     public void watch(Long userId, Long topicId) {
-        topicRepository.findById(topicId).filter(t -> t.getKind() == TopicKind.CONCEPT)
+        TopicKind kind = topicRepository.findById(topicId).map(t -> t.getKind())
                 .orElseThrow(() -> new BusinessException(ErrorCode.TOPIC_001));
-        if (watchRepository.hasPublicDocument(topicId)) {
+        if (kind == TopicKind.CODE ? watchRepository.hasPublicCodeProblem(topicId) : watchRepository.hasPublicDocument(topicId)) {
             throw new BusinessException(ErrorCode.MAP_001);
         }
         watchRepository.record(userId, topicId, LocalDateTime.now());

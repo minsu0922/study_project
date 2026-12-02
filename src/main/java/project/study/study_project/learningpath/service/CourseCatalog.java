@@ -42,6 +42,7 @@ public class CourseCatalog {
     private final LearningPathRepository pathRepository;
     private final LearningPathStatsRepository statsRepository;
     private final DomainCatalog domainCatalog;
+    private final project.study.study_project.llm.repository.TopicQueueItemRepository topicRepository;
 
     /** 사용자에게 보이는 코스 전부 — 관리자 코스, 분야별 코스(분야 순서), 코드 코스 순. 단계 없는 코스는 뺀다 */
     @Transactional(readOnly = true)
@@ -146,17 +147,22 @@ public class CourseCatalog {
                 .toList();
     }
 
-    /** 자바 코드 코스 — 문제가 있는 난이도만 초급 → 중급 → 고급 */
+    /**
+     * 자바 코드 코스 — 코드 주제 하나가 단계 하나이고, 자바 코드 노선의 역 하나다(설계 2026-12-02-station-admin-code-line).
+     * 문제가 있는 주제만 대기열 순서로 세우고, 주제가 없는 코드 문제는 맨 끝 단계에 모은다.
+     */
     private Optional<Course> codeCourse() {
-        Map<Difficulty, Long> counts = new EnumMap<>(Difficulty.class);
-        statsRepository.countCodeProblemsByDifficulty(CODE_LANGUAGE)
-                .forEach(r -> counts.put(r.getDifficulty(), r.getCnt()));
+        Map<Long, Long> counts = new java.util.HashMap<>();
+        statsRepository.countCodeProblemsByTopic(CODE_LANGUAGE).forEach(r -> counts.put(r.getTopicId(), r.getCnt()));
         List<Course.Step> steps = new ArrayList<>();
-        for (Difficulty d : Difficulty.values()) {
-            if (counts.getOrDefault(d, 0L) > 0) steps.add(Course.Step.code(steps.size() + 1, d));
+        for (var t : topicRepository.findAllByKindOrderBySortOrderAsc(project.study.study_project.llm.domain.TopicKind.CODE)) {
+            if (counts.getOrDefault(t.getId(), 0L) > 0) steps.add(Course.Step.code(steps.size() + 1, t.getId(), t.getTopic()));
+        }
+        if (counts.getOrDefault(null, 0L) > 0) {
+            steps.add(Course.Step.code(steps.size() + 1, null, "그 밖의 코드 문제"));
         }
         return steps.isEmpty() ? Optional.empty() : Optional.of(new Course(PathKey.code(CODE_LANGUAGE),
-                "자바 코드 문제", "코드를 읽고 실행 결과·빈칸·오류 지점을 맞히는 문제를 쉬운 것부터 풀어요.", steps));
+                "자바 코드 문제", "코드를 읽고 실행 결과·빈칸·오류 지점을 맞혀요. 단계 하나가 자바 코드 노선의 역 하나예요.", steps));
     }
 
     /** 짝 문서가 공개돼 있을 때만 편 이름을 붙인다 — 한 편짜리 문서에 "입문편"을 달면 거짓말이 된다 */
