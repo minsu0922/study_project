@@ -30,7 +30,10 @@ public record ReviewListItem(
         ReviewStatus status,
         int reviewCount,
         LocalDateTime nextReviewAt,
-        boolean due
+        boolean due,
+        /** 노선도에서 역을 찾는 열쇠(문제의 근거 문서, 코드 주제). 없으면 null */
+        String documentSlug,
+        Long topicId
 ) {
     /**
      * @param now         due 판정 기준 시각 — 페이지 전체가 같은 "지금"으로 판정되도록 서비스가
@@ -43,6 +46,7 @@ public record ReviewListItem(
         return new ReviewListItem(
                 r.getProblem().getId(), r.getProblem().getTitle(), r.getProblem().getQuestion(),
                 r.getProblem().getDomain(), domainLabel,
-                r.getStage(), r.getStatus(), r.getReviewCount(), r.getNextReviewAt(), due);
+                r.getStage(), r.getStatus(), r.getReviewCount(), r.getNextReviewAt(), due,
+                r.getProblem().getDocumentSlug(), r.getProblem().getTopicId());
     }
 }

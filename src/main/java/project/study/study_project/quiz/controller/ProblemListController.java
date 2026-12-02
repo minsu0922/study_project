@@ -60,10 +60,14 @@ public class ProblemListController {
             @RequestParam(required = false) String keyword,
             // 근거 개념 문서의 slug. 문서 화면의 "이 문서로 만든 문제 풀기"가 쓴다.
             @RequestParam(required = false) String documentSlug,
+            // 노선도의 역(주제 번호). 문제 목록의 역 고르기가 쓴다
+            @RequestParam(required = false) Long station,
+            // 자바 코드 노선(JAVA_CODE)을 고르면 true. 코드 노선은 분야가 아니라 domain으로 못 거른다
+            @RequestParam(required = false, defaultValue = "false") boolean codeLine,
             @PageableDefault(size = 20) Pageable pageable
     ) {
         return ApiResponse.ok(problemListService.getList(
-                userId, domain, difficulty, state, reviewDue, keyword, documentSlug, pageable));
+                userId, domain, difficulty, state, reviewDue, keyword, documentSlug, station, codeLine, pageable));
     }
 
     /** 통계 카드 + 분야별 진척. 화면을 열 때 한 번 부른다(필터를 바꿔도 다시 부르지 않는다). */

@@ -34,7 +34,11 @@ public record ProblemListItem(
         ProblemType type,
         LocalDateTime lastAttemptedAt,
         SolveState state,
-        boolean reviewDue
+        boolean reviewDue,
+        /** 근거 개념 문서. 화면이 노선도(/api/map)에서 역을 찾는 열쇠다. 없으면 null */
+        String documentSlug,
+        /** 코드 문제가 나온 코드 주제(자바 코드 노선의 역). 개념 문제는 null */
+        Long topicId
 ) {
 
     /**

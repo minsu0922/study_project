@@ -58,10 +58,22 @@ public class ProblemListService {
                                                  ProblemListItem.SolveState state, boolean onlyDue,
                                                  String keyword, String documentSlug,
                                                  Pageable pageable) {
+        return getList(userId, domain, difficulty, state, onlyDue, keyword, documentSlug, null, false, pageable);
+    }
+
+    /**
+     * @param station  노선도의 역(주제 번호). 그 역의 편에 묶인 문제와, 코드 역이면 그 주제의 코드 문제
+     * @param codeLine 자바 코드 노선의 문제만(코드 주제에 이어진 문제)
+     */
+    @Transactional(readOnly = true)
+    public PageResponse<ProblemListItem> getList(Long userId, DomainCode domain, Difficulty difficulty,
+                                                 ProblemListItem.SolveState state, boolean onlyDue,
+                                                 String keyword, String documentSlug, Long station,
+                                                 boolean codeLine, Pageable pageable) {
         LocalDateTime now = LocalDateTime.now();
         return PageResponse.from(problemRepository
                 .findListForUser(userId, domain, difficulty,
-                        SearchKeyword.likePattern(keyword), Texts.trimToNull(documentSlug),
+                        SearchKeyword.likePattern(keyword), Texts.trimToNull(documentSlug), station, codeLine,
                         state == null ? null : state.name(), onlyDue, now, pageable)
                 .map(row -> new ProblemListItem(
                         row.getId(),
@@ -72,7 +84,9 @@ public class ProblemListService {
                         row.getType(),
                         row.getLastAttemptedAt(),
                         stateOf(row),
-                        row.getDueCount() > 0)));
+                        row.getDueCount() > 0,
+                        row.getDocumentSlug(),
+                        row.getTopicId())));
     }
 
     /**

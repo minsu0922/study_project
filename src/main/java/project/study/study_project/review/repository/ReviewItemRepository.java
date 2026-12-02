@@ -131,6 +131,20 @@ public interface ReviewItemRepository extends JpaRepository<ReviewItem, Long> {
             """)
     List<DomainStatusCount> countByDomainAndStatus(@Param("userId") Long userId);
 
+    /** 아직 졸업하지 않은 문제를 단계마다 센다 — 복습 화면의 「복습 노선」 */
+    @Query("""
+            select r.stage as stage, count(r) as cnt from ReviewItem r
+            where r.userId = :userId and r.status = project.study.study_project.review.domain.ReviewStatus.LEARNING
+            group by r.stage
+            """)
+    List<StageCount> countLearningByStage(@Param("userId") Long userId);
+
+    interface StageCount {
+        int getStage();
+
+        long getCnt();
+    }
+
     interface DomainStatusCount {
         DomainCode getDomain();
 

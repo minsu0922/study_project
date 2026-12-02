@@ -316,6 +316,7 @@ public interface ProblemRepository extends JpaRepository<Problem, Long> {
     @Query("""
             select p.id as id, p.title as title, p.domain as domain,
                    p.difficulty as difficulty, p.type as type,
+                   p.documentSlug as documentSlug, p.topicId as topicId,
                    (select max(s.submittedAt) from Submission s
                      where s.userId = :userId and s.problem = p) as lastAttemptedAt,
                    (select count(s) from Submission s
@@ -351,6 +352,9 @@ public interface ProblemRepository extends JpaRepository<Problem, Long> {
                    or lower(p.question) like lower(:keyword) escape '!'
                    or lower(p.title) like lower(:keyword) escape '!')
               and (:documentSlug is null or p.documentSlug = :documentSlug)
+              and (:codeLine = false or p.topicId is not null)
+              and (:station is null or p.topicId = :station
+                   or p.documentSlug in (select d.slug from Document d where d.topicId = :station and d.hidden = false))
             order by p.domain,
                      case p.difficulty
                           when project.study.study_project.global.common.Difficulty.BEGINNER then 1
@@ -394,6 +398,8 @@ public interface ProblemRepository extends JpaRepository<Problem, Long> {
             @Param("difficulty") Difficulty difficulty,
             @Param("keyword") String keyword,
             @Param("documentSlug") String documentSlug,
+            @Param("station") Long station,
+            @Param("codeLine") boolean codeLine,
             @Param("state") String state,
             @Param("onlyDue") boolean onlyDue,
             @Param("now") LocalDateTime now,
@@ -410,6 +416,8 @@ public interface ProblemRepository extends JpaRepository<Problem, Long> {
         DomainCode getDomain();
         Difficulty getDifficulty();
         ProblemType getType();
+        String getDocumentSlug();
+        Long getTopicId();
         LocalDateTime getLastAttemptedAt();
         long getCorrectCount();
         long getAttemptCount();

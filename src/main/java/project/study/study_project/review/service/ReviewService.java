@@ -94,7 +94,11 @@ public class ReviewService implements SubmissionListener, DueReviewCounter {
         }
         List<DomainCount> domains = byDomain.entrySet().stream()
                 .map(e -> new DomainCount(e.getKey(), e.getValue())).toList();
-        return new ReviewCounts(domains, learning, graduated);
+        long[] stages = new long[INTERVAL_DAYS.length];
+        reviewItemRepository.countLearningByStage(userId).forEach(r -> {
+            if (r.getStage() >= 0 && r.getStage() < stages.length) stages[r.getStage()] = r.getCnt();
+        });
+        return new ReviewCounts(domains, learning, graduated, java.util.Arrays.stream(stages).boxed().toList());
     }
 
     /**

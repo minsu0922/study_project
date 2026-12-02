@@ -11,5 +11,7 @@ import java.util.List;
  * @param learning  복습 중인 항목 수
  * @param graduated 졸업한 항목 수
  */
-public record ReviewCounts(List<DomainCount> domains, long learning, long graduated) {
+public record ReviewCounts(List<DomainCount> domains, long learning, long graduated,
+                           /** 아직 졸업하지 않은 문제 수를 단계(0부터, 간격 1·3·7·14·30일)마다 — 「복습 노선」의 역 */
+                           List<Long> stages) {
 }
