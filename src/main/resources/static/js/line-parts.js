@@ -1,5 +1,5 @@
 /* 노선도 부품 — 역 찾기, 역 이름표, 역명판, 급행 코스의 역 점.
- * 홈과 코스 목록이 함께 쓴다(2026-12-02 「노선도 홈 아래쪽 통일」 A안). 노선도는 GET /api/map이다. */
+ * 홈의 코스 한 줄과 목록 화면들이 함께 쓴다. 노선도는 GET /api/map이다. */
 
 const lineIndex = { lines: [], bySlug: new Map(), byId: new Map() };
 
@@ -34,7 +34,7 @@ function stationSignHtml(at) {
 /**
  * 코스 단계를 역 점으로 — 단계마다 그 역의 노선 색, 다 맞힌 단계는 노란 점, 다음 단계는 노란 테두리.
  * @param detail GET /api/learning-paths/{key}
- * @return { html, done, total } — total은 역 수다(합친 뒤)
+ * @return { html, done, total, nextName } — total은 역 수다(합친 뒤). nextName은 다 지났거나 비로그인이면 null
  */
 function courseTrackHtml(detail) {
   // 노선 코스는 입문편·심화편이 한 단계씩이라 같은 역이 두 번 나온다(입문편을 다 돈 뒤 심화편이 오기도 한다).
@@ -58,11 +58,6 @@ function courseTrackHtml(detail) {
   const html = `<span class="lp-track" aria-hidden="true" style="--rail:linear-gradient(90deg, ${rail})">${steps.map(x =>
       `<i class="${loggedIn && x.s.done ? "done" : ""}${x === next ? " next" : ""}" style="--c:${x.color}"></i>`).join("")}</span>
     ${next ? `<span class="lp-next">${next === steps[0] ? "출발역" : "다음 역"} · ${escapeHtml(next.at ? next.at.topic.shortName : next.s.title)}</span>` : ""}`;
-  return { html, done: steps.filter(x => x.s.done).length, total: steps.length };
-}
-
-/** 묶음 제목 — 도현체 제목, 노란 점자 줄, 오른쪽 링크. 홈의 아래쪽 묶음이 모두 이 모양이다 */
-function sectionHeadHtml(title, href, linkText) {
-  return `<div class="home-sec-head"><h2>${escapeHtml(title)}</h2><i aria-hidden="true"></i>${
-    href ? `<a href="${href}">${escapeHtml(linkText)} →</a>` : ""}</div>`;
+  const nextName = next ? (next.at ? next.at.topic.shortName : next.s.title) : null;
+  return { html, done: steps.filter(x => x.s.done).length, total: steps.length, nextName };
 }

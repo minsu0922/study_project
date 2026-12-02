@@ -87,7 +87,7 @@ try {
   </section>
 
   <!-- ═══ 로그인: 노선도 ═══
-       오늘의 열차(할 일) → 노선 하나 → 새 소식 순서다. 분야별 진도는 노선 고르기가 대신하고 「내 기록」에 남아 있다. -->
+       오늘의 열차(할 일) → 노선 하나 → 타고 있는 코스 순서다. 통계와 분야별 진도는 「내 기록」에 있다. -->
   <section id="today" hidden>
     <h1 class="visually-hidden">노선도</h1>
     <div id="led"></div>
@@ -108,27 +108,9 @@ try {
     </div>
     <div id="mapMessage"></div>
 
-    <!-- 아래쪽은 같은 부품으로 맞춘다(2026-12-02 「노선도 홈 아래쪽 통일」 A안): 도현체 제목과 점자 줄,
-         역 이름표·역명판·역 점은 목록 화면들과 같은 것이다(js/line-parts.js) -->
-    <!-- 첫날에는 감춘다. 0이 늘어서면 아무것도 없다는 말로 읽힌다 -->
-    <section class="home-sec" id="recordSec" hidden aria-labelledby="recordTitle">
-      <div id="recordHead"></div>
-      <div class="home-record" id="stats"></div>
-    </section>
-    <div class="home-pair">
-      <section class="home-sec" id="courseSec" hidden aria-label="급행 코스">
-        <div id="courseHead"></div>
-        <div class="home-courses" id="pathBox"></div>
-      </section>
-      <section class="home-sec" id="docSec" hidden aria-label="새로 생긴 역">
-        <div id="docHead"></div>
-        <div id="docList"></div>
-      </section>
-    </div>
-    <section class="home-sec" id="postSec" hidden aria-label="승강장 게시판">
-      <div id="postHead"></div>
-      <div class="home-board" id="postList"></div>
-    </section>
+    <!-- 홈은 노선도만 둔다. 통계는 「내 기록」, 새 문서는 새 역 띠와 개념 문서, 새 글은 커뮤니티가 맡는다.
+         타고 있는 코스만 한 줄 남긴다 — 다음에 탈 역은 홈에서 바로 눌러야 쓸모 있다 -->
+    <a class="home-ride" id="rideLine" hidden></a>
   </section>
 </main>
 
@@ -145,12 +127,7 @@ try {
 // 상단 바만 "노선도"면 같은 화면을 두 이름으로 부르게 된다(shell.js ANON_LABELS).
 renderShell({ active: "today", title: isLoggedIn() ? "노선도" : "소개" });
 
-/* 새 소식 칸의 줄 수. 왼쪽 칸(통계·코스)과 높이가 맞도록 잡았다 — 늘리면 오른쪽만 길게 처진다.
-   아래 loadRecentDocs가 선언 전에 읽으면 오류라(let·const) 부르는 곳보다 위에 둔다. */
-const HOME_POSTS = 3;
-const HOME_DOC_TOPICS = 3;
-const HOME_COURSES = 3;
-/* 노선도는 위 노선도와 아래 묶음(역 이름표·역명판·역 점)이 함께 쓴다. 한 번만 받는다 */
+/* 노선도는 위 노선도와 아래 코스 한 줄(다음 역 이름)이 함께 쓴다. 한 번만 받는다 */
 const homeMapReq = isLoggedIn() ? api("/api/map") : null;
 const homeIndexReady = homeMapReq ? homeMapReq.then(indexLines).catch(() => {}) : Promise.resolve();
 
@@ -164,8 +141,6 @@ if (!isLoggedIn()) {
   // 두 칸을 담을 만큼 본문을 넓힌다. 비로그인 소개 화면은 읽는 화면이라 860px 그대로 둔다.
   document.querySelector("main").classList.add("home-wide");
   loadHome();
-  loadRecentPosts();
-  loadRecentDocs();
 }
 
 /**
@@ -330,17 +305,15 @@ function wireSample(p, at) {
   });
 }
 
-/** 열차, 노선도, 통계, 코스를 그린다. 코스는 노선도의 처음 노선을 고르는 데도 쓴다. */
+/** 열차, 노선도, 타고 있는 코스를 그린다. 코스는 노선도의 처음 노선을 고르는 데도 쓴다. */
 async function loadHome() {
   const value = r => r.status === "fulfilled" ? r.value : null;
   const currentReq = api("/api/me/learning-paths/current");
-  loadCourses(currentReq);
+  loadRide(currentReq);
   const [daily, summary, map, me, current] = await Promise.allSettled([
     api("/api/me/daily-quiz"), api("/api/me/study-summary"), homeMapReq, api("/api/me/stations"), currentReq,
   ]);
   renderLed(value(daily), value(summary));
-  // 첫날에는 통계를 감춘다
-  if (value(summary) && value(summary).stats.attemptedTotal > 0) renderStats(value(summary).stats, value(me));
   if (value(map)) startHomeMap(value(map), value(me), value(current) && value(current).key);
   else showErrorAlert(document.getElementById("mapMessage"), map.reason, "노선도를 불러오지 못했습니다");
 }
@@ -373,140 +346,32 @@ function renderLed(daily, summary) {
   </section>`;
 }
 
-/**
- * 통계 넷 — 푼 문제 / 정답률 / 이번 주 / 복습 대기.
- *
- * <p>정답률이 null이면 "0%"로 채우지 않는다. 0%는 "다 틀렸다"는 뜻이라 아직 시작도 안 한
- * 사람에게 정반대 신호를 준다(대시보드·문제 목록에서 이미 정한 규칙).
- *
- * <p>"이번 주"가 스트릭 자리를 대신한다. 연속 일수는 하루만 쉬어도 0이 되어, 주 3회
- * 페이스를 지키는 사람에게 매주 실패를 알렸다(docs/12의 제거 절).
- *
- * <p>복습 대기만 색을 쓴다 — 넷 중 <시한이 붙은> 유일한 값이다. 0이면 색을 빼서
- * "할 일 없음"이 조용히 남는다. 색으로만 알리지 않게 라벨이 "복습 대기"라고 직접 말한다.
- *
- * <p>라벨을 숫자 <위>에 둔 것은 개편에서 뒤집은 것이다. 예전에는 큰 숫자가 먼저였는데,
- * 넷이 나란히 서면 숫자만 눈에 들어오고 그것이 무엇의 숫자인지 매번 아래를 봐야 했다.
- */
-function renderStats(s, me) {
-  // 정답률이 아직 없으면 0%로 채우지 않는다. 0%는 "다 틀렸다"는 뜻이다
-  const cards = [
-    ...(me ? [[`${me.litCount}역`, "불 켠 역", ""]] : []),
-    [String(s.attemptedTotal), "푼 문제", ""],
-    [s.correctRate === null ? null : s.correctRate + "%", "정답률", ""],
-    [String(s.solvedThisWeek), "이번 주", ""],
-    [String(s.reviewDue), "복습 대기", s.reviewDue > 0 ? " due" : ""],
-  ];
-  document.getElementById("recordHead").innerHTML = sectionHeadHtml("내 운행 기록", "/stamps.html", "도장첩");
-  document.getElementById("recordHead").querySelector("h2").id = "recordTitle";
-  document.getElementById("stats").innerHTML = cards.map(([v, label, extra]) => `
-    <div class="home-record-item"><span>${label}</span><b class="${v === null ? "none" : ""}${extra}">${v === null ? "아직 기록 없음" : escapeHtml(v)}</b></div>`).join("");
-  document.getElementById("recordSec").hidden = false;
-}
-
 /** "9월 6일 토요일" — 전광판의 첫 줄. 매일 오는 화면이라 날짜가 바뀌는 것 자체가 정보다. */
 function todayLabel() {
   return new Date().toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" });
 }
 
 /**
- * 최근 개념 문서 세 주제(HOME_DOC_TOPICS) — 입문편·심화편은 한 줄로 묶는다.
- *
- * <p>이 앱에서 가만히 둬도 늘어나는 것은 문서뿐이라(4일에 한 편, 배치가 만든다) 첫 화면에
- * "새 소식" 자리가 하나 필요하다. 그게 없으면 매일 같은 화면이 뜬다.
- *
- * <p>날짜는 {@code updatedAt}을 쓴다. 목록 API가 주는 날짜가 이것뿐이고, 문서는 만들어진
- * 뒤 거의 고쳐지지 않아 사실상 올라온 날과 같다. 그래서 "올라온 날"이라고 <단정하지 않고>
- * 날짜만 적는다 — 나중에 문서를 손보면 어긋날 표기라 문구로 약속하지 않는다.
+ * 타고 있는 코스 한 줄 — 「코스 이름 · 10역 중 3역 지남 · 다음 역 DNS」. 누르면 코스 상세로 간다.
+ * 타는 코스가 없거나 못 불러오면 줄을 비운다. 추천은 코스 목록이 맡는다(홈에 두 번 세우지 않는다).
  */
-/**
- * 급행 코스 — 공부하던 코스를 맨 위에, 그다음 추천 코스. 카드마다 단계를 역 점으로 그린다(line-parts.js).
- * 단계는 코스 상세에 있어 카드마다 한 번씩 묻는다. 다 실패하면 묶음을 통째로 비운다(첫 화면을 막지 않는다).
- */
-async function loadCourses(currentReq) {
-  const [curRes, recRes] = await Promise.allSettled([currentReq, api(`/api/me/learning-paths/recommended?size=${HOME_COURSES}`)]);
-  const current = curRes.status === "fulfilled" ? curRes.value : null;
-  const recs = recRes.status === "fulfilled" ? recRes.value.map(r => r.path) : [];
-  const courses = [current, ...recs].filter(Boolean).filter((c, i, all) => all.findIndex(o => o.key === c.key) === i).slice(0, HOME_COURSES);
-  if (courses.length === 0) return;
-  await homeIndexReady;
-  const details = await Promise.allSettled(courses.map(c => api(`/api/learning-paths/${encodeURIComponent(c.key)}`)));
-  document.getElementById("courseHead").innerHTML = sectionHeadHtml("갈아탈 급행 코스", "/paths.html", "코스 전체");
-  document.getElementById("pathBox").innerHTML = courses.map((c, i) => {
-    const detail = details[i].status === "fulfilled" ? details[i].value : null;
-    const track = detail ? courseTrackHtml(detail) : null;
-    const meta = track ? `${track.total}역${track.done ? ` · ${track.done}역 지남` : ""}` : `${c.stepCount}단계`;
-    return `<a class="home-course${c.kind === "CODE" ? " is-code" : ""}" href="/path.html?key=${encodeURIComponent(c.key)}">
-      <span class="home-course-head"><b>${escapeHtml(c.title)}</b><span class="meta">${c === current ? "타고 있는 코스 · " : ""}${meta}</span></span>
-      ${track ? track.html : ""}</a>`;
-  }).join("");
-  document.getElementById("courseSec").hidden = false;
-}
-
-/**
- * 커뮤니티 새 글 세 줄(HOME_POSTS) — 모든 토론방의 최근 글(GET /api/quiz/posts).
- *
- * <p>글이 하나도 없으면 자리를 비운다. "아직 글이 없습니다"를 첫 화면에 걸어 두면 빈 가게처럼
- * 보인다 — 쓸 곳은 문제를 푼 뒤의 토론방 링크가 알려 준다.
- */
-async function loadRecentPosts() {
-  let posts;
+async function loadRide(currentReq) {
+  let current, detail;
   try {
-    posts = (await api("/api/quiz/posts")).posts.slice(0, HOME_POSTS);
+    current = await currentReq;
+    if (!current) return;
+    await homeIndexReady;
+    detail = await api(`/api/learning-paths/${encodeURIComponent(current.key)}`);
   } catch (e) {
-    return;   // 부가 정보 — 실패하면 자리를 비운다
+    return;
   }
-  if (posts.length === 0) return;
-
-  await homeIndexReady;
-  // 승강장 게시판 — 줄 앞에 그 글이 붙은 문제의 역 이름표를 단다. 역이 없는 문제면 이름표만 빠진다
-  document.getElementById("postHead").innerHTML = sectionHeadHtml("승강장 게시판", "/community.html", "커뮤니티");
-  document.getElementById("postList").innerHTML = posts.map(p => `
-    <a class="home-post" href="/post.html?id=${p.id}">
-      <span class="home-post-station">${stationTagHtml(stationOf(p.problemDocumentSlug, p.problemTopicId))}</span>
-      <span class="home-post-body"><span class="list-row-title">${postCategoryChip(p.category, p.categoryLabel)}${escapeHtml(p.title)}</span>
-        <span class="meta">${escapeHtml(p.problemTitle)} · ${escapeHtml(p.nickname || "탈퇴한 사용자")}</span></span>
-      ${p.commentCount ? `<span class="meta home-post-count">${icon("message")} ${p.commentCount}</span>` : ""}
-    </a>`).join("");
-  document.getElementById("postSec").hidden = false;
-}
-
-async function loadRecentDocs() {
-  let docs;
-  try {
-    // 주제 셋을 채우려면 편 둘씩 묶일 것을 감안해 넉넉히 받는다. 기본 정렬이 createdAt 내림차순
-    docs = (await api(`/api/documents?size=${HOME_DOC_TOPICS * 2}`)).content;
-  } catch (e) {
-    return;   // 부가 정보 — 실패하면 자리를 비운다
-  }
-  if (!docs || docs.length === 0) return;
-
-  // 한 주제 = 한 줄. 한 주제는 입문편·심화편 두 편으로 만들어지고 제목이 <글자까지 같다>.
-  // 편마다 한 줄씩 그리면 세 줄 중 두 줄이 같은 제목이라 새 소식이 사실상 둘이었다.
-  // 개념 문서 목록(documents.html)과 같은 규칙으로 slug 꼬리로 묶는다.
-  const topics = [];
-  const byTopic = new Map();
-  for (const d of docs) {
-    const key = d.slug.endsWith(ADVANCED_SLUG_SUFFIX) ? d.slug.slice(0, -ADVANCED_SLUG_SUFFIX.length) : d.slug;
-    let t = byTopic.get(key);
-    if (!t) { t = []; byTopic.set(key, t); topics.push(t); }
-    t.push(d);
-  }
-
-  await homeIndexReady;
-  const today = new Date().toISOString().substring(0, 10);
-  const href = slug => `/document.html?slug=${encodeURIComponent(slug)}`;
-  // 새로 생긴 역 — 줄마다 그 문서가 선 역의 역명판을 단다(line-parts.js). 편 이름은 둘째 줄에 글자로 둔다
-  document.getElementById("docHead").innerHTML = sectionHeadHtml("새로 생긴 역", "/documents.html", "문서 전체");
-  document.getElementById("docList").innerHTML = topics.slice(0, HOME_DOC_TOPICS).map(t => {
-    const 입문 = t.find(d => !d.slug.endsWith(ADVANCED_SLUG_SUFFIX)) ?? t[0];
-    const day = t.map(d => (d.updatedAt || "").substring(0, 10)).sort().at(-1);
-    const eds = t.length > 1 ? "입문편·심화편" : 입문.slug.endsWith(ADVANCED_SLUG_SUFFIX) ? "심화편" : "입문편";
-    return `<a class="home-doc" href="${href(입문.slug)}">${stationSignHtml(stationOf(입문.slug, null))}
-      <span><b>${escapeHtml(입문.title)}</b><span class="meta">${escapeHtml(입문.domainLabel)} · ${eds} · ${
-        day === today ? "오늘" : escapeHtml(shortDay(day))}</span></span></a>`;
-  }).join("");
-  document.getElementById("docSec").hidden = false;
+  const t = courseTrackHtml(detail);
+  const parts = [`${t.total}역 중 ${t.done}역 지남`, t.nextName ? `다음 역 ${t.nextName}` : "종점까지 왔어요"];
+  const el = document.getElementById("rideLine");
+  el.href = `/path.html?key=${encodeURIComponent(current.key)}`;
+  el.innerHTML = `<span class="home-ride-label">타고 있는 코스</span><b>${escapeHtml(current.title)}</b>
+    <span class="meta">${parts.map(escapeHtml).join(" · ")}</span><span class="home-ride-go" aria-hidden="true">→</span>`;
+  el.hidden = false;
 }
 
 /* shortDay는 api.js로 옮겼다(2026-09-08) — 문서 목록도 같은 형식을 쓰게 되면서

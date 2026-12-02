@@ -79,9 +79,8 @@ try {
  * 지금은 좁은 화면에서도 셸이 직접 데려간다(shell.js의 상단 바 아이콘).
  * 여기 남은 오답노트는 사정이 다르다 — 그건 메뉴에 없는 화면이라 이 줄이 유일한 입구다.
  *
- * [요청은 하나다]
- * study-summary가 통계와 분야별을 함께 준다. 이 화면이 필요로 하는 것이 그 둘뿐이라
- * 새 API를 만들지 않았다. */
+ * [요청]
+ * study-summary가 통계와 분야별을 함께 준다. 불 켠 역 수만 /api/me/stations에서 따로 받는다. */
 if (!isLoggedIn()) {
   // 남의 기록을 볼 화면이 아니다. 비로그인으로 오면 로그인부터.
   // href가 아니라 replace다. 이 화면이 방문 기록에 남으면 로그인 화면에서 뒤로 가기를
@@ -106,6 +105,7 @@ if (!isLoggedIn()) {
 let summary = null;
 
 async function loadMe() {
+  const litReq = litCount();
   try {
     summary = await api("/api/me/study-summary");
   } catch (e) {
@@ -118,7 +118,7 @@ async function loadMe() {
   // 전체 문제 수는 분야별 분모를 더해서 낸다 — 따로 부를 API가 없고, 이미 온 값이다.
   const totalAll = summary.domains.reduce((a, d) => a + d.total, 0);
 
-  document.getElementById("stats").innerHTML = [
+  document.getElementById("stats").innerHTML = litStatHtml(await litReq) + [
     // 제출한 문제 수다(맞힌 수가 아니다). 맞힌 수는 아래 "분야별"이 말한다.
     ["푼 문제", `${s.attemptedTotal}<span class="of"> / ${totalAll}</span>`, ""],
     ["정답률", s.correctRate === null ? null : s.correctRate + "%", ""],
@@ -133,6 +133,25 @@ async function loadMe() {
   drawProgress("solved");
   drawWeakSpot();
   drawTrend();
+}
+
+/** 불 켠 역 수(GET /api/me/stations). 실패하면 null이라 칸이 빠지고 나머지 넷은 그대로 선다 */
+async function litCount() {
+  try {
+    return (await api("/api/me/stations")).litCount;
+  } catch (e) {
+    return null;
+  }
+}
+
+/** 불 켠 역 칸 — 누르면 도장첩으로 간다. 홈에 있던 「내 운행 기록」이 여기로 옮겨 왔다 */
+function litStatHtml(n) {
+  if (n === null || n === undefined) return "";
+  document.getElementById("stats").classList.add("is-five");
+  return `<a class="stat stat-link" href="/stamps.html">
+      <div class="label">불 켠 역 · 도장첩 →</div>
+      <div class="num">${n}<span class="of">역</span></div>
+    </a>`;
 }
 
 /**
