@@ -7,6 +7,10 @@ const HM_TALK = {
   EMPTY: "글을 먼저 읽어 두면 좋아요.", BUILD: "새 역을 짓는 중이에요. 열리면 노선도에 나와요.",
 };
 const HM_MOOD = { FULL: "happy", HALF: "point", NONE: "hello", EMPTY: "focus", BUILD: "work" };
+/** 열린 지 이만큼 안 된 역에 「새 역」을 붙인다(설계 2026-12-02-new-station) */
+const HM_FRESH_DAYS = 7;
+/** 닫은 새 역 띠. 이 기기에서만 기억한다 — 다른 기기에서 한 번 더 보여도 해가 없다 */
+const HM_SEEN_KEY = "csquiz_seen_stations";
 
 let hmLines = [];
 let hmMe = null;
@@ -16,6 +20,8 @@ let hmTopic = null;     // 고른 역
 const hmLook = t => t.documents.length === 0 ? "BUILD" : t.light !== "NONE" ? t.light : t.problemTotal === 0 ? "EMPTY" : "NONE";
 const hmOpen = d => d.topics.filter(t => t.light === "FULL" || t.problemTotal > 0);
 const hmLit = d => d.topics.filter(t => t.light === "FULL").length;
+const hmFresh = t => !!t.openedAt && Date.now() - Date.parse(t.openedAt) < HM_FRESH_DAYS * 864e5;
+const hmNew = `<em class="hm-new">새 역</em>`;
 /** 노선에서 처음 고를 역 — 아직 안 켜진 첫 역, 다 켰으면 첫 역 */
 const hmFirst = d => hmOpen(d).find(t => t.light !== "FULL") || d.topics[0];
 
@@ -30,8 +36,47 @@ function startHomeMap(map, me, currentKey) {
     hmLine = want.map(code => hmLines.find(d => d.code === code)).find(Boolean) || hmLines.find(d => hmOpen(d).length) || hmLines[0];
     hmTopic = hmFirst(hmLine);
   }
+  renderBanner();
   renderHomeMap();
   wireHomeMap();
+}
+
+function seenStations() {
+  try { return JSON.parse(localStorage.getItem(HM_SEEN_KEY)) || []; } catch (e) { return []; }
+}
+
+function markSeen(ids) {
+  try { localStorage.setItem(HM_SEEN_KEY, JSON.stringify([...new Set([...seenStations(), ...ids])].slice(-50))); } catch (e) { /* 못 적으면 다음에 한 번 더 보인다 */ }
+}
+
+/** 최근에 열린 역 가운데 가장 새것 하나를 노선도 위에 띄운다. 닫으면 지금 띠에 든 역은 다시 안 띄운다 */
+function renderBanner() {
+  const box = document.getElementById("hmNewBox"), seen = seenStations();
+  const fresh = hmLines.flatMap(d => d.topics.filter(t => hmFresh(t) && !seen.includes(t.id)).map(t => ({ d, t })))
+    .sort((a, b) => Date.parse(b.t.openedAt) - Date.parse(a.t.openedAt));
+  if (!fresh.length) { box.innerHTML = ""; return; }
+  const { d, t } = fresh[0];
+  const eds = t.documents.map(x => x.edition);
+  const edText = eds.length > 1 ? "입문편과 심화편" : eds[0] === "ADVANCED" ? "심화편" : "입문편";
+  box.innerHTML = `<section class="hm-newbar" aria-label="새 역 소식">
+    <div class="hm-newbar-buu" aria-hidden="true">${buuSvg(hmMe ? hmMe.level : "APPRENTICE", "work", hmMe ? hmMe.scarf : [])}</div>
+    <div class="hm-newbar-text"><b>${escapeHtml(d.label)} 노선에 새 역이 열렸어요</b>
+      <span>${escapeHtml(t.shortName)} · ${edText}${t.problemTotal ? `, 문제 ${t.problemTotal}개` : ""}${fresh.length > 1 ? ` · 그 밖에 ${fresh.length - 1}곳` : ""}</span></div>
+    <button type="button" data-new-go="${escapeHtml(d.code)}-${t.id}">가 보기</button>
+    <button type="button" class="hm-newbar-x" data-new-close aria-label="새 역 소식 닫기">✕</button>
+  </section>`;
+  box.querySelector("[data-new-go]").addEventListener("click", () => {
+    markSeen(fresh.map(f => f.t.id));
+    choose(d, t);
+    renderBanner();
+    renderHomeMap();
+    document.querySelector(`#hmMap [data-topic="${t.id}"]`).focus();
+  });
+  box.querySelector("[data-new-close]").addEventListener("click", () => {
+    markSeen(fresh.map(f => f.t.id));
+    renderBanner();
+    document.getElementById("hmTabs").querySelector("button").focus();
+  });
 }
 
 function pickFromHash() {
@@ -47,7 +92,7 @@ function pickFromHash() {
 function renderHomeMap() {
   document.getElementById("hmTabs").innerHTML = hmLines.map(d => `
     <button type="button" data-line="${escapeHtml(d.code)}" aria-pressed="${d === hmLine}" style="--c:var(--line-${d.colorNo})">
-      ${escapeHtml(d.label)} <span>${hmLit(d)}/${hmOpen(d).length}역</span></button>`).join("")
+      ${escapeHtml(d.label)} <span>${hmLit(d)}/${hmOpen(d).length}역</span>${d.topics.some(hmFresh) ? hmNew : ""}</button>`).join("")
     + `<a href="/map.html">모든 노선 보기</a>`;
   drawLine();
   renderStation();
@@ -79,8 +124,9 @@ function drawLine() {
   }
   topics.forEach((t, k) => {
     const p = at(k), look = hmLook(t), on = t === hmTopic;
-    html += `<button type="button" class="hm-stop is-${look.toLowerCase()}" data-topic="${t.id}" aria-pressed="${on}"
-      style="left:${p.x}%;top:${p.y - g.r}px;width:${g.dx - 1}%" aria-label="${escapeHtml(`${t.shortName}, ${HM_STATE[look]}`)}"><i style="width:${g.r * 2}px;height:${g.r * 2}px"></i><span>${escapeHtml(t.shortName)}</span></button>`;
+    const fresh = hmFresh(t);
+    html += `<button type="button" class="hm-stop is-${look.toLowerCase()}${fresh ? " is-fresh" : ""}" data-topic="${t.id}" aria-pressed="${on}"
+      style="left:${p.x}%;top:${p.y - g.r}px;width:${g.dx - 1}%" aria-label="${escapeHtml(`${t.shortName}, ${fresh ? "새 역, " : ""}${HM_STATE[look]}`)}"><i style="width:${g.r * 2}px;height:${g.r * 2}px"></i><span>${escapeHtml(t.shortName)}</span>${fresh ? hmNew : ""}</button>`;
   });
   const here = at(topics.indexOf(hmTopic));
   html += `<div class="hm-train" aria-hidden="true" style="left:${here.x}%;top:${here.y - g.r}px"><div>${buuSvg(hmMe ? hmMe.level : "APPRENTICE", "hello")}</div></div>`;
@@ -115,14 +161,16 @@ function renderStation() {
   document.getElementById("hmSide").innerHTML = `
     <div class="sign" style="--c:var(--line-${hmLine.colorNo})">
       <span class="sign-line">${escapeHtml(hmLine.label)} 노선</span>
-      <h2>${escapeHtml(t.shortName)}</h2><p>${HM_STATE[look]}${t.newProblems ? ` · 새 문제 ${t.newProblems}개` : ""}</p>
+      <h2>${escapeHtml(t.shortName)}</h2><p>${hmFresh(t) ? "새로 열린 역 · " : ""}${HM_STATE[look]}${t.newProblems ? ` · 새 문제 ${t.newProblems}개` : ""}</p>
       <div class="sign-foot">${side(prev, "◀", "앞 역")}${side(next, "▶", "다음 역")}</div>
     </div>
     ${t.description ? `<p class="hm-desc">${escapeHtml(t.description)}</p>` : ""}
     <div class="hm-eds">${editions}</div>
+    ${look === "BUILD" ? `<div class="hm-watch"><button type="button" data-watch aria-pressed="${t.watching}">${t.watching ? "알림을 받기로 했어요" : "열리면 알려 주세요"}</button>
+      <p class="meta">${t.watching ? "다시 누르면 신청을 취소해요." : "역이 열리면 알림으로 알려 줘요."}</p></div>` : ""}
     ${doc ? `<div class="hm-go">${t.problemTotal ? `<button type="button" data-solve="${escapeHtml(doc.slug)}">${look === "FULL" && !t.newProblems ? "다시 풀기" : "문제 풀기"}</button>` : ""}
       <a class="btn btn-outline" href="/document.html?slug=${encodeURIComponent(doc.slug)}">문서 읽기</a></div>` : ""}
-    <div class="hm-buu">${buuSvg(hmMe ? hmMe.level : "APPRENTICE", HM_MOOD[look], hmMe ? hmMe.scarf : [])}<p>${HM_TALK[look]}</p></div>
+    <div class="hm-buu">${buuSvg(hmMe ? hmMe.level : "APPRENTICE", look === "BUILD" && t.watching ? "happy" : HM_MOOD[look], hmMe ? hmMe.scarf : [])}<p>${look === "BUILD" && t.watching ? "열리는 날 바로 알려 줄게요!" : HM_TALK[look]}</p></div>
     ${hmMe ? `<p class="hm-level"><b>${BUU_LEVEL_NAMES[hmMe.level]}</b> · 불 켠 역 ${hmMe.litCount}${hmMe.nextLevelAt ? ` · 다음까지 ${hmMe.nextLevelAt - hmMe.litCount}역` : ""}
       <a href="/stamps.html">도장첩</a></p>` : ""}
     <div id="hmError"></div>`;
@@ -138,6 +186,7 @@ function wireHomeMap() {
   const root = document.getElementById("homeMap");
   root.addEventListener("click", e => {
     const tab = e.target.closest("[data-line]"), stop = e.target.closest("[data-topic]"), solve = e.target.closest("[data-solve]");
+    const watch = e.target.closest("[data-watch]");
     if (tab) {
       const line = hmLines.find(d => d.code === tab.dataset.line);
       choose(line, hmFirst(line));
@@ -152,6 +201,8 @@ function wireHomeMap() {
       if (fromSide) document.querySelector(`#hmMap [data-topic="${id}"]`).focus({ preventScroll: true });
     } else if (solve) {
       goSolve(solve);
+    } else if (watch) {
+      toggleWatch(watch);
     }
   });
   window.addEventListener("hashchange", () => { if (pickFromHash()) renderHomeMap(); });
@@ -161,6 +212,21 @@ function wireHomeMap() {
     width = innerWidth;
     drawLine();
   });
+}
+
+/** 공사 중 역의 알림 신청과 취소 */
+async function toggleWatch(btn) {
+  const t = hmTopic, on = !t.watching;
+  btn.disabled = true;
+  try {
+    await api(`/api/me/stations/${t.id}/watch`, { method: on ? "PUT" : "DELETE" });
+    t.watching = on;
+    renderStation();
+    document.querySelector("#hmSide [data-watch]").focus();
+  } catch (e) {
+    btn.disabled = false;
+    showErrorAlert(document.getElementById("hmError"), e, "알림 신청을 바꾸지 못했습니다");
+  }
 }
 
 function moveTrain() {

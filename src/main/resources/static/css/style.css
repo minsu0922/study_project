@@ -2059,43 +2059,7 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
 /* =====================================================================
  * 홈(index.html) — 히어로 + 빠른 시작 카드
  * ===================================================================== */
-/* ── 랜딩(비로그인 첫 화면) ── 2026-09-06 전면 개편 ────────────────────
- *
- * 예전에는 히어로 한 덩이가 전부였다 — 큰 문구, 시작 버튼, 안내 한 줄. 무엇을 하는
- * 곳인지 모르는 사람에게 설명 없이 "시작하기"만 내밀고 있었다.
- *
- * [핵심은 실제 문제를 하나 보여 주는 것] 설명 열 줄보다 문제 한 개가 낫다. 이 서비스가
- * 뭘 주는지는 "CS 면접 대비"라는 말이 아니라 실제 문제의 <난이도와 결>이 말한다.
- * 문제 조회는 공개 API라 로그인 없이 가져올 수 있다 — "화면과 문제는 누구나, 채점만
- * 로그인"이라는 이 프로젝트의 원칙이 여기서 값어치를 한다.
- *
- * [로그인한 사람은 이 구역을 영영 안 본다] 같은 주소(/)에서 갈린다. 그래서 여기 있는
- * 것들은 <처음 한 번>만 읽히면 되고, 매일 보는 화면의 규칙(질리지 않게)이 적용되지 않는다. */
-.hero { text-align: center; padding: var(--sp-6) var(--sp-4) var(--sp-5); }
-.hero h1 {
-  font-size: var(--fs-6); font-weight: 800;
-  margin: 0 0 var(--sp-2); letter-spacing: -.035em; line-height: 1.25;
-}
-.hero h1 .accent { color: var(--primary); }
-.hero .lead { color: var(--text-2); font-size: var(--fs-3); margin: 0 0 var(--sp-4); }
-.hero .cta { display: flex; gap: var(--sp-2); justify-content: center; flex-wrap: wrap; }
-
-/* 셋으로 나눈 설명. 폰에서는 1열로 쌓인다 — 세 칸을 억지로 유지하면 한 줄에 두 글자가 된다. */
-.landing-points {
-  display: grid; grid-template-columns: 1fr; gap: var(--sp-2);
-  margin-top: var(--sp-6); text-align: left;
-}
-@media (min-width: 640px) { .landing-points { grid-template-columns: repeat(3, 1fr); } }
-.landing-points .card { margin: 0; }
-.landing-points .ic {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; border-radius: var(--radius);
-  background: var(--primary-soft); color: var(--primary-dark);
-}
-.landing-points .ic .i { width: 20px; height: 20px; }
-.landing-points b { display: block; margin: var(--sp-1) 0 var(--sp-1); }
-
-.landing-sample { text-align: left; margin-top: var(--sp-5); }
+/* 비로그인 첫 화면은 맨 아래 「소개 화면」 묶음에 있다(2026-12-02) */
 
 /* ═════════════════════════════════════════════════════════════════════
  * 관리 콘솔 셸 — 상단 진한 띠 + 기둥 (2026-09-06)
@@ -2389,8 +2353,6 @@ body.admin-shell {
   color: var(--primary); text-decoration: none; font-size: var(--fs-2);
 }
 
-/* 히어로 아래 보조 안내 한 줄(비로그인 유도문 등) */
-.hero .note { color: var(--muted); font-size: var(--fs-2); margin-top: 12px; }
 
 /* ── 문서 본문(마크다운 렌더링 영역) ── */
 .doc-body { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 30px; }
@@ -3156,8 +3118,6 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   .container { padding-top: 18px; }
   .player-card { padding: 20px 16px; }
   .player-card .q-text { font-size: var(--fs-4); }
-  .hero { padding-top: 28px; }
-  .hero h1 { font-size: 1.55rem; }
 
   /* 진행 표시를 상단 바 바로 아래 붙여 둔다.
    * 지문이 길면 "4 / 10"과 진행 띠가 위로 밀려 사라져서, 한창 풀다가 몇 개 남았는지
@@ -4203,3 +4163,168 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .ln-item p { margin: 4px 0 8px; color: var(--text-2); overflow-wrap: anywhere; }
 .ln-acts { display: flex; flex-wrap: wrap; gap: 6px; }
 
+
+/* 새 역 — 홈 노선도 위 띠, 「새 역」 표시, 공사 중 역의 알림 신청(설계 2026-12-02-new-station) */
+.hm-newbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: 16px; padding: 10px 12px;
+  border: 2px solid var(--go); border-radius: 16px; background: color-mix(in srgb, var(--go) 20%, var(--card));
+}
+.hm-newbar-buu { width: 92px; flex: none; }
+.hm-newbar-buu .buu { display: block; width: 100%; height: auto; }
+.hm-newbar-text { flex: 1 1 260px; min-width: 0; }
+.hm-newbar-text b { display: block; word-break: keep-all; font-family: var(--font-sign); font-size: 1.5rem; font-weight: 400; line-height: 1.25; }
+.hm-newbar-text span { color: var(--text-2); }
+.hm-newbar button { min-height: 46px; padding: 0 22px; border-radius: 999px; }
+.hm-newbar .hm-newbar-x { width: 44px; padding: 0; background: transparent; color: var(--text); font-size: 1.125rem; }
+.hm-newbar .hm-newbar-x:hover { background: var(--fill); }
+.hm-new { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--go); color: var(--on-go); font-size: .75rem; font-style: normal; font-weight: 700; white-space: nowrap; }
+.hm-stop .hm-new { align-self: center; margin: 0; }
+.hm-stop.is-fresh i { box-shadow: 0 0 0 6px var(--go); }
+.hm-watch { display: flex; flex-direction: column; gap: 6px; }
+.hm-watch button { min-height: 48px; border-radius: 999px; }
+.hm-watch button[aria-pressed="true"] { border: 2px solid var(--text); background: color-mix(in srgb, var(--go) 20%, var(--card)); color: var(--text); }
+
+/* 소개 화면(index.html #intro) — 어두운 승강장, 맛보기 문제, 세 걸음, 노선, 부우 레벨, 가입 권유 */
+.container.land-main { max-width: none; padding: 0; }
+.land-wrap { box-sizing: border-box; max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+.land-hero { background: #191838; color: #fff; transition: background .6s; }
+.land-hero.is-lit { background: linear-gradient(90deg, #6b5a2a 0%, #3a3440 34%, #191838 64%); }
+.land-hero::after { content: ""; display: block; height: 16px; background: radial-gradient(circle, var(--go-dot) 3px, transparent 3.5px) 0 0 / 16px 16px var(--go); }
+.land-lamps { display: flex; justify-content: space-around; padding-top: 26px; background: #10102a; }
+.land-lamps i { width: 84px; height: 14px; border-radius: 0 0 9px 9px; background: #34326a; transition: background .5s, box-shadow .5s; }
+.land-hero.is-lit .land-lamps i:first-child { background: #fff6d2; box-shadow: 0 18px 60px 30px rgba(255, 236, 170, .65); }
+.land-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 30px 56px; padding-top: 46px; }
+.land-copy { flex: 1 1 440px; min-width: 0; }
+.land h1 { margin: 0; color: #fff; font-family: var(--font-sign); font-size: 3.75rem; font-weight: 400; line-height: 1.15; letter-spacing: 0; }
+.land-lead { margin: 16px 0 22px; color: #dcdaf5; font-size: 1.125rem; }
+.land-lead span { display: block; }
+.land-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.land .btn.land-ghost { border: 2px solid #fff; background: transparent; color: #fff; }
+.land .btn.land-ghost:hover { background: rgba(255, 255, 255, .14); }
+.land-buu { display: flex; align-items: flex-end; gap: 12px; margin-top: 22px; }
+.land-buu > div { width: 250px; flex: none; }
+/* 부우 테두리가 어두운 바탕에 묻혀 흰 윤곽을 두른다 */
+.land-buu .buu { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
+.land-buu p { flex: 1; max-width: 250px; margin: 0 0 40px; padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: #fff; color: #1b1a3a; }
+.land-quiz { flex: 1 1 400px; min-width: 0; margin-bottom: 34px; overflow: hidden; border: 4px solid var(--c); border-radius: 20px; background: var(--card); color: var(--text); }
+.land-quiz-head { display: flex; justify-content: space-between; gap: 10px; padding: 5px 18px; background: var(--c); color: var(--line-plate); font-size: var(--fs-2); font-weight: 700; }
+.land-quiz-body { padding: 20px 22px 22px; }
+.land-quiz h2 { margin: 0 0 14px; font-size: 1.1875rem; line-height: 1.45; }
+.land-choices { display: flex; flex-direction: column; gap: 8px; }
+.land-choices .sample-choice { justify-content: space-between; min-height: 50px; border: 2px solid var(--control-border); border-radius: 12px; color: var(--text); font-size: var(--fs-3); font-weight: 600; }
+.land-choices .sample-choice span:first-child { flex: 1 1 auto; min-width: 0; color: inherit; font-weight: inherit; white-space: normal; overflow-wrap: anywhere; }
+.land-choices .sample-choice b { flex: none; font-size: var(--fs-1); }
+.land-choices .sample-choice[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); }
+.land-quiz-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; color: var(--text-2); font-size: var(--fs-2); }
+.land-quiz-foot button { min-height: 46px; padding: 0 26px; border-radius: 999px; }
+#sampleMore details { margin-top: 10px; font-size: var(--fs-2); }
+#sampleMore summary { padding: 10px 0; font-weight: 700; cursor: pointer; }
+#sampleMore p { margin: 0; color: var(--text-2); white-space: pre-wrap; }
+.land-track { overflow-x: auto; background: rgba(16, 16, 42, .55); }
+.land-track ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-width: 720px; margin: 0 auto; padding-top: 22px; padding-bottom: 20px; list-style: none; }
+.land-track li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: var(--fs-2); font-weight: 600; line-height: 1.25; text-align: center; }
+.land-track li::before { content: ""; position: absolute; top: 11px; left: 0; right: 0; height: 10px; background: var(--c); }
+.land-track li:first-child::before { left: 50%; }
+.land-track li:last-child::before { right: 50%; }
+.land-track i { position: relative; box-sizing: border-box; width: 32px; height: 32px; border: 5px solid var(--c); border-radius: 50%; background: #191838; }
+.land-track li.is-build i { border: 3px dashed #8c8aa8; }
+.land-track li.is-here i { border-color: #fff; }
+.land-track span { padding: 1px 8px; border-radius: 6px; overflow-wrap: anywhere; }
+.land-track li.is-here span { background: #fff; color: #1b1a3a; }
+.land-sec { padding-top: 64px; }
+.land-sec h2, .land-crew h2, .land-go h2 { margin: 0 0 26px; font-family: var(--font-sign); font-size: 2.375rem; font-weight: 400; line-height: 1.2; }
+.land-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; }
+.land-steps h3 { margin: 16px 0 4px; font-size: 1.3125rem; }
+.land-steps p { margin: 0; color: var(--text-2); }
+.land-pic { box-sizing: border-box; display: flex; align-items: flex-end; gap: 16px; height: 190px; padding: 20px 24px; overflow: hidden; border-radius: 18px; }
+.land-pic .buu { display: block; width: 100%; height: auto; }
+.land-pic.is-read { background: var(--primary-soft); }
+.land-pic.is-read > div:last-child { width: 130px; flex: none; }
+.land-page { flex: 1; align-self: stretch; padding: 14px 16px; border-radius: 10px; background: var(--card); }
+.land-page i { display: block; height: 8px; margin-top: 10px; border-radius: 4px; background: var(--border); }
+.land-page i:first-child { width: 70%; height: 12px; margin: 0 0 16px; background: var(--line-1); }
+.land-page i:nth-child(4) { width: 80%; background: var(--go); }
+.land-pic.is-ride { flex-direction: column; justify-content: center; align-items: stretch; background: var(--led); }
+.land-pic.is-ride b { color: var(--led-text); font-family: var(--font-sign); font-size: 1.5625rem; font-weight: 400; line-height: 1.2; }
+.land-pic.is-stamp { justify-content: center; padding-bottom: 0; background: #f2c94c; }
+.land-pic.is-stamp > div { width: 190px; flex: none; }
+.land-stamp {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; width: 98px; height: 98px; margin-bottom: 34px;
+  border: 5px double #1d5fa8; border-radius: 50%; background: #fff; color: #1d5fa8; font-size: .8125rem; line-height: 1.3; transform: rotate(-10deg);
+}
+.land-stamp b { font-size: 1.0625rem; }
+.land-sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; margin-bottom: 20px; }
+.land-sec-head h2 { margin: 0; }
+.land-sec-head span { color: var(--text-2); }
+.land-lines { padding: 18px 24px; border-radius: 20px; background: var(--fill); }
+.land-line { display: flex; align-items: center; min-height: 48px; color: var(--text); text-decoration: none; }
+.land-line:hover .land-plate { text-decoration: underline; }
+.land-plate { box-sizing: border-box; flex: none; width: 150px; padding: 6px 12px; background: var(--c); color: var(--line-plate); font-size: var(--fs-2); font-weight: 700; }
+/* 역이 많은 노선은 원이 줄어든다. 선은 첫 원의 가운데에서 끝 원의 가운데까지다 */
+.land-stops { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); flex: 0 1 calc(var(--n) * 36px); min-width: 0; }
+.land-stops::before { content: ""; position: absolute; top: 50%; left: calc(50% / var(--n)); right: calc(50% / var(--n)); height: 8px; background: var(--c); transform: translateY(-50%); }
+.land-stops i { position: relative; box-sizing: border-box; justify-self: center; width: min(24px, 100%); aspect-ratio: 1; border: 4px solid var(--c); border-radius: 50%; background: var(--card); }
+.land-stops i.is-build { border: 2px dashed var(--muted); }
+.land-count { margin-left: auto; padding-left: 10px; color: var(--text-2); font-size: var(--fs-2); white-space: nowrap; }
+.land-crew { margin-top: 56px; padding: 46px 0 40px; background: var(--primary-soft); }
+.land-crew h2 { margin-bottom: 4px; }
+.land-crew p { margin: 0 0 18px; }
+.land-crew-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; text-align: center; }
+.land-crew-row > div > div { max-width: 190px; margin: 0 auto; }
+.land-crew-row .buu { display: block; width: 100%; height: auto; }
+.land-crew-row b { display: block; font-size: 1.125rem; }
+.land-crew-row span { color: var(--text-2); }
+.land-go { padding: 44px 24px; background: var(--go); color: var(--on-go); text-align: center; }
+.land-go h2 { margin-bottom: 16px; font-size: 2.625rem; }
+.land .land-go .btn { background: var(--led); color: #fff; }
+.land .land-go .btn:hover { background: #000; }
+@media (max-width: 640px) {
+  .land-wrap { padding: 0 16px; }
+  .land-lamps { padding-top: 18px; }
+  .land-lamps i { width: 46px; height: 10px; }
+  .land-top { gap: 0; padding-top: 28px; }
+  .land h1 { font-size: 2.375rem; line-height: 1.2; }
+  .land-lead { margin: 10px 0 18px; font-size: 1rem; }
+  .land-lead span { display: inline; }
+  .land-cta { flex-direction: column; gap: 8px; }
+  .land-cta .btn { justify-content: center; width: 100%; }
+  .land-buu { gap: 6px; margin-top: 14px; }
+  .land-buu > div { width: 150px; }
+  .land-buu p { margin-bottom: 26px; font-size: var(--fs-2); }
+  .land-quiz { margin-bottom: 22px; border-radius: 18px; }
+  .land-quiz-body { padding: 14px 16px 16px; }
+  .land-quiz h2 { font-size: 1.0625rem; }
+  .land-quiz-foot button { width: 100%; }
+  .land-track { display: none; }
+  .land-sec { padding-top: 34px; }
+  .land-sec h2, .land-crew h2 { margin-bottom: 16px; font-size: 1.75rem; }
+  .land-steps { gap: 16px; }
+  .land-steps > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; }
+  .land-pic { grid-row: span 2; height: 90px; padding: 8px; }
+  .land-pic.is-read, .land-pic.is-stamp { justify-content: center; padding: 8px; }
+  .land-page, .land-stamp, .land-pic.is-ride b { display: none; }
+  .land-pic.is-read > div:last-child, .land-pic.is-stamp > div { width: 80px; }
+  .land-steps h3 { align-self: end; margin: 0; font-size: var(--fs-3); }
+  .land-steps p { align-self: start; font-size: var(--fs-2); }
+  .land-lines { padding: 8px 12px; }
+  .land-line { min-height: 44px; }
+  .land-plate { width: 112px; padding: 4px 7px; font-size: .75rem; letter-spacing: -.02em; white-space: nowrap; }
+  .land-stops::before { height: 4px; }
+  .land-stops i { border-width: 2px; }
+  .land-stops i.is-build { border-width: 1.5px; }
+  .land-count { font-size: .8125rem; }
+  .land-crew { margin-top: 28px; padding: 26px 0; text-align: center; }
+  .land-crew-row { gap: 4px; }
+  .land-crew-row b { font-size: .75rem; }
+  .land-crew-row span { display: none; }
+  .land-go { padding: 28px 16px 32px; }
+  .land-go h2 { font-size: 1.875rem; }
+  .land-go .btn { display: flex; justify-content: center; }
+}
+@media (max-width: 640px) {
+  .hm-newbar { gap: 8px 12px; }
+  .hm-newbar-buu { width: 64px; }
+  .hm-newbar-text { flex: 1 1 calc(100% - 76px); }
+  .hm-newbar-text b { font-size: 1.25rem; }
+  .hm-newbar [data-new-go] { flex: 1; }
+}

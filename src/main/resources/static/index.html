@@ -6,11 +6,11 @@
 <title>노선도 — csquiz</title>
 <!-- 검색 결과와 링크 미리보기가 읽는 설명. 아래 소개 화면의 문구와 같은 약속만 적는다 —
      화면에 없는 말을 여기서 하면 들어온 사람이 다른 곳에 온 줄 안다. -->
-<meta name="description" content="CS 면접을 매일 조금씩. 매일 10문제가 준비되고, 틀린 문제는 하루·사흘·일주일 뒤에 다시 나옵니다. 가입 없이 풀어볼 수 있습니다.">
+<meta name="description" content="글을 읽고 문제를 맞히면 역에 불이 켜지는 CS 공부. 매일 10문제가 준비되고, 틀린 문제는 하루·사흘·일주일 뒤에 다시 나옵니다. 가입 없이 한 문제 풀어 볼 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="csquiz">
-<meta property="og:title" content="csquiz — CS 면접, 매일 조금씩">
-<meta property="og:description" content="매일 10문제가 준비되고, 틀린 문제는 하루·사흘·일주일 뒤에 다시 나옵니다. 가입 없이 풀어볼 수 있습니다.">
+<meta property="og:title" content="csquiz — 어두운 역에 불을 켜며 배우는 CS">
+<meta property="og:description" content="글을 읽고 문제를 맞히면 역에 불이 켜져요. 매일 10문제, 틀린 문제는 복습 열차로 돌아옵니다.">
 <script>
 /* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — 이 화면들에서 유일하게 인라인인 코드다.
    shell.js는 <body> 끝에서 도는데 거기서 붙이면 다크를 고른 사람도 첫 그림이 라이트로
@@ -27,49 +27,63 @@ try {
 <div id="shell"></div>
 
 <main class="container">
-  <!-- ═══ 비로그인: 소개 화면 ═══
-       무엇을 하는 곳인지 모르는 사람에게 "오늘 할 일"을 보여 줄 수는 없다.
-       로그인하면 이 자리가 통째로 오늘 화면으로 바뀐다 — 같은 주소에서 갈린다. -->
-  <section id="intro" hidden>
-    <div class="hero">
-      <h1>CS 면접, <span class="accent">매일 조금씩</span></h1>
-      <p class="lead">매일 나에게 맞춘 10문제 — 틀린 건 잊어버릴 때쯤 다시 만나요.</p>
-      <!-- 두 버튼이 가르는 것은 <가입하느냐 마느냐> 하나다(2026-09-08).
-           예전 문구는 "무료로 시작하기 / 가입 없이 풀어보기"였는데, 둘 다 "공짜"라고 말하는
-           바람에 무엇이 다른지가 안 보였다 — 첫 버튼이 가입 화면으로 간다는 사실이 어디에도
-           없었다. 지금은 한쪽만 "가입"을 말하고 다른 쪽은 "가입 없이"를 말한다.
-           "무료"를 뺀 이유: 유료 상품이 없으니 그건 정보가 아니라 광고 문구다. -->
-      <div class="cta">
-        <a href="/signup.html" class="btn btn-lg">가입하고 시작하기</a>
-        <a href="/quiz.html" class="btn btn-outline btn-lg">가입 없이 풀어보기</a>
+  <!-- ═══ 비로그인: 소개 화면(설계 2026-12-02-new-station) ═══
+       어두운 승강장에서 부우가 맛보기 문제를 권하고, 맞히면 천장 등 하나가 켜진다.
+       로그인하면 이 자리가 통째로 노선도로 바뀐다. 같은 주소에서 갈린다. -->
+  <section id="intro" class="land" hidden>
+    <div class="land-hero" id="landHero">
+      <div class="land-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="land-wrap land-top">
+        <div class="land-copy">
+          <h1>어두운 역에<br>불을 켜며 배우는 CS</h1>
+          <p class="land-lead">글을 읽고 문제를 맞히면 역에 불이 켜져요.<span id="landCount"></span></p>
+          <!-- 가입 없이 풀어 보는 길은 바로 옆 맛보기 문제가 맡는다. 단추 둘이 같은 말을 하지 않게 둘째 단추는 노선도로 보낸다 -->
+          <div class="land-cta">
+            <a href="/signup.html" class="btn btn-lg">가입하고 출발하기</a>
+            <a href="/map.html" class="btn btn-lg land-ghost">노선도 둘러보기</a>
+          </div>
+          <div class="land-buu"><div id="landBuu" aria-hidden="true"></div><p id="landTalk" aria-live="polite">먼저 한 문제 풀어 볼래요? 가입 없이 채점해요.</p></div>
+        </div>
+        <section class="land-quiz" id="sampleProblem" aria-label="맛보기 문제" hidden></section>
       </div>
-      <!-- 가입을 권하면서 그 대가를 안 적으면 "왜 가입해야 하지"가 남는다.
-           <채점>은 여기 적지 않는다 — 아래 견본은 가입 없이도 채점된다(QuizService.check).
-           로그인이 실제로 여는 것은 매일 오는 세트·복습 사다리·기록 셋이고, 그것만 적는다.
-           화면이 못 지킬 말을 하면 그 사실을 가입하기 전에 들킨다. -->
-      <p class="note">가입하면 매일 10문제가 준비되고, 틀린 문제는 복습으로 돌아옵니다.</p>
+      <div class="land-track" id="landTrack" hidden></div>
     </div>
 
-    <div class="landing-points">
-      <div class="card">
-        <div class="ic" data-icon="calendar"></div><b>매일 10문제</b>
-        <p class="meta">아침마다 새로 준비됩니다. 10분이면 끝나요.</p>
-      </div>
-      <div class="card">
-        <div class="ic" data-icon="repeat"></div><b>잊을 때쯤 다시</b>
-        <p class="meta">틀린 문제는 하루·사흘·일주일 뒤에 다시 나옵니다.</p>
-      </div>
-      <div class="card">
-        <div class="ic" data-icon="book"></div><b>개념도 같이</b>
-        <p class="meta">틀린 자리에서 바로 읽을 개념 문서가 붙어 있어요.</p>
+    <div class="land-wrap land-sec">
+      <h2>한 역을 밝히는 세 걸음</h2>
+      <div class="land-steps">
+        <div><div class="land-pic is-read"><div class="land-page" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div data-buu="DRIVER focus"></div></div>
+          <h3>글을 읽고</h3><p>역마다 입문편과 심화편이 있어요. 비유와 그림으로 처음부터 풀어 써요.</p></div>
+        <div><div class="land-pic is-ride"><b>오늘의 열차, 네 칸 남았어요</b><div id="landTrain"></div></div>
+          <h3>매일 열 칸을 풀면</h3><p>하루 열 문제, 10분이면 끝나요. 틀린 문제는 하루, 사흘, 일주일 뒤 복습 열차로 돌아와요.</p></div>
+        <div><div class="land-pic is-stamp"><div data-buu="DRIVER happy"></div><span class="land-stamp" aria-hidden="true">불 켬<b>DNS</b></span></div>
+          <h3>역에 불이 켜져요</h3><p>켜진 역은 꺼지지 않아요. 도장첩에 날짜와 함께 남아요.</p></div>
       </div>
     </div>
 
-    <div class="landing-sample">
-      <div class="section-label"><span>이런 문제가 나옵니다</span></div>
-      <div class="card" id="sampleProblem" hidden></div>
-      <p class="meta" id="statsLine" style="text-align:center"></p>
+    <div class="land-wrap land-sec" id="landLines" hidden>
+      <div class="land-sec-head"><h2>아홉 노선이 달리고 있어요</h2><span id="statsLine"></span></div>
+      <div class="land-lines" id="landLineList"></div>
     </div>
+
+    <section class="land-crew">
+      <div class="land-wrap">
+        <h2>부우와 함께 승진해요</h2>
+        <p>불 켠 역이 늘면 부우가 옷을 갈아입어요.</p>
+        <!-- 기준 수는 StationLevel과 같다 -->
+        <div class="land-crew-row">
+          <div><div data-buu="APPRENTICE hello"></div><b>견습</b><span>처음 탄 날</span></div>
+          <div><div data-buu="ASSISTANT hello"></div><b>부기관사</b><span>불 켠 역 1</span></div>
+          <div><div data-buu="DRIVER hello"></div><b>기관사</b><span>불 켠 역 5</span></div>
+          <div><div data-buu="CHIEF hello"></div><b>수석 기관사</b><span>불 켠 역 15</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="land-go">
+      <h2>첫 열차가 곧 출발해요</h2>
+      <a href="/signup.html" class="btn btn-lg">가입하고 출발하기</a>
+    </section>
   </section>
 
   <!-- ═══ 로그인: 노선도 ═══
@@ -79,6 +93,7 @@ try {
     <div id="led"></div>
 
     <div id="homeMap" hidden>
+      <div id="hmNewBox"></div>
       <div class="hm-tabs" id="hmTabs" role="group" aria-label="노선 고르기"></div>
       <div class="hm-grid">
         <div>
@@ -143,6 +158,8 @@ const HOME_DOC_TOPICS = 3;
 
 if (!isLoggedIn()) {
   document.getElementById("intro").hidden = false;
+  // 승강장은 화면 끝까지 어둡게 칠한다. 읽는 폭(860px) 안에 가두면 양옆이 흰 띠로 남는다
+  document.querySelector("main").classList.add("land-main");
   loadLanding();
 } else {
   document.getElementById("today").hidden = false;
@@ -154,132 +171,159 @@ if (!isLoggedIn()) {
 }
 
 /**
- * 랜딩 — 실제 문제 한 개와 집계 한 줄을 채운다.
+ * 소개 화면 — 노선도와 숫자, 맛보기 문제 하나를 채운다(설계 2026-12-02-new-station).
  *
- * <p><b>왜 {@code /api/quiz}인가.</b> 여기서 필요한 건 난이도·유형을 건 "아무 문제 하나"라,
- * 정렬이 고정인 목록 API({@code /api/problems})보다 무작위로 뽑는 자유 퀴즈 조회가 맞다.
- *
- * <p><b>왜 숫자를 서버에서 받나.</b> "문제 296개"를 HTML에 글로 박으면 배치가 도는 다음 날
- * 거짓말이 된다. 게다가 이 숫자를 보는 사람은 가입할지 말지 정하는 중이라, 여기서 틀린
- * 말을 하면 서비스 전체가 대충 만든 것으로 읽힌다.
- *
- * <p><b>둘 다 실패해도 랜딩은 선다.</b> 히어로와 설명 카드 셋은 서버가 없어도 그려진다 —
- * 정작 가입을 권해야 하는 자리가 비어 버리면 안 된다. 못 채운 칸은 <b>비워 둔다</b>.
- * 거짓 숫자나 가짜 문제를 띄우느니 그 줄이 없는 편이 낫다.
+ * <p>숫자는 서버에서 받는다. HTML에 글로 박으면 배치가 도는 다음 날 거짓말이 된다.
+ * 하나가 실패해도 나머지를 그리고, 못 채운 칸은 비워 둔다. 거짓 숫자나 가짜 문제를 띄우느니 그 줄이 없는 편이 낫다.
  */
 async function loadLanding() {
+  document.querySelectorAll("#intro [data-buu]").forEach(el => {
+    const [level, mood] = el.dataset.buu.split(" ");
+    el.innerHTML = buuSvg(level, mood);
+  });
+  document.getElementById("landTrain").innerHTML = trainHtml(10, 6, -1, "오늘의 열차 견본");
+  setLandBuu("point");
+
+  const [mapRes, statsRes] = await Promise.allSettled([api("/api/map"), api("/api/stats")]);
+  const map = mapRes.status === "fulfilled" ? mapRes.value : null;
+  const stats = statsRes.status === "fulfilled" ? statsRes.value : null;
+  if (map && map.domains.length) renderLandLines(map, stats);
+
+  // 문서 슬러그 → 역. 맛보기 문제가 어느 역 문제인지 찾는다
+  const where = new Map();
+  (map ? map.domains : []).forEach(line => line.topics.forEach(topic =>
+    topic.documents.forEach(doc => where.set(doc.slug, { line, topic, doc }))));
   try {
-    // 초급을 먼저 청한다(2026-09-08). 예전에는 난이도를 안 걸어 무작위였는데, 고급이 걸리면
-    // 상황 지문 네 줄짜리가 첫 인상이 된다 — 바로 위에서 "10분이면 끝나요"라고 해 놓고
-    // 그 아래에 <읽는 데만 1분 걸리는 문제>를 세우는 셈이다. 견본의 일은 자랑이 아니라
-    // "들어와도 되겠다"를 보여 주는 것이다. 난이도 배지가 초급이라고 적으므로 속이지도 않는다.
-    // 초급이 하나도 없으면(새 DB) 조건을 풀어 다시 청한다 — 견본 칸이 비는 것보다는 낫다.
-    //
-    // 유형도 객관식으로 못 박는다. sampleChoices가 짝짓기·순서·OX의 보기를 일부러 안 그리는데
-    // (조작해야 뜻이 보이는 유형이라) 그런 문제가 걸리면 견본 카드가 <지문 한 줄과 빈자리>가
-    // 된다. 실제로 짝짓기가 뽑혀 "각 구역과 설명을 연결하시오"만 덩그러니 뜬 화면을 봤다 —
-    // "이런 문제가 나옵니다"라고 해 놓고 문제를 안 보여 준 셈이다. 뽑을 때 걸러야 할 조건을
-    // 그리는 쪽에서만 알고 있었던 것이 원인이다.
-    // 코드·자료가 붙은 문제도 뺀다. 견본 카드에는 코드 칸이 없어 "다음 코드는…"만 남고 풀 수 없다.
-    // 서버에 그 조건이 없어 여럿을 받아 고른다.
-    const pick = async q =>
-      (await api(`/api/quiz?size=20${q}`)).problems.find(x => !x.code && !x.codeChoices);
-    const p = (await pick("&level=BEGINNER&type=MULTIPLE_CHOICE"))
-      ?? (await pick("&type=MULTIPLE_CHOICE"))
-      ?? (await pick(""));
-    if (p) {
-      const box = document.getElementById("sampleProblem");
-      box.innerHTML = `
-        <div class="meta">${escapeHtml(domainLabel(p.domain))} · ${escapeHtml(typeLabel(p.type))}
-          ${difficultyBadge(p.difficulty)}</div>
-        <div class="q-text" style="font-size:var(--fs-3);margin:var(--sp-2) 0 0">
-          ${escapeHtml(p.question)}</div>
-        ${sampleChoices(p)}
-        ${p.type === "MULTIPLE_CHOICE" && p.choices?.length ? `<div class="sample-actions">
-          <button type="button" id="sampleSubmit" disabled>제출</button></div>` : ""}
-        <div class="meta" id="sampleHint" style="margin-top:var(--sp-3)">하나 골라 제출해 보세요. 가입 없이 채점됩니다.</div>`;
-      box.hidden = false;
-      wireSample(p);
-    }
+    const p = await pickSample(where);
+    if (p) renderSample(p, where.get(p.documentSlug));
   } catch (e) { /* 문제를 못 가져오면 그 카드만 없다 */ }
-
-  try {
-    const s = await api("/api/stats");
-    document.getElementById("statsLine").textContent =
-      `문제 ${s.problemCount}개 · 개념 문서 ${s.documentCount}편 · ${s.domainCount}개 분야`;
-  } catch (e) { /* 못 세면 그 줄만 비운다 — 거짓 숫자를 띄우느니 안 띄운다 */ }
 }
 
 /**
- * 미리보기 문제의 보기 — 객관식일 때만 그린다.
- *
- * <p>짝짓기·순서 배열은 <b>조작해야 뜻이 보이는</b> 유형이라 견본으로 세워 두면 무슨
- * 문제인지 알 수 없다. OX는 보기가 "O / X" 두 개뿐이라 보여 줘도 정보가 없다.
- * 그런 유형이 걸리면 지문만 보여 준다 — 지문 하나로도 난이도와 결은 전해진다.
+ * 초급 객관식을 먼저 청하고, 없으면 조건을 푼다(새 DB). 고급의 긴 지문이나 짝짓기·순서 유형이 첫인상이 되지 않게 한다.
+ * 코드가 붙은 문제는 뺀다. 견본 카드에는 코드 칸이 없다. 서버에 그 조건이 없어 여럿을 받아 고르고, 역이 있는 문제를 먼저 쓴다.
  */
-function sampleChoices(p) {
-  if (p.type !== "MULTIPLE_CHOICE" || !p.choices || p.choices.length === 0) return "";
-  // div가 아니라 button이다 — 누를 수 있게 됐으니(2026-09-08) 생김새가 아니라 <요소>가
-  // 그 사실을 말해야 한다. 키보드 탭 순서와 Enter, 스크린리더의 "버튼" 안내가 공짜로 따라온다.
-  return `<div class="sample-choices">${p.choices.map(c => `
-    <button type="button" class="sample-choice" data-id="${c.id}" aria-pressed="false">
-      <span>${c.seq}</span><span>${escapeHtml(c.text)}</span>
-    </button>`).join("")}</div>`;
+async function pickSample(where) {
+  const list = async q => (await api(`/api/quiz?size=20${q}`)).problems.filter(x => !x.code && !x.codeChoices);
+  let xs = await list("&level=BEGINNER&type=MULTIPLE_CHOICE");
+  if (!xs.length) xs = await list("&type=MULTIPLE_CHOICE");
+  if (!xs.length) xs = await list("");
+  return xs.find(x => where.has(x.documentSlug)) || xs[0];
+}
+
+function setLandBuu(mood, talk) {
+  document.getElementById("landBuu").innerHTML = buuSvg("APPRENTICE", mood);
+  if (talk) document.getElementById("landTalk").textContent = talk;
+}
+
+/** 아홉 노선 — 열린 역은 실선 원, 공사 중 역은 점선 원 */
+function renderLandLines(map, stats) {
+  const open = d => d.topics.filter(t => t.documents.length).length;
+  const openTotal = map.domains.reduce((n, d) => n + open(d), 0);
+  const buildTotal = map.domains.reduce((n, d) => n + d.topics.length - open(d), 0);
+  document.getElementById("landCount").textContent = ` ${map.domains.length}개 노선, ${openTotal}역이 기다리고 있어요.`;
+  document.querySelector("#landLines h2").textContent = `${map.domains.length}개 노선이 달리고 있어요`;
+  document.getElementById("statsLine").textContent = [
+    stats && `문제 ${stats.problemCount}개`, stats && `개념 문서 ${stats.documentCount}편`, buildTotal && `공사 중인 역 ${buildTotal}곳`,
+  ].filter(Boolean).join(", ");
+  document.getElementById("landLineList").innerHTML = map.domains.map(d => {
+    const n = open(d), build = d.topics.length - n;
+    return `<a class="land-line" href="/map.html" style="--c:var(--line-${d.colorNo});--n:${d.topics.length}">
+      <span class="land-plate">${escapeHtml(d.label)}</span>
+      <span class="land-stops" aria-hidden="true">${d.topics.map(t => `<i class="${t.documents.length ? "" : "is-build"}"></i>`).join("")}</span>
+      <span class="land-count">${n}역${build ? `, 공사 중 ${build}` : ""}</span></a>`;
+  }).join("");
+  document.getElementById("landLines").hidden = false;
+}
+
+/** 승강장 아래 노선 띠 — 맛보기 문제의 역 앞뒤로 여덟 역 */
+function renderLandTrack(at) {
+  const topics = at.line.topics, k = topics.indexOf(at.topic);
+  const from = Math.max(0, Math.min(k - 3, topics.length - 8));
+  const box = document.getElementById("landTrack");
+  box.style.setProperty("--c", `var(--line-${at.line.colorNo})`);
+  box.innerHTML = `<ol class="land-wrap" aria-label="${escapeHtml(at.line.label)} 노선">${topics.slice(from, from + 8).map(t => `
+    <li class="${t === at.topic ? "is-here" : ""}${t.documents.length ? "" : " is-build"}"><i></i><span>${escapeHtml(t.shortName)}</span></li>`).join("")}</ol>`;
+  box.hidden = false;
+}
+
+function renderSample(p, at) {
+  const box = document.getElementById("sampleProblem");
+  const choices = p.type === "MULTIPLE_CHOICE" && p.choices && p.choices.length;
+  box.style.setProperty("--c", at ? `var(--line-${at.line.colorNo})` : "var(--primary)");
+  box.innerHTML = `
+    <div class="land-quiz-head"><span>${at ? `${escapeHtml(at.line.label)} 노선 ${escapeHtml(at.topic.shortName)}역` : escapeHtml(domainLabel(p.domain))}</span><span>맛보기 한 문제</span></div>
+    <div class="land-quiz-body">
+      <h2>${escapeHtml(p.question)}</h2>
+      ${choices ? `<div class="land-choices">${p.choices.map(c => `
+        <button type="button" class="sample-choice" data-id="${c.id}" aria-pressed="false"><span>${escapeHtml(c.text)}</span><b></b></button>`).join("")}</div>
+      <div class="land-quiz-foot"><span id="sampleHint" aria-live="polite">하나 골라 제출해 보세요.</span><button type="button" id="sampleSubmit" disabled>제출</button></div>
+      <div id="sampleMore"></div>`
+      : `<div class="land-quiz-foot"><span></span><a class="btn" href="/quiz.html">풀어 보러 가기</a></div>`}
+    </div>`;
+  box.hidden = false;
+  if (at) renderLandTrack(at);
+  if (choices) wireSample(p, at);
 }
 
 /**
- * 견본 문제를 <b>실제로 풀 수 있게</b> 만든다 — 2026-09-08.
- *
- * <p><b>왜 고쳤나.</b> 보기 넷이 버튼처럼 생겨 있는데 눌러도 아무 일이 없었다. 처음 온 사람은
- * 그것을 "가입해야 하는구나"로 읽지 않는다 — <b>고장으로</b> 읽는다. 게다가 바로 위 버튼이
- * "가입 없이 풀어보기"라고 말하고 있어서, 화면이 스스로 한 약속을 같은 화면에서 어긴 셈이었다.
- *
- * <p><b>정답을 공짜로 보여 주면 가입할 이유가 줄지 않나.</b> 반대라고 봤다. 여기서 파는 것은
- * 정답 한 개가 아니라 <b>매일 오는 습관과 복습</b>이고, 그건 한 문제를 풀어 본 사람에게 훨씬
- * 잘 팔린다. 그래서 채점 뒤 안내 문구도 "채점을 보려면"이 아니라 <b>"기록이 남으려면"</b>으로
- * 바꿔 적는다 — 로그인이 실제로 여는 것이 그것이다({@code QuizService.check} 주석).
- *
- * <p>채점은 기록을 남기지 않는 공개 API를 쓴다. 실패하면 <b>조용히 원래대로</b> 둔다 —
- * 첫 화면에서 빨간 오류 상자를 만나는 것보다 아무 일도 안 일어나는 편이 낫다.
- *
- * <p>보기를 누르면 고르기만 하고 [제출]로 채점한다(2026-10-18). 풀이 화면(player.js selectOption)과
- * 같은 규칙이다. 견본에서 바로 채점되고 가입 뒤 화면에서는 [제출]을 거치면 같은 앱이 두 규칙을 갖게 된다.
+ * 맛보기 문제 채점. 기록을 남기지 않는 공개 API를 쓴다(QuizService.check).
+ * 맞혀도 부우 레벨은 그대로다. 기록이 남지 않는 채점이라 레벨이 오르면 거짓말이 된다.
+ * 보기를 누르면 고르기만 하고 [제출]로 채점한다. 풀이 화면(player.js selectOption)과 같은 규칙이다.
  */
-function wireSample(p) {
-  const buttons = [...document.querySelectorAll("#sampleProblem .sample-choice")];
-  const submitBtn = document.getElementById("sampleSubmit");
-  const hint = document.getElementById("sampleHint");
-  if (buttons.length === 0 || !submitBtn) return;
-  let picked = null;
+function wireSample(p, at) {
+  const box = document.getElementById("sampleProblem");
+  const buttons = [...box.querySelectorAll(".sample-choice")];
+  const submitBtn = document.getElementById("sampleSubmit"), hint = document.getElementById("sampleHint");
+  const more = document.getElementById("sampleMore"), hero = document.getElementById("landHero");
+  let picked = null, done = false;
 
   buttons.forEach(btn => btn.addEventListener("click", () => {
-    if (btn.disabled) return;
+    if (done) return;
     picked = btn;
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
     submitBtn.disabled = false;
   }));
 
+  const reset = () => {
+    done = false;
+    picked = null;
+    buttons.forEach(b => { b.disabled = false; b.className = "sample-choice"; b.setAttribute("aria-pressed", "false"); b.querySelector("b").textContent = ""; });
+    hero.classList.remove("is-lit");
+    setLandBuu("point", "먼저 한 문제 풀어 볼래요? 가입 없이 채점해요.");
+    hint.textContent = "하나 골라 제출해 보세요.";
+    more.innerHTML = "";
+    submitBtn.textContent = "제출";
+    submitBtn.disabled = true;
+    buttons[0].focus();
+  };
+
   submitBtn.addEventListener("click", async () => {
+    if (done) { reset(); return; }
     if (!picked) return;
-    const btn = picked;
     submitBtn.disabled = true;
     buttons.forEach(b => b.disabled = true);
     try {
-      const r = await api(`/api/quiz/${p.id}/check`, {
-        method: "POST",
-        body: JSON.stringify({ userAnswer: btn.dataset.id }),
-      });
-      // 고른 것과 정답을 <함께> 칠한다. 틀렸을 때 "내가 뭘 골랐더라"를 다시 찾게 하지 않는다.
-      const correctId = String((r.choices || []).find(c => c.correct)?.id ?? "");
+      const r = await api(`/api/quiz/${p.id}/check`, { method: "POST", body: JSON.stringify({ userAnswer: picked.dataset.id }) });
+      const right = (r.choices || []).find(c => c.correct);
       buttons.forEach(b => {
-        b.setAttribute("aria-pressed", "false");   // 고른 표시는 채점 색에 자리를 내준다
-        if (b.dataset.id === correctId) b.classList.add("is-correct");
-        else if (b === btn) b.classList.add("is-wrong");
+        b.setAttribute("aria-pressed", "false");
+        if (right && b.dataset.id === String(right.id)) { b.classList.add("is-correct"); b.querySelector("b").textContent = "정답"; }
+        else if (b === picked) { b.classList.add("is-wrong"); b.querySelector("b").textContent = "내가 고른 답"; }
       });
-      submitBtn.parentElement.remove();   // 다시 낼 수 없는 단추를 남기지 않는다
-      hint.innerHTML = `<b class="${r.correct ? "sample-ok" : "sample-no"}">${r.correct ? "정답입니다" : "아쉽네요"}</b>
-        ${r.explanation ? `<div style="margin-top:var(--sp-2); white-space:pre-wrap">${escapeHtml(r.explanation)}</div>` : ""}
-        <div style="margin-top:var(--sp-2)">가입하면 이런 문제가 매일 10개 오고, 틀린 것은 복습으로 돌아옵니다.</div>`;
+      done = true;
+      if (r.correct) {
+        hero.classList.add("is-lit");
+        const total = at && at.doc.problemTotal;
+        setLandBuu("happy", total > 1 ? `맞았어요! ${total}문제를 다 맞히면 이 역의 불이 반 켜져요.` : "맞았어요! 가입하면 이렇게 역에 불을 켜요.");
+        hint.textContent = "등 하나가 켜졌어요. 가입하면 기록이 남아요.";
+      } else {
+        setLandBuu("oops", right ? "아쉬워요. 초록 칸이 정답이에요. 다시 탈 수 있어요." : "아쉬워요. 다시 탈 수 있어요.");
+        hint.textContent = "가입하면 틀린 문제가 복습 열차로 돌아와요.";
+      }
+      more.innerHTML = r.explanation ? `<details><summary>해설 보기</summary><p>${escapeHtml(r.explanation)}</p></details>` : "";
+      submitBtn.textContent = "다시 풀기";
+      submitBtn.disabled = false;
     } catch (e) {
       buttons.forEach(b => b.disabled = false);   // 다시 눌러 볼 수 있게 되돌린다
       submitBtn.disabled = false;
