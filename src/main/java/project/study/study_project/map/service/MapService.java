@@ -22,12 +22,14 @@ import project.study.study_project.map.repository.TopicLinkRepository;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** 지도 조립 — 쿼리는 여덟 번(역을 묶는 셋, 문제 수, 내 진도, 내 기록, 노선 색, 이어지는 주제)이고 역 수와 상관없다. */
+/** 지도 조립 — 쿼리는 열 번(역을 묶는 셋, 문제 수, 내 진도, 내 기록, 노선 색, 이어지는 주제, 새 역 장부, 내 알림 신청)이고 역 수와 상관없다. */
 @Service
 @RequiredArgsConstructor
 public class MapService {
@@ -38,9 +40,10 @@ public class MapService {
     private final DomainCatalog domainCatalog;
     private final TopicLinkRepository linkRepository;
     private final DocumentClearRepository clearRepository;
+    private final StationOpenService openService;
 
-    /** @param userId 비로그인이면 null — 진도와 기록 쿼리를 건너뛰고 0으로 채운다 */
-    @Transactional(readOnly = true)
+    /** @param userId 비로그인이면 null — 진도와 기록 쿼리를 건너뛰고 0으로 채운다. 새 역 장부에 쓰므로 읽기 전용이 아니다 */
+    @Transactional
     public MapResponse map(Long userId) {
         Map<DomainCode, List<Station>> lines = stationCatalog.load();
         List<String> slugs = lines.values().stream().flatMap(List::stream)
@@ -57,11 +60,13 @@ public class MapService {
                         .collect(Collectors.toMap(DocumentClear::getDocumentId, Function.identity()));
         Map<DomainCode, Integer> colors = mapRepository.lineColors().stream()
                 .collect(Collectors.toMap(ColorRow::getDomain, ColorRow::getLineColor));
+        Map<Long, LocalDateTime> opened = openService.sync(lines);
+        Set<Long> watching = userId == null ? Set.of() : new HashSet<>(openService.watching(userId));
 
         List<DomainNode> result = new ArrayList<>();
         lines.forEach((code, stations) -> result.add(new DomainNode(code.value(), domainCatalog.displayName(code),
                 colors.getOrDefault(code, 1),
-                stations.stream().map(s -> node(s, totalBySlug, mineBySlug, clears)).toList())));
+                stations.stream().map(s -> node(s, totalBySlug, mineBySlug, clears, opened.get(s.id()), watching.contains(s.id()))).toList())));
         return new MapResponse(result, links(lines));
     }
 
@@ -77,7 +82,7 @@ public class MapService {
     }
 
     private static TopicNode node(Station s, Map<String, Long> totalBySlug, Map<String, KeyProgress> mineBySlug,
-                                  Map<Long, DocumentClear> clears) {
+                                  Map<Long, DocumentClear> clears, LocalDateTime openedAt, boolean watching) {
         long total = 0, attempted = 0, solved = 0;
         int required = 0, complete = 0;
         LocalDateTime litAt = null;
@@ -106,6 +111,6 @@ public class MapService {
         }
         boolean lit = litAt != null || (required > 0 && complete == required);
         return new TopicNode(s.id(), s.title(), s.shortName(), s.description(), links, total, attempted, solved,
-                lit ? "FULL" : complete > 0 ? "HALF" : "NONE", litAt, lit ? total - solved : 0);
+                lit ? "FULL" : complete > 0 ? "HALF" : "NONE", litAt, lit ? total - solved : 0, openedAt, watching);
     }
 }

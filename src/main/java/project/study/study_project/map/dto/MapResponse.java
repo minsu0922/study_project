@@ -26,10 +26,13 @@ public record MapResponse(List<DomainNode> domains, List<LinkNode> links) {
      * @param light       NONE, HALF(마친 편이 있음), FULL(켜짐). 비로그인은 NONE
      * @param litAt       켜진 때. 기록이 아직 없으면 null
      * @param newProblems 켜진 역에서 아직 못 맞힌 문제 수. 그 밖에는 0
+     * @param openedAt    역이 열린 때. 공사 중이거나 장부 전부터 열려 있던 역은 null
+     * @param watching    공사 중 역에서 내가 알림을 신청했는가. 비로그인은 false
      */
     public record TopicNode(Long id, String title, String shortName, String description, List<DocLink> documents,
                             long problemTotal, long attempted, long solved,
-                            String light, LocalDateTime litAt, long newProblems) {
+                            String light, LocalDateTime litAt, long newProblems,
+                            LocalDateTime openedAt, boolean watching) {
     }
 
     /** @param edition "BEGINNER" 또는 "ADVANCED" */

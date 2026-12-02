@@ -9,5 +9,7 @@ public enum NotificationType {
     /** 내가 보낸 문제 오류 제보가 인정됐다 */
     REPORT_ACCEPTED,
     /** 내가 보낸 문제 오류 제보가 기각됐다 */
-    REPORT_DISMISSED
+    REPORT_DISMISSED,
+    /** 알림을 신청한 공사 중 역이 열렸다 */
+    STATION_OPENED
 }

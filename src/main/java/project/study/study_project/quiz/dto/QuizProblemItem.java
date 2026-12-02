@@ -32,7 +32,9 @@ public record QuizProblemItem(
         String codeLanguage,
         /** 화면이 강조할 줄과 "보기가 코드"인지(V42). */
         Integer codeFocusLine,
-        boolean codeChoices
+        boolean codeChoices,
+        /** 근거 개념 문서. 첫 화면의 맛보기 문제가 어느 역 문제인지 찾는 데 쓴다. 없으면 {@code null} */
+        String documentSlug
 ) {
     public static QuizProblemItem from(Problem p) {
         // 행을 쓰는 유형일 때만 LAZY 보기 컬렉션에 접근한다(불필요한 쿼리 방지).
@@ -47,6 +49,6 @@ public record QuizProblemItem(
                 : List.of();
         return new QuizProblemItem(p.getId(), p.getDomain(), p.getDifficulty(), p.getType(),
                 p.getQuestion(), choices, matchOptions, p.getCode(), p.getCodeLanguage(),
-                p.getCodeFocusLine(), p.isCodeChoices());
+                p.getCodeFocusLine(), p.isCodeChoices(), p.getDocumentSlug());
     }
 }
