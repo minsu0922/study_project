@@ -4432,7 +4432,10 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .lp-track-box { display: block; margin: 6px 0 2px; }
 .lp-track { position: relative; display: flex; justify-content: space-between; align-items: center; height: 20px; }
 .lp-track::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: 4px; background: var(--rail); }
-.lp-track i { position: relative; box-sizing: border-box; flex: none; width: 16px; height: 16px; border: 4px solid var(--c); border-radius: 50%; background: var(--card); }
+/* 역이 많으면 점이 줄어든다. 줄지 않으면 좁은 화면에서 카드가 옆으로 넘친다 */
+.lp-track { gap: 2px; min-width: 0; }
+.lp-track i { position: relative; box-sizing: border-box; flex: 0 1 16px; min-width: 6px; aspect-ratio: 1; border: 4px solid var(--c); border-radius: 50%; background: var(--card); }
+@media (max-width: 560px) { .lp-track i { border-width: 3px; } }
 .lp-track i.done { border-color: var(--text); background: var(--go); }
 .lp-track i.next { box-shadow: 0 0 0 4px color-mix(in srgb, var(--go) 60%, transparent); }
 .lp-next { display: block; margin-top: 6px; color: var(--text); font-size: var(--fs-1); font-weight: 700; }
@@ -4476,4 +4479,44 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   .pl-stop { width: auto; min-height: 36px; padding: 0 10px 0 6px; border: 1px solid var(--border); border-radius: 999px; }
   .pl-stop i { width: 16px; height: 16px; border-width: 3px; }
   .pl-stop .n { display: none; }
+}
+
+/* 노선도 홈 아래쪽(2026-12-02 「노선도 홈 아래쪽 통일」 A안) — 같은 부품으로 맞춘다 */
+.home-sec { margin-top: 32px; }
+.home-sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.home-sec-head h2 { margin: 0; font-family: var(--font-sign); font-size: 1.625rem; font-weight: 400; line-height: 1.2; white-space: nowrap; }
+.home-sec-head i { flex: 1; min-width: 20px; height: 8px; background: radial-gradient(circle, var(--go-dot) 1.6px, transparent 2px) 0 0 / 8px 8px var(--go); }
+.home-sec-head a { font-size: var(--fs-2); font-weight: 700; white-space: nowrap; }
+.home-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.home-record-item { padding: 12px 16px; border-radius: 14px; background: var(--led); color: #fff; }
+.home-record-item span { display: block; color: #c9c6e8; font-size: var(--fs-2); }
+.home-record-item b { display: block; color: var(--led-text); font-family: var(--font-sign); font-size: 1.875rem; font-weight: 400; line-height: 1.2; }
+.home-record-item b.due { color: var(--go); }
+.home-record-item b.none { color: #c9c6e8; font-family: inherit; font-size: var(--fs-3); font-weight: 600; line-height: 1.8; }
+.home-pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.home-pair .home-sec[hidden] + .home-sec, .home-pair .home-sec:only-child { grid-column: 1 / -1; }
+@media (max-width: 900px) { .home-pair { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.home-courses { display: flex; flex-direction: column; gap: 10px; }
+.home-course { display: block; padding: 12px 16px; border: 2px solid var(--border); border-radius: 14px; color: var(--text); text-decoration: none; }
+.home-course:hover { border-color: var(--text); }
+.home-course.is-code { border-color: var(--line-10); }
+.home-course-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-bottom: 8px; }
+.home-course-head b { font-size: var(--fs-3); }
+.home-doc { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.home-doc b { display: block; font-size: var(--fs-2); line-height: 1.4; }
+.home-doc .meta { display: block; font-size: var(--fs-1); }
+.home-doc:hover b { text-decoration: underline; }
+.home-board { overflow: hidden; border: 3px solid var(--text); border-radius: 14px; background: var(--card); }
+.home-post { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.home-post:first-child { border-top: 0; }
+.home-post:hover { background: var(--fill); }
+.home-post-body .meta { display: block; font-size: var(--fs-1); }
+.home-post-station .pl-tag { margin: 0; }
+.home-post-count { white-space: nowrap; }
+@media (max-width: 560px) {
+  .home-post { grid-template-columns: minmax(0, 1fr) auto; }
+  .home-post-station { grid-column: 1 / -1; }
+  .home-post-station:empty { display: none; }
+  .home-doc { grid-template-columns: 90px minmax(0, 1fr); }
+  .home-sec-head h2 { font-size: 1.375rem; }
 }

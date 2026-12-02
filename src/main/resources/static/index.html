@@ -108,34 +108,27 @@ try {
     </div>
     <div id="mapMessage"></div>
 
-    <div class="home-grid">
-      <div class="home-main">
-        <!-- 첫날에는 감춘다. 0이 넷 뜨면 아무것도 없다는 말로 읽힌다 -->
-        <div class="stat-row" id="stats" hidden></div>
-
-        <!-- 코스(docs/26). 시작한 코스가 있으면 "이어서 하기"를 맨 위에, 그 아래 추천 코스 카드 -->
-        <div class="section-label" id="pathLabel" hidden>
-          <span>코스</span>
-          <a href="/paths.html">전체 보기 →</a>
-        </div>
-        <div id="pathBox"></div>
-        <div class="lp-grid home-recs" id="pathRecs" hidden></div>
-      </div>
-
-      <aside class="home-side" aria-label="새 소식">
-        <div class="section-label" id="postLabel" hidden>
-          <span>커뮤니티 새 글</span>
-          <a href="/community.html">전체 보기 →</a>
-        </div>
-        <div id="postList"></div>
-
-        <div class="section-label" id="docLabel" hidden>
-          <span>최근 개념 문서</span>
-          <a href="/documents.html">전체 보기 →</a>
-        </div>
+    <!-- 아래쪽은 같은 부품으로 맞춘다(2026-12-02 「노선도 홈 아래쪽 통일」 A안): 도현체 제목과 점자 줄,
+         역 이름표·역명판·역 점은 목록 화면들과 같은 것이다(js/line-parts.js) -->
+    <!-- 첫날에는 감춘다. 0이 늘어서면 아무것도 없다는 말로 읽힌다 -->
+    <section class="home-sec" id="recordSec" hidden aria-labelledby="recordTitle">
+      <div id="recordHead"></div>
+      <div class="home-record" id="stats"></div>
+    </section>
+    <div class="home-pair">
+      <section class="home-sec" id="courseSec" hidden aria-label="급행 코스">
+        <div id="courseHead"></div>
+        <div class="home-courses" id="pathBox"></div>
+      </section>
+      <section class="home-sec" id="docSec" hidden aria-label="새로 생긴 역">
+        <div id="docHead"></div>
         <div id="docList"></div>
-      </aside>
+      </section>
     </div>
+    <section class="home-sec" id="postSec" hidden aria-label="승강장 게시판">
+      <div id="postHead"></div>
+      <div class="home-board" id="postList"></div>
+    </section>
   </section>
 </main>
 
@@ -144,6 +137,7 @@ try {
 <script src="/js/buu.js"></script>
 <script src="/js/train.js"></script>
 <script src="/js/home-map.js"></script>
+<script src="/js/line-parts.js"></script>
 <script>
 /* 첫 화면 — 로그인하면 노선도, 아니면 소개다. 같은 주소에서 갈린다(설계 2026-12-01-subway-home).
  * 요청은 나란히 보내고 하나가 실패해도 나머지를 그린다. 첫 화면이 통째로 비면 앱이 죽은 것처럼 보인다. */
@@ -155,6 +149,10 @@ renderShell({ active: "today", title: isLoggedIn() ? "노선도" : "소개" });
    아래 loadRecentDocs가 선언 전에 읽으면 오류라(let·const) 부르는 곳보다 위에 둔다. */
 const HOME_POSTS = 3;
 const HOME_DOC_TOPICS = 3;
+const HOME_COURSES = 3;
+/* 노선도는 위 노선도와 아래 묶음(역 이름표·역명판·역 점)이 함께 쓴다. 한 번만 받는다 */
+const homeMapReq = isLoggedIn() ? api("/api/map") : null;
+const homeIndexReady = homeMapReq ? homeMapReq.then(indexLines).catch(() => {}) : Promise.resolve();
 
 if (!isLoggedIn()) {
   document.getElementById("intro").hidden = false;
@@ -336,13 +334,13 @@ function wireSample(p, at) {
 async function loadHome() {
   const value = r => r.status === "fulfilled" ? r.value : null;
   const currentReq = api("/api/me/learning-paths/current");
-  loadCurrentPath(currentReq);
+  loadCourses(currentReq);
   const [daily, summary, map, me, current] = await Promise.allSettled([
-    api("/api/me/daily-quiz"), api("/api/me/study-summary"), api("/api/map"), api("/api/me/stations"), currentReq,
+    api("/api/me/daily-quiz"), api("/api/me/study-summary"), homeMapReq, api("/api/me/stations"), currentReq,
   ]);
   renderLed(value(daily), value(summary));
   // 첫날에는 통계를 감춘다
-  if (value(summary) && value(summary).stats.attemptedTotal > 0) renderStats(value(summary).stats);
+  if (value(summary) && value(summary).stats.attemptedTotal > 0) renderStats(value(summary).stats, value(me));
   if (value(map)) startHomeMap(value(map), value(me), value(current) && value(current).key);
   else showErrorAlert(document.getElementById("mapMessage"), map.reason, "노선도를 불러오지 못했습니다");
 }
@@ -390,22 +388,20 @@ function renderLed(daily, summary) {
  * <p>라벨을 숫자 <위>에 둔 것은 개편에서 뒤집은 것이다. 예전에는 큰 숫자가 먼저였는데,
  * 넷이 나란히 서면 숫자만 눈에 들어오고 그것이 무엇의 숫자인지 매번 아래를 봐야 했다.
  */
-function renderStats(s) {
+function renderStats(s, me) {
+  // 정답률이 아직 없으면 0%로 채우지 않는다. 0%는 "다 틀렸다"는 뜻이다
   const cards = [
-    // "푼 문제"는 제출한 수다. 맞힌 수는 아래 분야별 진도가 말한다 —
-    // 두 값이 다른 질문에 답하므로 한 화면에 나란히 있어도 어긋나지 않는다.
+    ...(me ? [[`${me.litCount}역`, "불 켠 역", ""]] : []),
     [String(s.attemptedTotal), "푼 문제", ""],
     [s.correctRate === null ? null : s.correctRate + "%", "정답률", ""],
     [String(s.solvedThisWeek), "이번 주", ""],
     [String(s.reviewDue), "복습 대기", s.reviewDue > 0 ? " due" : ""],
   ];
-  const box = document.getElementById("stats");
-  box.innerHTML = cards.map(([v, label, extra]) => `
-    <div class="stat">
-      <div class="label">${label}</div>
-      <div class="num${v === null ? " none" : extra}">${v === null ? "아직 기록 없음" : escapeHtml(v)}</div>
-    </div>`).join("");
-  box.hidden = false;
+  document.getElementById("recordHead").innerHTML = sectionHeadHtml("내 운행 기록", "/stamps.html", "도장첩");
+  document.getElementById("recordHead").querySelector("h2").id = "recordTitle";
+  document.getElementById("stats").innerHTML = cards.map(([v, label, extra]) => `
+    <div class="home-record-item"><span>${label}</span><b class="${v === null ? "none" : ""}${extra}">${v === null ? "아직 기록 없음" : escapeHtml(v)}</b></div>`).join("");
+  document.getElementById("recordSec").hidden = false;
 }
 
 /** "9월 6일 토요일" — 전광판의 첫 줄. 매일 오는 화면이라 날짜가 바뀌는 것 자체가 정보다. */
@@ -424,76 +420,27 @@ function todayLabel() {
  * 날짜만 적는다 — 나중에 문서를 손보면 어긋날 표기라 문구로 약속하지 않는다.
  */
 /**
- * 코스 칸 — 위에 "이어서 하기"(GET /api/me/learning-paths/current), 아래에 추천 코스 카드.
- * 추천은 이어서 하기가 있으면 둘, 없으면 셋이다. 둘 다 실패하면 칸을 통째로 비운다(첫 화면을 막지 않는다).
+ * 급행 코스 — 공부하던 코스를 맨 위에, 그다음 추천 코스. 카드마다 단계를 역 점으로 그린다(line-parts.js).
+ * 단계는 코스 상세에 있어 카드마다 한 번씩 묻는다. 다 실패하면 묶음을 통째로 비운다(첫 화면을 막지 않는다).
  */
-async function loadCurrentPath(currentReq) {
-  const box = document.getElementById("pathBox");
-  const [curRes, recRes] = await Promise.allSettled([
-    currentReq,
-    api("/api/me/learning-paths/recommended?size=3"),
-  ]);
-  const c = curRes.status === "fulfilled" ? curRes.value : null;
-  const recs = recRes.status === "fulfilled" ? recRes.value : [];
-  if (curRes.status === "rejected" && recs.length === 0) return;
-  document.getElementById("pathLabel").hidden = false;
-  // 다 푼 코스는 이어서 할 것이 없어 추천 자리를 줄이지 않는다
-  renderPathRecs(recs.slice(0, c && c.nextSeq ? 2 : 3));
-  if (!c) {
-    // 추천 카드가 있으면 그것이 곧 시작할 곳이다. 없을 때만 코스 목록으로 가는 한 줄을 둔다
-    box.innerHTML = recs.length ? "" : `<a class="card lp-card" href="/paths.html">
-        <b class="lp-title">순서대로 공부하고 싶다면</b>
-        <span class="meta">입문자 코스·분야별 코스를 골라 한 단계씩 읽고 풀어요.</span></a>`;
-    return;
-  }
-  const pct = c.total > 0 ? Math.round(c.solved / c.total * 100) : 0;
-  box.innerHTML = `
-    <a class="card lp-card" href="/path.html?key=${encodeURIComponent(c.key)}">
-      <span class="lp-foot">
-        <b class="lp-title">${escapeHtml(c.title)}</b>
-        <span class="num">${c.solved}<span class="of"> / ${c.total}</span></span>
-      </span>
-      <span class="bar" role="progressbar" aria-label="${escapeHtml(c.title)} 진도"
-        aria-valuemin="0" aria-valuemax="${c.total}" aria-valuenow="${c.solved}"><i style="width:${pct}%"></i></span>
-      <span class="meta lp-next">${c.nextStepTitle
-        ? `이어서 하기 · ${c.nextSeq}단계 ${escapeHtml(c.nextStepTitle)} →`
-        : c.solved < c.total
-          ? `모든 단계를 한 번씩 풀었어요 · 못 맞힌 ${c.total - c.solved}문제 다시 풀기 →`
-          : "모든 문제를 맞혔어요 ✓"}</span>
-    </a>`;
-}
-
-/* 추천 이유 한 줄. 서버의 RecommendReason과 1:1이다. 숫자가 있으면 숫자로 말한다.
-   function으로 둔다 — loadCurrentPath는 이 줄보다 위에서 불리므로 const면 선언 전 읽기가 될 수 있다 */
-function recReason(reason, p, afterTitle) {
-  switch (reason) {
-    // 조사를 붙이지 않는다. 코스 이름 끝 글자에 따라 을·를이 갈린다
-    case "NEXT_COURSE": return `${afterTitle} 다음 순서예요`;
-    case "STARTED": return `하다 멈춘 코스 · ${p.solved} / ${p.total}문제`;
-    case "HALF_DONE": return `이미 ${p.solved}문제를 맞혔어요`;
-    case "CURATED": return "처음이라면 이 순서로";
-    default: return "아직 안 해 본 분야";
-  }
-}
-
-function renderPathRecs(recs) {
-  const el = document.getElementById("pathRecs");
-  if (!recs.length) { el.hidden = true; return; }
-  el.innerHTML = recs.map(({ path: p, reason, afterTitle }) => {
-    const pct = p.total > 0 ? Math.round(p.solved / p.total * 100) : 0;
-    return `
-      <a class="card lp-card" href="/path.html?key=${encodeURIComponent(p.key)}">
-        <span class="meta lp-reason">${escapeHtml(recReason(reason, p, afterTitle))}</span>
-        <b class="lp-title">${escapeHtml(p.title)}</b>
-        ${p.solved > 0 ? `<span class="bar" role="progressbar" aria-label="${escapeHtml(p.title)} 진도"
-          aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.solved}"><i style="width:${pct}%"></i></span>` : ""}
-        <span class="lp-foot">
-          <span class="meta">${p.stepCount}단계 · 문제 ${p.total}개</span>
-          <span class="meta lp-next">${p.solved > 0 ? "이어서" : "시작하기"} →</span>
-        </span>
-      </a>`;
+async function loadCourses(currentReq) {
+  const [curRes, recRes] = await Promise.allSettled([currentReq, api(`/api/me/learning-paths/recommended?size=${HOME_COURSES}`)]);
+  const current = curRes.status === "fulfilled" ? curRes.value : null;
+  const recs = recRes.status === "fulfilled" ? recRes.value.map(r => r.path) : [];
+  const courses = [current, ...recs].filter(Boolean).filter((c, i, all) => all.findIndex(o => o.key === c.key) === i).slice(0, HOME_COURSES);
+  if (courses.length === 0) return;
+  await homeIndexReady;
+  const details = await Promise.allSettled(courses.map(c => api(`/api/learning-paths/${encodeURIComponent(c.key)}`)));
+  document.getElementById("courseHead").innerHTML = sectionHeadHtml("갈아탈 급행 코스", "/paths.html", "코스 전체");
+  document.getElementById("pathBox").innerHTML = courses.map((c, i) => {
+    const detail = details[i].status === "fulfilled" ? details[i].value : null;
+    const track = detail ? courseTrackHtml(detail) : null;
+    const meta = track ? `${track.total}역${track.done ? ` · ${track.done}역 지남` : ""}` : `${c.stepCount}단계`;
+    return `<a class="home-course${c.kind === "CODE" ? " is-code" : ""}" href="/path.html?key=${encodeURIComponent(c.key)}">
+      <span class="home-course-head"><b>${escapeHtml(c.title)}</b><span class="meta">${c === current ? "타고 있는 코스 · " : ""}${meta}</span></span>
+      ${track ? track.html : ""}</a>`;
   }).join("");
-  el.hidden = false;
+  document.getElementById("courseSec").hidden = false;
 }
 
 /**
@@ -511,15 +458,17 @@ async function loadRecentPosts() {
   }
   if (posts.length === 0) return;
 
+  await homeIndexReady;
+  // 승강장 게시판 — 줄 앞에 그 글이 붙은 문제의 역 이름표를 단다. 역이 없는 문제면 이름표만 빠진다
+  document.getElementById("postHead").innerHTML = sectionHeadHtml("승강장 게시판", "/community.html", "커뮤니티");
   document.getElementById("postList").innerHTML = posts.map(p => `
-    <a class="list-row" href="/post.html?id=${p.id}">
-      <span class="list-row-title">${postCategoryChip(p.category, p.categoryLabel)}${escapeHtml(p.title)}</span>
-      <span class="meta home-post-meta">
-        <span class="where">${escapeHtml(p.problemTitle)} · ${escapeHtml(p.nickname || "탈퇴한 사용자")}</span>${
-        p.commentCount ? `<span class="count">${icon("message")} ${p.commentCount}</span>` : ""}
-      </span>
+    <a class="home-post" href="/post.html?id=${p.id}">
+      <span class="home-post-station">${stationTagHtml(stationOf(p.problemDocumentSlug, p.problemTopicId))}</span>
+      <span class="home-post-body"><span class="list-row-title">${postCategoryChip(p.category, p.categoryLabel)}${escapeHtml(p.title)}</span>
+        <span class="meta">${escapeHtml(p.problemTitle)} · ${escapeHtml(p.nickname || "탈퇴한 사용자")}</span></span>
+      ${p.commentCount ? `<span class="meta home-post-count">${icon("message")} ${p.commentCount}</span>` : ""}
     </a>`).join("");
-  document.getElementById("postLabel").hidden = false;
+  document.getElementById("postSec").hidden = false;
 }
 
 async function loadRecentDocs() {
@@ -544,27 +493,20 @@ async function loadRecentDocs() {
     t.push(d);
   }
 
+  await homeIndexReady;
   const today = new Date().toISOString().substring(0, 10);
   const href = slug => `/document.html?slug=${encodeURIComponent(slug)}`;
+  // 새로 생긴 역 — 줄마다 그 문서가 선 역의 역명판을 단다(line-parts.js). 편 이름은 둘째 줄에 글자로 둔다
+  document.getElementById("docHead").innerHTML = sectionHeadHtml("새로 생긴 역", "/documents.html", "문서 전체");
   document.getElementById("docList").innerHTML = topics.slice(0, HOME_DOC_TOPICS).map(t => {
     const 입문 = t.find(d => !d.slug.endsWith(ADVANCED_SLUG_SUFFIX)) ?? t[0];
-    const 심화 = t.find(d => d.slug.endsWith(ADVANCED_SLUG_SUFFIX));
     const day = t.map(d => (d.updatedAt || "").substring(0, 10)).sort().at(-1);
-    const meta = `<span class="meta"><span class="list-row-domain">${escapeHtml(입문.domainLabel)}</span>${
-      day === today ? `<span class="list-row-fresh">오늘</span>` : escapeHtml(shortDay(day))}</span>`;
-    // 짝이 없으면 줄 전체가 링크, 있으면 제목이 입문편 링크이고 편 칩이 각각 링크다(링크 안에 링크를 못 넣는다)
-    if (!심화) {
-      return `<a class="list-row" href="${href(입문.slug)}">
-        <span class="list-row-title">${escapeHtml(입문.title)}</span>${meta}</a>`;
-    }
-    // 편 칩은 둘째 줄(분야·날짜 옆)에 둔다. 340px 칸에서 제목 뒤에 붙이면 칩만 한 줄을 더 먹는다
-    return `<div class="list-row doc-group">
-      <a class="list-row-title" href="${href(입문.slug)}">${escapeHtml(입문.title)}</a>
-      <span class="meta"><span class="list-row-domain">${escapeHtml(입문.domainLabel)}</span><a class="edition" href="${
-        href(입문.slug)}">입문편</a><a class="edition advanced" href="${href(심화.slug)}">심화편</a> ${
-        day === today ? `<span class="list-row-fresh">오늘</span>` : escapeHtml(shortDay(day))}</span></div>`;
+    const eds = t.length > 1 ? "입문편·심화편" : 입문.slug.endsWith(ADVANCED_SLUG_SUFFIX) ? "심화편" : "입문편";
+    return `<a class="home-doc" href="${href(입문.slug)}">${stationSignHtml(stationOf(입문.slug, null))}
+      <span><b>${escapeHtml(입문.title)}</b><span class="meta">${escapeHtml(입문.domainLabel)} · ${eds} · ${
+        day === today ? "오늘" : escapeHtml(shortDay(day))}</span></span></a>`;
   }).join("");
-  document.getElementById("docLabel").hidden = false;
+  document.getElementById("docSec").hidden = false;
 }
 
 /* shortDay는 api.js로 옮겼다(2026-09-08) — 문서 목록도 같은 형식을 쓰게 되면서
