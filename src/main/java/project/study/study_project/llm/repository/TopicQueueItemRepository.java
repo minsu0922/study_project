@@ -25,6 +25,10 @@ public interface TopicQueueItemRepository extends JpaRepository<TopicQueueItem, 
 
     long countByKind(TopicKind kind);
 
+    /** 배치 파일의 codeTopic으로 대기열의 코드 주제를 찾는다 */
+    java.util.Optional<TopicQueueItem> findFirstByKindAndDomainAndTopic(TopicKind kind,
+            project.study.study_project.global.common.DomainCode domain, String topic);
+
     /**
      * 같은 분야에 같은 이름의 범위가 이미 있는지.
      *

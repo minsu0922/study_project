@@ -99,7 +99,9 @@ class DraftImportServiceTest {
         // 본다. 이 파일들이 쓰는 TestDomains.NETWORK는 그 안에 있으므로 기존 테스트는 그대로
         // 통과하고, 아래 rejectsUnregisteredDomain은 그 밖의 코드로 거부를 확인한다.
         service = new DraftImportService(llmProblemService, importedFileRepository, objectMapper,
-                DefaultDomains.catalog());
+                DefaultDomains.catalog(),
+                org.mockito.Mockito.mock(project.study.study_project.llm.repository.TopicQueueItemRepository.class),
+                problemRepository, draftRepository);
 
         // saveAll은 받은 목록을 그대로 돌려준다 — 실제 JPA의 동작과 같게 흉내
         lenient().when(draftRepository.saveAll(any()))

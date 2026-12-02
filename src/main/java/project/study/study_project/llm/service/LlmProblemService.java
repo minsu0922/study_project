@@ -728,6 +728,9 @@ public class LlmProblemService {
             throw new BusinessException(ErrorCode.LLM_002);
         }
         AdminProblemDetail created = adminProblemService.create(toAdminRequest(draft));
+        if (draft.getTopicId() != null) {
+            problemRepository.findById(created.id()).ifPresent(p -> p.linkTopic(draft.getTopicId()));
+        }
         draft.approve(created.id()); // 엔티티도 같은 규칙을 방어(이중 안전장치)
         events.publishEvent(ReviewCompleted.problem());
         return created;

@@ -21,6 +21,14 @@ import java.util.List;
  */
 public interface GeneratedProblemDraftRepository extends JpaRepository<GeneratedProblemDraft, Long> {
 
+    /** ProblemRepository.linkCodeTopic과 같다. 승인 전 초안도 승인할 때 문제로 옮겨 가게 잇는다 */
+    @org.springframework.data.jpa.repository.Modifying(flushAutomatically = true, clearAutomatically = true)
+    @org.springframework.data.jpa.repository.Query("update GeneratedProblemDraft d set d.topicId = :topicId "
+            + "where d.topicId is null and d.domain = :domain and d.code = :code")
+    int linkCodeTopic(@org.springframework.data.repository.query.Param("domain") project.study.study_project.global.common.DomainCode domain,
+                      @org.springframework.data.repository.query.Param("code") String code,
+                      @org.springframework.data.repository.query.Param("topicId") Long topicId);
+
     /** 검수 화면 목록 — 상태 필터, 오래된 순(먼저 생성된 것부터 처리). V6 인덱스와 정렬 방향 일치. */
     Page<GeneratedProblemDraft> findByStatusOrderByCreatedAtAsc(DraftStatus status, Pageable pageable);
 

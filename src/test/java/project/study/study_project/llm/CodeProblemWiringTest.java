@@ -15,7 +15,12 @@ import project.study.study_project.llm.client.CodeProblem;
 import project.study.study_project.llm.client.GeneratedProblemItem;
 import project.study.study_project.llm.client.ProblemReview;
 import project.study.study_project.llm.dto.GeneratedBatchFile;
+import project.study.study_project.llm.domain.TopicKind;
+import project.study.study_project.llm.domain.TopicQueueItem;
 import project.study.study_project.llm.dto.LlmDraftResponse;
+import project.study.study_project.llm.repository.GeneratedProblemDraftRepository;
+import project.study.study_project.llm.repository.TopicQueueItemRepository;
+import project.study.study_project.quiz.repository.ProblemRepository;
 import project.study.study_project.llm.service.DraftImportService;
 import project.study.study_project.llm.service.LlmProblemService;
 import project.study.study_project.quiz.dto.AdminProblemDetail;
@@ -46,6 +51,12 @@ class CodeProblemWiringTest {
     private DraftImportService draftImportService;
     @Autowired
     private LlmProblemService llmProblemService;
+    @Autowired
+    private TopicQueueItemRepository topicRepository;
+    @Autowired
+    private GeneratedProblemDraftRepository draftRepository;
+    @Autowired
+    private ProblemRepository problemRepository;
 
     @TempDir
     Path tempDir;
@@ -197,5 +208,41 @@ class CodeProblemWiringTest {
                 new CodeProblem.Part(1, CodeProblem.Kind.CODE_OUTPUT, "java", CODE_B, "2", 0, ""))));
 
         assertThat(myDrafts()).singleElement().satisfies(d -> assertThat(d.code()).isEqualTo(CODE_B));
+    }
+
+    @Test
+    @DisplayName("파일의 codeTopic과 같은 코드 주제가 있으면 초안과 승인한 문제가 그 주제(역)에 이어진다")
+    void importLinksCodeTopic() throws Exception {
+        TopicQueueItem topic = topicRepository.save(TopicQueueItem.fresh(TopicKind.CODE, TestDomains.LANGUAGE_RUNTIME,
+                "코드 문제 배선 테스트", null, 9000));
+        draftImportService.importFile(writeFile(List.of(
+                new CodeProblem.Part(0, CodeProblem.Kind.CODE_OUTPUT, "java", CODE_A, "1", 0, ""),
+                new CodeProblem.Part(1, CodeProblem.Kind.CODE_OUTPUT, "java", CODE_B, "2", 0, ""))));
+
+        AdminProblemDetail problem = llmProblemService.approve(myDrafts().get(0).id());
+
+        assertThat(myDrafts()).allSatisfy(d -> assertThat(draftRepository.findById(d.id()).orElseThrow().getTopicId())
+                .isEqualTo(topic.getId()));
+        assertThat(problemRepository.findById(problem.id()).orElseThrow().getTopicId()).isEqualTo(topic.getId());
+    }
+
+    @Test
+    @DisplayName("주제가 나중에 생겨도 기동 때 코드가 같은 문제와 초안을 잇는다. 이미 이은 것은 그대로 둔다")
+    void linkCodeTopicsBackfills() throws Exception {
+        Path file = writeFile(List.of(
+                new CodeProblem.Part(0, CodeProblem.Kind.CODE_OUTPUT, "java", CODE_A, "1", 0, ""),
+                new CodeProblem.Part(1, CodeProblem.Kind.CODE_OUTPUT, "java", CODE_B, "2", 0, "")));
+        draftImportService.importFile(file);
+        Long pendingId = myDrafts().get(1).id();
+        AdminProblemDetail problem = llmProblemService.approve(myDrafts().get(0).id());
+        assertThat(problemRepository.findById(problem.id()).orElseThrow().getTopicId()).isNull();
+
+        TopicQueueItem topic = topicRepository.save(TopicQueueItem.fresh(TopicKind.CODE, TestDomains.LANGUAGE_RUNTIME,
+                "코드 문제 배선 테스트", null, 9000));
+        assertThat(draftImportService.linkCodeTopics(file)).isEqualTo(1);
+        assertThat(draftImportService.linkCodeTopics(file)).as("두 번째는 이을 것이 없다").isZero();
+
+        assertThat(problemRepository.findById(problem.id()).orElseThrow().getTopicId()).isEqualTo(topic.getId());
+        assertThat(draftRepository.findById(pendingId).orElseThrow().getTopicId()).isEqualTo(topic.getId());
     }
 }

@@ -13,7 +13,11 @@ import project.study.study_project.llm.domain.GeneratedProblemDraft;
 import project.study.study_project.llm.domain.ImportedDraftFile;
 import project.study.study_project.llm.dto.DraftAiFinding;
 import project.study.study_project.llm.dto.GeneratedBatchFile;
+import project.study.study_project.llm.domain.TopicKind;
+import project.study.study_project.llm.repository.GeneratedProblemDraftRepository;
 import project.study.study_project.llm.repository.ImportedDraftFileRepository;
+import project.study.study_project.llm.repository.TopicQueueItemRepository;
+import project.study.study_project.quiz.repository.ProblemRepository;
 import project.study.study_project.domainsetting.support.DomainCatalog;
 
 import java.io.IOException;
@@ -51,6 +55,9 @@ public class DraftImportService {
     private final ObjectMapper objectMapper;
     /** 분야 존재 확인용(5번 작업) — 아래 {@link #importFile} 주석의 "등록되지 않은 분야" 문단 참고. */
     private final DomainCatalog domainCatalog;
+    private final TopicQueueItemRepository topicRepository;
+    private final ProblemRepository problemRepository;
+    private final GeneratedProblemDraftRepository draftRepository;
 
     /**
      * 파일 하나를 읽어 초안으로 저장하고 흡수 이력을 남긴다.
@@ -126,6 +133,7 @@ public class DraftImportService {
                 byIndex.put(part.problemIndex(), part);
             }
         }
+        Long topicId = codeTopicId(batch);
         Map<Integer, GeneratedProblemDraft> drafts = new LinkedHashMap<>();
         for (int i = 0; i < batch.problems().size(); i++) {
             CodeProblem.Part part = byIndex.get(i);
@@ -138,10 +146,44 @@ public class DraftImportService {
                     batch.domain(), batch.difficulty(), batch.type(), List.of(batch.problems().get(i)), model,
                     batch.documentSlug())) {
                 draft.attachCode(part);
+                draft.linkTopic(topicId);
                 drafts.put(i, draft);
             }
         }
         return drafts;
+    }
+
+    /** 파일의 codeTopic과 글자가 같은 코드 주제. 대기열에 없으면 null — 역 없는 코드 문제가 된다 */
+    private Long codeTopicId(GeneratedBatchFile batch) {
+        String topic = Texts.trimToNull(batch.codeTopic());
+        return topic == null ? null : topicRepository.findFirstByKindAndDomainAndTopic(TopicKind.CODE, batch.domain(), topic)
+                .map(t -> t.getId()).orElse(null);
+    }
+
+    /**
+     * 이미 들여온 코드 문제와 초안에 코드 주제를 잇는다(V58 전에 들어온 것). 이미 이은 줄은 건드리지 않는다.
+     * 코드가 같으면 같은 문제로 본다. 코드 문제는 질문 문장이 서로 겹쳐 질문으로는 짝지을 수 없다.
+     *
+     * @return 이은 문제 수
+     */
+    @Transactional
+    public int linkCodeTopics(Path file) throws IOException {
+        GeneratedBatchFile batch = FileFormats.read(objectMapper, file, FileFormats.Kind.BATCH_PROBLEMS, GeneratedBatchFile.class);
+        if (batch.codeParts() == null || batch.domain() == null) {
+            return 0;
+        }
+        Long topicId = codeTopicId(batch);
+        if (topicId == null) {
+            return 0;
+        }
+        int linked = 0;
+        for (CodeProblem.Part part : batch.codeParts()) {
+            if (part != null && part.code() != null && !part.code().isBlank()) {
+                linked += problemRepository.linkCodeTopic(batch.domain(), part.code(), topicId);
+                draftRepository.linkCodeTopic(batch.domain(), part.code(), topicId);
+            }
+        }
+        return linked;
     }
 
     /** 코드 문제의 지적은 번호로 붙인다. 저장도 번호로 짝지었고, 질문 문장은 문제끼리 겹친다. */

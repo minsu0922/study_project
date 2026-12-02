@@ -59,6 +59,7 @@ public class DraftImportRunner implements ApplicationRunner {
     private final DraftImportService draftImportService;
     private final DocumentImportService documentImportService;
     private final ImportedDraftFileRepository importedFileRepository;
+    private final project.study.study_project.quiz.repository.ProblemRepository problemRepository;
 
     /** 생성 결과 파일이 쌓이는 디렉터리(저장소 루트 기준). Actions가 커밋하는 위치와 같아야 한다. */
     @Value("${llm.import.dir:generated}")
@@ -76,7 +77,9 @@ public class DraftImportRunner implements ApplicationRunner {
 
         // 문제: generated/*.json — 파일명이 곧 이력의 열쇠(V7 이후 그대로 유지해야 한다.
         // 열쇠 규칙을 바꾸면 이미 흡수한 파일이 "처음 보는 파일"이 되어 전부 다시 들어온다)
-        Result problems = importAll(scan(dir), draftImportService::importFile, name -> name);
+        List<Path> problemFiles = scan(dir);
+        Result problems = importAll(problemFiles, draftImportService::importFile, name -> name);
+        linkCodeTopics(problemFiles);
 
         // 문서: generated/documents/*.json — 열쇠에 폴더를 붙인다(DocumentImportService.importKey 주석).
         // 문제 파일과 이름이 같아서, 파일명만 쓰면 문서가 통째로 건너뛰어진다.
@@ -151,6 +154,27 @@ public class DraftImportRunner implements ApplicationRunner {
      * V45 전에 흡수한 문서 초안에 사실 검수 지적을 채운다. 채운 초안은 다음 부팅부터 찾지 않는다.
      * 실패해도 흡수는 이미 끝났으니 경고만 남긴다.
      */
+    /** 코드 주제가 없는 코드 문제가 있을 때만 코드 문제 파일을 다시 읽어 잇는다(설계 2026-12-02-station-admin-code-line) */
+    private void linkCodeTopics(List<Path> files) {
+        if (problemRepository.countByTopicIdIsNullAndCodeLanguage("java") == 0) {
+            return;
+        }
+        int linked = 0;
+        for (Path file : files) {
+            if (!file.getFileName().toString().contains("-code-")) {
+                continue;
+            }
+            try {
+                linked += draftImportService.linkCodeTopics(file);
+            } catch (Exception e) {
+                log.warn("코드 주제 잇기 실패(이 파일만 건너뜁니다): {} — {}", file.getFileName(), e.getMessage());
+            }
+        }
+        if (linked > 0) {
+            log.info("코드 문제 {}건을 코드 주제(자바 코드 노선의 역)에 이었습니다", linked);
+        }
+    }
+
     private void backfillFactFindings(List<Path> files) {
         int filled = 0;
         for (Path file : files) {

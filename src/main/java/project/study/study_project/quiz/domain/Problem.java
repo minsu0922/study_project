@@ -125,6 +125,13 @@ public class Problem {
     private String documentSlug;
 
     /**
+     * 코드 문제가 나온 코드 주제(V58) — 자바 코드 노선의 역이다. 개념 문제는 null.
+     * {@link #update}는 이 값을 받지 않는다. 관리 화면이 보내지 않는 값이라 받으면 수정할 때마다 지워진다
+     */
+    @Column(name = "topic_id")
+    private Long topicId;
+
+    /**
      * 지문과 함께 보여 줄 코드(V39). 코드 문제가 아니면 {@code null}이다.
      * 지문에 섞지 않는 이유: 화면이 코드만 고정폭으로 그리고, 배치가 코드만 꺼내 실행해 보기 때문이다.
      */
@@ -210,6 +217,10 @@ public class Problem {
         this.answer = answer;
         this.explanation = explanation;
         this.documentSlug = documentSlug;
+    }
+
+    public void linkTopic(Long topicId) {
+        this.topicId = topicId;
     }
 
     public void hide() {

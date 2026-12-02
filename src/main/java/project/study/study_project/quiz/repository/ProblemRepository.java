@@ -38,6 +38,14 @@ import java.util.List;
  */
 public interface ProblemRepository extends JpaRepository<Problem, Long> {
 
+    /** 코드 주제를 아직 잇지 않은 코드 문제에 잇는다(DraftImportService.linkCodeTopics) */
+    @org.springframework.data.jpa.repository.Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("update Problem p set p.topicId = :topicId where p.topicId is null and p.domain = :domain and p.code = :code")
+    int linkCodeTopic(@Param("domain") DomainCode domain, @Param("code") String code, @Param("topicId") Long topicId);
+
+    /** 코드 주제가 없는 코드 문제 수. 0이면 기동 때 잇는 일을 건너뛴다 */
+    long countByTopicIdIsNullAndCodeLanguage(String codeLanguage);
+
     /** 숨기지 않은 문제. 숨긴 문제는 없는 문제와 똑같이 QUIZ_001(404)로 답한다. 관리 화면은 findById를 쓴다. */
     default Problem getVisible(Long problemId) {
         return findById(problemId)

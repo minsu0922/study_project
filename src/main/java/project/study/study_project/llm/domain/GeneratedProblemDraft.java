@@ -188,6 +188,10 @@ public class GeneratedProblemDraft {
     @Column(name = "approved_problem_id")
     private Long approvedProblemId;
 
+    /** 코드 문제가 나온 코드 주제(V58). 승인하면 문제로 옮긴다. 파일의 주제가 대기열에 없으면 null */
+    @Column(name = "topic_id")
+    private Long topicId;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -255,6 +259,10 @@ public class GeneratedProblemDraft {
     /** 코드 칸에 든 것이 자료면 돌려준다. 코드 문제의 코드는 자료가 아니다. */
     public String exhibitOrNull() {
         return codeKind == null && code != null && !CodeProblem.LANGUAGE_JAVA.equals(codeLanguage) ? code : null;
+    }
+
+    public void linkTopic(Long topicId) {
+        this.topicId = topicId;
     }
 
     public void recordAiFindings(String aiFindingsJson) {
