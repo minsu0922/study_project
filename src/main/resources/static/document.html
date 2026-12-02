@@ -40,9 +40,7 @@ try {
   <a class="lp-back" id="courseBack" hidden></a>
   <div id="message"></div>
   <article id="doc" hidden>
-    <!-- 역명판 — 노선도에 있는 글이면 노선 색과 앞뒤 역이 채워진다(renderSign) -->
-    <div class="sign doc-sign"><span class="sign-line"><span id="signLine"></span><span id="signStation"></span></span>
-      <h1 id="title"></h1><nav class="sign-foot" id="signFoot" aria-label="앞뒤 역" hidden></nav></div>
+    <h1 id="title"></h1>
     <p class="doc-sub" id="edition" hidden></p>
     <div id="badges" style="margin-bottom:12px"></div>
     <div id="bookmarkSlot"></div>
@@ -257,7 +255,6 @@ async function loadDoc() {
     document.title = d.title + (d.edition ? " · " + d.edition : "") + " — csquiz";
     document.getElementById("title").textContent = d.title;
     renderEdition(d);
-    document.getElementById("signLine").textContent = d.domainLabel;
     /* 태그 배지는 <링크>다 — 2026-09-08.
      *
      * 지금까지 배지는 누를 수 없는 글씨였다. 서버는 태그 필터를 처음부터 받고 있었는데
@@ -310,7 +307,6 @@ async function loadDoc() {
     renderDiagrams(bodyEl);   // 기다리지 않는다 — 그림은 늦게 와도 글은 먼저 읽힌다
     renderFigures(bodyEl);    // 손으로 그린 그림도 마찬가지
     renderNextReads(d.slug);  // 이것도 기다리지 않는다
-    renderSign(d.slug);
 
     if (d.source) {
       document.getElementById("source").innerHTML =
@@ -322,34 +318,6 @@ async function loadDoc() {
   }
 }
 loadDoc();
-
-/**
- * 역명판과 목차에 노선 색을 입히고 앞뒤 역을 잇는다. 노선도에 없는 글이면 분야 이름만 남는다.
- * 앞뒤 역은 문서가 나온 역 가운데서 찾고, 지금 읽는 편과 같은 편으로 보낸다.
- */
-async function renderSign(slug) {
-  let map;
-  try { map = await api("/api/map"); } catch (e) { return; }   // 없어도 글은 읽힌다
-  const line = map.domains.find(d => d.topics.some(t => t.documents.some(x => x.slug === slug)));
-  if (!line) return;
-  const ready = line.topics.filter(t => t.documents.length > 0);
-  const k = ready.findIndex(t => t.documents.some(x => x.slug === slug));
-  const edition = ready[k].documents.find(x => x.slug === slug).edition;
-  const link = (t, text) => {
-    if (!t) return `<span>${text === "앞 역" ? "출발역" : "종점"}</span>`;
-    const doc = t.documents.find(x => x.edition === edition) || t.documents[0];
-    return `<a href="/document.html?slug=${encodeURIComponent(doc.slug)}" aria-label="${text} ${escapeHtml(t.shortName)}">${
-      text === "앞 역" ? `◀ ${escapeHtml(t.shortName)}` : `${escapeHtml(t.shortName)} ▶`}</a>`;
-  };
-  document.getElementById("doc").style.setProperty("--c", `var(--line-${line.colorNo})`);
-  document.getElementById("doc").classList.add("on-line");
-  document.getElementById("signLine").textContent = `${line.label} 노선`;
-  document.getElementById("signStation").textContent = `${ready[k].shortName}역`;
-  const foot = document.getElementById("signFoot");
-  foot.innerHTML = link(ready[k - 1], "앞 역") + link(ready[k + 1], "다음 역");
-  foot.hidden = false;
-  window.dispatchEvent(new Event("resize"));   // 제목이 높아져 목차의 첫 자리를 다시 잰다
-}
 
 /**
  * 목차 — 본문의 <h2>를 훑어 만든다.
@@ -496,11 +464,8 @@ function markCurrentSection(절) {
     const link = links.get(지금.id);
     if (link === 표시중) return;   // 같은 절을 계속 읽는 동안에는 아무것도 하지 않는다
 
-    const passed = 절.indexOf(지금);
-    절.forEach((h, i) => {
-      links.get(h.id)?.classList.toggle("current", h === 지금);
-      links.get(h.id)?.classList.toggle("passed", i < passed);
-    });
+    links.forEach(a => a.classList.remove("current"));
+    link?.classList.add("current");
     표시중 = link;
     if (link) keepInView(link);
   }
