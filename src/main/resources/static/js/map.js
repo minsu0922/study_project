@@ -25,6 +25,8 @@ const lineColor = d => `var(--line-${d.colorNo})`;
  * 한번 켜진 역은 새 문제가 붙어도 켜져 있으므로 문제 수로 다시 재지 않는다.
  */
 function topicState(t) {
+  // 자바 코드 노선의 역은 문서가 없다. 문제가 있으면 열리고, 다 맞히면 켜진다
+  if (t.code) return t.problemTotal === 0 ? "none" : t.light === "FULL" ? "done" : "unsolved";
   if (t.documents.length === 0) return "none";
   if (t.light === "FULL") return "done";
   if (t.problemTotal === 0) return "noproblem";
@@ -37,7 +39,7 @@ function lookOf(t) {
   return loggedIn || s === "none" ? s : "open";
 }
 
-const isReady = t => t.documents.length > 0;
+const isReady = t => t.code ? t.problemTotal > 0 : t.documents.length > 0;
 
 const shownTopics = d => showNone ? d.topics : d.topics.filter(isReady);
 
@@ -113,7 +115,10 @@ async function loadMap() {
       showEmpty(message, "아직 노선도에 올릴 주제가 없어요.");
       return;
     }
-    domains.forEach(d => d.topics.forEach(t => topicIndex.set(t.id, { topic: t, domain: d })));
+    domains.forEach(d => d.topics.forEach(t => {
+      t.code = d.kind === "CODE";
+      topicIndex.set(t.id, { topic: t, domain: d });
+    }));
     domains.forEach(d => openLines.add(d.code));
     selected = topicInHash();
     renderLegend();
@@ -283,10 +288,13 @@ const docsOf = t => [...t.documents].sort((a, b) => (a.edition === "ADVANCED") -
 const docUrl = doc => `/document.html?slug=${encodeURIComponent(doc.slug)}`;
 
 function infoHtml(id) {
-  const { topic: t } = topicIndex.get(id), look = lookOf(t);
+  const { topic: t, domain } = topicIndex.get(id), look = lookOf(t);
   let body;
   if (look === "none") {
-    body = `<p class="meta">이 역의 문서는 준비 중이에요.</p>`;
+    body = `<p class="meta">${t.code ? "이 역의 코드 문제는 준비 중이에요." : "이 역의 문서는 준비 중이에요."}</p>`;
+  } else if (t.code) {
+    body = `<p class="meta">${loggedIn ? `${t.light === "FULL" ? "불 켜짐 · " : ""}${t.problemTotal}문제 중 ${t.solved}문제 맞힘` : `문제 ${t.problemTotal}개`}</p>
+      <ul class="map-docs"><li><a href="/#${encodeURIComponent(domain.code)}-${t.id}"><span class="badge">코드</span><span>${escapeHtml(t.title)}</span><b>문제 풀기</b></a></li></ul>`;
   } else {
     const num = t.problemTotal === 0 ? "이 역의 문제는 준비 중이에요"
       : loggedIn ? `${STATE_LABEL[look]}${t.litAt ? ` (${shortDay(t.litAt.slice(0, 10))})` : ""} · ${t.problemTotal}문제 중 ${t.solved}문제 맞힘${

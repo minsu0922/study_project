@@ -43,7 +43,7 @@ function arrivalHtml(list) {
         <div class="ar-dots" aria-hidden="true">${dots}</div>
         ${rest.length ? `<ul class="ar-rest">${rest.map(a => `<li>${escapeHtml(arrivalTitle(a))}</li>`).join("")}</ul>` : ""}
         <div class="actions">
-          ${next ? `<a class="btn" href="/document.html?slug=${encodeURIComponent(next.slug)}">다음 역, ${escapeHtml(next.name)}</a>` : ""}
+          ${next ? `<a class="btn" href="${next.slug ? `/document.html?slug=${encodeURIComponent(next.slug)}` : `/#${encodeURIComponent(main.lineCode)}-${next.id}`}">다음 역, ${escapeHtml(next.name)}</a>` : ""}
           <a class="btn btn-outline" href="/map.html#${encodeURIComponent(main.lineCode)}-${main.stationId}">노선도 보기</a>
         </div>
       </div>

@@ -17,7 +17,9 @@ let hmMe = null;
 let hmLine = null;      // 고른 노선
 let hmTopic = null;     // 고른 역
 
-const hmLook = t => t.documents.length === 0 ? "BUILD" : t.light !== "NONE" ? t.light : t.problemTotal === 0 ? "EMPTY" : "NONE";
+/* 자바 코드 노선(kind CODE)의 역은 문서가 없다. 문제가 생기면 열리고, 다 맞히면 켜진다. 반만 켜지는 단계는 없다 */
+const hmLook = t => t.code ? (t.problemTotal === 0 ? "BUILD" : t.light === "FULL" ? "FULL" : "NONE")
+  : t.documents.length === 0 ? "BUILD" : t.light !== "NONE" ? t.light : t.problemTotal === 0 ? "EMPTY" : "NONE";
 const hmOpen = d => d.topics.filter(t => t.light === "FULL" || t.problemTotal > 0);
 const hmLit = d => d.topics.filter(t => t.light === "FULL").length;
 const hmFresh = t => !!t.openedAt && Date.now() - Date.parse(t.openedAt) < HM_FRESH_DAYS * 864e5;
@@ -28,6 +30,7 @@ const hmFirst = d => hmOpen(d).find(t => t.light !== "FULL") || d.topics[0];
 /** @param me GET /api/me/stations. 못 받았으면 null */
 function startHomeMap(map, me, currentKey) {
   hmLines = map.domains;
+  hmLines.forEach(d => d.topics.forEach(t => { t.code = d.kind === "CODE"; }));
   hmMe = me;
   if (hmLines.length === 0) return;
   document.getElementById("homeMap").hidden = false;
@@ -57,7 +60,7 @@ function renderBanner() {
   if (!fresh.length) { box.innerHTML = ""; return; }
   const { d, t } = fresh[0];
   const eds = t.documents.map(x => x.edition);
-  const edText = eds.length > 1 ? "입문편과 심화편" : eds[0] === "ADVANCED" ? "심화편" : "입문편";
+  const edText = t.code ? "코드 문제" : eds.length > 1 ? "입문편과 심화편" : eds[0] === "ADVANCED" ? "심화편" : "입문편";
   box.innerHTML = `<section class="hm-newbar" aria-label="새 역 소식">
     <div class="hm-newbar-buu" aria-hidden="true">${buuSvg(hmMe ? hmMe.level : "APPRENTICE", "work", hmMe ? hmMe.scarf : [])}</div>
     <div class="hm-newbar-text"><b>${escapeHtml(d.label)} 노선에 새 역이 열렸어요</b>
@@ -124,9 +127,9 @@ function drawLine() {
   }
   topics.forEach((t, k) => {
     const p = at(k), look = hmLook(t), on = t === hmTopic;
-    const fresh = hmFresh(t);
-    html += `<button type="button" class="hm-stop is-${look.toLowerCase()}${fresh ? " is-fresh" : ""}" data-topic="${t.id}" aria-pressed="${on}"
-      style="left:${p.x}%;top:${p.y - g.r}px;width:${g.dx - 1}%" aria-label="${escapeHtml(`${t.shortName}, ${fresh ? "새 역, " : ""}${HM_STATE[look]}`)}"><i style="width:${g.r * 2}px;height:${g.r * 2}px"></i><span>${escapeHtml(t.shortName)}</span>${fresh ? hmNew : ""}</button>`;
+    const fresh = hmFresh(t), part = t.code && look === "NONE" && t.solved > 0;
+    html += `<button type="button" class="hm-stop is-${look.toLowerCase()}${fresh ? " is-fresh" : ""}${part ? " is-part" : ""}" data-topic="${t.id}" aria-pressed="${on}"
+      style="left:${p.x}%;top:${p.y - g.r}px;width:${g.dx - 1}%${part ? `;--p:${Math.round(t.solved / t.problemTotal * 360)}deg` : ""}" aria-label="${escapeHtml(`${t.shortName}, ${fresh ? "새 역, " : ""}${HM_STATE[look]}`)}"><i style="width:${g.r * 2}px;height:${g.r * 2}px"></i><span>${escapeHtml(t.shortName)}</span>${fresh ? hmNew : ""}</button>`;
   });
   const here = at(topics.indexOf(hmTopic));
   html += `<div class="hm-train" aria-hidden="true" style="left:${here.x}%;top:${here.y - g.r}px"><div>${buuSvg(hmMe ? hmMe.level : "APPRENTICE", "hello")}</div></div>`;
@@ -136,7 +139,8 @@ function drawLine() {
     html += `<div class="hm-work" aria-hidden="true" style="left:${p.x}%;top:${p.y - g.r}px">${buuSvg(hmMe ? hmMe.level : "APPRENTICE", "work")}</div>`;
   }
   box.style.setProperty("--c", `var(--line-${hmLine.colorNo})`);
-  box.style.height = `${92 + (rows - 1) * g.row + 84}px`;
+  // 「새 역」 표시가 역 이름 아래에 한 줄 더 붙는다. 맨 아랫줄에서 잘리지 않게 자리를 둔다
+  box.style.height = `${92 + (rows - 1) * g.row + 84 + (topics.some(hmFresh) ? 28 : 0)}px`;
   box.innerHTML = html;
 }
 
@@ -152,7 +156,9 @@ function renderStation() {
   const side = (o, mark, text) => o
     ? `<button type="button" data-topic="${o.id}" aria-label="${text} ${escapeHtml(o.shortName)}">${mark === "◀" ? "◀ " : ""}${escapeHtml(o.shortName)}${mark === "▶" ? " ▶" : ""}</button>`
     : `<span>${text === "앞 역" ? "출발역" : "종점"}</span>`;
-  const editions = [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED")).map(d => {
+  const editions = t.code ? (t.problemTotal ? `<div class="hm-ed"><b>코드 문제</b>
+      <span class="bar" role="progressbar" aria-label="코드 문제 진도" aria-valuemin="0" aria-valuemax="${t.problemTotal}" aria-valuenow="${t.solved}"><i style="width:${Math.round(t.solved / t.problemTotal * 100)}%"></i></span>
+      <span class="num">${t.solved} / ${t.problemTotal}</span></div>` : "") : [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED")).map(d => {
     const pct = d.problemTotal ? Math.round(d.solved / d.problemTotal * 100) : 0;
     return `<div class="hm-ed"><b>${d.edition === "ADVANCED" ? "심화편" : "입문편"}</b>
       <span class="bar" role="progressbar" aria-label="${d.edition === "ADVANCED" ? "심화편" : "입문편"} 진도" aria-valuemin="0" aria-valuemax="${d.problemTotal}" aria-valuenow="${d.solved}"><i style="width:${pct}%"></i></span>
@@ -161,16 +167,17 @@ function renderStation() {
   document.getElementById("hmSide").innerHTML = `
     <div class="sign" style="--c:var(--line-${hmLine.colorNo})">
       <span class="sign-line">${escapeHtml(hmLine.label)} 노선</span>
-      <h2>${escapeHtml(t.shortName)}</h2><p>${hmFresh(t) ? "새로 열린 역 · " : ""}${HM_STATE[look]}${t.newProblems ? ` · 새 문제 ${t.newProblems}개` : ""}</p>
+      <h2>${escapeHtml(t.shortName)}</h2><p>${hmFresh(t) ? "새로 열린 역 · " : ""}${t.code && look === "NONE" && t.solved ? `${t.problemTotal}문제 중 ${t.solved}개를 맞혔어요` : HM_STATE[look]}${t.newProblems ? ` · 새 문제 ${t.newProblems}개` : ""}</p>
       <div class="sign-foot">${side(prev, "◀", "앞 역")}${side(next, "▶", "다음 역")}</div>
     </div>
     ${t.description ? `<p class="hm-desc">${escapeHtml(t.description)}</p>` : ""}
     <div class="hm-eds">${editions}</div>
     ${look === "BUILD" ? `<div class="hm-watch"><button type="button" data-watch aria-pressed="${t.watching}">${t.watching ? "알림을 받기로 했어요" : "열리면 알려 주세요"}</button>
       <p class="meta">${t.watching ? "다시 누르면 신청을 취소해요." : "역이 열리면 알림으로 알려 줘요."}</p></div>` : ""}
+    ${t.code && t.problemTotal ? `<div class="hm-go"><button type="button" data-solve="">${look === "FULL" && !t.newProblems ? "다시 풀기" : t.solved ? "이어서 풀기" : "코드 문제 풀기"}</button></div>` : ""}
     ${doc ? `<div class="hm-go">${t.problemTotal ? `<button type="button" data-solve="${escapeHtml(doc.slug)}">${look === "FULL" && !t.newProblems ? "다시 풀기" : "문제 풀기"}</button>` : ""}
       <a class="btn btn-outline" href="/document.html?slug=${encodeURIComponent(doc.slug)}">문서 읽기</a></div>` : ""}
-    <div class="hm-buu">${buuSvg(hmMe ? hmMe.level : "APPRENTICE", look === "BUILD" && t.watching ? "happy" : HM_MOOD[look], hmMe ? hmMe.scarf : [])}<p>${look === "BUILD" && t.watching ? "열리는 날 바로 알려 줄게요!" : HM_TALK[look]}</p></div>
+    <div class="hm-buu">${buuSvg(hmMe ? hmMe.level : "APPRENTICE", look === "BUILD" && t.watching ? "happy" : HM_MOOD[look], hmMe ? hmMe.scarf : [])}<p>${look === "BUILD" && t.watching ? "열리는 날 바로 알려 줄게요!" : t.code && look === "NONE" ? `${t.problemTotal}문제를 다 맞히면 불이 켜져요. 코드를 한 줄씩 따라가 봐요.` : HM_TALK[look]}</p></div>
     ${hmMe ? `<p class="hm-level"><b>${BUU_LEVEL_NAMES[hmMe.level]}</b> · 불 켠 역 ${hmMe.litCount}${hmMe.nextLevelAt ? ` · 다음까지 ${hmMe.nextLevelAt - hmMe.litCount}역` : ""}
       <a href="/stamps.html">도장첩</a></p>` : ""}
     <div id="hmError"></div>`;
@@ -237,13 +244,13 @@ function moveTrain() {
   train.style.top = stop.style.top;
 }
 
-/** 그 편의 문제는 분야 코스의 단계로 푼다. 단계 번호는 코스에 물어야 안다 */
+/** 그 편의 문제는 분야 코스의 단계로 푼다. 코드 역은 자바 코드 코스의 단계 하나다. 단계 번호는 코스에 물어야 안다 */
 async function goSolve(btn) {
   btn.disabled = true;
-  const key = `domain:${hmLine.code}`;
+  const code = hmLine.kind === "CODE", key = code ? "code:java" : `domain:${hmLine.code}`;
   try {
     const course = await api(`/api/learning-paths/${encodeURIComponent(key)}`);
-    const step = course.steps.find(s => s.documentSlug === btn.dataset.solve);
+    const step = course.steps.find(s => code ? s.topicId === hmTopic.id : s.documentSlug === btn.dataset.solve);
     if (!step) throw new Error("이 편의 문제를 찾지 못했어요");
     location.href = `/path.html?key=${encodeURIComponent(key)}&solve=${step.seq}`;
   } catch (e) {

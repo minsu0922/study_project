@@ -218,7 +218,8 @@ function setLandBuu(mood, talk) {
 
 /** 아홉 노선 — 열린 역은 실선 원, 공사 중 역은 점선 원 */
 function renderLandLines(map, stats) {
-  const open = d => d.topics.filter(t => t.documents.length).length;
+  // 자바 코드 노선의 역은 문서 없이 문제만 있다
+  const open = d => d.topics.filter(t => t.documents.length || (d.kind === "CODE" && t.problemTotal > 0)).length;
   const openTotal = map.domains.reduce((n, d) => n + open(d), 0);
   const buildTotal = map.domains.reduce((n, d) => n + d.topics.length - open(d), 0);
   document.getElementById("landCount").textContent = ` ${map.domains.length}개 노선, ${openTotal}역이 기다리고 있어요.`;
@@ -230,7 +231,7 @@ function renderLandLines(map, stats) {
     const n = open(d), build = d.topics.length - n;
     return `<a class="land-line" href="/map.html" style="--c:var(--line-${d.colorNo});--n:${d.topics.length}">
       <span class="land-plate">${escapeHtml(d.label)}</span>
-      <span class="land-stops" aria-hidden="true">${d.topics.map(t => `<i class="${t.documents.length ? "" : "is-build"}"></i>`).join("")}</span>
+      <span class="land-stops" aria-hidden="true">${d.topics.map(t => `<i class="${t.documents.length || (d.kind === "CODE" && t.problemTotal > 0) ? "" : "is-build"}"></i>`).join("")}</span>
       <span class="land-count">${n}역${build ? `, 공사 중 ${build}` : ""}</span></a>`;
   }).join("");
   document.getElementById("landLines").hidden = false;
@@ -243,7 +244,7 @@ function renderLandTrack(at) {
   const box = document.getElementById("landTrack");
   box.style.setProperty("--c", `var(--line-${at.line.colorNo})`);
   box.innerHTML = `<ol class="land-wrap" aria-label="${escapeHtml(at.line.label)} 노선">${topics.slice(from, from + 8).map(t => `
-    <li class="${t === at.topic ? "is-here" : ""}${t.documents.length ? "" : " is-build"}"><i></i><span>${escapeHtml(t.shortName)}</span></li>`).join("")}</ol>`;
+    <li class="${t === at.topic ? "is-here" : ""}${t.documents.length || t.problemTotal ? "" : " is-build"}"><i></i><span>${escapeHtml(t.shortName)}</span></li>`).join("")}</ol>`;
   box.hidden = false;
 }
 
