@@ -317,7 +317,7 @@ function renderShell({ active = "", title = "" } = {}) {
     </header>
 
     <!-- 푸터 — 모든 화면의 맨 아래(폰에서는 탭바 바로 위). 내용은 footerHtml 주석 참고. -->
-    ${footerHtml()}
+    ${footerHtml(study)}
 
     <nav class="shell-tabs" aria-label="주 메뉴">
       ${tabs.map(m => `
@@ -446,10 +446,10 @@ function headLinks(items, active) {
  * <p>화면이 끝났다는 표시이기도 하다. 본문이 짧은 화면은 내용 아래가 그냥 비어 있어서
  * "덜 만든 화면"처럼 보였다. 숫자 한 줄(문제·분야·문서 수)은 {@link loadFooterStats}가 채운다.
  *
- * <p>바로가기는 메뉴를 되풀이하지 않고 <b>비로그인도 갈 수 있는 곳</b>만 둔다. 문제 목록과
- * 복습은 로그인해야 열리는데, 화면 맨 아래에서 눌렀다가 로그인으로 튕기면 길을 잃는다.
+ * <p>바로가기는 헤더의 학습 메뉴와 같은 목록이다({@code items}). 등급으로 이미 걸러져 있어
+ * 비로그인에게 복습처럼 로그인해야 열리는 곳은 나오지 않는다.
  */
-function footerHtml() {
+function footerHtml(items) {
   return `<footer class="shell-foot">
     <div class="shell-foot-inner">
       <div class="shell-foot-about">
@@ -459,9 +459,7 @@ function footerHtml() {
       </div>
       <nav class="shell-foot-links" aria-label="바로가기">
         <span class="shell-foot-label">바로가기</span>
-        <a href="/">${isLoggedIn() ? "노선도" : "소개"}</a>
-        <a href="/documents.html">개념 문서</a>
-        <a href="/community.html">커뮤니티</a>
+        ${items.map(m => `<a href="${m.href}">${escapeHtml(menuLabel(m))}</a>`).join("")}
       </nav>
       <div class="shell-foot-links">
         <span class="shell-foot-label">만든 곳</span>
