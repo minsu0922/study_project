@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 · 역 공사 — csquiz</title>
+<script>
+/* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — FOUC 방지. */
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-shell">
+<div id="shell"></div>
+
+<main class="container admin stations-page">
+  <h1>역 공사</h1>
+  <div id="guard"></div>
+
+  <div id="adminUi" hidden>
+    <p class="meta" id="summary"></p>
+    <div id="message"></div>
+    <div id="codeNote"></div>
+    <div class="st-tabs" id="lineTabs" role="group" aria-label="노선 고르기"></div>
+    <div class="st-grid">
+      <section class="st-list" aria-label="공사 중인 역">
+        <div class="st-head" aria-hidden="true"><span>역</span><span>공사 단계</span><span>기다림</span><span>다음 할 일</span></div>
+        <div id="stationList"></div>
+        <p class="meta st-foot">다음 단계가 가까운 역이 위로 옵니다. 같으면 기다리는 사람이 많은 역이 먼저입니다.</p>
+      </section>
+      <aside class="st-side" id="stationSide" aria-label="고른 역" aria-live="polite"></aside>
+    </div>
+    <section class="card st-noproblem" id="noProblem" hidden></section>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/buu.js"></script>
+<script src="/admin/js/admin-shell.js"></script>
+<script src="/admin/js/admin-common.js"></script>
+<script>
+/* 역 공사 — GET /api/admin/stations(설계 2026-12-02-station-admin-code-line). 고치는 일은 링크로 보낸 화면에서 한다 */
+const $ = id => document.getElementById(id);
+const STEPS = {
+  CONCEPT: ["글의 주제", "문서 초안", "역 열림", "문제 승인"],
+  CODE: ["코드 주제", "문제 생성", "문제 검수", "역 열림"],
+};
+const STEP_TEXT = {
+  CONCEPT: ["입문편과 심화편의 「글의 주제」를 사람이 씁니다", "배치가 두 편을 만들어 검수함에 올립니다",
+    "초안을 승인하면 역이 열리고 기다리던 사람에게 알림이 갑니다", "문제를 승인하면 불을 켤 수 있습니다"],
+  CODE: ["주제 대기열에 코드 주제를 적습니다", "주간 코드 배치가 다섯 문제를 만듭니다",
+    "문제를 승인하면 역이 열립니다", "사용자 노선도에 나옵니다"],
+};
+const NEXT = {
+  TOPIC_BOX: { text: "글의 주제 쓰기", href: s => `/admin/topic.html?id=${s.id}` },
+  REVIEW_DOCUMENT: { text: "초안 검수하기", href: () => "/admin/llm.html?kind=document&status=PENDING" },
+  REVIEW_PROBLEM: { text: "문제 검수하기", href: s => `/admin/llm.html?kind=${s.kind === "CODE" ? "code" : "concept"}&status=PENDING` },
+  BATCH: { text: "배치가 만들어요", href: null },
+};
+
+let data = null;
+let line = "ALL";
+let selected = null;
+
+if (initAdminPage("stations")) start();
+
+async function start() {
+  try {
+    data = await api("/api/admin/stations");
+  } catch (e) {
+    showErrorAlert($("message"), e, "역 공사 현황을 불러오지 못했습니다");
+    return;
+  }
+  const code = data.building.filter(s => s.kind === "CODE").length;
+  $("summary").textContent = `공사 중 ${data.building.length - code}곳 · 열렸지만 문제가 없는 역 ${data.noProblem.length}곳 · 자바 코드 노선 공사 중 ${code}곳`;
+  if (data.unusedCodeTopics === 0) {
+    $("codeNote").innerHTML = `<div class="alert info">안 쓴 코드 주제가 없습니다. 배치는 가장 오래 안 쓴 주제를 다시 써서 있는 역에 문제만 늘립니다.
+      새 코드 역을 열려면 <a href="/admin/topics.html">주제 대기열</a>에 코드 주제를 더하세요.</div>`;
+  }
+  selected = data.building[0] || null;
+  $("lineTabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-line]");
+    if (!b) return;
+    line = b.dataset.line;
+    selected = shown()[0] || null;
+    render();
+  });
+  $("stationList").addEventListener("click", e => {
+    const row = e.target.closest("[data-pick]");
+    if (!row || e.target.closest("a")) return;
+    selected = data.building.find(s => s.id === Number(row.dataset.pick));
+    render();
+    $("stationList").querySelector(`[data-pick="${selected.id}"]`).focus();
+  });
+  render();
+  renderNoProblem();
+}
+
+const shown = () => data.building.filter(s => line === "ALL" || s.lineCode === line);
+
+function render() {
+  const lines = [];
+  data.building.forEach(s => { if (!lines.some(l => l.code === s.lineCode)) lines.push({ code: s.lineCode, label: s.lineLabel, colorNo: s.colorNo }); });
+  $("lineTabs").innerHTML = [{ code: "ALL", label: "전체", colorNo: 0 }, ...lines].map(l => {
+    const n = l.code === "ALL" ? data.building.length : data.building.filter(s => s.lineCode === l.code).length;
+    return `<button type="button" data-line="${escapeHtml(l.code)}" aria-pressed="${l.code === line}" style="--c:${l.colorNo ? `var(--line-${l.colorNo})` : "var(--text)"}">${escapeHtml(l.label)} <span>${n}</span></button>`;
+  }).join("");
+  const rows = shown();
+  $("stationList").innerHTML = rows.length === 0 ? `<p class="meta st-empty">공사 중인 역이 없어요.</p>` : rows.map(s => `
+    <div class="st-row${s === selected ? " is-on" : ""}" data-pick="${s.id}" tabindex="0" role="button" aria-pressed="${s === selected}" style="--c:var(--line-${s.colorNo})">
+      <div><b>${escapeHtml(s.name)}</b><span class="st-tag">${escapeHtml(s.lineLabel)}</span></div>
+      ${trackHtml(s)}
+      <span class="st-wait">${s.waiting}명</span>
+      ${nextHtml(s)}
+    </div>`).join("");
+  $("stationList").querySelectorAll("[data-pick]").forEach(row => row.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); row.click(); }
+  }));
+  renderSide();
+}
+
+function dotClass(i, stage) {
+  return i < stage ? "done" : i === stage ? "now" : "";
+}
+
+function trackHtml(s) {
+  return `<ol class="st-track" aria-label="공사 단계, ${STEPS[s.kind].length}단계 중 ${s.stage}단계 끝냄">${STEPS[s.kind].map((n, i) =>
+    `<li class="${dotClass(i, s.stage)}"><i></i>${n}</li>`).join("")}</ol>`;
+}
+
+function nextHtml(s) {
+  const n = NEXT[s.next];
+  return n.href ? `<a class="btn st-next" href="${n.href(s)}">${n.text}${s.pending ? ` ${s.pending}` : ""}</a>` : `<span class="meta">${n.text}</span>`;
+}
+
+function renderSide() {
+  const s = selected;
+  if (!s) { $("stationSide").innerHTML = ""; return; }
+  const talk = s.next === "TOPIC_BOX" ? "글의 주제를 써 주면 배치가 문서를 지어요."
+    : s.next === "REVIEW_DOCUMENT" ? "초안이 도착했어요. 승인하면 역이 열려요!"
+    : s.next === "REVIEW_PROBLEM" ? "문제를 승인하면 역이 열려요!" : "배치가 짓는 중이에요. 기다려 볼까요?";
+  $("stationSide").innerHTML = `
+    <div class="sign" style="--c:var(--line-${s.colorNo})"><span class="sign-line">${escapeHtml(s.lineLabel)} 노선</span>
+      <h2>${escapeHtml(s.name)}</h2><p>공사 중 · ${STEPS[s.kind][Math.min(s.stage, 3)]} 단계</p></div>
+    <p class="meta">${escapeHtml(s.topic)}</p>
+    <ol class="card st-steps">${STEPS[s.kind].map((n, i) => `<li class="${dotClass(i, s.stage)}" style="--c:var(--line-${s.colorNo})"><i></i>
+      <div><b>${n}</b><span class="meta">${STEP_TEXT[s.kind][i]}</span></div></li>`).join("")}</ol>
+    <div class="card"><b>열리면 알림을 받을 사람 ${s.waiting}명</b><p class="meta">기다리는 사람이 많은 역부터 지으면 좋아요.</p></div>
+    <div class="st-buu"><div aria-hidden="true">${buuSvg("CHIEF", "work")}</div><p>${talk}</p></div>`;
+}
+
+function renderNoProblem() {
+  if (data.noProblem.length === 0) return;
+  $("noProblem").innerHTML = `<b>열렸지만 불을 켤 수 없는 역</b> <span class="meta">문서는 나왔는데 승인된 문제가 없어요.</span>
+    <div class="st-chips">${data.noProblem.map(s => `<a href="${NEXT.REVIEW_PROBLEM.href(s)}" style="--c:var(--line-${s.colorNo})">${escapeHtml(s.name)} · ${escapeHtml(s.lineLabel)}</a>`).join("")}</div>`;
+  $("noProblem").hidden = false;
+}
+</script>
+</body>
+</html>

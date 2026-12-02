@@ -53,6 +53,7 @@ class AdminPageStructureTest {
             "quality.html",
             "reports.html",
             "settings.html",
+            "stations.html",
             "topic.html",
             "doc-review.html",
             "topics.html",
