@@ -488,7 +488,9 @@ async function loadList() {
   let data;
   showLoading(document.getElementById("list"));
   try {
-    data = await api("/api/problems?" + params.toString());
+    // 줄의 역 이름표(stationTag)는 노선도를 받아야 붙는다. 첫 목록이 먼저 오면 이름표 없이 그려졌다.
+    // mapReady는 실패해도 이행되므로 노선도를 못 받아도 목록은 나온다
+    [data] = await Promise.all([api("/api/problems?" + params.toString()), mapReady]);
   } catch (e) {
     document.getElementById("list").innerHTML =
       `<div class="pl-empty">목록을 불러오지 못했어요.<br><span class="meta">${escapeHtml(e.message)}</span></div>`;
