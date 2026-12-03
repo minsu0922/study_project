@@ -1402,6 +1402,11 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
 .next-reads .section-label { margin-top: 0; }
 .next-reads-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .next-reads-list .next-edition { margin-top: 0; }
+/* 이어지는 주제 카드(document.html). 링크가 여럿이라 카드 전체를 링크로 두지 않는다 */
+.doc-near .label { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); }
+.doc-near .doc-dot { display: inline-block; flex: none; }
+.doc-near-go { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: var(--fs-2); font-weight: 600; }
+.doc-near-go a { padding: 6px 0; }
 .badge.green { background: var(--correct-bg); color: var(--correct); } /* 졸업 표시용 */
 
 .meta { color: var(--muted); font-size: var(--fs-1); }
@@ -4128,8 +4133,9 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .map-docs b { flex: none; margin-left: auto; }
 .map-docs b, .mn-go a { color: var(--primary-dark); font-size: var(--fs-2); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .map-go { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.mn { margin-top: 14px; }
-.mn h4 { margin: 0 0 8px; font-size: var(--fs-3); }
+.mn { margin: 14px 0; }
+.mn h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: var(--fs-3); }
+.mn-count { padding: 0 8px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-1); line-height: 1.6; }
 .mn-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 10px; }
 .mn article { max-width: 560px; padding: 10px 12px 12px; background: var(--card); border: 1px solid var(--border); }
 .mn svg { display: block; width: 100%; height: auto; max-width: 400px; margin: 0 auto; }

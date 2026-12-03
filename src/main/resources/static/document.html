@@ -58,6 +58,7 @@ try {
     <div id="practice" hidden></div>
     <a class="next-edition" id="nextEdition" hidden></a>
     <!-- 다음 주제 두 편. 자세한 판단은 renderNextReads 주석 -->
+    <section class="next-reads" id="nearTopics" hidden></section>
     <section class="next-reads" id="nextReads" hidden></section>
     <p class="meta" id="source" style="margin-top:12px"></p>
   </article>
@@ -242,6 +243,41 @@ async function renderNextReads(slug) {
   el.hidden = false;
 }
 
+/* 이어지는 주제 — 관리자가 승인한 주제 쌍(노선도 「이어지는 주제」와 같은 데이터, GET /api/map).
+ * 노선도에서는 역을 눌러야 보여 거의 읽히지 않았다. 다 읽은 자리가 다음 주제를 고르는 때라 여기에도 둔다.
+ * 실패하거나 이어진 주제가 없으면 칸을 숨긴 채 둔다. */
+async function renderNearTopics(slug) {
+  let map;
+  try {
+    map = await api("/api/map");
+  } catch (e) {
+    return;
+  }
+  const index = new Map();
+  let mine = null;
+  (map.domains || []).forEach(d => d.topics.forEach(t => {
+    index.set(t.id, { topic: t, domain: d });
+    if (t.documents.some(doc => doc.slug === slug)) mine = t.id;
+  }));
+  if (mine === null) return;
+  const near = (map.links || []).filter(l => l.a === mine || l.b === mine)
+    .map(l => ({ ...index.get(l.a === mine ? l.b : l.a), reason: l.reason }))
+    .filter(o => o.topic && o.topic.documents.length > 0);
+  if (near.length === 0) return;
+  const el = document.getElementById("nearTopics");
+  el.innerHTML = `<div class="section-label">이어지는 주제</div><div class="next-reads-list">` + near.map(({ topic: t, domain: d, reason }) => {
+    const docs = [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"));
+    return `<div class="next-edition doc-near">
+      <span class="label"><i class="doc-dot" style="--c:var(--line-${d.colorNo})" aria-hidden="true"></i>${escapeHtml(d.label)}</span>
+      <span class="name">${escapeHtml(t.shortName)}</span>
+      ${reason ? `<span class="hint">${escapeHtml(reason)}</span>` : ""}
+      <span class="doc-near-go">${docs.map(doc => `<a href="/document.html?slug=${encodeURIComponent(doc.slug)}">${
+        doc.edition === "ADVANCED" ? "심화편" : "입문편"} 읽기</a>`).join("")}<a href="/map.html#${encodeURIComponent(d.code)}-${t.id}">노선도에서 보기</a></span>
+    </div>`;
+  }).join("") + `</div>`;
+  el.hidden = false;
+}
+
 async function loadDoc() {
   const slug = new URLSearchParams(location.search).get("slug");
   const msg = document.getElementById("message");
@@ -307,6 +343,7 @@ async function loadDoc() {
     renderDiagrams(bodyEl);   // 기다리지 않는다 — 그림은 늦게 와도 글은 먼저 읽힌다
     renderFigures(bodyEl);    // 손으로 그린 그림도 마찬가지
     renderNextReads(d.slug);  // 이것도 기다리지 않는다
+    renderNearTopics(d.slug);
 
     if (d.source) {
       document.getElementById("source").innerHTML =

@@ -1,5 +1,5 @@
 /* 기술 노선도 — GET /api/map (공개, 로그인했으면 내 진도가 실린다).
- * 노선마다 선 하나에 모든 역과 이름을 그린다. 역을 누르면 그 노선 아래에 설명·문서·이어지는 주제가 펼쳐진다.
+ * 노선마다 선 하나에 모든 역과 이름을 그린다. 역을 누르면 그 노선 아래에 설명·이어지는 주제·문서가 펼쳐진다.
  * 이어지는 주제는 펼친 칸에서만 두 노선이 만나는 그림과 이유로 보인다. 역마다 표시를 얹거나 노선 사이를 이은 그림은 어지러워서 버렸다.
  * 문서가 없는 역은 숨긴다. 절반이 넘어서 늘 그리면 빈 노선도로 보인다. */
 
@@ -306,15 +306,15 @@ function infoHtml(id) {
     }).join("")}</ul>`;
   }
   return `<div class="map-info" id="mapInfo"><button type="button" class="map-info-close" data-close aria-label="닫기">✕</button>
-    <h3>${escapeHtml(t.shortName)}</h3>${courseNote(id)}${t.description ? `<p>${escapeHtml(t.description)}</p>` : ""}${body}${nearHtml(id)}</div>`;
+    <h3>${escapeHtml(t.shortName)}</h3>${courseNote(id)}${t.description ? `<p>${escapeHtml(t.description)}</p>` : ""}${nearHtml(id)}${body}</div>`;
 }
 
-/* ── 이어지는 주제 ── */
+/* ── 이어지는 주제 ── 설명 바로 아래에 둔다. 문서 목록 뒤에 두면 펼친 칸을 끝까지 내려야 보여서 거의 안 읽혔다 */
 function nearHtml(id) {
   const to = nearOf(id);
   if (to.length === 0) return "";
   const wide = window.matchMedia("(min-width: 768px)").matches;
-  return `<div class="mn"><h4>이어지는 주제</h4><div class="mn-list">${to.map(o => `<article>${jointSvg(id, o, wide)}
+  return `<div class="mn"><h4>이어지는 주제 <span class="mn-count">${to.length}</span></h4><div class="mn-list">${to.map(o => `<article>${jointSvg(id, o, wide)}
     ${o.reason ? `<p>${escapeHtml(o.reason)}</p>` : ""}
     <div class="mn-go"><button type="button" data-go="${o.topic.id}" style="--k:${lineColor(o.domain)}">${escapeHtml(o.topic.shortName)} 보기</button>${nearDocs(o.topic)}</div></article>`).join("")}</div></div>`;
 }
