@@ -92,10 +92,19 @@ function pickFromHash() {
 }
 
 function renderHomeMap() {
-  document.getElementById("hmTabs").innerHTML = hmLines.map(d => `
-    <button type="button" data-line="${escapeHtml(d.code)}" aria-pressed="${d === hmLine}" style="--c:var(--line-${d.colorNo})">
-      ${escapeHtml(d.label)} <span>${hmLit(d)}/${hmOpen(d).length}역</span>${d.topics.some(hmFresh) ? hmNew : ""}</button>`).join("")
-    + `<a href="/map.html">모든 노선 보기</a>`;
+  // 칩은 한 줄이다. 켠 역 수는 고른 노선에만 단다 — 열한 개에 다 달면 줄이 넘치고 숫자만 어지럽게 반복됐다
+  const tabs = document.getElementById("hmTabs");
+  tabs.innerHTML = hmLines.map(d => `
+    <button type="button" data-line="${escapeHtml(d.code)}" aria-pressed="${d === hmLine}" style="--c:var(--line-${d.colorNo})"
+      aria-label="${escapeHtml(`${d.label}, ${hmLit(d)}/${hmOpen(d).length}역 켜짐`)}">
+      ${escapeHtml(d.label)}${d === hmLine ? ` <span>${hmLit(d)}/${hmOpen(d).length}역</span>` : ""}${d.topics.some(hmFresh) ? hmNew : ""}</button>`).join("");
+  // 뒤쪽 노선을 고르고 들어오면(새 역 띠, 주소) 그 칩이 줄 밖에 숨지 않게 보이는 자리로 민다
+  const on = tabs.querySelector('[aria-pressed="true"]');
+  // 다 보이는 칩은 건드리지 않는다. 누를 때마다 줄이 움직이면 누른 자리가 손 밑에서 사라진다.
+  // .hm-tabs가 relative라 offsetLeft는 줄 안 자리다. 오른쪽 32px은 흐리게 가린 자리라 안 보이는 셈 친다
+  if (on && (on.offsetLeft < tabs.scrollLeft || on.offsetLeft + on.offsetWidth > tabs.scrollLeft + tabs.clientWidth - 32)) {
+    tabs.scrollLeft = Math.max(0, on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2);
+  }
   drawLine();
   renderStation();
 }

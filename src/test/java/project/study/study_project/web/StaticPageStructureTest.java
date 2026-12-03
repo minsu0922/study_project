@@ -216,7 +216,8 @@ class StaticPageStructureTest {
     @DisplayName("모든 노선으로 가는 길이 홈과 코스 화면에 있다")
     void allLinesIsReachable() throws IOException {
         assertThat(read("paths.html")).contains("href=\"/map.html\"");
-        assertThat(read("js/home-map.js")).contains("href=\"/map.html\"");
+        // 홈의 링크는 노선 칩 줄 옆에 고정으로 둔다(칩만 옆으로 밀린다)
+        assertThat(read("index.html")).contains("href=\"/map.html\"");
     }
 
     /** 폰 탭바는 다섯 칸이다. 여섯째는 shell.js의 slice가 조용히 잘라 메뉴에서 사라진다. */
