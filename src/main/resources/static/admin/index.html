@@ -52,7 +52,7 @@ try {
     <details id="learningStats">
       <summary id="learningSummary">학습 통계</summary>
 
-      <h3 style="margin-top:20px">도메인별 정답률
+      <h3 style="margin-top:20px">분야별 정답률
         <select id="domainSort" class="sort-select">
           <option value="asc">낮은 순 — 약한 영역부터</option>
           <option value="desc">높은 순 — 너무 쉬운 영역부터</option>
@@ -179,7 +179,7 @@ async function loadUsage() {
   } catch (e) {
     document.getElementById("usageKpis").innerHTML = "";
     document.getElementById("usageChart").innerHTML =
-      `<div class="meta">이용 추이를 불러오지 못했습니다: ${escapeHtml(e.message)}</div>`;
+      `<div class="meta">이용 추이를 불러오지 못했어요: ${escapeHtml(e.message)}</div>`;
   }
 }
 
@@ -243,7 +243,7 @@ function renderUsageChart() {
   const head = `<div class="usage-chart-head"><b>${m.chart}</b>
     <span class="meta">최근 ${usageState.days}일 · 막대 하나가 하루 · 점선은 ${key === "rate" ? "제출 있던 날의 " : "하루 "}평균 ${avgText}</span></div>`;
   if (!present.some(v => v > 0)) {
-    box.innerHTML = head + `<div class="usage-empty">이 기간엔 ${m.label === "정답률" ? "제출" : m.label} 기록이 없습니다.</div>`;
+    box.innerHTML = head + `<div class="usage-empty">이 기간엔 ${m.label === "정답률" ? "제출" : m.label} 기록이 없어요.</div>`;
     return;
   }
 
@@ -316,7 +316,7 @@ async function loadDashboard() {
     domainStats = d.domainStats;
     renderLearningStats(d);
   } catch (e) {
-    showErrorAlert(document.getElementById("guard"), e, "학습 현황을 불러오지 못했습니다");
+    showErrorAlert(document.getElementById("guard"), e, "학습 현황을 불러오지 못했어요");
   }
 }
 
@@ -342,7 +342,7 @@ function renderLearningStats(d) {
   document.getElementById("learningSummary").innerHTML = enough
     ? `학습 통계 <span class="meta">(제출 ${submissions}건)</span>`
     : `학습 통계 <span class="meta">— 제출 ${submissions}건.
-       ${LEARNING_STATS_MIN_SUBMISSIONS}건쯤부터 읽을 만해집니다(펼쳐 볼 수는 있습니다)</span>`;
+       ${LEARNING_STATS_MIN_SUBMISSIONS}건쯤부터 읽을 만해져요(펼쳐 볼 수는 있어요)</span>`;
   panel.open = enough;
 
   renderDomainChart(d.domainStats);
@@ -409,7 +409,7 @@ function loadProblemStats(opts = {}) {
 function renderDomainChart(rows) {
   const box = document.getElementById("domainChart");
   if (!rows || rows.length === 0) {
-    box.innerHTML = `<div class="meta">아직 제출 데이터가 없습니다. 제출이 쌓이면 도메인별 정답률이 여기 표시됩니다.</div>`;
+    box.innerHTML = `<div class="meta">아직 제출 데이터가 없어요. 제출이 쌓이면 분야별 정답률이 여기 표시돼요.</div>`;
     return;
   }
   const desc = document.getElementById("domainSort").value === "desc";

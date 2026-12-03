@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>관리자 · 이어지는 주제 — csquiz</title>
+<title>관리자 · 노선도 — csquiz</title>
 <script>
 /* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — FOUC 방지. */
 try {
@@ -17,19 +17,23 @@ try {
 <div id="shell"></div>
 
 <main class="container admin lines-page">
-  <h1>이어지는 주제</h1>
+  <h1>노선도</h1>
   <div id="guard"></div>
 
   <div id="adminUi" hidden>
-    <p class="meta">로드맵의 노선도에서 어느 역끼리 이어지는지 정합니다. 승인한 쌍은 두 역의 「이어지는 주제」에 이유와 함께 나옵니다.
+    <nav class="tabs" aria-label="노선도 화면">
+      <a class="tab-btn" href="/admin/stations.html">역 공사</a>
+      <a class="tab-btn active" href="/admin/lines.html" aria-current="page">이어지는 주제</a>
+    </nav>
+    <p class="meta">노선도에서 어느 역끼리 이어지는지 정해요. 승인한 쌍은 두 역의 「이어지는 주제」에 이유와 함께 나와요.
       <a href="/map.html" target="_blank" rel="noopener">사용자 화면 열기 ↗</a></p>
     <div id="message"></div>
 
     <section>
       <div class="card">
         <p style="margin-top:0"><b id="unchecked"></b></p>
-        <p class="meta">AI가 주제 문장과 메모의 「핵심 개념」·「다루지 않을 것」을 읽고 주제마다 두 곳까지 후보를 냅니다.
-          승인한 것만 노선도에 나옵니다. <b>누를 때마다 API 요금이 나옵니다.</b></p>
+        <p class="meta">AI가 주제 문장과 메모의 「핵심 개념」·「다루지 않을 것」을 읽고 주제마다 두 곳까지 후보를 내요.
+          승인한 것만 노선도에 나와요. <b>누를 때마다 API 요금이 나와요.</b></p>
         <button type="button" id="findBtn">이어지는 주제 찾기</button>
       </div>
       <details class="card form-panel">
@@ -38,7 +42,7 @@ try {
           <div class="field" style="flex:1 1 300px"><label for="hA">첫 주제</label><select id="hA"></select></div>
           <div class="field" style="flex:1 1 300px"><label for="hB">둘째 주제 <span class="meta">(분야가 달라야 해요)</span></label><select id="hB"></select></div>
         </div>
-        <div class="field"><label for="hReason">함께 다루는 장치 한 줄. 노선도에 그대로 나옵니다 <span class="meta">(선택)</span></label>
+        <div class="field"><label for="hReason">함께 다루는 장치 한 줄. 노선도에 그대로 나와요 <span class="meta">(선택)</span></label>
           <input type="text" id="hReason" maxlength="200" placeholder="커밋과 롤백"></div>
         <div class="ln-acts"><button type="button" id="hSave">잇기</button></div>
       </details>
@@ -66,7 +70,7 @@ let status = "CANDIDATE";
 let topics = [];         // 개념 주제 전부
 let domainRows = [];     // 분야 설정(차례와 노선 색)
 
-if (initAdminPage("lines")) start();
+if (initAdminPage("map")) start();
 
 async function start() {
   wire();
@@ -78,7 +82,7 @@ async function start() {
     renderLinks();   // 노선 색은 분야 설정을 받아야 안다
     renderTopicSelects();
   } catch (e) {
-    showErrorAlert($("message"), e, "이어지는 주제를 불러오지 못했습니다");
+    showErrorAlert($("message"), e, "이어지는 주제를 불러오지 못했어요");
   }
 }
 
@@ -91,7 +95,7 @@ function wire() {
   });
   $("linkList").addEventListener("click", onLinkClick);
   // 요금이 나오는 일이라 두 번 눌러야 나간다
-  $("findBtn").addEventListener("click", e => armedAction(e.currentTarget, findCandidates, "요금이 나옵니다. 한 번 더 누르기"));
+  $("findBtn").addEventListener("click", e => armedAction(e.currentTarget, findCandidates, "요금이 나와요. 한 번 더 누르기"));
   $("hSave").addEventListener("click", saveByHand);
 }
 
@@ -103,8 +107,8 @@ async function loadLinks() {
 
 function renderLinks() {
   $("unchecked").textContent = links.uncheckedTopics === 0
-    ? "이어지는 주제를 확인하지 않은 주제가 없습니다."
-    : `이어지는 주제를 확인하기 전인 주제 ${links.uncheckedTopics}개 — 한 번에 ${links.batchSize}개까지 묻습니다.`;
+    ? "이어지는 주제를 확인하지 않은 주제가 없어요."
+    : `이어지는 주제를 확인하기 전인 주제 ${links.uncheckedTopics}개 — 한 번에 ${links.batchSize}개까지 물어요.`;
   $("findBtn").disabled = links.uncheckedTopics === 0;
   const counts = { CANDIDATE: links.candidates, APPROVED: links.approved, REJECTED: links.rejected };
   document.querySelectorAll("#statusTabs [data-status]").forEach(b => {
@@ -148,7 +152,7 @@ async function onLinkClick(e) {
   try {
     await api(`/api/admin/topic-links/${id}/${act}`, { method: "POST" });
     await loadLinks();
-    showOk($("message"), `${link.a.name} ↔ ${link.b.name}: ${act === "approve" ? "승인했습니다" : "거절했습니다"}`);
+    showOk($("message"), `${link.a.name} ↔ ${link.b.name}: ${act === "approve" ? "승인했어요" : "거절했어요"}`);
   } catch (err) {
     showError($("message"), err);
     btn.disabled = false;
@@ -162,7 +166,7 @@ async function findCandidates() {
   try {
     const r = await api("/api/admin/topic-links/candidates", { method: "POST" });
     status = "CANDIDATE";
-    showOk($("message"), `주제 ${r.asked}개를 물어 후보 ${r.saved}쌍을 받았습니다`);
+    showOk($("message"), `주제 ${r.asked}개를 물어 후보 ${r.saved}쌍을 받았어요`);
   } catch (e) {
     showError($("message"), e);
   } finally {
@@ -196,7 +200,7 @@ async function saveByHand() {
     status = "APPROVED";
     $("hReason").value = "";
     await loadLinks();
-    showOk($("message"), "두 주제를 이었습니다");
+    showOk($("message"), "두 주제를 이었어요");
   } catch (e) {
     showError($("message"), e);
   }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>관리자 · 로드맵 — csquiz</title>
+<title>관리자 · 코스 — csquiz</title>
 <script>
 /* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — FOUC 방지. */
 try {
@@ -17,7 +17,7 @@ try {
 <div id="shell"></div>
 
 <main class="container admin">
-  <h1>로드맵</h1>
+  <h1>코스</h1>
   <div id="guard"></div>
 
   <div id="adminUi" hidden>
@@ -49,7 +49,7 @@ try {
         <div class="field" style="flex:none"><label for="pOrder">목록 순서 <span class="meta">(작을수록 위)</span></label>
           <input type="number" id="pOrder" min="0" max="9999" value="0"></div>
         <div class="field"><label><input type="checkbox" id="pPublished"> 사용자에게 공개</label>
-          <div class="meta">끄면 "만드는 중"으로 남고 사용자 로드맵 목록에 안 보여요.</div></div>
+          <div class="meta">끄면 "만드는 중"으로 남고 사용자 코스 목록에 안 보여요.</div></div>
       </div>
 
       <!-- 왼쪽: 고른 단계(순서대로). 오른쪽: 문서 고르기. 좁으면 위아래로 쌓인다 -->
@@ -303,7 +303,7 @@ async function loadDomainOrder(want) {
     oSaved = JSON.stringify(orderList.map(d => d.id));
     renderDomainOrder();
   } catch (e) {
-    showErrorAlert($("oMessage"), e, "순서를 불러오지 못했습니다");
+    showErrorAlert($("oMessage"), e, "순서를 불러오지 못했어요");
   }
 }
 
@@ -331,7 +331,7 @@ async function saveDomainOrder(ids) {
     renderDomainOrder();
     msg.innerHTML = `<div class="alert info">${ids.length ? "저장했어요. 사용자 코스에 바로 반영돼요." : "기본 순서로 되돌렸어요."}</div>`;
   } catch (e) {
-    showErrorAlert(msg, e, "저장하지 못했습니다");
+    showErrorAlert(msg, e, "저장하지 못했어요");
   }
 }
 
@@ -404,7 +404,7 @@ async function loadOptions() {
       domains.map(([v, l]) => `<option value="${escapeHtml(v)}">${escapeHtml(l)}</option>`).join(""));
     renderOptions();
   } catch (e) {
-    showErrorAlert($("pDocs"), e, "문서 목록을 불러오지 못했습니다");
+    showErrorAlert($("pDocs"), e, "문서 목록을 불러오지 못했어요");
   }
 }
 
@@ -444,7 +444,7 @@ async function loadPaths() {
   try {
     rows = await api("/api/admin/learning-paths");
   } catch (e) {
-    showErrorAlert(mount, e, "목록을 불러오지 못했습니다");
+    showErrorAlert(mount, e, "목록을 불러오지 못했어요");
     return;
   }
   const body = rows.length === 0
@@ -499,7 +499,7 @@ async function openEditor(id) {
       p = await api(`/api/admin/learning-paths/${id}`);
     } catch (e) {
       showTab("custom");
-      showErrorAlert($("pathList"), e, "코스를 불러오지 못했습니다");
+      showErrorAlert($("pathList"), e, "코스를 불러오지 못했어요");
       return;
     }
     editingId = id;
@@ -554,9 +554,9 @@ async function submit() {
     await loadPaths();
     await openEditor(saved.id);
     $("pMessage").innerHTML = `<div class="alert info">${created ? "만들었어요." : "저장했어요."}${
-      body.published ? " 사용자 로드맵에 바로 보여요." : " 공개를 켜기 전까지는 사용자에게 안 보여요."}</div>`;
+      body.published ? " 사용자 코스 목록에 바로 보여요." : " 공개를 켜기 전까지는 사용자에게 안 보여요."}</div>`;
   } catch (e) {
-    showErrorAlert(msg, e, "저장하지 못했습니다");
+    showErrorAlert(msg, e, "저장하지 못했어요");
   } finally {
     btn.disabled = false;
   }
@@ -569,7 +569,7 @@ async function removePath() {
     await loadPaths();
     showTab("custom");
   } catch (e) {
-    showErrorAlert($("pMessage"), e, "지우지 못했습니다");
+    showErrorAlert($("pMessage"), e, "지우지 못했어요");
   }
 }
 </script>

@@ -45,11 +45,9 @@ const ADMIN_MENUS = [
     { key: "problems",  label: "문제",      href: "/admin/problems.html",  icon: "list" },
     { key: "documents", label: "문서",      href: "/admin/documents.html", icon: "book" },
     // 문서를 순서대로 엮은 추천 코스(docs/26). 분야별·코드 코스는 규칙으로 만들어 여기 없다
-    { key: "paths",     label: "로드맵",    href: "/admin/paths.html",     icon: "route" },
-    // 공사 중인 역의 단계와 다음 할 일(설계 2026-12-02-station-admin-code-line)
-    { key: "stations",  label: "역 공사",   href: "/admin/stations.html",  icon: "wrench" },
-    // 노선도에서 어느 역끼리 이어지는지
-    { key: "lines",     label: "이어지는 주제", href: "/admin/lines.html",     icon: "transit" },
+    { key: "paths",     label: "코스",      href: "/admin/paths.html",     icon: "route" },
+    // 사용자 노선도에 나오는 것 — 역 공사(stations.html)와 이어지는 주제(lines.html)를 탭 둘로 둔다
+    { key: "map",       label: "노선도",    href: "/admin/stations.html",  icon: "transit" },
   ]},
   // 이 묶음의 화면은 전부 Claude를 부른다(주제 대기열은 배치가 부를 것을 정한다).
   { group: "AI 생성", items: [
@@ -278,7 +276,7 @@ function wireJump() {
     try {
       r = await api(`/api/admin/lookup?q=${encodeURIComponent(q)}`);
     } catch (err) {
-      if (mine === seq) show(`<p class="bar-jump-empty">찾지 못했습니다: ${escapeHtml(err.message)}</p>`);
+      if (mine === seq) show(`<p class="bar-jump-empty">찾지 못했어요: ${escapeHtml(err.message)}</p>`);
       return;
     }
     if (mine !== seq) return; // 늦게 온 앞 검색의 답은 버린다
@@ -380,11 +378,11 @@ function renderSearchGuide(scope) {
           </a>
           <a href="#" class="x" data-forget="${escapeHtml(h.q)}" aria-label="${escapeHtml(h.q)} 기록 지우기">✕</a>
         </div>`).join("")
-    : `<p class="bar-jump-empty">아직 없습니다. 결과로 이동한 검색어가 여기에 쌓입니다.</p>`;
+    : `<p class="bar-jump-empty">아직 없어요. 결과로 이동한 검색어가 여기에 쌓여요.</p>`;
   return `
     <div class="bar-jump-group">찾을 수 있는 것</div>
     <div class="bar-jump-chips">${chips}</div>
-    <p class="bar-jump-hint">#7339처럼 번호, 제목·지문 일부, 아이디나 닉네임을 칩니다.</p>
+    <p class="bar-jump-hint">#7339처럼 번호, 제목·지문 일부, 아이디나 닉네임을 쳐요.</p>
     <div class="bar-jump-group">자주 찾은 검색어</div>
     ${rows}`;
 }
@@ -412,7 +410,7 @@ function renderResults(q, r, scope) {
   // 범위를 골랐으면 결과 위에 적어 둔다. 칸의 안내 글은 글자를 치는 순간 사라진다
   const scopeLine = keep
     ? `<p class="bar-jump-hint">${keep}만 보는 중 · <a href="#" class="inline" data-scope="${scope}">전체 보기</a></p>` : "";
-  if (!kinds.length) return scopeLine + `<p class="bar-jump-empty">"${escapeHtml(q)}"에 맞는 것이 없습니다.</p>`;
+  if (!kinds.length) return scopeLine + `<p class="bar-jump-empty">"${escapeHtml(q)}"에 맞는 것이 없어요.</p>`;
   return scopeLine + kinds.map(([name, section, toRow, moreHref]) => `
     <div class="bar-jump-group">${name}</div>
     ${section.items.map(toRow).map(([href, key, text, tag]) => `
@@ -439,7 +437,7 @@ function renderBatchChip(c) {
   // "일일"은 좁은 화면에서 뺀다. 돋보기가 들어가며 375px 띠가 6px 넘쳤다
   chip.innerHTML = `<span><span class="bar-wide">일일&nbsp;</span>배치 ${c.batchEnabled ? "켜짐" : "<b>꺼짐</b>"}</span><span class="bar-chip-more">· ${code}</span>`;
   chip.classList.toggle("off", !c.batchEnabled);
-  chip.title = c.batchEnabled ? "일일 배치가 켜져 있습니다. 누르면 배치 현황" : "일일 배치가 꺼져 있어 새 초안이 들어오지 않습니다. 누르면 배치 현황";
+  chip.title = c.batchEnabled ? "일일 배치가 켜져 있어요. 누르면 배치 현황" : "일일 배치가 꺼져 있어 새 초안이 들어오지 않아요. 누르면 배치 현황";
   chip.hidden = false;
 }
 
@@ -455,9 +453,9 @@ function renderPublishChip(p) {
     return;
   }
   chip.innerHTML = `<span><span class="bar-wide">보낼&nbsp;</span>변경 <b>${p.count}</b></span>`;
-  const oldest = p.oldestAt ? formatPublishTime(p.oldestAt) + "부터 쌓였습니다. " : "";
-  chip.title = `앱이 고친 파일 ${p.count}개가 아직 배치에 닿지 않았습니다. ${oldest}`
-    + "다음 일일 배치는 한국 시각 01:17입니다. 누르면 보내기 화면";
+  const oldest = p.oldestAt ? formatPublishTime(p.oldestAt) + "부터 쌓였어요. " : "";
+  chip.title = `앱이 고친 파일 ${p.count}개가 아직 배치에 닿지 않았어요. ${oldest}`
+    + "다음 일일 배치는 한국 시각 01:17이에요. 누르면 보내기 화면";
   chip.hidden = false;
 }
 

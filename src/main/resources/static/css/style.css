@@ -2302,8 +2302,12 @@ body.admin-shell {
     padding: 6px 10px; border-radius: var(--radius); min-height: 36px;
     color: var(--text-2); text-decoration: none; font-size: var(--fs-2);
   }
-  body.admin-shell .shell-link.active { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
   body.admin-shell .shell-side { scrollbar-width: thin; }
+}
+/* 지금 있는 메뉴는 사용자 화면 「나」 메뉴와 같은 노랑과 왼쪽 띠다(.my-side .my-link.active) */
+body.admin-shell .shell-link.active {
+  background: color-mix(in srgb, var(--go) 22%, var(--card)); color: var(--text); font-weight: 700;
+  box-shadow: inset 4px 0 0 var(--go);
 }
 
 /* ── 두세 갈래 전환 (내 기록의 정렬, 설정의 항목) ─────────────────────
@@ -4348,11 +4352,14 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 
 /* 관리 콘솔 「역 공사」(admin/stations.html) */
 .st-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-.st-tabs button { min-height: 36px; padding: 0 12px; border: 2px solid var(--c); border-radius: 999px; background: var(--card); color: var(--text); font-weight: 700; }
-.st-tabs button span { margin-left: 4px; font-weight: 400; }
-.st-tabs button[aria-pressed="true"] { background: var(--c); color: var(--line-plate); }
-.st-tabs button[aria-pressed="true"]:not([data-line="ALL"]) { color: var(--line-plate); }
-.st-tabs button[data-line="ALL"][aria-pressed="true"] { color: var(--bg); }
+/* 고른 값은 사용자 화면 칩과 같은 남색 채움이다. 노선은 점 하나로만 알린다 */
+.st-tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--text); font-weight: 600; }
+.st-tabs button span { font-weight: 400; color: var(--text-2); }
+.st-tabs button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.st-tabs button[aria-pressed="true"] span { color: inherit; }
+.st-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.st-tabs button[aria-pressed="true"] .st-dot { box-shadow: 0 0 0 2px #fff; }
+.st-side-head h2 { margin: 6px 0 4px; }
 .st-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
 @media (max-width: 1100px) { .st-grid { grid-template-columns: minmax(0, 1fr); } }
 .st-list { overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
@@ -4379,10 +4386,6 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .st-steps { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 12px 14px; list-style: none; }
 .st-steps li { display: flex; gap: 10px; align-items: flex-start; }
 .st-steps li span { display: block; }
-.st-buu { display: flex; align-items: flex-end; gap: 6px; }
-.st-buu > div { width: 110px; flex: none; }
-.st-buu .buu { display: block; width: 100%; height: auto; }
-.st-buu p { flex: 1; margin-bottom: 16px !important; padding: 10px 12px; border-radius: 14px 14px 14px 4px; background: var(--led); color: #fff; font-size: var(--fs-2); }
 .st-noproblem { margin-top: 16px; }
 .st-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .st-chips a { padding: 6px 12px; border: 2px solid var(--c); border-radius: 999px; color: var(--text); font-weight: 600; text-decoration: none; }
