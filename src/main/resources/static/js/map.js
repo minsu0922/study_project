@@ -351,18 +351,6 @@ function linePiece({ topic: t, domain: d }, y, above, w, named) {
     <text x="${x}" y="${above ? y - 42 : y + 51}" text-anchor="middle" font-size="12" font-weight="700" style="fill:${c}">${escapeHtml(d.label)}</text>`;
 }
 
-/** 가리킨 역과 이어진 역만 진하게 남긴다. 이어진 역이 없으면 그대로 둔다 */
-function light(id) {
-  const map = document.querySelector(".ml");
-  if (!map) return;
-  map.querySelectorAll(".is-lit").forEach(el => el.classList.remove("is-lit"));
-  const to = id ? nearOf(id) : [];
-  map.classList.toggle("is-hover", to.length > 0);
-  if (to.length === 0) return;
-  [id, ...to.map(o => o.topic.id)].forEach(i =>
-    map.querySelectorAll(`.ml-stop[data-topic="${i}"], g[data-dot="${i}"]`).forEach(el => el.classList.add("is-lit")));
-}
-
 /* ── 고르기 ── */
 const stopOf = id => document.querySelector(`.ml-stop[data-topic="${id}"]`);
 
@@ -456,20 +444,6 @@ function wire() {
     $("showNone").focus({ preventScroll: true });
     render();
   });
-  // 손가락에는 가리키기가 없다. 누를 때 흐려졌다 돌아오면 깜빡여 보인다
-  if (window.matchMedia("(hover: hover)").matches) {
-    $("mapView").addEventListener("pointerover", e => {
-      const stop = e.target.closest(".ml-stop[data-topic]");
-      light(stop ? Number(stop.dataset.topic) : null);
-    });
-    $("mapView").addEventListener("pointerleave", () => light(null));
-  }
-  // 키보드로 옮겨 다닐 때도 이어진 역을 보인다. 마우스로 누른 초점은 가리키기가 맡는다
-  $("mapView").addEventListener("focusin", e => {
-    const stop = e.target.closest(".ml-stop[data-topic]");
-    if (stop && stop.matches(":focus-visible")) light(Number(stop.dataset.topic));
-  });
-  $("mapView").addEventListener("focusout", () => light(null));
   $("mapView").addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
     if (pickedStep && (e.target.closest(".mc") || !selected)) pickStep(null);

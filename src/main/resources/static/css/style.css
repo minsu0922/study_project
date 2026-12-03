@@ -4147,12 +4147,6 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   font: inherit; font-size: var(--fs-2); font-weight: 700; cursor: pointer;
 }
 .mn article button:hover { background: var(--fill); }
-/* 역을 가리키면 이어진 역만 진하게 남는다 */
-.ml.is-hover .ml-stop:not(.is-lit), .ml.is-hover g[data-dot]:not(.is-lit) { opacity: .22; }
-.ml.is-hover .ml-strip > svg > path { opacity: .35; }
-.ml.is-hover .ml-stop.is-lit span { outline: 2px solid var(--text); }
-.ml-stop, .ml g[data-dot] { transition: opacity .12s; }
-@media (prefers-reduced-motion: reduce) { .ml-stop, .ml g[data-dot] { transition: none; } }
 @media (max-width: 767px) {
   .ml-line { grid-template-columns: minmax(0, 1fr); }
   .ml-all { margin-bottom: 10px; }
