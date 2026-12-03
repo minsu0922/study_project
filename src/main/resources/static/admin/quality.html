@@ -22,9 +22,9 @@ try {
   <div id="guard"></div>
 
   <div id="adminUi" hidden>
-    <p class="meta" style="margin-bottom:12px">AI가 만든 초안이 검수를 얼마나 통과하는지 봅니다.
-      승인율은 <b>검수를 마친 것</b> 중의 비율입니다 — 대기까지 넣으면 검수를 미루기만 해도 떨어져,
-      모델 품질이 아니라 검수 속도를 재게 됩니다.</p>
+    <p class="meta" style="margin-bottom:12px">AI가 만든 초안이 검수를 얼마나 통과하는지 봐요.
+      승인율은 <b>검수를 마친 것</b> 중의 비율이에요 — 대기까지 넣으면 검수를 미루기만 해도 떨어져,
+      모델 품질이 아니라 검수 속도를 재게 돼요.</p>
 
     <!-- 두 표는 같은 승인율을 다른 축으로 자른다. 예전에는 하나는 현황에, 하나는 배치 현황에 있었다. -->
     <div class="card">
@@ -91,7 +91,7 @@ async function loadQuality() {
     quality = await api("/api/admin/quality");
   } catch (e) {
     for (const id of ["qWeekly", "qReasons", "qAi", "qAxisChart"]) {
-      document.getElementById(id).textContent = "불러오지 못했습니다: " + e.message;
+      document.getElementById(id).textContent = "불러오지 못했어요: " + e.message;
     }
     return;
   }
@@ -121,7 +121,7 @@ const SMALL_SAMPLE = 5;
 function renderWeekly(weeks) {
   const box = document.getElementById("qWeekly");
   if (!weeks.some(w => reviewedOf(w.counts) > 0)) {
-    box.innerHTML = `<div class="usage-empty">최근 12주 동안 검수한 문제 초안이 없습니다.</div>`;
+    box.innerHTML = `<div class="usage-empty">최근 12주 동안 검수한 문제 초안이 없어요.</div>`;
     return;
   }
   box.classList.remove("meta");
@@ -160,7 +160,7 @@ function renderWeekly(weeks) {
   box.innerHTML = `
     <svg class="bar-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img"
          aria-label="최근 12주 주별 승인율">${grid}${cols}</svg>
-    <div class="meta" style="margin-top:6px">막대 위 숫자는 그 주에 검수한 건수입니다. ${SMALL_SAMPLE}건 미만은 옅게 그립니다.
+    <div class="meta" style="margin-top:6px">막대 위 숫자는 그 주에 검수한 건수예요. ${SMALL_SAMPLE}건 미만은 옅게 그려요.
       ${changes.length ? `<br>모델 변경: ${changes.join(" / ")}` : ""}</div>`;
 
   bindTip(box.querySelectorAll(".col"), g => {
@@ -176,7 +176,7 @@ function renderReasons(q) {
   const box = document.getElementById("qReasons");
   const total = q.rejectReasons.reduce((a, r) => a + r.count, 0) + q.otherReasonCount + q.noReasonCount;
   if (total === 0) {
-    box.innerHTML = `<div class="usage-empty">아직 거절한 문제 초안이 없습니다.</div>`;
+    box.innerHTML = `<div class="usage-empty">아직 거절한 문제 초안이 없어요.</div>`;
     return;
   }
   box.classList.remove("meta");
@@ -188,7 +188,7 @@ function renderReasons(q) {
         <div class="hbar-value">${r.count}건</div>
       </div>`).join("")
     + `<div class="meta" style="margin-top:8px">거절 ${total}건 중
-        ${q.noReasonCount ? `유형을 받기 전에 거절한 미분류 ${q.noReasonCount}건은 막대에 없습니다.` : "모두 유형이 있습니다."}</div>`;
+        ${q.noReasonCount ? `유형을 받기 전에 거절한 미분류 ${q.noReasonCount}건은 막대에 없어요.` : "모두 유형이 있어요."}</div>`;
 }
 
 /**
@@ -218,10 +218,10 @@ function renderAiReview(q) {
   if (clean.approvalRate !== null && defect.approvalRate !== null && reviewedOf(defect) >= SMALL_SAMPLE) {
     const gap = clean.approvalRate - defect.approvalRate;
     verdict = gap >= 15
-      ? `결함 의심의 승인율이 걸린 것 없음보다 ${gap}%p 낮습니다. AI 지적이 거절과 맞아떨어집니다.`
-      : `결함 의심과 걸린 것 없음의 승인율 차이가 ${gap}%p뿐입니다. 지적이 헛짚었거나, 지적을 보고 고친 뒤 승인한 경우입니다.`;
+      ? `결함 의심의 승인율이 걸린 것 없음보다 ${gap}%p 낮아요. AI 지적이 거절과 맞아떨어져요.`
+      : `결함 의심과 걸린 것 없음의 승인율 차이가 ${gap}%p뿐이에요. 지적이 헛짚었거나, 지적을 보고 고친 뒤 승인한 경우예요.`;
   } else {
-    verdict = `결함 의심 초안을 검수한 것이 ${SMALL_SAMPLE}건 미만이라 아직 견줄 수 없습니다.`;
+    verdict = `결함 의심 초안을 검수한 것이 ${SMALL_SAMPLE}건 미만이라 아직 견줄 수 없어요.`;
   }
 
   box.innerHTML = `
@@ -240,7 +240,7 @@ function renderAiReview(q) {
 function renderAxis(rows, axis) {
   const box = document.getElementById("qAxisChart");
   box.classList.remove("meta");
-  if (!rows.length) { box.innerHTML = `<div class="usage-empty">초안이 없습니다.</div>`; return; }
+  if (!rows.length) { box.innerHTML = `<div class="usage-empty">초안이 없어요.</div>`; return; }
   const label = axis === "byDomain" ? domainLabel : axis === "byDifficulty" ? difficultyLabel : typeLabel;
   const sorted = [...rows].sort((a, b) => {
     const ra = a.counts.approvalRate, rb = b.counts.approvalRate;
@@ -255,7 +255,7 @@ function renderAxis(rows, axis) {
         <div class="hbar-track"><div class="hbar-fill${small ? " faint" : ""}" style="width:${c.approvalRate ?? 0}%"></div></div>
         <div class="hbar-value${small ? " meta" : ""}">${c.approvalRate === null ? "—" : c.approvalRate + "%"}</div>
       </div>`;
-  }).join("") + `<div class="meta" style="margin-top:8px">이름 옆 숫자는 검수한 건수입니다. ${SMALL_SAMPLE}건 미만은 옅게 그립니다.</div>`;
+  }).join("") + `<div class="meta" style="margin-top:8px">이름 옆 숫자는 검수한 건수예요. ${SMALL_SAMPLE}건 미만은 옅게 그려요.</div>`;
   bindTip(box.querySelectorAll(".hbar-row"), el => {
     const r = sorted[Number(el.dataset.i)], c = r.counts;
     return `<b>${escapeHtml(label(r.key))}</b><br>승인 ${c.approved} · 거절 ${c.rejected} · 대기 ${c.pending}`;
@@ -268,7 +268,7 @@ async function loadHarvest() {
   try {
     renderHarvest(await api("/api/admin/batch-status"));
   } catch (e) {
-    el.textContent = "불러오지 못했습니다: " + e.message;
+    el.textContent = "불러오지 못했어요: " + e.message;
   }
 }
 
@@ -277,7 +277,7 @@ async function loadModelTable() {
     renderLlmReview((await api("/api/admin/dashboard")).llmReview);
   } catch (e) {
     document.getElementById("llmReviewTable").innerHTML =
-      `<tr><td class="meta">불러오지 못했습니다: ${escapeHtml(e.message)}</td></tr>`;
+      `<tr><td class="meta">불러오지 못했어요: ${escapeHtml(e.message)}</td></tr>`;
   }
 }
 
@@ -287,14 +287,14 @@ function renderHarvest(s) {
   const h = s.harvest;
   const el = document.getElementById("harvest");
   if (h.generated === 0) {
-    el.innerHTML = `최근 ${h.days}일 동안 만들어진 문제 초안이 없습니다.`
-      + (s.enabled ? "" : ` 배치가 꺼져 있으니 당연한 결과입니다.`);
+    el.innerHTML = `최근 ${h.days}일 동안 만들어진 문제 초안이 없어요.`
+      + (s.enabled ? "" : ` 배치가 꺼져 있으니 당연한 결과예요.`);
     return;
   }
   const pct = n => (n / h.generated * 100).toFixed(1);
   const reviewed = h.approved + h.rejected;
   const rate = reviewed === 0
-    ? `<span class="meta">아직 검수한 것이 없습니다</span>`
+    ? `<span class="meta">아직 검수한 것이 없어요</span>`
     : `승인율 <b>${Math.round(h.approved / reviewed * 100)}%</b> <span class="meta">(검수한 ${reviewed}건 기준)</span>`;
 
   el.innerHTML = `
@@ -325,7 +325,7 @@ function renderLlmReview(review) {
 
   const table = document.getElementById("llmReviewTable");
   if (rows.length === 0) {
-    table.innerHTML = `<tr><td class="meta">아직 생성된 초안이 없습니다. 배치가 돌면 여기에 모델별 승인율이 쌓입니다.</td></tr>`;
+    table.innerHTML = `<tr><td class="meta">아직 생성된 초안이 없어요. 배치가 돌면 여기에 모델별 승인율이 쌓여요.</td></tr>`;
     table.onclick = null;
     return;
   }

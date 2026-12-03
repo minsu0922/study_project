@@ -23,7 +23,7 @@ if (initAdminPage("llm")) {
 async function load() {
   const msg = document.getElementById("rvMessage");
   if (!draftId) {
-    msg.innerHTML = `<div class="alert error">초안 번호(id)가 없습니다. 검수함에서 「나란히 검수」로 여세요.</div>`;
+    msg.innerHTML = `<div class="alert error">초안 번호(id)가 없어요. 검수함에서 「나란히 검수」로 여세요.</div>`;
     return;
   }
   try {
@@ -113,7 +113,7 @@ function markFigures(root) {
 
 function figurePanel({ pending, done }) {
   const where = (id) => rawView
-    ? `<span class="meta">원문 보기에서는 자리로 이동하지 않습니다</span>`
+    ? `<span class="meta">원문 보기에서는 자리로 이동하지 않아요</span>`
     : `<a href="#${id}">본문 자리로</a>`;
   const waiting = pending.map((f, i) => `
     <li class="review-card figure-card">
@@ -122,7 +122,7 @@ function figurePanel({ pending, done }) {
         <span class="meta review-where">${where("figure-ask-" + i)}</span>
       </div>
       <p class="meta">${escapeHtml(f.section)}</p>
-      <p>${escapeHtml(f.request || "(요청 설명이 비어 있습니다)")}</p>
+      <p>${escapeHtml(f.request || "(요청 설명이 비어 있어요)")}</p>
     </li>`).join("");
   const finished = done.map((f, i) => `
     <li class="review-card figure-card">
@@ -133,8 +133,8 @@ function figurePanel({ pending, done }) {
       <p class="meta">${escapeHtml(f.section)}</p>
       <p>${escapeHtml(f.alt || f.src)}</p>
     </li>`).join("");
-  if (!waiting && !finished) return `<p class="meta">이 초안에는 손그림 요청이 없습니다.</p>`;
-  return `<p class="meta">손그림은 승인을 막지 않습니다. 대기 ${pending.length}건 · 넣음 ${done.length}건</p>
+  if (!waiting && !finished) return `<p class="meta">이 초안에는 손그림 요청이 없어요.</p>`;
+  return `<p class="meta">손그림은 승인을 막지 않아요. 대기 ${pending.length}건 · 넣음 ${done.length}건</p>
     <ol class="review-cards">${waiting}${finished}</ol>`;
 }
 
@@ -282,7 +282,7 @@ function syncAnchors(items) {
     if (it.anchor && document.getElementById("mark-" + it.anchor)) {
       where.innerHTML = `<a href="#mark-${it.anchor}">본문 자리로</a>`;
     } else {
-      where.textContent = rawView ? "원문 보기에서는 칠하지 않습니다" : "본문에서 위치를 못 찾음";
+      where.textContent = rawView ? "원문 보기에서는 칠하지 않아요" : "본문에서 위치를 못 찾음";
     }
   }
 }
@@ -358,7 +358,7 @@ function renderHead() {
     ${pending ? `
     <div class="row-actions" style="margin-top:10px">
       <button id="rvApprove" ${cannotApprove ? "disabled" : ""}>승인 → 문서 등록</button>
-      ${openFacts > 0 ? `<span class="meta">사실 검수 지적 ${openFacts}건 처리 필요 · 독자 점검은 승인을 막지 않습니다</span>` : ""}
+      ${openFacts > 0 ? `<span class="meta">사실 검수 지적 ${openFacts}건 처리 필요 · 독자 점검은 승인을 막지 않아요</span>` : ""}
       <button class="danger" id="rvRejectOpen">거절</button>
     </div>
     <div id="rvRejectForm" hidden style="margin-top:8px">
@@ -373,12 +373,12 @@ function renderHead() {
 
   document.getElementById("rvRawToggle").onclick = () => { rawView = !rawView; render(); };
   if (!pending) return;
-  document.getElementById("rvApprove").onclick = e => act(e.currentTarget, `/approve`, null, "승인했습니다.");
+  document.getElementById("rvApprove").onclick = e => act(e.currentTarget, `/approve`, null, "승인했어요.");
   document.getElementById("rvRejectOpen").onclick = () => { document.getElementById("rvRejectForm").hidden = false; };
   document.getElementById("rvRejectCancel").onclick = () => { document.getElementById("rvRejectForm").hidden = true; };
   document.getElementById("rvRejectConfirm").onclick = e => {
     const reason = document.getElementById("rvRejectReason").value.trim();
-    act(e.currentTarget, `/reject`, reason ? { reason } : {}, "거절했습니다.");
+    act(e.currentTarget, `/reject`, reason ? { reason } : {}, "거절했어요.");
   };
 }
 
@@ -391,10 +391,10 @@ function renderPanel(items) {
   const done = items.filter(it => !it.open);
   const shown = tab === "fact" ? openFacts : tab === "reader" ? openReaders : done;
   const empty = tab === "fact"
-    ? (draft.factFindings == null ? "사실 검수를 안 돌린 초안입니다. 사실 확인은 직접 읽어서 하세요." : "남은 사실 검수 지적이 없습니다.")
+    ? (draft.factFindings == null ? "사실 검수를 안 돌린 초안이에요. 사실 확인은 직접 읽어서 하세요." : "남은 사실 검수 지적이 없어요.")
     : tab === "reader"
-      ? (draft.readerFindings == null ? "독자 점검을 안 돌린 초안입니다." : "남은 독자 점검 지적이 없습니다.")
-      : "처리한 지적이 없습니다.";
+      ? (draft.readerFindings == null ? "독자 점검을 안 돌린 초안이에요." : "남은 독자 점검 지적이 없어요.")
+      : "처리한 지적이 없어요.";
   const figures = collectFigures(draft.contentMd);
   const panel = document.getElementById("rvPanel");
   panel.innerHTML = `
@@ -438,7 +438,7 @@ function factCard(it) {
       ${pending ? `
       <div class="row-actions">
         ${f.acceptable ? `<button data-act="fact-accept" data-i="${it.index}">제안 수락</button>` : ""}
-        ${f.paragraph != null ? `<button class="btn-outline" data-act="fact-fix-open" data-i="${it.index}">직접 고치기</button>` : `<span class="meta">지적된 문장이 본문에 없습니다</span>`}
+        ${f.paragraph != null ? `<button class="btn-outline" data-act="fact-fix-open" data-i="${it.index}">직접 고치기</button>` : `<span class="meta">지적된 문장이 본문에 없어요</span>`}
         <button class="btn-outline" data-act="fact-false-open" data-i="${it.index}">헛경보</button>
       </div>
       <div id="factFix-${it.index}" hidden>
@@ -455,7 +455,7 @@ function factCard(it) {
 function factSuggestionBox(f) {
   const [a, b] = diffMark(f.quote, f.correction);
   const why = !f.acceptable && f.status === "OPEN"
-    ? `<p class="meta">지금 본문에는 바로 넣을 수 없습니다. 문단을 직접 고치세요.</p>` : "";
+    ? `<p class="meta">지금 본문에는 바로 넣을 수 없어요. 문단을 직접 고치세요.</p>` : "";
   return `<div class="review-sug">
       <div class="review-sug-op">제안 · 바꾸기</div>
       <div><span class="review-lab">지금</span>${a}</div><div><span class="review-lab">제안</span>${b}</div>${why}</div>`;
@@ -510,7 +510,7 @@ function suggestionBox(f) {
     rows = `<div><span class="review-lab">지금</span><del>${escapeHtml(f.target)}</del></div><div><span class="review-lab">제안</span><em>(지움)</em></div>`;
   }
   const why = op !== "NEED_HUMAN" && !f.acceptable && f.status === "OPEN"
-    ? `<p class="meta">지금 본문에는 바로 넣을 수 없습니다 — 문장이 바뀌었거나 제목·표·코드 같은 자리입니다.</p>` : "";
+    ? `<p class="meta">지금 본문에는 바로 넣을 수 없어요 — 문장이 바뀌었거나 제목·표·코드 같은 자리예요.</p>` : "";
   return `<div class="review-sug ${op === "NEED_HUMAN" ? "need-human" : ""}">
       <div class="review-sug-op">제안 · ${OP_NAMES[op] ?? op}</div>${rows}
       ${f.note ? `<p class="meta">${escapeHtml(f.note)}</p>` : ""}${why}</div>`;

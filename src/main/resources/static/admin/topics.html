@@ -29,29 +29,29 @@ try {
   <div id="guard"></div>
 
   <div id="adminUi" hidden>
-    <p class="meta" style="margin-bottom:12px">배치가 쓸 주제를 차례대로 쌓아 두는 곳입니다.
-      개념 문서 주제는 4일 주기의 문서일에, 코드 문제 주제는 주 1회 코드 문제 배치에 쓰입니다.</p>
+    <p class="meta" style="margin-bottom:12px">배치가 쓸 주제를 차례대로 쌓아 두는 곳이에요.
+      개념 문서 주제는 4일 주기의 문서일에, 코드 문제 주제는 주 1회 코드 문제 배치에 쓰여요.</p>
     <!-- 주제는 두 종류다(V40). 개념 문서 주제는 4일 주기의 문서일에, 코드 문제 주제는 주 1회
          자바 코드 문제 배치에 쓰인다. 차례와 순서가 종류마다 따로라 한 목록에 섞지 않는다. -->
     <div class="seg" id="topicKindTabs" style="margin-bottom:12px">
       <button type="button" class="seg-btn active" data-kind="CONCEPT">개념 문서 주제</button>
       <button type="button" class="seg-btn" data-kind="CODE">코드 문제 주제</button>
     </div>
-    <p class="meta" id="topicKindNote" hidden>주 1회 코드 문제 배치가 <b>주제 하나로 자바 코드 문제 5개</b>를 냅니다.
-      문서는 쓰지 않습니다. 출력이 갈리는 문법을 적으세요. (예: "==과 equals, Integer 캐시" / "초기화 순서" / "try-finally와 return")
-      내보내는 파일은 <code>generated/_code-topics.json</code>입니다.</p>
+    <p class="meta" id="topicKindNote" hidden>주 1회 코드 문제 배치가 <b>주제 하나로 자바 코드 문제 5개</b>를 내요.
+      문서는 쓰지 않아요. 출력이 갈리는 문법을 적으세요. (예: "==과 equals, Integer 캐시" / "초기화 순서" / "try-finally와 return")
+      내보내는 파일은 <code>generated/_code-topics.json</code>이에요.</p>
     <!-- 추가 폼만 접는다. 아래 <등록된 범위> 목록은 이 화면의 본체라 늘 펼쳐 둔다 —
          여기서 실제로 하는 일은 새 범위를 적는 것보다 있는 범위의 순서를 손보는 것이다. -->
     <details class="card form-panel" id="topicFormPanel">
       <summary id="topicFormSummary">새 범위 추가</summary>
-      <p class="meta">새 범위는 아직 안 쓴 주제 중 맨 뒤에 붙습니다.
+      <p class="meta">새 범위는 아직 안 쓴 주제 중 맨 뒤에 붙어요.
         분야보다 좁고 한 편보다 넓게 적으세요. (예: "Spring 트랜잭션" ✓ · "스프링·백엔드" ✗ · "@Transactional 전파 속성" ✗)</p>
       <div class="filters">
         <div class="field"><label>분야</label><select id="tDomain"></select></div>
         <div class="field" style="flex:1 1 320px"><label>주제 범위</label><input type="text" id="tTopic" placeholder="Spring 트랜잭션 / JVM 메모리와 GC / 인덱스와 실행계획"></div>
       </div>
       <!-- 줄바꿈이 곧 칸 구분이라 한 줄 input으로 두면 고칠 때 칸이 한 줄로 붙어 지시가 깨진다 -->
-      <div class="field"><label for="tMemo">작성 지시 (선택 · 모델에 전달됩니다. "핵심 개념:" 줄이 있어야 실립니다. 질문은 주제 상세의 「글의 주제」에 씁니다)</label>
+      <div class="field"><label for="tMemo">작성 지시 (선택 · 모델에 전달돼요. "핵심 개념:" 줄이 있어야 실려요. 질문은 주제 상세의 「글의 주제」에 써요)</label>
         <textarea id="tMemo" rows="4" style="width:100%" placeholder="핵심 개념: 인덱스, 풀 스캔
 다루지 않을 것: B+트리 구조 (선택)
 실물: 50만 건에서 1.8초가 16ms로 (선택)
@@ -74,8 +74,8 @@ try {
     <!-- 이 안내가 화면에서 가장 중요한 줄이다: 커밋하지 않으면 배치는 옛 파일을 읽는다.
          앱이 스스로 git push를 하지 않는 이유는 docs/14(권한·인증·충돌) 참고. -->
     <div class="alert info" style="margin-top:14px">
-      추가·삭제·순서 변경은 <code id="tFileName">generated/_topics.json</code>에 바로 반영됩니다.
-      <b>그 파일을 커밋·푸시해야</b> 다음 배치부터 이 목록을 씁니다(배치는 원격 저장소를 내려받아 돕니다).
+      추가·삭제·순서 변경은 <code id="tFileName">generated/_topics.json</code>에 바로 반영돼요.
+      <b>그 파일을 커밋·푸시해야</b> 다음 배치부터 이 목록을 써요(배치는 원격 저장소를 내려받아 돌아요).
     </div>
 
     <h3>등록된 범위</h3>
@@ -105,8 +105,8 @@ try {
 
     <!-- 목록은 늘 배치가 꺼낼 순서다. 쓴 주제는 날짜가 자리를 정하므로 이동 버튼을 잠근다. -->
     <p class="meta" style="margin:-4px 0 10px">
-      <b>배치가 꺼낼 순서</b>입니다. 맨 위가 다음 차례입니다.
-      쓴 주제는 안 쓴 주제 뒤에 마지막 사용일 순서로 서고, 순서를 바꿀 수 없습니다.
+      <b>배치가 꺼낼 순서</b>예요. 맨 위가 다음 차례예요.
+      쓴 주제는 안 쓴 주제 뒤에 마지막 사용일 순서로 서고, 순서를 바꿀 수 없어요.
     </p>
 
     <!-- 여러 줄을 한꺼번에 맨 위로(2026-09-14). ⤒는 한 줄씩이라 스무 개를 당기려면
@@ -116,7 +116,7 @@ try {
       <b id="tSelectedCount"></b>
       <button id="tMoveTopBtn">선택한 것 맨 위로</button>
       <button id="tSelectClearBtn" class="btn-outline">선택 해제</button>
-      <span class="meta">고른 것들끼리의 순서는 지금 그대로 유지됩니다.</span>
+      <span class="meta">고른 것들끼리의 순서는 지금 그대로 유지돼요.</span>
     </div>
 
     <div class="meta" id="tTotal" style="margin-bottom:6px"></div>
@@ -180,7 +180,7 @@ if (initAdminPage("topics")) {
   applyKindParam();
   loadTopicQueue();
   if (param("deleted") === "1") {
-    showOk(document.getElementById("tMessage"), `삭제했습니다. ${topicFile()}을 커밋하세요.`);
+    showOk(document.getElementById("tMessage"), `삭제했어요. ${topicFile()}을 커밋하세요.`);
   }
 }
 
@@ -284,7 +284,7 @@ async function submitTopic() {
         kind: topicKind,
       }),
     });
-    showOk(msg, `범위를 추가했습니다. ${topicFile()}을 커밋하세요.`);
+    showOk(msg, `범위를 추가했어요. ${topicFile()}을 커밋하세요.`);
     document.getElementById("tTopic").value = "";
     document.getElementById("tMemo").value = "";
     loadTopicQueue();
@@ -353,15 +353,15 @@ async function loadTopicQueue() {
 
   document.getElementById("tTotal").innerHTML = on.length
     ? `${on.join(" · ")} — ${data.totalElements}건
-       <b>(거르는 중에는 순서를 바꿀 수 없습니다</b> — ↑↓는 전체 순서에서 움직이는데 이웃이 화면에 없습니다)`
+       <b>(거르는 중에는 순서를 바꿀 수 없어요</b> — ↑↓는 전체 순서에서 움직이는데 이웃이 화면에 없어요)`
     : "";   // 거르지 않을 때의 전체 건수는 아래 페이저가 적는다
   topicPager.update(data);
   renderBulkBar();
 
   if (items.length === 0) {
     table.innerHTML = topicQuery
-      ? `<tr><td class="meta">찾는 범위가 없습니다 — 필터를 지우면 전체가 보입니다.</td></tr>`
-      : `<tr><td class="meta">등록된 범위가 없습니다. 지금은 배치가 모델에게 주제를 맡깁니다 — 위 폼으로 범위를 넣어 두세요.</td></tr>`;
+      ? `<tr><td class="meta">찾는 범위가 없어요 — 필터를 지우면 전체가 보여요.</td></tr>`
+      : `<tr><td class="meta">등록된 범위가 없어요. 지금은 배치가 모델에게 주제를 맡겨요 — 위 폼으로 범위를 넣어 두세요.</td></tr>`;
     table.onclick = null;   // 앞서 그린 행의 핸들러가 남아 빈 표를 눌러도 반응하지 않게
     return;
   }
@@ -375,7 +375,7 @@ async function loadTopicQueue() {
   // 정렬 때문에 잠그던 갈래는 2026-09-14에 없앴다 — 목록이 늘 "먼저 나올 순서" 하나이고,
   // 안 쓴 줄 사이에서는 그것이 곧 내가 놓은 순서라 ↑↓가 그대로 먹는다.
   const locked = topicQuery !== "" || topicDomain !== "" || topicUsage !== "ALL";
-  const lockWhy = "목록을 거르는 중에는 순서를 바꿀 수 없습니다 — 검색어·분야·사용 이력을 '전체'로 되돌리세요";
+  const lockWhy = "목록을 거르는 중에는 순서를 바꿀 수 없어요 — 검색어·분야·사용 이력을 '전체'로 되돌리세요";
   const lockHint = locked ? ` title="${lockWhy}" disabled` : ' title="한 칸 위로"';
   const lockHintDown = locked ? ` title="${lockWhy}" disabled` : ' title="한 칸 아래로"';
   // 맨 위로(2026-09-05). ↑만 있던 동안은 40번째 줄을 올리려면 39번을 눌러야 했고,
@@ -384,7 +384,7 @@ async function loadTopicQueue() {
   const lockHintTop = locked ? ` title="${lockWhy}" disabled` : ' title="맨 위로"';
 
   // 쓴 주제는 마지막 사용일이 자리를 정해 ↑↓⤒로 옮겨도 그대로다. 눌러도 안 움직이는 버튼을 두지 않는다
-  const usedWhy = ' title="쓴 주제는 마지막 사용일 순서로 섭니다. 순서를 바꿀 수 없습니다" disabled';
+  const usedWhy = ' title="쓴 주제는 마지막 사용일 순서로 서요. 순서를 바꿀 수 없어요" disabled';
 
   // 다음 차례(next)와 꺼낼 차례(position)는 서버가 계산해 보낸다. 화면에서 다시 계산하면
   // 규칙이 두 곳이 되고, 배치가 실제로 고르는 것과 화면 표시가 언젠가 어긋난다.
@@ -404,7 +404,7 @@ async function loadTopicQueue() {
         <td class="wrap topic-cell">
           <a class="topic-link" href="/admin/topic.html?id=${t.id}">${escapeHtml(t.topic)}</a>
           ${topicKind === "CONCEPT" && !t.hasTopicBoxes
-            ? ` <span class="badge gray" title="입문편·심화편 글의 주제를 다 써야 배치가 이 주제를 씁니다">상자 없음</span>` : ""}
+            ? ` <span class="badge gray" title="입문편·심화편 글의 주제를 다 써야 배치가 이 주제를 써요">상자 없음</span>` : ""}
           ${t.next ? ` <span class="badge orange">다음 차례${
             // 날짜는 4일 주기의 다음 문서일이다. 코드 문제 주제는 주 1회 배치가 쓰므로 그 날짜가 아니다
             topicKind === "CONCEPT" && nextDocumentDate ? ` · ${escapeHtml(nextDocumentDate)}` : ""}</span>` : ""}
@@ -465,7 +465,7 @@ async function moveSelectedToTop() {
     });
     selectedTopicIds.clear();
     topicPage = 0;
-    showOk(msg, `${ids.length}개를 맨 위로 옮겼습니다. ${topicFile()}을 커밋하세요.`);
+    showOk(msg, `${ids.length}개를 맨 위로 옮겼어요. ${topicFile()}을 커밋하세요.`);
     loadTopicQueue();
   } catch (e) {
     showError(msg, e);
@@ -482,13 +482,13 @@ async function moveTopic(id, direction) {
   await api(`/api/admin/topic-queue/${id}/move?direction=${direction}`, { method: "POST" });
 
   if (direction === "UP" && wasFirst && topicPage > 0) {
-    showOk(document.getElementById("tMessage"), "앞 쪽으로 옮겼습니다.");
+    showOk(document.getElementById("tMessage"), "앞 쪽으로 옮겼어요.");
   }
   // 맨 위로는 <늘> 1쪽으로 간다. 3쪽에서 눌러 놓고 그 자리에 남아 있으면 줄이 통째로
   // 사라진 것처럼 보이므로, 옮긴 줄이 보이는 쪽으로 화면을 함께 옮긴다.
   if (direction === "TOP" && topicPage > 0) {
     topicPage = 0;
-    showOk(document.getElementById("tMessage"), `맨 위로 옮겼습니다. ${topicFile()}을 커밋하세요.`);
+    showOk(document.getElementById("tMessage"), `맨 위로 옮겼어요. ${topicFile()}을 커밋하세요.`);
   }
   loadTopicQueue();
 }

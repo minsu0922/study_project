@@ -61,7 +61,7 @@ async function renderAdminTable(mountSelector, config, opts = {}) {
     data = await api(config.url + query);
   } catch (e) {
     // 목록이 안 뜨는 것과 0건인 것은 다른 상태다. 뭉개면 "왜 비었지"를 알 수 없다.
-    showErrorAlert(mount, e, "목록을 불러오지 못했습니다");
+    showErrorAlert(mount, e, "목록을 불러오지 못했어요");
     return;
   }
 
@@ -72,8 +72,8 @@ async function renderAdminTable(mountSelector, config, opts = {}) {
   // 0건의 원인이 대개 필터인데, 그 사실이 화면 어디에도 없으면 데이터가 없는 줄 안다.
   const emptyText = config.emptyText
     ?? (config.filters
-      ? "조건에 맞는 항목이 없습니다 — 필터를 지우면 전체가 보입니다."
-      : "항목이 없습니다.");
+      ? "조건에 맞는 항목이 없어요 — 필터를 지우면 전체가 보여요."
+      : "항목이 없어요.");
   const empty = `<tr><td colspan="${config.columns.length}" class="meta"
       style="padding:18px;text-align:center">${escapeHtml(emptyText)}</td></tr>`;
 

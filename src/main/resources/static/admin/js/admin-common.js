@@ -36,7 +36,7 @@
 function initAdminPage(active) {
   if (!isAdmin()) {
     document.getElementById("guard").innerHTML =
-      `<div class="alert error">관리자 전용 페이지입니다. 관리자 계정으로 <a href="/login.html">로그인</a>해 주세요.</div>`;
+      `<div class="alert error">관리자 전용 페이지예요. 관리자 계정으로 <a href="/login.html">로그인</a>해 주세요.</div>`;
     return false;
   }
   document.getElementById("adminUi").hidden = false;
@@ -312,7 +312,7 @@ async function renderRevisions(mountSelector, baseUrl, onRestored) {
         await api(`${baseUrl}/revisions/${btn.dataset.revision}/restore`, { method: "POST" });
         onRestored();
       } catch (e) {
-        showErrorAlert(mount, e, "되돌리지 못했습니다");
+        showErrorAlert(mount, e, "되돌리지 못했어요");
       }
     }, "정말 되돌리기?"));
   });
@@ -365,7 +365,7 @@ async function renderDiagramPreviews(mount, contentMd) {
   try {
     await loadDraftMermaid();
   } catch (e) {
-    mount.innerHTML = `<div class="meta" style="margin:8px 0">그림 ${sources.length}개 — mermaid를 받지 못해 미리 볼 수 없습니다</div>`;
+    mount.innerHTML = `<div class="meta" style="margin:8px 0">그림 ${sources.length}개 — mermaid를 받지 못해 미리 볼 수 없어요</div>`;
     return;
   }
   const t = document.documentElement.dataset.theme;
@@ -384,11 +384,11 @@ async function renderDiagramPreviews(mount, contentMd) {
         figure.innerHTML = (await mermaid.render(id, sources[i])).svg;
       } catch (e) {
         document.getElementById("d" + id)?.remove();
-        figure.textContent = `${i + 1}번째 그림을 그리지 못했습니다`;
+        figure.textContent = `${i + 1}번째 그림을 그리지 못했어요`;
         broken++;
       }
     } else {
-      figure.textContent = `${i + 1}번째 그림: 문법 오류 — 승인하면 문서 화면에 원문 코드로 보입니다`;
+      figure.textContent = `${i + 1}번째 그림: 문법 오류 — 승인하면 문서 화면에 원문 코드로 보여요`;
       figure.classList.add("broken");
       broken++;
     }

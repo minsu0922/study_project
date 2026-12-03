@@ -41,8 +41,8 @@ try {
          읽히기 쉬운데, 여기서 누르는 버튼은 <문제를 고치지 않는다>. 그 오해를 그대로 두면
          "인정했는데 왜 문제가 그대로지"가 된다. -->
     <div class="alert info" id="reportsInfo" style="margin-bottom:16px">
-      학습자가 올린 문제 오류 제보입니다. <b>인정</b>하면 그 사유가 다음 문제 생성 프롬프트에
-      되먹여집니다(거절 사유와 같은 통로 · docs/14). <b>문제 자체는 고쳐지지 않습니다</b> —
+      학습자가 올린 문제 오류 제보여요. <b>인정</b>하면 그 사유가 다음 문제 생성 프롬프트에
+      되먹여져요(거절 사유와 같은 통로 · docs/14). <b>문제 자체는 고쳐지지 않아요</b> —
       수정은 각 줄의 <b>문제 고치기</b>로 넘어가서 하세요.
     </div>
 
@@ -57,8 +57,8 @@ try {
          그 답은 글쓴이도 봐야 하므로 따로 적는 메모보다 댓글이 맞다. -->
     <div id="errataBar" hidden>
       <div class="alert info" style="margin-bottom:12px">
-        토론방에 "오류 지적" 말머리로 올라온 글입니다. 맞는 지적이면 <b>문제 고치기</b>로 고치고,
-        <b>글 보기</b>로 들어가 댓글로 답해 주세요. 운영진 댓글이 달린 글은 "답 전" 목록에서 빠집니다.
+        토론방에 "오류 지적" 말머리로 올라온 글이에요. 맞는 지적이면 <b>문제 고치기</b>로 고치고,
+        <b>글 보기</b>로 들어가 댓글로 답해 주세요. 운영진 댓글이 달린 글은 "답 전" 목록에서 빠져요.
       </div>
       <div class="tabs" id="errataTabs">
         <button class="tab-btn active" data-unanswered="true">답 전</button>
@@ -170,9 +170,9 @@ const rPager = mountPager(document.getElementById("rPager"), p => { page = p; lo
 
 function emptyText() {
   if (source === "errata") {
-    return unanswered === "true" ? "답을 기다리는 오류 지적 글이 없습니다." : "오류 지적 글이 없습니다.";
+    return unanswered === "true" ? "답을 기다리는 오류 지적 글이 없어요." : "오류 지적 글이 없어요.";
   }
-  return status === "PENDING" ? "대기 중인 제보가 없습니다." : "해당하는 제보가 없습니다.";
+  return status === "PENDING" ? "대기 중인 제보가 없어요." : "해당하는 제보가 없어요.";
 }
 
 /**

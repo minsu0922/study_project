@@ -24,7 +24,7 @@ try {
     <!-- 필터 줄은 문제 관리 화면과 같은 모양이다. 치면 바로 찾으므로 찾기 단추는 두지 않는다 -->
     <div class="filters" style="margin-bottom:12px">
       <div class="field field-search"><label for="q">검색 <span class="meta">(아이디·닉네임)</span></label>
-        <input type="search" id="q" maxlength="20" placeholder="일부만 적어도 됩니다"></div>
+        <input type="search" id="q" maxlength="20" placeholder="일부만 적어도 돼요"></div>
       <div class="field"><label for="fuStatus">상태</label>
         <select id="fuStatus">
           <option value="">전체</option>
@@ -72,7 +72,7 @@ function loadUsers(opts) {
       { head: "상태", width: "200px", cell: statusCell },
     ],
     onRowClick: u => { location.href = "/admin/user.html?id=" + u.id; },
-    emptyText: "조건에 맞는 사용자가 없습니다 — 필터를 지우면 전체가 보입니다.",
+    emptyText: "조건에 맞는 사용자가 없어요 — 필터를 지우면 전체가 보여요.",
   }, opts);
 }
 

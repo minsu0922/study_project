@@ -29,7 +29,7 @@ try {
     <!-- 글의 주제(V48). 사람이 쓰고 생성은 그대로 싣는다. 문단만 쓰면 상자 모양은 코드가 입힌다 -->
     <div class="card topic-edit" id="boxEdit" hidden>
       <h2>글의 주제 쓰기</h2>
-      <p class="meta">문단만 쓰세요. 문단 사이는 빈 줄 하나입니다. 생성된 글의 상자는 이 글로 그대로 바뀝니다.</p>
+      <p class="meta">문단만 쓰세요. 문단 사이는 빈 줄 하나예요. 생성된 글의 상자는 이 글로 그대로 바뀌어요.</p>
       <!-- 옮기기 전 메모의 "설명할 것" 질문. 입문편 글을 쓸 때 재료로 보고, 저장하면 메모에서 지워진다 -->
       <div class="card" id="bQuestions" hidden></div>
       <div class="topic-box-editor">
@@ -54,7 +54,7 @@ try {
         <div class="field" style="flex:1 1 320px"><label for="eTopic">주제 범위</label><input type="text" id="eTopic"></div>
       </div>
       <!-- 줄바꿈이 곧 칸 구분이라 한 줄 input이면 지시가 깨진다 -->
-      <div class="field"><label for="eMemo">작성 지시 <span class="meta">("핵심 개념:" 줄이 있어야 모델에 실립니다. 질문은 「글의 주제」에 씁니다)</span></label>
+      <div class="field"><label for="eMemo">작성 지시 <span class="meta">("핵심 개념:" 줄이 있어야 모델에 실려요. 질문은 「글의 주제」에 써요)</span></label>
         <textarea id="eMemo" rows="9" style="width:100%"></textarea></div>
       <div class="topic-actions">
         <button id="eSaveBtn">저장</button>
@@ -89,7 +89,7 @@ let nextDocumentDate = "";
 
 if (initAdminPage("topics")) {
   if (!/^\d+$/.test(topicId || "")) {
-    showErrorAlert(message, "어느 주제인지 알 수 없습니다. 목록에서 다시 들어와 주세요.");
+    showErrorAlert(message, "어느 주제인지 알 수 없어요. 목록에서 다시 들어와 주세요.");
   } else {
     wireEditForm();
     wireBoxForm();
@@ -130,8 +130,8 @@ function render(t) {
     </div>
     <div class="topic-actions">
       <button class="btn-outline" id="editBtn">수정</button>
-      <button class="btn-outline" id="copyBtn" title="Actions 수동 실행에 넣을 값을 복사합니다">실행값 복사</button>
-      ${used ? `<button class="btn-outline" id="resetBtn" title="사용 기록을 지워 '아직 안 씀'으로 되돌립니다">이력 지우기</button>` : ""}
+      <button class="btn-outline" id="copyBtn" title="Actions 수동 실행에 넣을 값을 복사해요">실행값 복사</button>
+      ${used ? `<button class="btn-outline" id="resetBtn" title="사용 기록을 지워 '아직 안 씀'으로 되돌려요">이력 지우기</button>` : ""}
       <button class="danger" id="deleteBtn">삭제</button>
     </div>`;
   head.hidden = false;
@@ -143,7 +143,7 @@ function render(t) {
   document.getElementById("resetBtn")?.addEventListener("click", async () => {
     try {
       await api(`/api/admin/topic-queue/${t.id}/reset-usage`, { method: "POST" });
-      showOk(message, `사용 기록을 지웠습니다. ${topicFile(t)}을 커밋하세요.`);
+      showOk(message, `사용 기록을 지웠어요. ${topicFile(t)}을 커밋하세요.`);
       await reload();
     } catch (err) {
       showError(message, err);
@@ -217,7 +217,7 @@ function openBoxEdit() {
   const qBox = document.getElementById("bQuestions");
   qBox.hidden = !questions.length;
   qBox.innerHTML = questions.length
-    ? `<h3>참고: 메모의 「설명할 것」 <span class="meta">· 입문편 글에 담아 주세요. 저장하면 메모에서 이 줄을 지웁니다</span></h3>
+    ? `<h3>참고: 메모의 「설명할 것」 <span class="meta">· 입문편 글에 담아 주세요. 저장하면 메모에서 이 줄을 지워요</span></h3>
        <ol class="brief-questions">${questions.map(q => `<li>${escapeHtml(q)}</li>`).join("")}</ol>`
     : "";
   showBoxEditing(true);
@@ -240,8 +240,8 @@ async function saveBoxes() {
       }),
     });
     showOk(message, saved.hasTopicBoxes
-      ? `저장했습니다. ${topicFile(current)}을 커밋하면 다음 배치부터 이 글로 씁니다.`
-      : `저장했습니다. 두 편을 다 써야 배치가 이 주제를 씁니다. ${topicFile(current)}을 커밋하세요.`);
+      ? `저장했어요. ${topicFile(current)}을 커밋하면 다음 배치부터 이 글로 써요.`
+      : `저장했어요. 두 편을 다 써야 배치가 이 주제를 써요. ${topicFile(current)}을 커밋하세요.`);
     showBoxEditing(false);
     await reload();
   } catch (e) {
@@ -293,7 +293,7 @@ async function saveEdit() {
   // 분야는 이 범위로 만들 문서와 그 문서를 근거로 삼는 사흘치 문제의 분야까지 정한다.
   // 서버는 막지 않는다. 막으면 잘못 고른 분야를 고칠 길이 삭제 후 재등록뿐이고, 그러면 사용 기록이 날아간다
   if (domain !== current.domain
-      && !confirm("분야를 바꾸면 이 범위로 만들 문서와 사흘치 문제의 분야가 함께 바뀝니다. 계속할까요?")) {
+      && !confirm("분야를 바꾸면 이 범위로 만들 문서와 사흘치 문제의 분야가 함께 바뀌어요. 계속할까요?")) {
     return;
   }
   try {
@@ -305,7 +305,7 @@ async function saveEdit() {
         memo: document.getElementById("eMemo").value.trim() || null,
       }),
     });
-    showOk(message, `수정했습니다. 사용 기록과 순서는 그대로입니다. ${topicFile(current)}을 커밋하세요.`);
+    showOk(message, `수정했어요. 사용 기록과 순서는 그대로예요. ${topicFile(current)}을 커밋하세요.`);
     showEditing(false);
     await reload();
   } catch (e) {
@@ -325,11 +325,11 @@ async function copyWorkflowInputs(t) {
   try {
     await navigator.clipboard.writeText(text);
     showOk(message, code
-      ? "복사했습니다. Actions → LLM 코드 문제 → Run workflow 에 넣으세요."
-      : "복사했습니다. Actions → llm-daily → Run workflow 에 넣으세요.");
+      ? "복사했어요. Actions → LLM 코드 문제 → Run workflow 에 넣으세요."
+      : "복사했어요. Actions → llm-daily → Run workflow 에 넣으세요.");
   } catch (e) {
     // 클립보드는 권한·보안 컨텍스트에 따라 막힌다. 그때는 눈으로 옮겨 적게 값을 보여 준다
-    showOk(message, `복사가 막혀 있습니다. 아래 값을 옮겨 적으세요:\n${text}`);
+    showOk(message, `복사가 막혀 있어요. 아래 값을 옮겨 적으세요:\n${text}`);
   }
 }
 
@@ -340,13 +340,13 @@ function renderBrief(memo) {
   box.hidden = false;
   if (!memo) {
     box.innerHTML = `<h2>작성 지시</h2>
-      <p class="meta">작성 지시가 없습니다. 모델이 주제 문장만 보고 범위를 정합니다.</p>`;
+      <p class="meta">작성 지시가 없어요. 모델이 주제 문장만 보고 범위를 정해요.</p>`;
     return;
   }
   const { valid, fields, questions } = parseTopicMemo(memo);
   if (!valid) {
     box.innerHTML = `<h2>작성 지시 <span class="badge gray">지시 아님 · 모델에 안 실림</span></h2>
-      <p class="meta">"핵심 개념:" 줄이 있어야 모델에 실립니다. 지금은 메모로만 남습니다.</p>
+      <p class="meta">"핵심 개념:" 줄이 있어야 모델에 실려요. 지금은 메모로만 남아요.</p>
       <p class="brief-raw">${escapeHtml(memo)}</p>`;
     return;
   }

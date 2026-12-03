@@ -100,7 +100,7 @@ try {
       <div class="field field-reset"><label>&nbsp;</label><button id="fdResetBtn" class="btn-outline">필터 지우기</button></div>
     </div>
     <div style="margin-bottom:12px">
-      <button id="dBackfillBtn" class="btn-outline" title="주제를 적기 전에 나간 문서를 사용 기록의 날짜로 찾아 노선도의 주제에 잇습니다. 다른 주제에 잇거나 손으로 푼 문서는 바꾸지 않습니다.">기존 문서 잇기</button>
+      <button id="dBackfillBtn" class="btn-outline" title="주제를 적기 전에 나간 문서를 사용 기록의 날짜로 찾아 노선도의 주제에 이어요. 다른 주제에 잇거나 손으로 푼 문서는 바꾸지 않아요.">기존 문서 잇기</button>
       <div id="dBackfillResult" aria-live="polite"></div>
     </div>
     <!-- 표·페이저·빈 상태는 admin-table.js가 통째로 그린다. 여기는 자리만 둔다. -->
@@ -288,9 +288,9 @@ function loadDocuments(opts) {
       { head: "수정", width: "100px", className: "meta", cell: d => escapeHtml(shortDate(d.updatedAt)) },
       { head: "", width: "290px", className: "row-actions", cell: d => `
           <button class="btn-outline" data-action="copy-md" title="본문 마크다운을 클립보드에 복사">MD 복사</button>
-          <button class="btn-outline" data-action="view" ${d.hidden ? "disabled title=\"내려 둔 문서는 문서 화면에서 열리지 않습니다\"" : ""}>보기</button>
+          <button class="btn-outline" data-action="view" ${d.hidden ? "disabled title=\"내려 둔 문서는 문서 화면에서 열리지 않아요\"" : ""}>보기</button>
           <button class="btn-outline" data-action="toggle-hidden"
-                  title="${d.hidden ? "다시 공개합니다" : "목록과 문제의 근거 링크에서 뺍니다"}">${d.hidden ? "올리기" : "내리기"}</button>
+                  title="${d.hidden ? "다시 공개해요" : "목록과 문제의 근거 링크에서 빼요"}">${d.hidden ? "올리기" : "내리기"}</button>
           <button class="danger" data-action="delete">삭제</button>` },
     ],
     // 행 전체가 "수정"이고, 버튼이 눌리면 그쪽이 이긴다(렌더러가 버튼을 먼저 판별한다).
@@ -303,8 +303,8 @@ function loadDocuments(opts) {
       editDocument(d.id);
     },
     emptyText: filterQuery(DOCUMENT_FILTERS)
-      ? "조건에 맞는 문서가 없습니다 — 필터를 지우면 전체가 보입니다."
-      : "등록된 문서가 없습니다. 위 폼으로 직접 쓰거나, AI 검수 화면에서 초안을 승인하세요.",
+      ? "조건에 맞는 문서가 없어요 — 필터를 지우면 전체가 보여요."
+      : "등록된 문서가 없어요. 위 폼으로 직접 쓰거나, AI 검수 화면에서 초안을 승인하세요.",
   }, opts);
 }
 
@@ -401,7 +401,7 @@ async function renderTopicSelect(documentId, topicId) {
         await api(`/api/admin/documents/${documentId}/topic`, {
           method: "PUT", body: JSON.stringify({ topicId: select.value ? Number(select.value) : null }),
         });
-        showOk(msg, select.value ? "주제에 이었습니다" : "연결을 풀었습니다");
+        showOk(msg, select.value ? "주제에 이었어요" : "연결을 풀었어요");
       } catch (e) {
         showError(msg, e);
       }
@@ -519,24 +519,24 @@ function renderParagraphs(savedIndex) {
   const editable = paras.filter(p => p.type === "text").length;
   box.hidden = false;
   box.innerHTML = `
-    <h4>본문 <span class="meta">(고칠 덩이 ${editable}개 · [고치기]로 절 하나씩 고치고 바로 저장합니다)</span></h4>
+    <h4>본문 <span class="meta">(고칠 덩이 ${editable}개 · [고치기]로 절 하나씩 고치고 바로 저장해요)</span></h4>
     ${paras.map((p, i) => {
       if (p.type === "heading") return `<div class="para-head lv${p.level}">${escapeHtml(p.text)}</div>`;
       if (p.type === "figure") return p.request === null || p.request === undefined
         ? `<div class="para-figure meta">그림: ${escapeHtml(p.label)}</div>`
         : `<div class="para-figure meta"><span class="badge">손그림 대기</span> 그림: ${escapeHtml(p.label)}
-             — ${escapeHtml(p.request || "(설명이 비어 있습니다)")}</div>`;
+             — ${escapeHtml(p.request || "(설명이 비어 있어요)")}</div>`;
       if (p.type === "topic") return `
         <div class="para-topic">
           <pre class="para-text">${escapeHtml(p.text)}</pre>
-          <div class="meta">「글의 주제」는 여기서 고치지 않습니다. 이 문서만 바꾸려면 위 「본문 (마크다운)」 전체 칸에서,
-            다음에 만들 문서까지 바꾸려면 주제 상세의 「글의 주제 쓰기」에서 고치세요. 두 곳은 서로 이어져 있지 않습니다.</div>
+          <div class="meta">「글의 주제」는 여기서 고치지 않아요. 이 문서만 바꾸려면 위 「본문 (마크다운)」 전체 칸에서,
+            다음에 만들 문서까지 바꾸려면 주제 상세의 「글의 주제 쓰기」에서 고치세요. 두 곳은 서로 이어져 있지 않아요.</div>
         </div>`;
       return `
       <div class="para-item" data-index="${i}">
         <pre class="para-text">${escapeHtml(p.text)}</pre>
         <div class="row-actions para-bar">
-          ${i === savedIndex ? `<span class="meta para-saved">저장했습니다</span>` : ""}
+          ${i === savedIndex ? `<span class="meta para-saved">저장했어요</span>` : ""}
           <button class="btn-outline" data-action="edit-para">고치기</button>
         </div>
       </div>`;

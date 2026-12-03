@@ -226,10 +226,10 @@ function renderTypeFields() {
   }[type] ?? "정답 (복수 정답은 | 구분, 예: arp|address resolution protocol)";
   // 서술형은 학습자가 자기 답과 견줄 기준이 해설 칸이라 필수다(서버도 QUIZ_004로 막는다).
   document.getElementById("pExplanationLabel").textContent =
-    type === "ESSAY" ? "모범 답안 (필수 — 학습자가 자기 답과 견줍니다)" : "해설 (선택)";
+    type === "ESSAY" ? "모범 답안 (필수 — 학습자가 자기 답과 견줘요)" : "해설 (선택)";
   document.getElementById("pChoicesLabel").textContent = {
     MATCHING: "쌍 (왼쪽=용어, 오른쪽=그 용어에서만 참인 설명)",
-    ORDERING: "배열할 항목 (여기 적은 순서가 위 정답 순서의 번호가 됩니다)",
+    ORDERING: "배열할 항목 (여기 적은 순서가 위 정답 순서의 번호가 돼요)",
   }[type] ?? "보기 (라디오로 정답 1개 선택)";
 
   // 라디오(정답 하나)와 짝 칸은 유형에 따라 나타났다 사라진다. 줄을 다시 만들지 않고
@@ -262,7 +262,7 @@ function syncRowFields(row, type) {
   const rationale = row.querySelector(".choice-rationale");
   rationale.disabled = isCorrect;
   rationale.placeholder = isCorrect
-    ? "정답 보기의 근거는 아래 '해설'에 씁니다 (여기 적은 것은 저장되지 않습니다)"
+    ? "정답 보기의 근거는 아래 '해설'에 써요 (여기 적은 것은 저장되지 않아요)"
     : "이 오답이 왜 틀렸는지 한 줄";
 }
 
@@ -290,7 +290,7 @@ function addChoiceRow(text = "", correct = false, rationale = "", matchText = ""
     <div class="choice-main">
       <input type="radio" name="pCorrect" title="정답으로 선택" ${correct ? "checked" : ""}>
       <input type="text" class="choice-text" placeholder="보기 내용">
-      <button type="button" class="btn-outline choice-remove" title="이 보기를 지웁니다">✕</button>
+      <button type="button" class="btn-outline choice-remove" title="이 보기를 지워요">✕</button>
     </div>
     <label class="choice-sub choice-match-line">
       <span class="choice-tag">↳ 짝</span>
@@ -427,7 +427,7 @@ function loadProblems(opts) {
       { head: "", width: "170px", className: "row-actions",
         cell: p => `
           <button class="btn-outline" data-action="toggle-hidden"
-                  title="${p.hidden ? "다시 출제합니다" : "출제와 목록에서 뺍니다. 기록은 남습니다"}">${p.hidden ? "올리기" : "내리기"}</button>
+                  title="${p.hidden ? "다시 출제해요" : "출제와 목록에서 빼요. 기록은 남아요"}">${p.hidden ? "올리기" : "내리기"}</button>
           <button class="danger" data-action="delete">삭제</button>` },
     ],
     onRowClick: (p, action, btn) => {
@@ -435,7 +435,7 @@ function loadProblems(opts) {
       if (action === "toggle-hidden") { toggleProblemHidden(p); return; }
       editProblem(p.id);
     },
-    emptyText: "조건에 맞는 문제가 없습니다 — 필터를 지우면 전체가 보입니다.",
+    emptyText: "조건에 맞는 문제가 없어요 — 필터를 지우면 전체가 보여요.",
   }, opts);
 }
 

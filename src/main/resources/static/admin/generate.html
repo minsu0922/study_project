@@ -33,8 +33,8 @@ try {
     <!-- 이 화면의 버튼은 <전부> Claude를 부른다 = 요금이 나간다. 그 사실을 맨 위에 적어 둔다 —
          메뉴를 이렇게 가른 이유가 그것이다(2026-08-29). -->
     <div class="alert info" style="margin-bottom:16px">
-      이 화면의 생성 버튼은 <b>Claude를 호출합니다 — 누를 때마다 요금이 나갑니다.</b>
-      만들어진 것은 곧바로 문제가 되지 않고 <a href="/admin/llm.html">검수</a> 대기함으로 들어갑니다.
+      이 화면의 생성 버튼은 <b>Claude를 호출해요 — 누를 때마다 요금이 나가요.</b>
+      만들어진 것은 곧바로 문제가 되지 않고 <a href="/admin/llm.html">검수</a> 대기함으로 들어가요.
     </div>
 
     <!-- ═══ AI 문제 생성 (docs/13) ═══
@@ -56,7 +56,7 @@ try {
          떠나면서 사라졌다. 요금 버튼의 실수는 두 번 누르기(armedAction)가 막는다. -->
     <details class="card form-panel" id="genPanel" open>
       <summary>AI 문제 생성</summary>
-      <p class="meta">Claude가 문제를 만들어 <b>검수 대기</b>로 저장합니다. 승인해야만 정식 문제로 등록됩니다.</p>
+      <p class="meta">Claude가 문제를 만들어 <b>검수 대기</b>로 저장해요. 승인해야만 정식 문제로 등록돼요.</p>
 
       <!-- 근거 고르기를 맨 위에 둔 이유: 이 선택이 아래 칸의 구성과 결과물의 성격을 <둘 다> 바꾼다.
            칸을 다 채운 뒤 마지막에 고르게 하면 채운 것이 무효가 되는 순서가 된다. -->
@@ -74,9 +74,9 @@ try {
       <table class="meta" style="margin:10px 0 14px">
         <thead><tr><th>근거</th><th>개념 문서 읽기 링크</th><th>재료 검사</th></tr></thead>
         <tbody>
-          <tr><td>등록된 문서</td><td>붙습니다</td><td>걸립니다 (짝짓기는 표 4행 필요)</td></tr>
-          <tr><td>붙여넣기 · 파일</td><td>안 붙습니다 — 서비스에 없는 글이라 찾아갈 곳이 없습니다</td><td>안 걸립니다 (우리 문서 양식이 아니라서)</td></tr>
-          <tr><td>없음</td><td>안 붙습니다</td><td>대상이 아닙니다 (볼 문서가 없음)</td></tr>
+          <tr><td>등록된 문서</td><td>붙어요</td><td>걸려요 (짝짓기는 표 4행 필요)</td></tr>
+          <tr><td>붙여넣기 · 파일</td><td>안 붙어요 — 서비스에 없는 글이라 찾아갈 곳이 없어요</td><td>안 걸려요 (우리 문서 양식이 아니라서)</td></tr>
+          <tr><td>없음</td><td>안 붙어요</td><td>대상이 아니에요 (볼 문서가 없음)</td></tr>
         </tbody>
       </table>
 
@@ -230,11 +230,11 @@ function syncAiReview() {
   const notMc = document.getElementById("gType").value !== "MULTIPLE_CHOICE";
   box.disabled = noSource || notMc;
   hint.textContent = noSource
-    ? "근거 없이 만든 문제는 AI 검수를 하지 않습니다. 검수기가 문제를 근거 문서와 대조하기 때문입니다."
+    ? "근거 없이 만든 문제는 AI 검수를 하지 않아요. 검수기가 문제를 근거 문서와 대조하기 때문이에요."
     : notMc
-      ? "AI 검수는 객관식만 합니다."
-      : "생성이 끝나면 배치와 같은 검수기로 정답·근거·단서 누설·난이도를 보고 지적을 붙입니다. "
-        + "근거 문단의 사실 지적은 싣지 않습니다. 30초~1분 더 걸리고 요금이 더 나갑니다(배치 실측 1회 약 $0.17).";
+      ? "AI 검수는 객관식만 해요."
+      : "생성이 끝나면 배치와 같은 검수기로 정답·근거·단서 누설·난이도를 보고 지적을 붙여요. "
+        + "근거 문단의 사실 지적은 싣지 않아요. 30초~1분 더 걸리고 요금이 더 나가요(배치 실측 1회 약 $0.17).";
 }
 
 /** select를 다시 채운다. {@code withAuto}면 맨 위에 "자동"(빈 값)을 둔다. */
@@ -306,7 +306,7 @@ function updateEditionHint() {
     return;
   }
   hint.hidden = false;
-  hint.innerHTML = `${icon("alert")} ${escapeHtml(difficultyLabel(difficulty))}는 ${wanted}에서 뽑습니다.`
+  hint.innerHTML = `${icon("alert")} ${escapeHtml(difficultyLabel(difficulty))}는 ${wanted}에서 뽑아요.`
     + ` 지금 고른 문서는 ${escapeHtml(edition)}이라 캘 절이 없을 수 있어요 — 같은 제목의 ${wanted}를 확인하세요.`;
 }
 
@@ -328,7 +328,7 @@ async function loadDocumentOptions() {
   try {
     const data = await api("/api/documents?size=100&sort=createdAt,desc");
     if (data.content.length === 0) {
-      sel.innerHTML = `<option value="">— 등록된 문서가 없습니다 —</option>`;
+      sel.innerHTML = `<option value="">— 등록된 문서가 없어요 —</option>`;
       return;
     }
     // 분야를 제목 앞에 붙인다. 문서가 늘면 제목만으로는 어느 분야 것인지 바로 안 보인다.
@@ -357,7 +357,7 @@ async function loadDocumentOptions() {
       updateEditionHint();
     });
   } catch (e) {
-    sel.innerHTML = `<option value="">— 목록을 불러오지 못했습니다 —</option>`;
+    sel.innerHTML = `<option value="">— 목록을 불러오지 못했어요 —</option>`;
   }
 }
 
@@ -407,7 +407,7 @@ async function generateProblems() {
   }
   if (source !== "none"
       && (!document.getElementById("gDomain").value || !document.getElementById("gDifficulty").value)) {
-    showError(msg, new Error("문서를 근거로 삼을 때는 분야와 난이도를 직접 골라야 합니다."));
+    showError(msg, new Error("문서를 근거로 삼을 때는 분야와 난이도를 직접 골라야 해요."));
     return;
   }
 
@@ -515,7 +515,7 @@ function showGenerated(el, drafts, reviewAsked) {
  */
 function reviewSummary(drafts, reviewAsked) {
   if (!reviewAsked || drafts.length === 0) return " · AI 검수 안 함";
-  if (drafts.every(d => d.aiFindings == null)) return " · <b>AI 검수를 돌리지 못했습니다</b>(서버 로그 참고)";
+  if (drafts.every(d => d.aiFindings == null)) return " · <b>AI 검수를 돌리지 못했어요</b>(서버 로그 참고)";
   const flagged = drafts.filter(d => (d.aiFindings ?? []).length > 0).length;
   return flagged === 0 ? " · AI 검수 지적 없음" : ` · AI 검수 지적이 붙은 문제 <b>${flagged}건</b>`;
 }
