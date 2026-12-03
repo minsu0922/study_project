@@ -105,8 +105,40 @@ function renderHomeMap() {
   if (on && (on.offsetLeft < tabs.scrollLeft || on.offsetLeft + on.offsetWidth > tabs.scrollLeft + tabs.clientWidth - 32)) {
     tabs.scrollLeft = Math.max(0, on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2);
   }
+  wireTabScroll(tabs);
   drawLine();
   renderStation();
+}
+
+/**
+ * 칩 줄 옆으로 밀기. 스크롤 막대를 숨겨서 마우스로는 밀 길이 없었다.
+ * 양 끝 ‹ › 단추와 휠(세로 휠을 가로로 돌린다)로 민다. 손가락은 원래 밀린다.
+ * 단추와 흐린 끝은 그쪽으로 더 볼 칩이 있을 때만 보인다.
+ */
+function wireTabScroll(tabs) {
+  const row = tabs.closest(".hm-tabs-row");
+  const btns = row.querySelectorAll("[data-scroll]");
+  const sync = () => {
+    const left = tabs.scrollLeft > 1, right = tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 1;
+    btns[0].hidden = !left;
+    btns[1].hidden = !right;
+    tabs.classList.toggle("can-left", left);
+    tabs.classList.toggle("can-right", right);
+  };
+  if (!tabs.dataset.wired) {
+    tabs.dataset.wired = "1";
+    tabs.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    btns.forEach(b => b.addEventListener("click", () =>
+      tabs.scrollBy({ left: Number(b.dataset.scroll) * tabs.clientWidth * 0.7, behavior: "smooth" })));
+    tabs.addEventListener("wheel", e => {
+      // 가로로 밀 자리가 없거나 이미 가로 휠이면(트랙패드) 그대로 둔다
+      if (tabs.scrollWidth <= tabs.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      tabs.scrollLeft += e.deltaY;
+    }, { passive: false });
+  }
+  sync();
 }
 
 /** 칸 수와 자리. 값은 노선도 칸의 백분율이다. edge는 꺾이는 선의 폭 */

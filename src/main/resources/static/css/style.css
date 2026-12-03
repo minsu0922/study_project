@@ -3955,13 +3955,23 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .play-sticky .train i.now { border-color: var(--text); }
 .train i:first-child { border-top-left-radius: 14px; } .train i:last-child { border-top-right-radius: 14px; }
 
-/* 노선 칩은 한 줄이다. 넘치면 옆으로 밀고, 오른쪽 끝을 흐리게 해 더 있다는 걸 알린다 */
-.hm-tabs-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+/* 노선 칩은 한 줄이다. 넘치면 옆으로 밀고, 더 볼 칩이 있는 쪽 끝을 흐리게 하고 ‹ › 단추를 띄운다 */
+.hm-tabs-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 .hm-tabs {
   position: relative; display: flex; flex: 1; min-width: 0; gap: 8px; padding: 2px 0 4px;
   overflow-x: auto; scrollbar-width: none;
-  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
 }
+.hm-tabs.can-right { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+.hm-tabs.can-left { mask-image: linear-gradient(to right, transparent, #000 32px); }
+.hm-tabs.can-left.can-right { mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+.hm-scroll {
+  flex: none; width: 36px; height: 36px; padding: 0; border: 1px solid var(--border); border-radius: 50%;
+  background: var(--card); color: var(--text); font-size: 1.25rem; line-height: 1;
+}
+.hm-scroll[hidden] { display: none; }
+@media (hover: hover) { .hm-scroll:hover { background: var(--fill); } }
+/* 손가락으로는 줄을 바로 민다. 좁은 화면에서 단추 둘이 칩 자리를 먹지 않게 뺀다 */
+@media (hover: none) { .hm-scroll { display: none; } }
 .hm-tabs::-webkit-scrollbar { display: none; }
 .hm-tabs > * { flex: none; white-space: nowrap; }
 .hm-all { flex: none; font-size: var(--fs-2); font-weight: 700; white-space: nowrap; }
