@@ -97,7 +97,9 @@ function renderHomeMap() {
   tabs.innerHTML = hmLines.map(d => `
     <button type="button" data-line="${escapeHtml(d.code)}" aria-pressed="${d === hmLine}" style="--c:var(--line-${d.colorNo})"
       aria-label="${escapeHtml(`${d.label}, ${hmLit(d)}/${hmOpen(d).length}역 켜짐`)}">
-      ${escapeHtml(d.label)}${d === hmLine ? ` <span>${hmLit(d)}/${hmOpen(d).length}역</span>` : ""}${d.topics.some(hmFresh) ? hmNew : ""}</button>`).join("");
+      <b class="hm-name">${escapeHtml(d.label)}</b>${d === hmLine ? `<span>${hmLit(d)}/${hmOpen(d).length}역</span>` : ""}${d.topics.some(hmFresh) ? hmNew : ""}</button>`).join("")
+    // 넓은 화면의 고른 격자에서는 이 칸이 마지막 칸이 된다. 한 줄 밀기에서는 숨기고 줄 밖 링크(.hm-all)를 쓴다
+    + `<a class="hm-all-cell" href="/map.html">모든 노선 보기 →</a>`;
   // 뒤쪽 노선을 고르고 들어오면(새 역 띠, 주소) 그 칩이 줄 밖에 숨지 않게 보이는 자리로 민다
   const on = tabs.querySelector('[aria-pressed="true"]');
   // 다 보이는 칩은 건드리지 않는다. 누를 때마다 줄이 움직이면 누른 자리가 손 밑에서 사라진다.

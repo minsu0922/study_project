@@ -3972,6 +3972,19 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 @media (hover: hover) { .hm-scroll:hover { background: var(--fill); } }
 /* 손가락으로는 줄을 바로 민다. 좁은 화면에서 단추 둘이 칩 자리를 먹지 않게 뺀다 */
 @media (hover: none) { .hm-scroll { display: none; } }
+.hm-name { font-weight: inherit; }
+.hm-all-cell { display: none; }
+/* 넓은 화면은 폭이 같은 칸의 격자다. 칩 길이가 제각각인 두 줄은 끝이 들쭉날쭉해 어지러웠다.
+   노선 11개 + 「모든 노선 보기」가 6칸 두 줄을 채운다. 노선이 늘면 줄이 하나 늘 뿐이다 */
+@media (min-width: 1100px) {
+  .hm-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; }
+  .hm-tabs, .hm-tabs.can-left, .hm-tabs.can-right { mask-image: none; }
+  .hm-tabs > * { min-width: 0; }
+  .hm-tabs button { justify-content: flex-start; }
+  .hm-tabs .hm-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .hm-scroll, .hm-all { display: none; }
+  .hm-all-cell { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; font-size: var(--fs-2); font-weight: 700; }
+}
 .hm-tabs::-webkit-scrollbar { display: none; }
 .hm-tabs > * { flex: none; white-space: nowrap; }
 .hm-all { flex: none; font-size: var(--fs-2); font-weight: 700; white-space: nowrap; }
