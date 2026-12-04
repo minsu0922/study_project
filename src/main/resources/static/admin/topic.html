@@ -39,6 +39,10 @@ try {
         <div class="field"><label for="bAdvanced">심화편 <span class="meta" id="bAdvancedCount"></span></label>
           <textarea id="bAdvanced" rows="9" style="width:100%"></textarea></div>
         <div class="doc-body" id="bAdvancedPreview"></div>
+        <!-- 개념편(V59)은 선택이다. 비워 두면 그 주제는 개념편 없이 두 편만 만든다 -->
+        <div class="field"><label for="bConcept">개념편 <span class="meta">(선택)</span> <span class="meta" id="bConceptCount"></span></label>
+          <textarea id="bConcept" rows="9" style="width:100%"></textarea></div>
+        <div class="doc-body" id="bConceptPreview"></div>
       </div>
       <div class="topic-actions">
         <button id="bSaveBtn">저장</button>
@@ -167,7 +171,8 @@ function render(t) {
 
 /* ═══════════ 글의 주제(V48) ═══════════
  * 입문편·심화편 상자를 사람이 쓴다. 둘 중 하나라도 비면 배치가 이 주제를 건너뛴다.
- *   PUT /api/admin/topic-queue/{id}/topic-boxes  { beginner, advanced } */
+ * 개념편 상자는 선택이다. 비어 있으면 배치가 개념편 없이 두 편만 만든다.
+ *   PUT /api/admin/topic-queue/{id}/topic-boxes  { beginner, advanced, concept } */
 
 /** 상자 미리보기 — 문서 화면의 「글의 주제」와 같은 class라 모양이 같다. 굵게(**)만 살린다 */
 function topicBoxHtml(text) {
@@ -189,13 +194,14 @@ function renderBoxes(t) {
     <h2>글의 주제 ${status}</h2>
     <h3>입문편</h3><div class="doc-body">${topicBoxHtml(t.beginnerTopicBox)}</div>
     <h3>심화편</h3><div class="doc-body">${topicBoxHtml(t.advancedTopicBox)}</div>
+    <h3>개념편 <span class="meta">(선택)</span></h3><div class="doc-body">${topicBoxHtml(t.conceptTopicBox)}</div>
     <div class="topic-actions"><button class="btn-outline" id="boxEditBtn">글의 주제 쓰기</button></div>`;
   card.hidden = false;
   document.getElementById("boxEditBtn").addEventListener("click", openBoxEdit);
 }
 
 function wireBoxForm() {
-  for (const side of ["Beginner", "Advanced"]) {
+  for (const side of ["Beginner", "Advanced", "Concept"]) {
     document.getElementById(`b${side}`).addEventListener("input", () => updateBoxPreview(side));
   }
   document.getElementById("bSaveBtn").addEventListener("click", saveBoxes);
@@ -211,8 +217,10 @@ function updateBoxPreview(side) {
 function openBoxEdit() {
   document.getElementById("bBeginner").value = current.beginnerTopicBox || "";
   document.getElementById("bAdvanced").value = current.advancedTopicBox || "";
+  document.getElementById("bConcept").value = current.conceptTopicBox || "";
   updateBoxPreview("Beginner");
   updateBoxPreview("Advanced");
+  updateBoxPreview("Concept");
   const { questions } = parseTopicMemo(current.memo);
   const qBox = document.getElementById("bQuestions");
   qBox.hidden = !questions.length;
@@ -237,6 +245,8 @@ async function saveBoxes() {
       body: JSON.stringify({
         beginner: document.getElementById("bBeginner").value,
         advanced: document.getElementById("bAdvanced").value,
+        // 빈 글을 보내면 개념편 상자를 지운다. 칸을 비운 채 저장한 사람의 뜻이 그렇다
+        concept: document.getElementById("bConcept").value,
       }),
     });
     showOk(message, saved.hasTopicBoxes

@@ -114,4 +114,18 @@ class TopicQueueBoxServiceTest {
         assertThatThrownBy(() -> service.updateTopicBoxes(9L, new AdminTopicBoxesRequest("a", "b")))
                 .isInstanceOf(BusinessException.class);
     }
+
+    @Test
+    void 개념편_칸은_보내면_저장하고_빈_글이면_지우고_안_보내면_그대로_둔다() {
+        TopicQueueItem item = TopicQueueItem.fresh(TestDomains.NETWORK, "서브넷", "핵심 개념: 서브넷", 1);
+        when(repository.findById(9L)).thenReturn(Optional.of(item));
+        TopicQueueService service = new TopicQueueService(repository, events, DefaultDomains.catalog());
+
+        assertThat(service.updateTopicBoxes(9L, new AdminTopicBoxesRequest("입", "심", "개념 글.")).conceptTopicBox())
+                .isEqualTo("개념 글.");
+        assertThat(service.updateTopicBoxes(9L, new AdminTopicBoxesRequest("입", "심")).conceptTopicBox())
+                .as("개념편 칸이 없는 옛 요청은 지우지 않는다").isEqualTo("개념 글.");
+        assertThat(service.updateTopicBoxes(9L, new AdminTopicBoxesRequest("입", "심", "")).conceptTopicBox())
+                .as("관리 화면에서 칸을 비우고 저장하면 지운다").isNull();
+    }
 }
