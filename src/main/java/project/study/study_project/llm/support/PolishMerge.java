@@ -16,6 +16,13 @@ public final class PolishMerge {
 
     private static final Pattern HEADING = Pattern.compile("^#{1,6} .*");
 
+    /**
+     * 본문 덩어리 안에서 그대로 남아야 하는 줄 머리(개념편, 설계 2026-12-03 6.1 13번).
+     * 「준비물:」은 다음 개념편이 이미 쓴 화면을 피하려고 꺼내 쓰고(ConceptMaterials),
+     * 「예시 값이다.」·「실제와 다른 점:」은 형식 검사와 프롬프트가 이 글자로 자리를 찾는다
+     */
+    static final List<String> KEPT_LINE_HEADS = List.of("실제와 다른 점:", "준비물:", "예시 값이다.");
+
     private PolishMerge() {
     }
 
@@ -98,8 +105,20 @@ public final class PolishMerge {
     public static List<String> proseDifferences(Parts original, Parts polished, int i) {
         String heading = headingAbove(original, i);
         String prefix = heading == null ? "" : heading + "\n";
-        return PolishPreservation.contentDifferences(
-                prefix + text(original.prose().get(i)), prefix + text(polished.prose().get(i)));
+        List<String> differences = new ArrayList<>(PolishPreservation.contentDifferences(
+                prefix + text(original.prose().get(i)), prefix + text(polished.prose().get(i))));
+        for (String head : KEPT_LINE_HEADS) {
+            long before = countHeads(original.prose().get(i), head);
+            long after = countHeads(polished.prose().get(i), head);
+            if (before != after) {
+                differences.add("「%s」로 시작하는 줄이 %d개에서 %d개로 바뀌었다".formatted(head, before, after));
+            }
+        }
+        return differences;
+    }
+
+    private static long countHeads(List<String> lines, String head) {
+        return lines.stream().filter(l -> l.stripLeading().startsWith(head)).count();
     }
 
     /** {@code use[i]}가 참인 덩어리는 윤문본, 거짓인 덩어리는 원고로 잇는다. 경계 줄은 원고 것을 쓴다 */

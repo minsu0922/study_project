@@ -80,6 +80,45 @@ class PolishMergeTest {
         assertThat(PolishMerge.proseDifferences(o, p, last)).anySatisfy(d -> assertThat(d).contains("용어 한눈에"));
     }
 
+    private static final String CONCEPT = """
+            # 데드락
+
+            > **글의 주제**
+            >
+            > 직원 둘이 열쇠를 쥔 채 서 있다.
+
+            ## 직접 확인 — 동전으로
+
+            준비물: 동전 두 개와 종이 두 장
+
+            ```text
+            걸음 | A 종이 위 ①
+            ```
+
+            예시 값이다. 동전 종류는 무엇이든 된다.
+            """;
+
+    @Test
+    @DisplayName("개념편: 펜스와 「글의 주제」 상자는 경계라 원고대로 잇고, 「준비물:」·「예시 값이다.」 머리가 바뀐 덩어리는 짚는다")
+    void conceptMarkersSurvivePolish() {
+        String polished = CONCEPT.replace("> 직원 둘이", "> 두 직원이").replace("걸음 | A", "단계 | A")
+                .replace("준비물: 동전", "필요한 것: 동전").replace("예시 값이다. 동전", "예시일 뿐이다. 동전");
+        PolishMerge.Parts o = PolishMerge.split(CONCEPT);
+        PolishMerge.Parts p = PolishMerge.split(polished);
+
+        assertThat(PolishMerge.sameAnchors(o, p)).as("상자와 펜스가 바뀌면 편 전체를 원고로 둔다").isFalse();
+
+        PolishMerge.Parts onlyProse = PolishMerge.split(CONCEPT.replace("준비물: 동전", "필요한 것: 동전")
+                .replace("예시 값이다. 동전", "예시일 뿐이다. 동전"));
+        assertThat(PolishMerge.sameAnchors(o, onlyProse)).isTrue();
+        java.util.List<String> all = new java.util.ArrayList<>();
+        for (int i = 0; i < o.prose().size(); i++) {
+            all.addAll(PolishMerge.proseDifferences(o, onlyProse, i));
+        }
+        assertThat(all).anySatisfy(d -> assertThat(d).contains("「준비물:」"))
+                .anySatisfy(d -> assertThat(d).contains("「예시 값이다.」"));
+    }
+
     @Test
     @DisplayName("소제목이 바뀌면 경계 줄이 다르다")
     void changedHeadingBreaksAnchors() {
