@@ -106,7 +106,7 @@
 | 7 | 입문편 입력 | `ClaudeDocumentGenerator.generate`, `beginner-system.txt` | 개념편이 있으면 5장대로 바뀐다. 없으면 지금 user 메시지와 글자 하나 다르지 않다 |
 | 8 | 검증 | `DocumentDraftValidator` | 6.3 규칙 |
 | 9 | 배치 연결 | `DocumentBatch`, `GeneratedDocumentFile` | 개념편 생성 → 입문편 → 심화편. 개념편이 실패해도 입문편·심화편은 돈다. 파일의 `conceptDocument` 칸은 값이 있을 때만 쓴다(옛 앱이 엄격한 읽기로 흡수에 실패하지 않게) |
-| 10 | 개념편만 만들기 | `DocumentBatch` 옵션 `--edition concept` | 이미 입문편·심화편이 나간 주제에 개념편만 만든다. 기존 입문편의 제목·slug를 받는다 |
+| 10 | 개념편만 만들기 | `DocumentBatch` 옵션 `--edition=concept --topic-id=N`, 워크플로 입력 `concept_topic_id` | 이미 입문편·심화편이 나간 주제에 개념편만 만든다. 기존 입문편의 제목·slug를 받는다. 입문편은 주제 번호가 적힌 문서 파일, 없으면 사용 기록 날짜의 파일에서 찾는다. 결과는 `generated/documents/concept/<날짜>-<입문편 slug>.json`에 둔다(입문편 칸이 비어 지금 흡수 코드가 읽지 않게) |
 | 11 | 흡수·검수함 | `DocumentImportService`, `DocumentFileSync`, 검수함 | 개념편 초안이 검수 대기로 들어온다. 편 배지에 개념편 |
 | 12 | 후속 단계 | `PolishStep`, `checkAndAttach`, `ReaderFindings`, `prompts/document-reader/concept.txt` | 윤문·사실 검수·독자 점검이 세 편을 돈다. 결과 칸에 개념편을 더한다 |
 | 13 | 윤문 경계 | `PolishMerge` | 「직접 확인」의 `text` 펜스와 「글의 주제」 상자를 윤문이 바꾸지 않는다 |

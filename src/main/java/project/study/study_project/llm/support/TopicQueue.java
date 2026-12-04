@@ -362,6 +362,31 @@ public final class TopicQueue {
         return stations;
     }
 
+    /**
+     * id로 줄 하나를 꺼낸다(개념편만 만들기, 설계 2026-12-03 6.1 10번). 차례와 글의 주제 칸은 보지 않는다 —
+     * 이미 입문편·심화편이 나간 주제를 사람이 골라 지목하는 길이다. 없거나 형식이 틀린 줄이면 {@code null}
+     */
+    public Picked byId(long id) {
+        List<TopicQueueFile.Entry> topics = file.topics();
+        for (int i = 0; i < topics.size(); i++) {
+            TopicQueueFile.Entry e = topics.get(i);
+            if (isUsable(e) && e.id() != null && e.id() == id) {
+                return new Picked(i, parseDomain(e.domain()), e.topic().trim(), e.memo(),
+                        e.beginnerTopicBox(), e.advancedTopicBox(), e.id(), e.conceptTopicBox());
+            }
+        }
+        return null;
+    }
+
+    /** 사용 기록을 합친 마지막 사용일. 안 쓴 줄이면 {@code null} */
+    public String lastUsedAtOf(Picked picked) {
+        if (picked == null || picked.index() < 0 || picked.index() >= file.topics().size()) {
+            return null;
+        }
+        TopicQueueFile.Entry e = file.topics().get(picked.index());
+        return e == null || e.isNeverUsed() ? null : e.lastUsedAt().trim();
+    }
+
     /** 고른 주제의 역 번호. 찾지 못하면 0 */
     public int stationNumberOf(Picked picked) {
         if (picked == null) {

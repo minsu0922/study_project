@@ -262,19 +262,11 @@ final class DocumentBatch {
             return ClaudeDocumentGenerator.ConceptRequest.EMPTY;
         }
         Map<Long, GeneratedDocumentItem> latest = new java.util.HashMap<>();
-        try (var files = Files.list(docDir)) {
-            for (Path f : files.filter(x -> x.getFileName().toString().endsWith(".json")).sorted().toList()) {
-                try {
-                    GeneratedDocumentFile parsed = FileFormats.read(MAPPER, f, FileFormats.Kind.DOCUMENTS, GeneratedDocumentFile.class);
-                    if (parsed.topicId() != null && parsed.conceptDocument() != null) {
-                        latest.put(parsed.topicId(), parsed.conceptDocument()); // 이름이 날짜라 뒤 파일이 최근이다
-                    }
-                } catch (Exception e) {
-                    // 한 파일이 깨져도 재료 하나가 빠질 뿐이다. 그날 생성을 막지 않는다
-                }
+        // 이름이 날짜로 시작해 이름순이 곧 시간순이다. 뒤 파일이 같은 역의 앞 파일을 덮는다
+        for (GeneratedDocumentFile parsed : readDocumentFiles(docDir, docDir.resolve(CONCEPT_SUBDIR))) {
+            if (parsed.topicId() != null && parsed.conceptDocument() != null) {
+                latest.put(parsed.topicId(), parsed.conceptDocument());
             }
-        } catch (IOException e) {
-            return ClaudeDocumentGenerator.ConceptRequest.EMPTY;
         }
         int mine = queue.stationNumberOf(picked);
         List<ConceptMaterials.Material> earlier = new ArrayList<>();
@@ -291,6 +283,158 @@ final class DocumentBatch {
             }
         }
         return new ClaudeDocumentGenerator.ConceptRequest(null, null, earlier, others);
+    }
+
+    /**
+     * 개념편만 만든 파일이 놓이는 하위 폴더. 이 파일은 입문편 칸이 비어 있어, 하위 폴더를 읽지 않는
+     * 지금 흡수 코드가 건드리지 않게 따로 둔다. 흡수는 설계 6.1 11번이 맡는다
+     */
+    static final String CONCEPT_SUBDIR = "concept";
+
+    /**
+     * 이미 입문편·심화편이 나간 주제에 개념편만 만든다(설계 2026-12-03 6.1 10번).
+     * 대기열 차례를 쓰지 않고 사용 기록도 남기지 않는다. 개념편 제목·slug는 나간 입문편 것을 받는다.
+     * 윤문·사실 검수·독자 점검은 아직 돌지 않는다(12번). 형식 검사만 본다.
+     */
+    static void generateConceptOnly(Map<String, String> opts, String model, DomainSettings settings) throws Exception {
+        LocalDate date = BatchOptions.resolveDate(opts);
+        Path outDir = BatchOptions.resolveOutDir(opts);
+        Path docDir = outDir.resolve(BatchOptions.DOCUMENT_SUBDIR);
+
+        Long id = parseTopicId(opts.get("topic-id"));
+        if (id == null) {
+            BatchReports.announce("⏭️ **아무것도 만들지 않았습니다 — `--topic-id`가 없습니다**\n\n"
+                    + "개념편만 만들려면 주제 대기열의 주제 번호를 주세요. 지금 값: `%s`".formatted(opts.get("topic-id")));
+            return;
+        }
+        TopicQueue queue = TopicQueue.read(outDir);
+        TopicQueue.Picked picked = queue.byId(id);
+        if (picked == null) {
+            BatchReports.announce("⏭️ **아무것도 만들지 않았습니다 — 주제 %d번이 대기열에 없습니다**\n\n`%s`을 확인하세요."
+                    .formatted(id, TopicQueue.FILE_NAME));
+            return;
+        }
+        TopicBrief brief = TopicBrief.withConceptTopicBox(TopicBrief.parse(picked.memo()), picked.conceptTopicBox());
+        if (brief == null || !brief.hasConceptTopicBox()) {
+            BatchReports.announce("⏭️ **아무것도 만들지 않았습니다 — 주제 %d번에 개념편 「글의 주제」가 없습니다**\n\n%s"
+                    .formatted(id, picked.topic()));
+            return;
+        }
+        GeneratedDocumentItem base = baseDocument(docDir, picked, queue.lastUsedAtOf(picked));
+        if (base == null) {
+            BatchReports.announce("""
+                    ⏭️ **아무것도 만들지 않았습니다 — 주제 %d번의 입문편 파일을 찾지 못했습니다**
+
+                    주제 번호가 적힌 문서 파일도, 사용 기록 날짜(%s)의 문서 파일도 없습니다.
+                    입문편이 아직 안 나간 주제는 평소 배치가 세 편을 함께 만듭니다."""
+                    .formatted(id, queue.lastUsedAtOf(picked)));
+            return;
+        }
+        Path outFile = docDir.resolve(CONCEPT_SUBDIR).resolve(date + "-" + base.slug().strip() + ".json");
+        if (Files.exists(outFile)) {
+            BatchReports.announce("⏭️ **아무것도 만들지 않았습니다 — 이 날짜에 이 주제의 개념편이 이미 있습니다**\n\n`%s`"
+                    .formatted(outFile));
+            return;
+        }
+
+        ExistingDocuments snapshot = readExistingDocuments(outDir);
+        ClaudeDocumentGenerator.ConceptRequest materials = conceptRequest(docDir, queue, picked);
+        ClaudeDocumentGenerator.ConceptRequest request = new ClaudeDocumentGenerator.ConceptRequest(
+                base.slug().strip(), base.title(), materials.earlier(), materials.others());
+        System.out.printf("개념편만 만들기: %s / 주제 %d번 %s / 입문편 %s (앞 역 개념편 %d편)%n",
+                picked.domain(), id, picked.topic(), base.slug(), materials.earlier().size());
+
+        GeneratedDocumentItem concept = new ClaudeDocumentGenerator(model, settings).generateConcept(
+                picked.domain(), picked.topic(), brief, snapshot.titles(), snapshot.tags(), request);
+        if (concept == null || concept.contentMd() == null || concept.contentMd().isBlank()) {
+            throw new IllegalStateException("모델이 개념편 본문을 반환하지 않았습니다 — 프롬프트/모델 설정을 확인하세요.");
+        }
+
+        GeneratedDocumentFile file = conceptOnlyFile(date, picked.domain(), model, concept, id);
+        Files.createDirectories(outFile.getParent());
+        Files.writeString(outFile, FileFormats.toJson(MAPPER, FileFormats.Kind.DOCUMENTS, file));
+        BatchReports.announce("✅ **%s 개념편 1편** — %s → `%s`%n%n> 개념편(%,d자) %s"
+                .formatted(date, picked.domain(), outFile, concept.contentMd().length(), concept.title()));
+        BatchReports.reportDraftChecks(concept, date, brief.conceptTopicBox());
+    }
+
+    /** 입문편·심화편 칸을 비운 파일. 개념편과 주제 번호만 싣는다 */
+    static GeneratedDocumentFile conceptOnlyFile(LocalDate date, DomainCode domain, String model,
+                                                 GeneratedDocumentItem concept, Long topicId) {
+        return new GeneratedDocumentFile(
+                "이미 나간 주제에 개념편만 만든 초안입니다. 입문편·심화편은 따로 나가 있어 이 파일에 없습니다(설계 2026-12-03 6.1 10번).",
+                date.toString(), Instant.now().toString(), domain, model, null, null,
+                null, null, null, null, null, topicId, concept);
+    }
+
+    /**
+     * 개념편이 이어받을 나간 입문편. 주제 번호가 적힌 문서 파일 가운데 가장 최근 것을 먼저 찾고,
+     * 없으면 사용 기록 날짜의 문서 파일을 쓴다. 번호를 적기 전에 나간 파일은 번호가 없어서다
+     * (DocumentTopicBackfillService와 같은 방법). 날짜 파일은 분야가 맞을 때만 쓴다
+     */
+    static GeneratedDocumentItem baseDocument(Path docDir, TopicQueue.Picked picked, String lastUsedAt) {
+        GeneratedDocumentItem found = null;
+        for (GeneratedDocumentFile parsed : readDocumentFiles(docDir)) {
+            if (picked.id() != null && picked.id().equals(parsed.topicId()) && hasSlug(parsed.document())) {
+                found = parsed.document();
+            }
+        }
+        if (found != null || lastUsedAt == null) {
+            return found;
+        }
+        Path byDate = docDir.resolve(lastUsedAt + ".json");
+        if (!Files.exists(byDate)) {
+            return null;
+        }
+        try {
+            GeneratedDocumentFile parsed = FileFormats.read(MAPPER, byDate, FileFormats.Kind.DOCUMENTS, GeneratedDocumentFile.class);
+            return picked.domain().equals(parsed.domain()) && hasSlug(parsed.document()) ? parsed.document() : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static boolean hasSlug(GeneratedDocumentItem item) {
+        return item != null && item.slug() != null && !item.slug().isBlank() && item.title() != null;
+    }
+
+    /** 폴더들의 문서 파일을 이름순으로 읽는다. 깨진 파일과 없는 폴더는 건너뛴다 */
+    private static List<GeneratedDocumentFile> readDocumentFiles(Path... dirs) {
+        List<Path> paths = new ArrayList<>();
+        for (Path dir : dirs) {
+            if (!Files.isDirectory(dir)) {
+                continue;
+            }
+            try (var files = Files.list(dir)) {
+                files.filter(Files::isRegularFile)
+                        .filter(x -> x.getFileName().toString().endsWith(".json"))
+                        .filter(x -> !x.getFileName().toString().startsWith("_"))
+                        .forEach(paths::add);
+            } catch (IOException e) {
+                // 폴더 하나를 못 읽어도 재료가 줄 뿐이다
+            }
+        }
+        paths.sort(java.util.Comparator.comparing(p -> p.getFileName().toString()));
+        List<GeneratedDocumentFile> out = new ArrayList<>();
+        for (Path f : paths) {
+            try {
+                out.add(FileFormats.read(MAPPER, f, FileFormats.Kind.DOCUMENTS, GeneratedDocumentFile.class));
+            } catch (Exception e) {
+                // 한 파일이 깨져도 재료 하나가 빠질 뿐이다. 그날 생성을 막지 않는다
+            }
+        }
+        return out;
+    }
+
+    static Long parseTopicId(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        try {
+            return Long.parseLong(raw.strip());
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     /** 파일 머리. 대기열에서 고른 주제면 그 id를 싣는다(--topic은 id가 없어 칸을 비운다) */

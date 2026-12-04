@@ -100,6 +100,10 @@ on:
         description: '결과 파일 접미사 — {날짜}-{접미사}.json (소문자·숫자·하이픈). 손으로 채울 때만'
         required: false
         default: ''
+      concept_topic_id:
+        description: '개념편만 만들 주제 번호(입문편이 이미 나간 주제). 채우면 다른 입력은 무시하고 그 주제의 개념편만 만든다'
+        required: false
+        default: ''
       force:
         description: 'batch-enabled=false여도 이번 한 번은 생성'
         type: boolean
@@ -182,10 +186,14 @@ jobs:
           # 주제는 "TCP 혼잡 제어"처럼 공백이 들어간다. -PdraftArgs는 공백으로 인자를 쪼개므로
           # 거기 실으면 단어 단위로 찢어진다 — CLI가 환경변수로 직접 읽게 한다(DraftGeneratorCli 주석).
           DRAFT_TOPIC: ${{ inputs.topic }}
+          # 개념편만 만들기(설계 2026-12-03 6.1 10번). 숫자만 받으므로 -PdraftArgs에 실어도 쪼개지지 않는다
+          IN_CONCEPT_TOPIC_ID: ${{ inputs.concept_topic_id }}
         # --batch-api=true: 기다리는 사람이 없는 실행이라 모든 호출을 Batch API(반값)로 보낸다(docs/23)
         run: |
+          EDITION=""
+          if [ -n "${IN_CONCEPT_TOPIC_ID}" ]; then EDITION="concept"; fi
           ./gradlew generateDrafts --no-daemon --console=plain \
-            -PdraftArgs="--domain=${IN_DOMAIN} --difficulty=${IN_DIFFICULTY} --count=${IN_COUNT} --date=${IN_DATE} --document-date=${IN_DOCUMENT_DATE} --suffix=${IN_SUFFIX} --force=${IN_FORCE} --type=${IN_TYPE} --problem-type=${IN_PROBLEM_TYPE} --batch-api=true"
+            -PdraftArgs="--edition=${EDITION} --topic-id=${IN_CONCEPT_TOPIC_ID} --domain=${IN_DOMAIN} --difficulty=${IN_DIFFICULTY} --count=${IN_COUNT} --date=${IN_DATE} --document-date=${IN_DOCUMENT_DATE} --suffix=${IN_SUFFIX} --force=${IN_FORCE} --type=${IN_TYPE} --problem-type=${IN_PROBLEM_TYPE} --batch-api=true"
 
       - name: 결과 커밋 & 푸시
         run: |

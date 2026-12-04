@@ -153,6 +153,12 @@ public final class DraftGeneratorCli {
         // 예약 실행은 date가 곧 오늘이라 동작이 달라지지 않는다.
         BatchHistory.warnIfSnapshotsAreStale(outDir, LocalDate.now(BatchOptions.KST));
 
+        // 개념편만 만들기(--edition=concept --topic-id=N)는 주기와 상관없이 사람이 지목한 주제 하나만 본다
+        if ("concept".equalsIgnoreCase(opts.getOrDefault("edition", "").strip())) {
+            DocumentBatch.generateConceptOnly(opts, model, settings);
+            return;
+        }
+
         // 개념 문서는 대상 선정 방식도, 출력 위치(generated/documents/)도 다르다.
         // 한 흐름 안에서 if로 갈라면 두 관심사가 뒤엉키므로 아예 따로 뗀다.
         BatchOptions.BatchAction action = BatchOptions.decideAction(
