@@ -20,6 +20,13 @@ package project.study.study_project.llm.client;
 public enum DocumentEdition {
 
     /**
+     * 개념편(2026-12-03) — 서버를 모르는 사람이 비유와 그림으로 "무엇이고 왜 있는지"만 잡는 짧은 글.
+     * 선택이다. 있으면 입문편이 이 글을 받아 정의와 필요성을 다시 쓰지 않는다
+     * (docs/superpowers/specs/2026-12-03-concept-edition-design.md).
+     */
+    CONCEPT("개념편"),
+
+    /**
      * 입문편 — 이 주제를 오늘 처음 보는 사람이 첫 줄부터 끝까지 막히지 않고 읽는 글.
      * 초급(1일차) 문제의 근거가 된다.
      */

@@ -16,6 +16,7 @@ import project.study.study_project.domainsetting.support.DefaultDomains;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
 import project.study.study_project.domainsetting.support.DomainCatalog;
+import project.study.study_project.llm.support.ConceptMaterials;
 import project.study.study_project.llm.support.TopicBoxes;
 import project.study.study_project.llm.support.TopicBrief;
 
@@ -578,9 +579,34 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
     public static final List<String> LEGACY_SECTIONS =
             List.of(LEGACY_REAL_WORLD_SECTION, LEGACY_FAILURE_MODE_SECTION);
 
+    /**
+     * 개념편의 필수 절(2026-12-03). 절 제목은 "## 개념 정의 — 한 줄" 꼴이라 앞부분만 본다 —
+     * 검증기의 제목 검사가 줄 처음부터 앞부분이 같은지만 보므로 그대로 맞는다.
+     * {@code ## 선행 개념}은 알아야 할 것이 없으면 빼는 절이라 넣지 않는다.
+     * 입문편·심화편 절과 이름이 겹치지 않아야 {@link #editionOf}가 편을 가린다.
+     */
+    public static final List<String> CONCEPT_REQUIRED_SECTIONS = List.of(
+            "## 개념 정의",
+            "## 필요한 이유",
+            "## 동작 원리",
+            "## 역할과 한계",
+            "## 직접 확인",
+            "## 이해 점검",
+            "## 이어지는 질문",
+            "## 참고 자료"
+    );
+
+    /** 개념편에만 있는 절. 이 절이 있으면 개념편이다. */
+    public static final String CONCEPT_MARKER_SECTION = "## 개념 정의";
+    private static final Pattern CONCEPT_MARKER = Pattern.compile("(?m)^" + Pattern.quote(CONCEPT_MARKER_SECTION));
+
     /** 편에 해당하는 필수 절 목록. */
     public static List<String> requiredSections(DocumentEdition edition) {
-        return edition == DocumentEdition.ADVANCED ? ADVANCED_REQUIRED_SECTIONS : BEGINNER_REQUIRED_SECTIONS;
+        return switch (edition) {
+            case CONCEPT -> CONCEPT_REQUIRED_SECTIONS;
+            case BEGINNER -> BEGINNER_REQUIRED_SECTIONS;
+            case ADVANCED -> ADVANCED_REQUIRED_SECTIONS;
+        };
     }
 
     /** 본문이 그 편의 옛 구조면 옛 필수 절을, 아니면 지금 필수 절을 돌려준다. */
@@ -614,9 +640,11 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
         }
         // 새 이름과 옛 이름을 모두 표지로 인정한다 — 왜인지는 LEGACY_FAILURE_MODE_SECTION 주석에.
         // 이 판정이 틀리면 나가 있는 문서 14편이 입문편이 되고 고급 날이 통째로 폴백이 된다.
-        return contentMd.contains(FAILURE_MODE_SECTION) || contentMd.contains(LEGACY_FAILURE_MODE_SECTION)
-                ? DocumentEdition.ADVANCED
-                : DocumentEdition.BEGINNER;
+        if (contentMd.contains(FAILURE_MODE_SECTION) || contentMd.contains(LEGACY_FAILURE_MODE_SECTION)) {
+            return DocumentEdition.ADVANCED;
+        }
+        // 개념편은 줄 처음의 제목만 본다. 입문편 본문이 "개념 정의"를 문장으로 쓸 수 있어서다
+        return CONCEPT_MARKER.matcher(contentMd).find() ? DocumentEdition.CONCEPT : DocumentEdition.BEGINNER;
     }
 
     private final String model;
@@ -683,6 +711,91 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
                 DocumentEdition.BEGINNER);
         return withTopicBox(item, brief == null ? null : brief.beginnerTopicBox());
     }
+
+    /**
+     * 입문편 — 개념편이 있으면 그 본문을 받아 정의·필요성·비유를 다시 쓰지 않는다(설계 2026-12-03 5장).
+     * 제목과 slug도 개념편 것을 쓴다. 세 편이 slug로 짝을 찾기 때문이다({@code DocumentEditions}).
+     *
+     * @param concept 같은 주제의 개념편. {@code null}이면 지금까지의 입문편과 요청이 글자 하나 다르지 않다
+     */
+    public GeneratedDocumentItem generate(DomainCode domain, String topic, TopicBrief brief,
+                                          List<String> avoidTitles, List<String> preferredTags,
+                                          GeneratedDocumentItem concept) {
+        if (!hasBody(concept)) {
+            return generate(domain, topic, brief, avoidTitles, preferredTags);
+        }
+        String slug = DocumentEditions.baseSlugOf(concept.slug());
+        GeneratedDocumentItem item = call(BEGINNER_SYSTEM_PROMPT,
+                buildPrompt(domain, topic, brief, avoidTitles, preferredTags) + conceptBlock(concept, slug),
+                DocumentEdition.BEGINNER);
+        return withIdentity(withTopicBox(item, brief == null ? null : brief.beginnerTopicBox()),
+                concept.title(), slug);
+    }
+
+    /**
+     * 개념편 — 서버를 모르는 독자가 처음 읽는 짧은 글(설계 2026-12-03). 사람이 쓴 개념편 글의 주제가 있어야 한다.
+     *
+     * @param request 기존 입문편을 이을 때의 제목·slug와, 같은 노선 다른 역 개념편의 재료
+     */
+    public GeneratedDocumentItem generateConcept(DomainCode domain, String topic, TopicBrief brief,
+                                                 List<String> avoidTitles, List<String> preferredTags,
+                                                 ConceptRequest request) {
+        if (brief == null || !brief.hasConceptTopicBox()) {
+            throw new BusinessException(ErrorCode.LLM_003, "개념편을 만들려면 개념편 글의 주제가 필요해요.");
+        }
+        ConceptRequest req = request == null ? ConceptRequest.EMPTY : request;
+        GeneratedDocumentItem item = call(CONCEPT_SYSTEM_PROMPT,
+                buildConceptPrompt(domain, topic, brief, avoidTitles, preferredTags, req),
+                DocumentEdition.CONCEPT);
+        item = withTopicBox(item, brief.conceptTopicBox());
+        if (item == null) {
+            return null;
+        }
+        // 모델이 꼬리를 빠뜨리면 개념편이 입문편 slug를 차지한다. 그러면 입문편이 같은 slug로 들어와 짝이 겹친다
+        String base = req.baseSlug() != null ? req.baseSlug() : DocumentEditions.baseSlugOf(item.slug());
+        return withIdentity(item, req.fixedTitle() != null ? req.fixedTitle() : item.title(),
+                DocumentEditions.conceptSlugOf(base));
+    }
+
+    /**
+     * 개념편 요청의 바뀌는 값.
+     *
+     * @param baseSlug   이미 나간 입문편 slug. 있으면 개념편 slug는 이것에 꼬리를 붙인다
+     * @param fixedTitle 이미 나간 입문편 제목. 있으면 그대로 쓴다
+     * @param earlier    같은 노선 앞 역 개념편 — [코스 앞 글]
+     * @param others     같은 노선 다른 역 개념편 — [이미 쓴 비유와 화면]
+     */
+    public record ConceptRequest(String baseSlug, String fixedTitle,
+                                 List<ConceptMaterials.Material> earlier, List<ConceptMaterials.Material> others) {
+        public static final ConceptRequest EMPTY = new ConceptRequest(null, null, List.of(), List.of());
+
+        public ConceptRequest {
+            earlier = earlier == null ? List.of() : List.copyOf(earlier);
+            others = others == null ? List.of() : List.copyOf(others);
+        }
+    }
+
+    private static boolean hasBody(GeneratedDocumentItem item) {
+        return item != null && item.contentMd() != null && !item.contentMd().isBlank();
+    }
+
+    /**
+     * 제목·slug를 정해 둔 값으로 맞춘다. 프롬프트로도 시키지만 slug가 어긋나면 편끼리 짝을 못 찾고,
+     * 어긋나도 화면은 멀쩡히 떠서 아무도 모른다. 본문 맨 위 H1도 함께 바꾼다.
+     */
+    static GeneratedDocumentItem withIdentity(GeneratedDocumentItem item, String title, String slug) {
+        if (item == null) {
+            return null;
+        }
+        String body = item.contentMd();
+        if (body != null && title != null) {
+            body = H1_LINE.matcher(body).replaceFirst(java.util.regex.Matcher.quoteReplacement("# " + title));
+        }
+        return new GeneratedDocumentItem(title != null ? title : item.title(),
+                slug != null ? slug : item.slug(), body, item.tags());
+    }
+
+    private static final Pattern H1_LINE = Pattern.compile("(?m)^# .*$");
 
     /** 사람이 쓴 글의 주제로 모델이 쓴 상자를 바꿔 끼운다 — 모델은 옮겨 적다가 조금씩 고친다 */
     static GeneratedDocumentItem withTopicBox(GeneratedDocumentItem item, String box) {
@@ -866,6 +979,9 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
      */
     static final String ADVANCED_SYSTEM_PROMPT = Prompts.load("document/advanced-system.txt");
 
+    /** 개념편 시스템 프롬프트(2026-12-03). 사람이 쓴 원본이다 — 설계 문서 4장과 짝이다. */
+    static final String CONCEPT_SYSTEM_PROMPT = Prompts.load("document/concept-system.txt");
+
     /**
      * 사용자 메시지 — 분야, 주제, 글의 주제·작성 지시(대기열 주제일 때), 중복 회피 목록, 태그 후보.
      * 주제는 꼭 있어야 한다. 없으면 {@link IllegalArgumentException}.
@@ -939,6 +1055,12 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
                     """);
         }
 
+        appendAvoidAndTags(sb, avoidTitles, preferredTags);
+        return sb.toString();
+    }
+
+    /** 중복 회피 목록과 태그 규칙 — 입문편과 개념편이 같은 글로 싣는다. */
+    private static void appendAvoidAndTags(StringBuilder sb, List<String> avoidTitles, List<String> preferredTags) {
         // 중복 회피 — 제목 목록을 실물로 준다. "겹치지 마라"는 추상적 지시보다 훨씬 잘 지켜진다
         // (문제 생성의 중복 회피 목록과 같은 원리).
         //
@@ -966,6 +1088,84 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
                       기존 태그와 뜻이 겹치는 태그는 만들지 않는다.
                     """);
         }
+    }
+
+    /**
+     * 입문편에 붙이는 개념편 블록(설계 2026-12-03 5장). 시스템 프롬프트는 건드리지 않는다 —
+     * 개념편이 없는 주제의 입문편 요청이 지금과 글자 하나 다르지 않아야 해서, 바뀌는 지시를 여기에 모은다.
+     */
+    static String conceptBlock(GeneratedDocumentItem concept, String slug) {
+        return """
+
+                [개념편 — 독자가 먼저 읽은 글]
+                독자는 아래 개념편을 읽고 왔다. 이 글은 개념편 다음 단계다.
+                이 글의 제목(title)은 반드시 "%s"다. 그대로 쓴다. slug는 반드시 "%s"다.
+                본문 맨 위 H1도 위 제목과 같아야 한다.
+                개념편에 나오는 정의·비유·필요한 이유는 <이미 끝난 것>이다. 아래 두 절은 시스템 지시 대신 이렇게 쓴다.
+                - "## 바탕이 되는 개념": 개념편이 정의한 용어와 비유는 다시 풀지 말고 이름만 부른다.
+                  본론이 이름만으로 쓸 용어 가운데 개념편에 없는 것만 푼다. 구성 요소 표는 그대로 둔다.
+                  "이 절을 두껍게 지켜라"는 이 글에는 해당하지 않는다. 먼 배경에서 단계를 밟아 내려오는 길은 개념편이 이미 걸었다.
+                - "## 무엇이고 왜 필요한가": 첫 문장 정의는 개념편의 정의를 한 문장으로 그대로 쓴다.
+                  핵심 용어 목록에는 개념편에 없는 용어만 올린다. 비유는 개념편의 비유를 이어받고 새 비유를 세우지 마라.
+                  지면은 무대를 세우고 그 무대에서 곤란한 일을 보여 주는 데 쓴다.
+                절 이름은 바꾸지 마라. 화면과 문제 생성이 이 이름으로 절을 찾는다.
+                --- 개념편 시작 ---
+                """.formatted(concept.title(), slug)
+                + concept.contentMd().strip()
+                + "\n--- 개념편 끝 ---\n";
+    }
+
+    /**
+     * 개념편 사용자 메시지 — 프롬프트 [작성 지시]·[코스 앞 글]·[이미 쓴 비유와 화면]이 가리키는 블록을 채운다.
+     */
+    String buildConceptPrompt(DomainCode domain, String topic, TopicBrief brief,
+                              List<String> avoidTitles, List<String> preferredTags, ConceptRequest req) {
+        if (topic == null || topic.isBlank()) {
+            throw new IllegalArgumentException("문서 주제가 필요합니다. 대기열이나 --topic으로 주제를 주세요.");
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("분야: ").append(domainCatalog.displayName(domain))
+                .append(domainCatalog.hints().hintFor(domain)).append('\n');
+        sb.append("주제: ").append(topic.trim()).append("\n");
+        if (req.baseSlug() != null) {
+            sb.append("기본 slug: ").append(req.baseSlug()).append('\n');
+        }
+        if (req.fixedTitle() != null) {
+            sb.append("이 글의 제목(title)은 반드시 \"").append(req.fixedTitle())
+                    .append("\"다. 같은 주제의 입문편·심화편이 이미 이 제목을 쓴다.\n");
+        }
+        sb.append('\n');
+        appendTopicBox(sb, brief.conceptTopicBox());
+        if (brief.hasMemoFields()) {
+            sb.append("[작성 지시]\n").append(brief.forConcept()).append('\n');
+        }
+        if (!req.earlier().isEmpty()) {
+            sb.append("[코스 앞 글]\n");
+            for (ConceptMaterials.Material m : req.earlier()) {
+                sb.append("- ").append(m.station()).append("단계: ").append(m.title());
+                if (!m.terms().isEmpty()) {
+                    sb.append(" — 새 용어: ").append(String.join(", ", m.terms()));
+                }
+                sb.append('\n');
+            }
+            sb.append('\n');
+        }
+        List<ConceptMaterials.Material> used = req.others().stream()
+                .filter(m -> m.metaphor() != null || m.screen() != null).toList();
+        if (!used.isEmpty()) {
+            sb.append("[이미 쓴 비유와 화면]\n");
+            for (ConceptMaterials.Material m : used) {
+                sb.append("- ").append(m.station()).append("단계 ").append(m.title()).append('\n');
+                if (m.metaphor() != null) {
+                    sb.append("  비유: ").append(m.metaphor()).append('\n');
+                }
+                if (m.screen() != null) {
+                    sb.append("  직접 확인: ").append(m.screen()).append('\n');
+                }
+            }
+            sb.append('\n');
+        }
+        appendAvoidAndTags(sb, avoidTitles, preferredTags);
         return sb.toString();
     }
 

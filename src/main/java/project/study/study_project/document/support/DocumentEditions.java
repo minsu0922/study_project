@@ -30,6 +30,13 @@ public final class DocumentEditions {
      */
     public static final String ADVANCED_SUFFIX = "-advanced";
 
+    /**
+     * 개념편 slug의 꼬리(2026-12-03) — 개념편 프롬프트가 모델에게 시키는 값과 같아야 한다.
+     * 개념편의 짝은 입문편이다. 꼬리를 모르면 {@code X-concept}의 짝을 {@code X-concept-advanced}로 찾는다.
+     */
+    public static final String CONCEPT_SUFFIX = "-concept";
+    private static final String CONCEPT_LABEL = "개념편";
+
     private static final String BEGINNER_LABEL = "입문편";
     private static final String ADVANCED_LABEL = "심화편";
 
@@ -39,6 +46,26 @@ public final class DocumentEditions {
     /** 이 slug가 심화편인가. */
     public static boolean isAdvanced(String slug) {
         return slug != null && slug.endsWith(ADVANCED_SUFFIX);
+    }
+
+    /** 이 slug가 개념편인가. */
+    public static boolean isConcept(String slug) {
+        return slug != null && slug.endsWith(CONCEPT_SUFFIX) && slug.length() > CONCEPT_SUFFIX.length();
+    }
+
+    /** 편 꼬리를 뗀 입문편 slug. 꼬리만 남는 값이면 {@code null} */
+    public static String baseSlugOf(String slug) {
+        if (slug == null || slug.isBlank()) {
+            return null;
+        }
+        String head = isConcept(slug) ? slug.substring(0, slug.length() - CONCEPT_SUFFIX.length())
+                : isAdvanced(slug) ? slug.substring(0, slug.length() - ADVANCED_SUFFIX.length()) : slug;
+        return head.isBlank() ? null : head;
+    }
+
+    /** 입문편 slug로 개념편 slug를 만든다. */
+    public static String conceptSlugOf(String baseSlug) {
+        return baseSlug == null || baseSlug.isBlank() ? null : baseSlug + CONCEPT_SUFFIX;
     }
 
     /**
@@ -51,6 +78,10 @@ public final class DocumentEditions {
         if (slug == null || slug.isBlank()) {
             return null;
         }
+        // 개념편의 짝은 입문편이다. 입문편의 짝은 지금처럼 심화편이다 — 배지·링크가 두 편을 전제로 짜여 있다
+        if (isConcept(slug)) {
+            return baseSlugOf(slug);
+        }
         if (!isAdvanced(slug)) {
             return slug + ADVANCED_SUFFIX;
         }
@@ -60,6 +91,6 @@ public final class DocumentEditions {
 
     /** 화면에 붙일 편 이름. 짝이 있는지는 보지 않는다 — 그 판단은 호출부가 한다. */
     public static String labelOf(String slug) {
-        return isAdvanced(slug) ? ADVANCED_LABEL : BEGINNER_LABEL;
+        return isConcept(slug) ? CONCEPT_LABEL : isAdvanced(slug) ? ADVANCED_LABEL : BEGINNER_LABEL;
     }
 }
