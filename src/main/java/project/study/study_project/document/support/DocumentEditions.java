@@ -1,5 +1,7 @@
 package project.study.study_project.document.support;
 
+import java.util.List;
+
 /**
  * 한 주제의 두 편(입문편·심화편)을 <b>slug만으로</b> 짝지어 주는 규칙 — 2026-09-03, docs/15.
  *
@@ -61,6 +63,12 @@ public final class DocumentEditions {
         String head = isConcept(slug) ? slug.substring(0, slug.length() - CONCEPT_SUFFIX.length())
                 : isAdvanced(slug) ? slug.substring(0, slug.length() - ADVANCED_SUFFIX.length()) : slug;
         return head.isBlank() ? null : head;
+    }
+
+    /** 한 주제의 세 편 slug — 개념편, 입문편, 심화편 순(읽는 순서). 꼬리만 남는 값이면 빈 목록 */
+    public static List<String> topicSlugsOf(String slug) {
+        String base = baseSlugOf(slug);
+        return base == null ? List.of() : List.of(base + CONCEPT_SUFFIX, base, base + ADVANCED_SUFFIX);
     }
 
     /** 입문편 slug로 개념편 slug를 만든다. */

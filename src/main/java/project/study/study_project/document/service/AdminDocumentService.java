@@ -205,6 +205,8 @@ public class AdminDocumentService {
                 // 짝 slug는 null일 수 있다(꼬리만 남는 이상한 slug) — 그대로 넘기면 NPE다
                 if (slug != null) {
                     cache.evict(slug);
+                    // 단건 응답이 같은 주제의 세 편 목록을 싣는다. 개념편을 승인하면 심화편 캐시도 낡는다
+                    DocumentEditions.topicSlugsOf(slug).forEach(cache::evict);
                 }
             }
         } catch (RuntimeException e) {

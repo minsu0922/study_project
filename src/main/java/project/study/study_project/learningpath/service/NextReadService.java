@@ -166,9 +166,10 @@ public class NextReadService {
         return publicSlugs.contains(adv) ? adv : null;
     }
 
-    /** 입문편·심화편을 한 주제로 묶는 열쇠 — 입문편 slug */
+    /** 세 편을 한 주제로 묶는 열쇠 — 입문편 slug */
     static String topicOf(String slug) {
-        String head = DocumentEditions.isAdvanced(slug) ? DocumentEditions.counterpartSlugOf(slug) : null;
+        String head = DocumentEditions.isAdvanced(slug) || DocumentEditions.isConcept(slug)
+                ? DocumentEditions.baseSlugOf(slug) : null;
         return head != null ? head : slug; // 꼬리만 남는 이상한 slug는 그대로 한 주제로 둔다
     }
 

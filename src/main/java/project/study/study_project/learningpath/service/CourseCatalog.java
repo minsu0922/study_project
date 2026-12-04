@@ -130,6 +130,9 @@ public class CourseCatalog {
     static <T extends DocumentRow> List<T> orderedForDomain(List<T> docs) {
         Map<String, List<T>> byTopic = new LinkedHashMap<>();
         for (T d : docs) {
+            if (DocumentEditions.isConcept(d.getSlug())) {
+                continue; // 개념편은 코스 단계가 아니다. 입문편 화면에서 오간다(설계 2026-12-03)
+            }
             String topic = DocumentEditions.isAdvanced(d.getSlug())
                     ? DocumentEditions.counterpartSlugOf(d.getSlug()) : d.getSlug();
             byTopic.computeIfAbsent(topic, k -> new ArrayList<>()).add(d);

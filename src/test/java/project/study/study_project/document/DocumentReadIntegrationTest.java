@@ -133,6 +133,28 @@ class DocumentReadIntegrationTest {
                 .isEqualTo(beginner + "-advanced");
     }
 
+    @Test
+    @DisplayName("개념편을 새로 만들면 세 편 모두 편 목록에 개념편이 보이고, 공개 목록에는 개념편 줄이 따로 없다")
+    void conceptEditionJoinsEditionLinksButNotTheList() {
+        String beginner = newSlug();
+        adminDocumentService.create(request(beginner, "입문편이다.", beginner));
+        adminDocumentService.create(request(beginner + "-advanced", "심화편이다.", beginner));
+        documentService.getDocument(beginner + "-advanced"); // 개념편이 없을 때의 응답을 캐시에 올린다
+
+        adminDocumentService.create(request(beginner + "-concept", "개념편이다.", beginner));
+
+        assertThat(documentService.getDocument(beginner + "-advanced").editions())
+                .as("심화편 캐시도 비워야 개념편이 목록에 들어온다")
+                .extracting(DocumentDetailResponse.EditionLink::label)
+                .containsExactly("개념편", "입문편", "심화편");
+        var concept = documentService.getDocument(beginner + "-concept");
+        assertThat(concept.edition()).isEqualTo("개념편");
+        assertThat(concept.counterpartSlug()).isEqualTo(beginner);
+        assertThat(documentService.getDocuments(null, List.of(beginner), null, org.springframework.data.domain.PageRequest.of(0, 20))
+                .content()).extracting(project.study.study_project.document.dto.DocumentListItem::slug)
+                .containsExactlyInAnyOrder(beginner, beginner + "-advanced");
+    }
+
     /* ── 도우미 ─────────────────────────────────────────────── */
 
     /** 캐시에 실제로 올라간 값. Redis가 없거나 캐시가 꺼져 있으면 {@code null}. */

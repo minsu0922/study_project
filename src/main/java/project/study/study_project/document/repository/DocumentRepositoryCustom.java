@@ -28,7 +28,17 @@ public interface DocumentRepositoryCustom {
     }
 
     /** @param figurePending true면 손그림 요청({@code FigureRequests.MARKER})이 남은 문서만 */
+    default Page<DocumentListItem> searchListItems(DomainCode domain, List<String> tagNames,
+                                                   String keyword, Boolean hidden, boolean figurePending,
+                                                   Pageable pageable) {
+        return searchListItems(domain, tagNames, keyword, hidden, figurePending, false, pageable);
+    }
+
+    /**
+     * @param withoutConcept true면 개념편(-concept)을 뺀다. 학습 목록은 개념편을 입문편 화면에서 오가게 해서,
+     *                       목록에 따로 세우면 같은 주제가 두 줄로 보인다(설계 2026-12-03 14번)
+     */
     Page<DocumentListItem> searchListItems(DomainCode domain, List<String> tagNames,
                                            String keyword, Boolean hidden, boolean figurePending,
-                                           Pageable pageable);
+                                           boolean withoutConcept, Pageable pageable);
 }

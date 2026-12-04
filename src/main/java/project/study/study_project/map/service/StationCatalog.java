@@ -41,10 +41,13 @@ class StationCatalog {
 
         List<TopicRow> topics = mapRepository.conceptTopics(domains);
         List<Long> topicIds = topics.stream().map(TopicRow::getId).toList();
-        List<DocRow> docs = topicIds.isEmpty() ? List.of() : mapRepository.linkedDocuments(topicIds,
-                ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION);
+        // 개념편은 역에 싣지 않는다 — 불 켜는 기준은 입문편·심화편이다(설계 2026-12-03). 개념편은 문서 화면에서 오간다
+        List<DocRow> docs = (topicIds.isEmpty() ? List.<DocRow>of() : mapRepository.linkedDocuments(topicIds,
+                ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION))
+                .stream().filter(d -> !DocumentEditions.isConcept(d.getSlug())).toList();
         List<LooseDocRow> loose = mapRepository.looseDocuments(domains,
-                ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION);
+                ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION)
+                .stream().filter(d -> !DocumentEditions.isConcept(d.getSlug())).toList();
 
         Map<Long, List<DocRow>> docsByTopic = docs.stream().collect(Collectors.groupingBy(DocRow::getTopicId));
         for (TopicRow t : topics) {

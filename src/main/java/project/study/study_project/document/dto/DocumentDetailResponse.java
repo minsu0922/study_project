@@ -16,6 +16,8 @@ import java.util.List;
  * @param counterpartSlug 짝이 되는 편의 slug. 없으면 {@code null} — 화면은 이 값으로
  *                        배지와 링크를 함께 켜고 끈다(둘이 따로 놀면 링크만 남는 화면이 나온다)
  * @param topicId         이 문서가 이어진 주제 id(topic_queue). 이어지지 않았으면 {@code null}
+ * @param editions        이 주제에 실제로 있는 편, 읽는 순서(개념편·입문편·심화편). 이 문서도 들어 있다.
+ *                        두 편 이상일 때만 채우고, 아니면 빈 목록이다(2026-12-04, 개념편)
  */
 public record DocumentDetailResponse(
         Long id,
@@ -30,8 +32,12 @@ public record DocumentDetailResponse(
         LocalDateTime updatedAt,
         String edition,
         String counterpartSlug,
-        Long topicId
+        Long topicId,
+        List<EditionLink> editions
 ) {
+    public record EditionLink(String slug, String label) {
+    }
+
     /**
      * 짝을 모르는 자리에서 쓴다(관리자 등록·수정 응답). 편 정보는 비운다.
      *
@@ -52,6 +58,16 @@ public record DocumentDetailResponse(
      * @param counterpartSlug 실제로 존재하는 짝의 slug. 짝이 없으면 {@code null}
      */
     public static DocumentDetailResponse withEdition(Document d, String domainLabel, String counterpartSlug) {
+        return withEditions(d, domainLabel, counterpartSlug, List.of());
+    }
+
+    /**
+     * 세 편을 아는 자리(학습자 단건 조회). 편 이름은 짝이 있거나 다른 편이 하나라도 있으면 단다 —
+     * 개념편과 입문편만 있는 주제의 입문편은 심화편 짝이 없어도 「입문편」이다
+     */
+    public static DocumentDetailResponse withEditions(Document d, String domainLabel, String counterpartSlug,
+                                                      List<EditionLink> editions) {
+        boolean labelled = counterpartSlug != null || editions.size() > 1;
         return new DocumentDetailResponse(
                 d.getId(),
                 d.getDomain(),
@@ -63,9 +79,10 @@ public record DocumentDetailResponse(
                 d.getTags().stream().map(Tag::getName).toList(),
                 d.getCreatedAt(),
                 d.getUpdatedAt(),
-                counterpartSlug == null ? null : DocumentEditions.labelOf(d.getSlug()),
+                labelled ? DocumentEditions.labelOf(d.getSlug()) : null,
                 counterpartSlug,
-                d.getTopicId()
+                d.getTopicId(),
+                editions
         );
     }
 }

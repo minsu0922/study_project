@@ -42,4 +42,13 @@ class DocumentEditionsTest {
         assertThat(DocumentEditions.counterpartSlugOf("   ")).isNull();
         assertThat(DocumentEditions.counterpartSlugOf(DocumentEditions.ADVANCED_SUFFIX)).isNull();
     }
+
+    @org.junit.jupiter.api.Test
+    void topicSlugsOf는_어느_편에서_불러도_세_편을_읽는_순서로_준다() {
+        org.assertj.core.api.Assertions.assertThat(DocumentEditions.topicSlugsOf("tcp-advanced"))
+                .containsExactly("tcp-concept", "tcp", "tcp-advanced");
+        org.assertj.core.api.Assertions.assertThat(DocumentEditions.topicSlugsOf("tcp-concept"))
+                .containsExactly("tcp-concept", "tcp", "tcp-advanced");
+        org.assertj.core.api.Assertions.assertThat(DocumentEditions.topicSlugsOf("-advanced")).isEmpty();
+    }
 }

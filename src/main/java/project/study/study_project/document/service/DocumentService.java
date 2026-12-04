@@ -50,7 +50,7 @@ public class DocumentService {
     public PageResponse<DocumentListItem> getDocuments(DomainCode domain, List<String> tags,
                                                       String keyword, Pageable pageable) {
         return PageResponse.from(withEditions(withDomainLabels(
-                documentRepository.searchListItems(domain, tags, keyword, false, pageable))));
+                documentRepository.searchListItems(domain, tags, keyword, false, false, true, pageable))));
     }
 
     /** 문서 목록 옆 기둥의 수 — 분야별·태그별. 공개 문서만 센다(목록과 같은 기준). */
@@ -153,22 +153,17 @@ public class DocumentService {
         Document document = documentRepository.findBySlug(slug)
                 .filter(d -> !d.isHidden()) // 내려 둔 문서(V30)는 없는 문서와 똑같이 404
                 .orElseThrow(() -> new BusinessException(ErrorCode.DOC_001));
-        return DocumentDetailResponse.withEdition(document,
-                domainCatalog.displayName(document.getDomain()), existingCounterpartOf(slug));
+        // 세 편의 존재를 한 번에 묻는다. 짝 링크와 편 목록이 같은 답을 보므로 둘이 어긋나지 않는다
+        List<String> topic = DocumentEditions.topicSlugsOf(slug);
+        Set<String> existing = new HashSet<>(topic.isEmpty() ? List.of()
+                : documentRepository.findExistingSlugs(topic.stream().filter(s -> !s.equals(slug)).toList()));
+        String counterpart = DocumentEditions.counterpartSlugOf(slug);
+        List<DocumentDetailResponse.EditionLink> editions = topic.stream()
+                .filter(s -> s.equals(slug) || existing.contains(s))
+                .map(s -> new DocumentDetailResponse.EditionLink(s, DocumentEditions.labelOf(s)))
+                .toList();
+        return DocumentDetailResponse.withEditions(document, domainCatalog.displayName(document.getDomain()),
+                existing.contains(counterpart) ? counterpart : null, editions.size() > 1 ? editions : List.of());
     }
 
-    /**
-     * 짝이 되는 편이 <b>실제로 있으면</b> 그 slug, 없으면 {@code null}.
-     *
-     * <p>이 값이 캐시에 함께 들어간다는 점이 중요하다. 심화편이 나중에 승인되면 입문편의
-     * 캐시에는 여전히 "짝 없음"이 남으므로, {@code AdminDocumentService}가 문서를
-     * 만들거나 지울 때 <b>짝의 캐시도 함께</b> 비운다. 한쪽만 비우면 새로 승인한 심화편에서는
-     * 입문편으로 가는 링크가 보이는데 입문편에서는 안 보이는, 이상한 한쪽 통행이 최대 10분간 남는다.
-     */
-    private String existingCounterpartOf(String slug) {
-        String counterpart = DocumentEditions.counterpartSlugOf(slug);
-        // findExistingSlugs는 내려 둔 문서를 빼고 준다 — 짝이 내려가 있으면 링크도 안 건다
-        return counterpart != null && !documentRepository.findExistingSlugs(List.of(counterpart)).isEmpty()
-                ? counterpart : null;
-    }
 }

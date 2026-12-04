@@ -57,6 +57,16 @@ class CourseCatalogTest {
                 .containsExactly("http", "udp", "tcp-advanced", "tcp", "dns", "new-doc");
     }
 
+    @Test
+    @DisplayName("개념편은 코스 단계로 세우지 않는다 — 입문편 화면에서 오간다")
+    void conceptEditionIsNotAStep() {
+        List<DocumentRow> docs = List.of(row(1, "tcp-concept", "TCP"), row(2, "tcp", "TCP"), row(3, "tcp-advanced", "TCP"));
+
+        assertThat(CourseCatalog.orderedForDomain(docs)).extracting(DocumentRow::getSlug)
+                .containsExactly("tcp", "tcp-advanced");
+        assertThat(NextReadService.topicOf("tcp-concept")).isEqualTo("tcp");
+    }
+
     private static DocumentRow row(long id, String slug, String title) {
         return row(id, slug, title, null);
     }
