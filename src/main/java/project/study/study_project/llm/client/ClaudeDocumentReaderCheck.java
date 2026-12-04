@@ -26,6 +26,7 @@ public class ClaudeDocumentReaderCheck implements DocumentReaderCheck {
 
     static final String BEGINNER_PROMPT = Prompts.load("document-reader/beginner.txt");
     static final String ADVANCED_PROMPT = Prompts.load("document-reader/advanced.txt");
+    static final String CONCEPT_PROMPT = Prompts.load("document-reader/concept.txt");
 
     /** target을 본문에서 못 찾아 제안을 접을 때 남기는 말. 검수 화면이 이 말로 까닭을 보인다. */
     static final String TARGET_NOT_FOUND = "제안한 문장을 본문에서 찾지 못했다";
@@ -37,7 +38,11 @@ public class ClaudeDocumentReaderCheck implements DocumentReaderCheck {
     }
 
     static String systemPromptFor(DocumentEdition edition) {
-        return edition == DocumentEdition.ADVANCED ? ADVANCED_PROMPT : BEGINNER_PROMPT;
+        return switch (edition) {
+            case CONCEPT -> CONCEPT_PROMPT;
+            case BEGINNER -> BEGINNER_PROMPT;
+            case ADVANCED -> ADVANCED_PROMPT;
+        };
     }
 
     @Override
@@ -78,6 +83,10 @@ public class ClaudeDocumentReaderCheck implements DocumentReaderCheck {
         }
         if (edition == DocumentEdition.ADVANCED && beginnerContentMd != null) {
             sb.append("# 입문편 전문(독자가 방금 읽었다. 짚는 대상이 아니다)\n").append(beginnerContentMd).append("\n\n");
+        }
+        // 개념편이 있는 주제의 입문편은 개념편이 푼 말을 다시 풀지 않는다. 개념편을 안 주면 그 말을 모두 "풀지 않은 말"로 짚는다
+        if (edition == DocumentEdition.BEGINNER && beginnerContentMd != null) {
+            sb.append("# 개념편 전문(독자가 방금 읽었다. 짚는 대상이 아니다)\n").append(beginnerContentMd).append("\n\n");
         }
         return sb.append("# 점검할 본문\n").append(contentMd).toString();
     }

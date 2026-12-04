@@ -155,7 +155,8 @@ public final class DraftGeneratorCli {
 
         // 개념편만 만들기(--edition=concept --topic-id=N)는 주기와 상관없이 사람이 지목한 주제 하나만 본다
         if ("concept".equalsIgnoreCase(opts.getOrDefault("edition", "").strip())) {
-            DocumentBatch.generateConceptOnly(opts, model, settings);
+            DocumentBatch.generateConceptOnly(opts, model, settings,
+                    BatchOptions.polishEnabled(generation), BatchOptions.readerCheckEnabled(generation));
             return;
         }
 

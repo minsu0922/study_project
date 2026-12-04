@@ -99,18 +99,26 @@ public class DocumentFileSync {
         GeneratedDocumentItem apply(GeneratedDocumentItem item);
     }
 
+    /** 날짜 파일과 개념편만 만든 파일(concept/ 하위 폴더) */
     private List<Path> files() {
-        if (!Files.isDirectory(dir)) {
+        List<Path> out = new ArrayList<>(list(dir));
+        out.addAll(list(dir.resolve(DocumentImportService.CONCEPT_SUBDIR)));
+        return out;
+    }
+
+    private static List<Path> list(Path folder) {
+        if (!Files.isDirectory(folder)) {
             return List.of();
         }
-        try (Stream<Path> files = Files.list(dir)) {
+        try (Stream<Path> files = Files.list(folder)) {
             return files
+                    .filter(Files::isRegularFile)
                     .filter(p -> p.getFileName().toString().endsWith(".json"))
                     .filter(p -> !p.getFileName().toString().startsWith("_"))
                     .sorted()
                     .toList();
         } catch (IOException e) {
-            log.warn("배치 파일 목록을 읽지 못했습니다({}): {}", dir, e.getMessage());
+            log.warn("배치 파일 목록을 읽지 못했습니다({}): {}", folder, e.getMessage());
             return List.of();
         }
     }
@@ -124,7 +132,8 @@ public class DocumentFileSync {
                     GeneratedDocumentFile.class, file.getFileName().toString());
             GeneratedDocumentItem beginner = changeOf(parsed.document(), change);
             GeneratedDocumentItem advanced = changeOf(parsed.advancedDocument(), change);
-            if (beginner == null && advanced == null) {
+            GeneratedDocumentItem concept = changeOf(parsed.conceptDocument(), change);
+            if (beginner == null && advanced == null && concept == null) {
                 return Optional.empty();
             }
             GeneratedDocumentFile target = new GeneratedDocumentFile(parsed.note(), parsed.date(), parsed.generatedAt(),
@@ -132,7 +141,9 @@ public class DocumentFileSync {
                     beginner != null ? beginner : parsed.document(),
                     advanced != null ? advanced : parsed.advancedDocument(), parsed.factFindings(),
                     parsed.originalDocument(), parsed.originalAdvancedDocument(), parsed.readerFindings(),
-                    parsed.polishResults(), parsed.topicId());
+                    parsed.polishResults(), parsed.topicId(),
+                    // 개념편 칸을 빠뜨리면 통째로 다시 쓸 때 개념편이 파일에서 사라진다
+                    concept != null ? concept : parsed.conceptDocument(), parsed.originalConceptDocument());
             write(file, rewritten(raw, parsed, target));
             return Optional.of(file.getFileName().toString());
         } catch (IOException | IllegalArgumentException e) {
@@ -157,11 +168,13 @@ public class DocumentFileSync {
             throws IOException {
         String text = replaceBody(raw, parsed.document(), target.document());
         text = text == null ? null : replaceBody(text, parsed.advancedDocument(), target.advancedDocument());
+        text = text == null ? null : replaceBody(text, parsed.conceptDocument(), target.conceptDocument());
         if (text != null) {
             GeneratedDocumentFile check = FileFormats.read(JsonMappers.LENIENT, text, FileFormats.Kind.DOCUMENTS,
                     GeneratedDocumentFile.class, "고친 문서 파일");
             if (Objects.equals(check.document(), target.document())
-                    && Objects.equals(check.advancedDocument(), target.advancedDocument())) {
+                    && Objects.equals(check.advancedDocument(), target.advancedDocument())
+                    && Objects.equals(check.conceptDocument(), target.conceptDocument())) {
                 return text;
             }
         }

@@ -75,8 +75,20 @@ public record GeneratedDocumentFile(
         Long topicId,
         // 개념편(2026-12-03). 개념편은 선택이라 없는 날이 대부분이다 — 없으면 쓰지 않는다. 이유는 위 칸들과 같다
         @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
-        GeneratedDocumentItem conceptDocument
+        GeneratedDocumentItem conceptDocument,
+        // 윤문을 채택한 날의 개념편 원고. 없으면 쓰지 않는다. 이유는 위 칸들과 같다
+        @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+        GeneratedDocumentItem originalConceptDocument
 ) {
+
+    public GeneratedDocumentFile(String note, String date, String generatedAt, DomainCode domain, String model,
+                                 GeneratedDocumentItem document, GeneratedDocumentItem advancedDocument,
+                                 List<FactCheckFinding> factFindings, GeneratedDocumentItem originalDocument,
+                                 GeneratedDocumentItem originalAdvancedDocument, ReaderFindings readerFindings,
+                                 PolishResults polishResults, Long topicId, GeneratedDocumentItem conceptDocument) {
+        this(note, date, generatedAt, domain, model, document, advancedDocument, factFindings,
+                originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, conceptDocument, null);
+    }
 
     public GeneratedDocumentFile(String note, String date, String generatedAt, DomainCode domain, String model,
                                  GeneratedDocumentItem document, GeneratedDocumentItem advancedDocument,
@@ -125,12 +137,12 @@ public record GeneratedDocumentFile(
 
     public GeneratedDocumentFile withFactFindings(List<FactCheckFinding> findings) {
         return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument, findings,
-                originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, conceptDocument);
+                originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, conceptDocument, originalConceptDocument);
     }
 
     public GeneratedDocumentFile withReaderFindings(ReaderFindings findings) {
         return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument, factFindings,
-                originalDocument, originalAdvancedDocument, findings, polishResults, topicId, conceptDocument);
+                originalDocument, originalAdvancedDocument, findings, polishResults, topicId, conceptDocument, originalConceptDocument);
     }
 
     /** 윤문본을 본문 칸에, 윤문 전 원고를 원본 칸에 둔다. 채택하지 않은 편은 원본 칸에 {@code null}을 넘긴다. */
@@ -139,16 +151,29 @@ public record GeneratedDocumentFile(
                                               GeneratedDocumentItem originalAdvancedDocument,
                                               PolishResults results) {
         return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument,
-                factFindings, originalDocument, originalAdvancedDocument, readerFindings, results, topicId, conceptDocument);
+                factFindings, originalDocument, originalAdvancedDocument, readerFindings, results, topicId,
+                conceptDocument, originalConceptDocument);
+    }
+
+    /** 세 편 판. 개념편을 윤문하지 않은 날은 개념편 원고 칸에 {@code null}을 넘긴다 */
+    public GeneratedDocumentFile withPolished(GeneratedDocumentItem concept, GeneratedDocumentItem document,
+                                              GeneratedDocumentItem advancedDocument,
+                                              GeneratedDocumentItem originalConcept,
+                                              GeneratedDocumentItem originalDocument,
+                                              GeneratedDocumentItem originalAdvancedDocument,
+                                              PolishResults results) {
+        return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument,
+                factFindings, originalDocument, originalAdvancedDocument, readerFindings, results, topicId,
+                concept, originalConcept);
     }
 
     public GeneratedDocumentFile withTopicId(Long topicId) {
         return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument,
-                factFindings, originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, conceptDocument);
+                factFindings, originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, conceptDocument, originalConceptDocument);
     }
 
     public GeneratedDocumentFile withConceptDocument(GeneratedDocumentItem concept) {
         return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument,
-                factFindings, originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, concept);
+                factFindings, originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, concept, originalConceptDocument);
     }
 }

@@ -117,4 +117,19 @@ class ClaudeDocumentReaderCheckTest {
         assertThat(ClaudeDocumentReaderCheck.systemPromptFor(DocumentEdition.ADVANCED))
                 .contains("입문편을 방금 다 읽었다").contains("수치 안 맞음").contains("NEED_HUMAN");
     }
+
+    @Test
+    @DisplayName("개념편은 개념편 독자 프롬프트를 쓰고, 개념편이 있는 입문편은 개념편 전문을 싣는다")
+    void conceptPromptAndBeginnerCarriesConcept() {
+        assertThat(ClaudeDocumentReaderCheck.systemPromptFor(DocumentEdition.CONCEPT))
+                .contains("처음 읽는다").contains("입문편에서 다룬다").contains("예시 값");
+        assertThat(ClaudeDocumentReaderCheck.systemPromptFor(DocumentEdition.BEGINNER)).contains("개념편 전문");
+
+        String beginner = ClaudeDocumentReaderCheck.buildPrompt("데드락", "# 입문\n본문", DocumentEdition.BEGINNER,
+                List.of(), "# 개념\n금고실");
+        assertThat(beginner).contains("# 개념편 전문(독자가 방금 읽었다. 짚는 대상이 아니다)\n# 개념\n금고실")
+                .doesNotContain("입문편 전문");
+        assertThat(ClaudeDocumentReaderCheck.buildPrompt("데드락", "# 개념\n본문", DocumentEdition.CONCEPT,
+                List.of(), null)).doesNotContain("전문(");
+    }
 }

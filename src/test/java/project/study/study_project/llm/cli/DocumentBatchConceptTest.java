@@ -139,7 +139,7 @@ class DocumentBatchConceptTest {
 
         for (String id : List.of("", "abc", "99", "8")) {
             DocumentBatch.generateConceptOnly(java.util.Map.of("out", dir.toString(), "topic-id", id,
-                    "date", "2026-12-04"), "m", null);
+                    "date", "2026-12-04"), "m", null, false, false);
         }
 
         assertThat(dir.resolve("documents").resolve(DocumentBatch.CONCEPT_SUBDIR)).doesNotExist();

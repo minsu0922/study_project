@@ -214,13 +214,8 @@ final class DocumentBatch {
 
         // 윤문(설계 2026-11-18). 원본을 먼저 저장해 두었으므로 여기서 job이 죽어도 생성 요금은 남는다
         if (polishEnabled) {
-            BothEditions.Pair<PolishOutcome> outcomes = PolishStep.polishBoth(
-                    new ClaudeDocumentPolisher(model), document, advanced, brief);
-            BatchReports.announce(PolishStep.summaryLine("입문편", outcomes.beginner()));
-            if (outcomes.advanced() != null) {
-                BatchReports.announce(PolishStep.summaryLine("심화편", outcomes.advanced()));
-            }
-            file = applyPolish(outFile, file, outcomes);
+            file = polishAndApply(outFile, file, model, brief);
+            concept = file.conceptDocument();
             document = file.document();
             advanced = file.advancedDocument();
         }
@@ -228,7 +223,6 @@ final class DocumentBatch {
         // 문제 쪽의 수확량 점검에 해당하는 자리다. 윤문 뒤에 두어 실제로 나가는 본문을 검사한다.
         // 검증이 <며칠 뒤 승인 화면에서만> 돌면 그 사이 이 문서로 사흘 치 문제가 만들어진다.
         if (concept != null) {
-            // 개념편 윤문·사실 검수·독자 점검은 아직 돌지 않는다(설계 6.1 12번). 형식 검사만 본다
             BatchReports.reportDraftChecks(concept, date, brief.conceptTopicBox());
         }
         BatchReports.reportDraftChecks(document, date, brief == null ? null : brief.beginnerTopicBox());
@@ -294,9 +288,10 @@ final class DocumentBatch {
     /**
      * 이미 입문편·심화편이 나간 주제에 개념편만 만든다(설계 2026-12-03 6.1 10번).
      * 대기열 차례를 쓰지 않고 사용 기록도 남기지 않는다. 개념편 제목·slug는 나간 입문편 것을 받는다.
-     * 윤문·사실 검수·독자 점검은 아직 돌지 않는다(12번). 형식 검사만 본다.
+     * 윤문·사실 검수·독자 점검은 날짜 배치와 같은 설정을 따른다.
      */
-    static void generateConceptOnly(Map<String, String> opts, String model, DomainSettings settings) throws Exception {
+    static void generateConceptOnly(Map<String, String> opts, String model, DomainSettings settings,
+                                    boolean polishEnabled, boolean readerCheckEnabled) throws Exception {
         LocalDate date = BatchOptions.resolveDate(opts);
         Path outDir = BatchOptions.resolveOutDir(opts);
         Path docDir = outDir.resolve(BatchOptions.DOCUMENT_SUBDIR);
@@ -355,7 +350,31 @@ final class DocumentBatch {
         Files.writeString(outFile, FileFormats.toJson(MAPPER, FileFormats.Kind.DOCUMENTS, file));
         BatchReports.announce("✅ **%s 개념편 1편** — %s → `%s`%n%n> 개념편(%,d자) %s"
                 .formatted(date, picked.domain(), outFile, concept.contentMd().length(), concept.title()));
+        if (polishEnabled) {
+            file = polishAndApply(outFile, file, model, brief);
+            concept = file.conceptDocument();
+        }
         BatchReports.reportDraftChecks(concept, date, brief.conceptTopicBox());
+        checkAndAttach(outFile, file, date, new ClaudeDocumentFactChecker(model),
+                readerCheckEnabled ? new ClaudeDocumentReaderCheck(model) : null,
+                queue.earlierUsedTopicsInBlock(picked));
+    }
+
+    /** 있는 편을 모두 윤문하고 채택한 본문을 파일에 싣는다. 요약 줄은 편마다 하나 */
+    private static GeneratedDocumentFile polishAndApply(Path outFile, GeneratedDocumentFile file, String model,
+                                                        TopicBrief brief) {
+        BothEditions.Three<PolishOutcome> outcomes = PolishStep.polishAll(new ClaudeDocumentPolisher(model),
+                file.conceptDocument(), file.document(), file.advancedDocument(), brief);
+        if (outcomes.concept() != null) {
+            BatchReports.announce(PolishStep.summaryLine("개념편", outcomes.concept()));
+        }
+        if (outcomes.beginner() != null) {
+            BatchReports.announce(PolishStep.summaryLine("입문편", outcomes.beginner()));
+        }
+        if (outcomes.advanced() != null) {
+            BatchReports.announce(PolishStep.summaryLine("심화편", outcomes.advanced()));
+        }
+        return applyPolish(outFile, file, outcomes);
     }
 
     /** 입문편·심화편 칸을 비운 파일. 개념편과 주제 번호만 싣는다 */
@@ -458,26 +477,34 @@ final class DocumentBatch {
     static GeneratedDocumentFile checkAndAttach(Path outFile, GeneratedDocumentFile file, LocalDate date,
                                                 DocumentFactChecker factChecker, DocumentReaderCheck readerCheck,
                                                 List<String> earlierTopics) {
+        GeneratedDocumentItem concept = file.conceptDocument();
         GeneratedDocumentItem beginner = file.document();
         GeneratedDocumentItem advanced = file.advancedDocument();
-        ParallelSteps.Pair<BothEditions.Pair<List<FactCheckFinding>>, BothEditions.Pair<List<ReaderFinding>>> both =
+        ParallelSteps.Pair<BothEditions.Three<List<FactCheckFinding>>, BothEditions.Three<List<ReaderFinding>>> both =
                 ParallelSteps.run(
-                        () -> BothEditions.run(
-                                () -> BatchReports.checkFacts(factChecker, beginner, date).findings(),
+                        () -> BothEditions.runThree(
+                                concept == null ? null : () -> BatchReports.checkFacts(factChecker, concept, date).findings(),
+                                beginner == null ? null : () -> BatchReports.checkFacts(factChecker, beginner, date).findings(),
                                 advanced == null ? null : () -> BatchReports.checkFacts(factChecker, advanced, date).findings()),
-                        () -> readerCheck == null ? null : BothEditions.run(
-                                () -> BatchReports.checkReader(readerCheck, beginner, DocumentEdition.BEGINNER,
-                                        earlierTopics, null, date),
+                        // 독자는 개념편 → 입문편 → 심화편 차례로 읽는다. 앞 편 전문을 "방금 읽은 글"로 넘긴다
+                        () -> readerCheck == null ? null : BothEditions.runThree(
+                                concept == null ? null : () -> BatchReports.checkReader(readerCheck, concept,
+                                        DocumentEdition.CONCEPT, earlierTopics, null, date),
+                                beginner == null ? null : () -> BatchReports.checkReader(readerCheck, beginner,
+                                        DocumentEdition.BEGINNER, earlierTopics,
+                                        concept == null ? null : concept.contentMd(), date),
                                 advanced == null ? null : () -> BatchReports.checkReader(readerCheck, advanced,
-                                        DocumentEdition.ADVANCED, earlierTopics, beginner.contentMd(), date)));
+                                        DocumentEdition.ADVANCED, earlierTopics,
+                                        beginner == null ? null : beginner.contentMd(), date)));
         GeneratedDocumentFile target = file;
-        List<FactCheckFinding> facts = mergeFactFindings(both.first().beginner(), both.first().advanced());
+        List<FactCheckFinding> facts = mergeFactFindings(both.first().concept(), both.first().beginner(),
+                both.first().advanced());
         if (facts != null) {
             target = target.withFactFindings(facts);
         }
-        BothEditions.Pair<List<ReaderFinding>> readers = both.second();
-        if (readers != null && (readers.beginner() != null || readers.advanced() != null)) {
-            target = target.withReaderFindings(new ReaderFindings(readers.beginner(), readers.advanced()));
+        BothEditions.Three<List<ReaderFinding>> readers = both.second();
+        if (readers != null && (readers.concept() != null || readers.beginner() != null || readers.advanced() != null)) {
+            target = target.withReaderFindings(new ReaderFindings(readers.beginner(), readers.advanced(), readers.concept()));
         }
         if (target == file) {
             return file;
@@ -491,17 +518,17 @@ final class DocumentBatch {
         return target;
     }
 
-    /** 두 편의 지적을 한 목록으로 합친다. 두 편 다 검수하지 못했으면 {@code null}이다. */
-    static List<FactCheckFinding> mergeFactFindings(List<FactCheckFinding> beginner, List<FactCheckFinding> advanced) {
-        if (beginner == null && advanced == null) {
+    /** 편들의 지적을 한 목록으로 합친다. 한 편도 검수하지 못했으면 {@code null}이다. */
+    @SafeVarargs
+    static List<FactCheckFinding> mergeFactFindings(List<FactCheckFinding>... editions) {
+        if (java.util.Arrays.stream(editions).allMatch(java.util.Objects::isNull)) {
             return null;
         }
         List<FactCheckFinding> merged = new ArrayList<>();
-        if (beginner != null) {
-            merged.addAll(beginner);
-        }
-        if (advanced != null) {
-            merged.addAll(advanced);
+        for (List<FactCheckFinding> e : editions) {
+            if (e != null) {
+                merged.addAll(e);
+            }
         }
         return merged;
     }
@@ -527,23 +554,32 @@ final class DocumentBatch {
      * @return 이후 단계가 이어 쓸 파일 내용(사실 검수 지적이 이 위에 붙는다)
      */
     static GeneratedDocumentFile applyPolish(Path outFile, GeneratedDocumentFile file,
-                                             BothEditions.Pair<PolishOutcome> outcomes) {
+                                             BothEditions.Three<PolishOutcome> outcomes) {
+        PolishOutcome c = outcomes.concept();
         PolishOutcome b = outcomes.beginner();
         PolishOutcome a = outcomes.advanced();
+        boolean conceptApplied = c != null && c.applied();
         boolean beginnerApplied = b != null && b.applied();
         boolean advancedApplied = a != null && a.applied();
         GeneratedDocumentFile polished = file.withPolished(
+                conceptApplied ? c.chosen() : file.conceptDocument(),
                 beginnerApplied ? b.chosen() : file.document(),
                 advancedApplied ? a.chosen() : file.advancedDocument(),
+                conceptApplied ? file.conceptDocument() : null,
                 beginnerApplied ? file.document() : null,
                 advancedApplied ? file.advancedDocument() : null,
-                new PolishResults(resultOf(b), resultOf(a)));
+                new PolishResults(resultOf(b), resultOf(a), resultOf(c)));
         String error = replaceFile(outFile, polished);
         if (error != null) {
             BatchReports.announce("⚠️ 윤문본을 파일에 싣지 못해 원고를 그대로 씁니다 (%s)".formatted(error));
             return file;
         }
         return polished;
+    }
+
+    static GeneratedDocumentFile applyPolish(Path outFile, GeneratedDocumentFile file,
+                                             BothEditions.Pair<PolishOutcome> outcomes) {
+        return applyPolish(outFile, file, new BothEditions.Three<>(null, outcomes.beginner(), outcomes.advanced()));
     }
 
     private static PolishResults.Edition resultOf(PolishOutcome outcome) {

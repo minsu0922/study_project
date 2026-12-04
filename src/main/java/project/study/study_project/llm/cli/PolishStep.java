@@ -23,6 +23,19 @@ final class PolishStep {
     private PolishStep() {
     }
 
+    /** 세 편을 동시에 윤문한다. 없는 편은 건너뛴다(개념편만 만든 날은 입문편도 없다) */
+    static BothEditions.Three<PolishOutcome> polishAll(DocumentPolisher polisher, GeneratedDocumentItem concept,
+                                                       GeneratedDocumentItem beginner, GeneratedDocumentItem advanced,
+                                                       TopicBrief brief) {
+        String conceptBox = brief == null ? null : brief.conceptTopicBox();
+        String beginnerBox = brief == null ? null : brief.beginnerTopicBox();
+        String advancedBox = brief == null ? null : brief.advancedTopicBox();
+        return BothEditions.runThree(
+                concept == null ? null : () -> decide(polisher, concept, conceptBox),
+                beginner == null ? null : () -> decide(polisher, beginner, beginnerBox),
+                advanced == null ? null : () -> decide(polisher, advanced, advancedBox));
+    }
+
     static BothEditions.Pair<PolishOutcome> polishBoth(DocumentPolisher polisher, GeneratedDocumentItem beginner,
                                                        GeneratedDocumentItem advanced, TopicBrief brief) {
         String beginnerBox = brief == null ? null : brief.beginnerTopicBox();

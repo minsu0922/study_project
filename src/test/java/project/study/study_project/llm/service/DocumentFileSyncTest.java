@@ -117,6 +117,42 @@ class DocumentFileSyncTest {
                 .satisfies(f -> assertThat(f.quote()).isEqualTo("틀린 문장"));
     }
 
+    @Test
+    @DisplayName("개념편 본문도 고치고, 통째로 다시 써도 개념편 칸을 잃지 않는다")
+    void keepsAndFixesConceptEdition() throws Exception {
+        Path dir = Files.createDirectories(root.resolve("documents"));
+        Path file = dir.resolve("2026-12-04.json");
+        GeneratedDocumentFile batch = new GeneratedDocumentFile("테스트용", "2026-12-04", "t", TestDomains.SYSTEM_DESIGN,
+                "m", item("lock", "입문 원고."), null).withConceptDocument(item("lock-concept", "개념 원고."));
+        // 한글을 \\u로 적어 글자 그대로 찾기를 막는다 — 통째로 다시 쓰는 길을 탄다
+        Files.writeString(file, JsonMappers.STRICT.writeValueAsString(batch)
+                .replace("입문 원고.", "\\uC785\\uBB38 \\uC6D0\\uACE0."));
+
+        assertThat(sync().replaceContent("lock", "입문 원고.", "입문 고침.")).contains("2026-12-04.json");
+        GeneratedDocumentFile after = JsonMappers.STRICT.readValue(file.toFile(), GeneratedDocumentFile.class);
+        assertThat(after.document().contentMd()).isEqualTo("입문 고침.");
+        assertThat(after.conceptDocument().contentMd()).isEqualTo("개념 원고.");
+
+        assertThat(sync().replaceContent("lock-concept", "개념 원고.", "개념 고침.")).contains("2026-12-04.json");
+        assertThat(JsonMappers.STRICT.readValue(file.toFile(), GeneratedDocumentFile.class).conceptDocument().contentMd())
+                .isEqualTo("개념 고침.");
+    }
+
+    @Test
+    @DisplayName("개념편만 만든 파일(concept/ 하위 폴더)도 고친다")
+    void fixesConceptOnlyFile() throws Exception {
+        Path dir = Files.createDirectories(root.resolve("documents").resolve("concept"));
+        Path file = dir.resolve("2026-12-04-lock.json");
+        GeneratedDocumentFile only = new GeneratedDocumentFile("테스트용", "2026-12-04", "t", TestDomains.SYSTEM_DESIGN,
+                "m", null, null).withConceptDocument(item("lock-concept", "개념 원고."));
+        Files.writeString(file, JsonMappers.STRICT.writeValueAsString(only));
+
+        assertThat(sync().replaceContent("lock-concept", "개념 원고.", "개념 고침.")).contains("2026-12-04-lock.json");
+        GeneratedDocumentFile after = JsonMappers.STRICT.readValue(file.toFile(), GeneratedDocumentFile.class);
+        assertThat(after.conceptDocument().contentMd()).isEqualTo("개념 고침.");
+        assertThat(after.document()).isNull();
+    }
+
     private DocumentFileSync sync() {
         return new DocumentFileSync(root.toString());
     }
