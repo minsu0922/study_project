@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -158,7 +159,10 @@ public final class DocumentDraftValidator {
         checkTopicBoxPresent(body, checks);
         checkImageFiles(body, checks);
 
-        if (edition == DocumentEdition.BEGINNER) {
+        if (edition == DocumentEdition.CONCEPT) {
+            // 개념편은 입문편·심화편 절이 없는 것이 정상이다. 개념편 규칙만 본다(설계 2026-12-03 6.3)
+            checkConceptRules(body, structure, checks);
+        } else if (edition == DocumentEdition.BEGINNER) {
             // 아래 둘은 입문편에만 있는 절·규칙을 본다. 심화편에서 돌리면 전부 헛울린다 —
             // 심화편에는 ## 무엇인가도 ## 바탕이 되는 개념도 없는 것이 정상이다.
             checkDesignRationaleHeading(structure, checks);
@@ -169,6 +173,78 @@ public final class DocumentDraftValidator {
             checkGlossaryTable(structure, checks);
         }
         return checks;
+    }
+
+    /* ── 개념편 규칙(설계 2026-12-03 6.3) ─────────────────────────
+     * 필수 절은 checkRequiredSections가 차단으로 본다. 아래는 전부 경고다 — 형식 하나로 하루치를
+     * 버리지 않는다는 이 검증기의 원칙을 그대로 따른다. 수치는 개념편 프롬프트와 같아야 한다. */
+
+    static final int CONCEPT_MIN_FIGURES = 3;
+    static final int CONCEPT_MAX_FIGURES = 5;
+    static final int CONCEPT_MAX_NEW_TERMS = 3;
+    private static final List<String> CONCEPT_FIGURE_SECTIONS = List.of("## 개념 정의", "## 필요한 이유", "## 동작 원리");
+    /** 입문편·심화편이 쓰는 절. 개념편에 있으면 출제가 어느 편을 근거로 쓸지 가리지 못한다 */
+    private static final Pattern CONCEPT_FORBIDDEN_HEADING = Pattern.compile(
+            "(?m)^(## (바탕이 되는 개념|무엇이고 왜 필요한가|실무에서는 이렇게 쓴다|정리|이 글을 읽기 전에"
+                    + "|실무에서 어디에 나타나는가|어떤 때 통하지 않는가|면접에서 이렇게 물어본다|자주 하는 오해)"
+                    + "|### 헷갈리기 쉬운 점)\\s*$");
+    private static final Pattern NEW_TERM_LINE = Pattern.compile("(?m)^-\\s+\\*\\*.+?\\*\\*\\s*—");
+    private static final Pattern CONCLUSION_BOX = Pattern.compile("(?m)^>\\s*\\*\\*.+\\*\\*\\s*$");
+    private static final Pattern BIT_FIELD_REQUEST = Pattern.compile("%%\\s*손그림:\\s*비트 칸");
+    private static final Pattern TEXT_FENCE_THEN_EXAMPLE = Pattern.compile("(?s)```text[ \\t]*\\R.*?```\\s*\\R+\\s*예시 값이다\\.");
+    private static final List<String> MISSING_GLYPHS = List.of("↔", "✓");
+
+    private static void checkConceptRules(String body, String structure, List<DraftCheck> checks) {
+        int figures = count(MERMAID_BLOCK, body) + count(DOC_IMAGE, body);
+        if (figures < CONCEPT_MIN_FIGURES || figures > CONCEPT_MAX_FIGURES) {
+            checks.add(DraftCheck.warning("개념편 그림이 %d개입니다(%d~%d개). 개념편은 그림이 중심이라 개수를 지킵니다."
+                    .formatted(figures, CONCEPT_MIN_FIGURES, CONCEPT_MAX_FIGURES)));
+        }
+        List<String> without = new ArrayList<>();
+        for (String name : CONCEPT_FIGURE_SECTIONS) {
+            String section = ConceptMaterials.section(body, name);
+            if (section != null && !hasFigure(section)) {
+                without.add(name);
+            }
+        }
+        if (!without.isEmpty()) {
+            checks.add(DraftCheck.warning("개념편에서 그림이 꼭 있어야 할 절에 그림이 없습니다: %s"
+                    .formatted(String.join(", ", without))));
+        }
+        if (BIT_FIELD_REQUEST.matcher(body).find()) {
+            checks.add(DraftCheck.warning("개념편에 「비트 칸」 그림이 있습니다. 칸의 이름과 크기는 입문편 몫입니다."));
+        }
+        int terms = count(NEW_TERM_LINE, Objects.toString(ConceptMaterials.section(body, "## 개념 정의"), ""));
+        if (terms > CONCEPT_MAX_NEW_TERMS) {
+            checks.add(DraftCheck.warning("개념편 새 용어가 %d개입니다(%d개까지). 넘치면 주제가 넓은 것입니다."
+                    .formatted(terms, CONCEPT_MAX_NEW_TERMS)));
+        }
+        // 맨 앞 「글의 주제」 상자도 같은 꼴(> **글의 주제**)이라 빼고 센다
+        int boxes = (int) CONCLUSION_BOX.matcher(structure).results()
+                .filter(r -> !r.group().contains("**글의 주제**")).count();
+        if (boxes != 1) {
+            checks.add(DraftCheck.warning("개념편 결론 상자(> **문장**)가 %d개입니다. 「역할과 한계」에 하나만 둡니다."
+                    .formatted(boxes)));
+        }
+        String check = ConceptMaterials.section(body, "## 직접 확인");
+        if (check != null && !TEXT_FENCE_THEN_EXAMPLE.matcher(check).find()) {
+            checks.add(DraftCheck.warning("「직접 확인」의 text 펜스 바로 아래에 \"예시 값이다.\"로 시작하는 줄이 없습니다. "
+                    + "모델은 실제 화면을 볼 수 없어 값이 예시임을 밝혀야 합니다."));
+        }
+        Matcher forbidden = CONCEPT_FORBIDDEN_HEADING.matcher(structure);
+        List<String> found = new ArrayList<>();
+        while (forbidden.find()) {
+            found.add(forbidden.group(1).strip());
+        }
+        if (!found.isEmpty()) {
+            checks.add(DraftCheck.warning("개념편에 입문편·심화편 절 제목이 있습니다: %s. 출제가 근거 편을 가리지 못합니다."
+                    .formatted(String.join(", ", found))));
+        }
+        List<String> glyphs = MISSING_GLYPHS.stream().filter(body::contains).toList();
+        if (!glyphs.isEmpty()) {
+            checks.add(DraftCheck.warning("글꼴에 없을 수 있는 기호가 있습니다: %s. 빈칸으로 보일 수 있어 말로 바꿉니다."
+                    .formatted(String.join(" ", glyphs))));
+        }
     }
 
     /**
@@ -484,7 +560,8 @@ public final class DocumentDraftValidator {
      */
     private static void checkDiagramPlacement(String body, String structure, DocumentEdition edition,
                                               List<DraftCheck> checks) {
-        if (edition == DocumentEdition.BEGINNER && !hasFigure(body)) {
+        // 개념편은 그림 자리가 절 이름으로 정해져 있어 checkConceptRules가 따로 본다
+        if (edition == DocumentEdition.CONCEPT || edition == DocumentEdition.BEGINNER && !hasFigure(body)) {
             return;
         }
         List<String> missing = new ArrayList<>();
@@ -669,6 +746,9 @@ public final class DocumentDraftValidator {
     private static final Set<String> BRIDGE_EXEMPT_SECTIONS = Set.of(
             "핵심 요약", "바탕이 되는 개념", "이 글을 읽기 전에", "용어 한눈에");
 
+    /** 개념편 절은 "선행 개념 — 한 줄" 꼴이라 앞부분으로 가린다. 프롬프트가 두 절을 예외로 둔다 */
+    private static final List<String> BRIDGE_EXEMPT_PREFIXES = List.of("선행 개념", "참고 자료");
+
     private record Section(String raw, String masked) {
     }
 
@@ -807,7 +887,8 @@ public final class DocumentDraftValidator {
         Matcher m = H2_PATTERN.matcher(structure);
         while (m.find()) {
             String heading = m.group(1).trim();
-            if (BRIDGE_EXEMPT_SECTIONS.contains(heading)) {
+            if (BRIDGE_EXEMPT_SECTIONS.contains(heading)
+                    || BRIDGE_EXEMPT_PREFIXES.stream().anyMatch(heading::startsWith)) {
                 continue;
             }
             // 제목 줄 다음의 첫 <내용 있는> 줄. 빈 줄은 건너뛴다 — 마크다운에서 제목과 본문
