@@ -118,7 +118,13 @@ public final class TopicQueue {
      * {@code id}는 대기열 줄의 id로, 손으로 적은 줄은 null이다.
      */
     public record Picked(int index, DomainCode domain, String topic, String memo,
-                         String beginnerTopicBox, String advancedTopicBox, Long id) {
+                         String beginnerTopicBox, String advancedTopicBox, Long id, String conceptTopicBox) {
+
+        /** 개념편 상자가 없는 줄(V59 전) */
+        public Picked(int index, DomainCode domain, String topic, String memo,
+                      String beginnerTopicBox, String advancedTopicBox, Long id) {
+            this(index, domain, topic, memo, beginnerTopicBox, advancedTopicBox, id, null);
+        }
 
         /** id를 모르는 줄 — 테스트와 코드 문제 주제가 쓴다 */
         public Picked(int index, DomainCode domain, String topic, String memo,
@@ -227,7 +233,7 @@ public final class TopicQueue {
         }
         TopicQueueFile.Entry picked = topics.get(best);
         return new Picked(best, parseDomain(picked.domain()), picked.topic().trim(), picked.memo(),
-                picked.beginnerTopicBox(), picked.advancedTopicBox(), picked.id());
+                picked.beginnerTopicBox(), picked.advancedTopicBox(), picked.id(), picked.conceptTopicBox());
     }
 
     /**
@@ -333,6 +339,43 @@ public final class TopicQueue {
             earlier.add(0, dash < 0 ? topic : topic.substring(0, dash).trim());
         }
         return earlier;
+    }
+
+    /**
+     * 같은 분야 주제의 노선도 역 번호 — 노선도는 분야마다 대기열 순서로 역을 세운다(StationCatalog).
+     * 개념편 「선행 개념」의 "(N단계)"가 이 번호다. 형식이 잘못된 줄은 노선도에도 없어 세지 않는다.
+     */
+    public record Station(int number, Long id, String topic) {
+    }
+
+    /** 고른 주제와 같은 분야의 역 전부, 역 번호 순. 고른 주제도 들어 있다 */
+    public List<Station> stationsInDomain(Picked picked) {
+        List<Station> stations = new ArrayList<>();
+        if (picked == null || picked.domain() == null) {
+            return stations;
+        }
+        for (TopicQueueFile.Entry entry : file.topics()) {
+            if (isUsable(entry) && picked.domain().equals(parseDomain(entry.domain()))) {
+                stations.add(new Station(stations.size() + 1, entry.id(), entry.topic().trim()));
+            }
+        }
+        return stations;
+    }
+
+    /** 고른 주제의 역 번호. 찾지 못하면 0 */
+    public int stationNumberOf(Picked picked) {
+        if (picked == null) {
+            return 0;
+        }
+        int number = 0;
+        List<TopicQueueFile.Entry> topics = file.topics();
+        for (int i = 0; i < topics.size() && i <= picked.index(); i++) {
+            TopicQueueFile.Entry entry = topics.get(i);
+            if (isUsable(entry) && picked.domain().equals(parseDomain(entry.domain()))) {
+                number++;
+            }
+        }
+        return number;
     }
 
     /** 쓸 수 있는 범위 수 — "등록된 범위 3개"처럼 사람에게 알리는 용도. 형식 오류는 세지 않는다. */

@@ -424,6 +424,9 @@ public class TopicQueueService {
     public TopicQueueItemResponse updateTopicBoxes(Long id, AdminTopicBoxesRequest request) {
         TopicQueueItem item = find(id);
         item.editTopicBoxes(request.beginner(), request.advanced());
+        if (request.concept() != null) {
+            item.editConceptTopicBox(request.concept());
+        }
         // 입문편 글의 주제가 질문을 맡으므로 메모의 "설명할 것:" 줄은 지운다 — 두 곳에 두면 어긋난다
         if (item.getBeginnerTopicBox() != null) {
             item.edit(item.getDomain(), item.getTopic(), TopicBrief.withoutQuestions(item.getMemo()));
@@ -760,6 +763,7 @@ public class TopicQueueService {
                 parseDate(entry.lastUsedAt()), entry.usedCount() == null ? 0 : entry.usedCount());
         // 손으로 적은 줄에 글의 주제가 있으면 함께 들여온다. id가 있는 줄은 DB가 원본이라 읽지 않는다
         item.editTopicBoxes(entry.beginnerTopicBox(), entry.advancedTopicBox());
+        item.editConceptTopicBox(entry.conceptTopicBox());
         return repository.save(item);
     }
 

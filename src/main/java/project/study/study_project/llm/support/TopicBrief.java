@@ -17,12 +17,22 @@ import java.util.List;
  */
 public record TopicBrief(String concepts, String questions, String outOfScope, String facts,
                          String diagram, List<String> laterTopics,
-                         String beginnerTopicBox, String advancedTopicBox) {
+                         String beginnerTopicBox, String advancedTopicBox,
+                         String conceptTopicBox, String directCheck,
+                         String conceptOutOfScope, String conceptDiagram) {
 
     /** 글의 주제(V48)가 없는 지시 — 메모만 있는 경우와 V48 전의 호출부가 쓴다. */
     public TopicBrief(String concepts, String questions, String outOfScope, String facts,
                       String diagram, List<String> laterTopics) {
         this(concepts, questions, outOfScope, facts, diagram, laterTopics, null, null);
+    }
+
+    /** 개념편 칸(2026-12-03)이 없는 지시 */
+    public TopicBrief(String concepts, String questions, String outOfScope, String facts,
+                      String diagram, List<String> laterTopics,
+                      String beginnerTopicBox, String advancedTopicBox) {
+        this(concepts, questions, outOfScope, facts, diagram, laterTopics, beginnerTopicBox, advancedTopicBox,
+                null, null, null, null);
     }
 
     /** 사람이 쓴 글의 주제를 얹은 사본. 메모가 지시 형식이 아니면 {@code brief}가 없어 글만 담는다 */
@@ -32,7 +42,23 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
         }
         TopicBrief base = brief != null ? brief : new TopicBrief(null, null, null, null, null, List.of());
         return new TopicBrief(base.concepts, base.questions, base.outOfScope, base.facts, base.diagram,
-                base.laterTopics, beginner, advanced);
+                base.laterTopics, beginner, advanced, base.conceptTopicBox, base.directCheck,
+                base.conceptOutOfScope, base.conceptDiagram);
+    }
+
+    /** 개념편 글의 주제(V59)를 얹은 사본. 개념편은 선택이라 비어 있으면 그대로 돌려준다 */
+    public static TopicBrief withConceptTopicBox(TopicBrief brief, String concept) {
+        if (concept == null || concept.isBlank()) {
+            return brief;
+        }
+        TopicBrief b = brief != null ? brief : new TopicBrief(null, null, null, null, null, List.of());
+        return new TopicBrief(b.concepts, b.questions, b.outOfScope, b.facts, b.diagram, b.laterTopics,
+                b.beginnerTopicBox, b.advancedTopicBox, concept, b.directCheck, b.conceptOutOfScope, b.conceptDiagram);
+    }
+
+    /** 개념편을 만들 주제인가 — 사람이 개념편 글의 주제를 썼다 */
+    public boolean hasConceptTopicBox() {
+        return conceptTopicBox != null && !conceptTopicBox.isBlank();
     }
 
     /** 메모가 지시 형식이라 [작성 지시]로 실을 칸이 있는가. 글의 주제만 있는 사본은 아니다 */
@@ -58,6 +84,11 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
     private static final String FACTS_LABEL = "실물:";
     private static final String DIAGRAM_LABEL = "그림:";
     private static final String LATER_LABEL = "뒤 편이 다룰 주제:";
+    // 개념편 전용(2026-12-03). 메모가 한 벌이라 개념편과 입문편이 같은 「다루지 않을 것」「그림」을 받으면
+    // 개념편이 입문편도 안 다루는 내용을 "입문편은 여기서 시작한다"고 약속하고, 두 편이 같은 그림을 그린다
+    private static final String DIRECT_CHECK_LABEL = "직접 확인:";
+    private static final String CONCEPT_OUT_OF_SCOPE_LABEL = "개념편 다루지 않을 것:";
+    private static final String CONCEPT_DIAGRAM_LABEL = "개념편 그림:";
 
     public TopicBrief {
         laterTopics = laterTopics == null ? List.of() : List.copyOf(laterTopics);
@@ -69,7 +100,7 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
      */
     public TopicBrief withLaterTopics(List<String> later) {
         return new TopicBrief(concepts, questions, outOfScope, facts, diagram, later,
-                beginnerTopicBox, advancedTopicBox);
+                beginnerTopicBox, advancedTopicBox, conceptTopicBox, directCheck, conceptOutOfScope, conceptDiagram);
     }
 
     /** 형식을 갖춘 메모면 지시를, 아니면 {@code null}을 돌려준다. */
@@ -78,9 +109,18 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
             return null;
         }
         String concepts = null, questions = null, outOfScope = null, facts = null, diagram = null;
+        String directCheck = null, conceptOutOfScope = null, conceptDiagram = null;
         for (String raw : memo.split("\\R")) {
             String line = raw.strip();
-            if (line.startsWith(CONCEPTS_LABEL)) {
+            // 개념편 이름표가 먼저다 — "개념편 그림:"을 "그림:"보다 늦게 보면 접두어가 달라 놓치진 않지만,
+            // 앞에 두어야 공통 칸과 섞이지 않는다는 것이 한눈에 보인다
+            if (line.startsWith(CONCEPT_OUT_OF_SCOPE_LABEL)) {
+                conceptOutOfScope = value(line, CONCEPT_OUT_OF_SCOPE_LABEL);
+            } else if (line.startsWith(CONCEPT_DIAGRAM_LABEL)) {
+                conceptDiagram = value(line, CONCEPT_DIAGRAM_LABEL);
+            } else if (line.startsWith(DIRECT_CHECK_LABEL)) {
+                directCheck = value(line, DIRECT_CHECK_LABEL);
+            } else if (line.startsWith(CONCEPTS_LABEL)) {
                 concepts = value(line, CONCEPTS_LABEL);
             } else if (line.startsWith(QUESTIONS_LABEL)) {
                 questions = value(line, QUESTIONS_LABEL);
@@ -95,7 +135,8 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
         if (concepts == null) {
             return null;
         }
-        return new TopicBrief(concepts, questions, outOfScope, facts, diagram, List.of());
+        return new TopicBrief(concepts, questions, outOfScope, facts, diagram, List.of(), null, null,
+                null, directCheck, conceptOutOfScope, conceptDiagram);
     }
 
     private static String value(String line, String label) {
@@ -124,6 +165,20 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
         append(sb, OUT_OF_SCOPE_LABEL, outOfScope);
         append(sb, FACTS_LABEL, facts);
         append(sb, LATER_LABEL, laterTopics.isEmpty() ? null : String.join(", ", laterTopics));
+        return sb.toString();
+    }
+
+    /**
+     * 개념편에 싣는 줄 — 프롬프트의 [작성 지시]가 읽는 다섯 칸. 개념편 전용 칸이 있으면 공통 칸 대신 쓴다.
+     * "설명할 것:"은 싣지 않는다. 질문은 개념편 글의 주제가 맡는다.
+     */
+    public String forConcept() {
+        StringBuilder sb = new StringBuilder();
+        append(sb, CONCEPTS_LABEL, concepts);
+        append(sb, OUT_OF_SCOPE_LABEL, conceptOutOfScope != null ? conceptOutOfScope : outOfScope);
+        append(sb, FACTS_LABEL, facts);
+        append(sb, DIAGRAM_LABEL, conceptDiagram != null ? conceptDiagram : diagram);
+        append(sb, DIRECT_CHECK_LABEL, directCheck);
         return sb.toString();
     }
 

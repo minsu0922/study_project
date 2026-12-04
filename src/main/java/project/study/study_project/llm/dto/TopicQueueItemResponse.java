@@ -41,6 +41,7 @@ public record TopicQueueItemResponse(
         String beginnerTopicBox,
         String advancedTopicBox,
         boolean hasTopicBoxes,
+        String conceptTopicBox,
         String shortName,
         LocalDateTime linkCheckedAt
 ) {
@@ -56,6 +57,7 @@ public record TopicQueueItemResponse(
                 item.getTopic(), item.getMemo(), item.getSortOrder(),
                 item.getLastUsedAt(), item.getUsedCount(), next, order, position, item.getKind(),
                 item.getBeginnerTopicBox(), item.getAdvancedTopicBox(), item.hasTopicBoxes(),
+                item.getConceptTopicBox(),
                 item.getShortName(), item.getLinkCheckedAt());
     }
 }

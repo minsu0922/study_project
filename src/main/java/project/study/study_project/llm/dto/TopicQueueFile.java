@@ -59,12 +59,19 @@ public record TopicQueueFile(String note, List<Entry> topics) {
      * @param usedCount  이 범위로 만든 문서 편수. 범위가 말라 가는 것을 알아채는 신호다
      * @param beginnerTopicBox 입문편 「글의 주제」 본문(V48). 사람이 쓰고, 생성은 고치지 않고 싣는다
      * @param advancedTopicBox 심화편 「글의 주제」 본문(V48). 개념 주제는 둘 다 있어야 배치가 꺼낸다
+     * @param conceptTopicBox  개념편 「글의 주제」 본문(V59). 선택이라 꺼내는 기준에 들지 않는다
      */
     @JsonIgnoreProperties(ignoreUnknown = true)
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Entry(Long id, String domain, String topic, String memo,
                         String lastUsedAt, Integer usedCount, String usageResetAt,
-                        String beginnerTopicBox, String advancedTopicBox) {
+                        String beginnerTopicBox, String advancedTopicBox, String conceptTopicBox) {
+
+        /** 개념편 상자가 없는 줄 — V59 전의 호출부와 테스트가 쓴다 */
+        public Entry(Long id, String domain, String topic, String memo, String lastUsedAt, Integer usedCount,
+                     String usageResetAt, String beginnerTopicBox, String advancedTopicBox) {
+            this(id, domain, topic, memo, lastUsedAt, usedCount, usageResetAt, beginnerTopicBox, advancedTopicBox, null);
+        }
 
         /** 초기화한 적 없는 줄. 손으로 적거나 테스트가 만드는 줄이 이 모양이다 */
         public Entry(Long id, String domain, String topic, String memo, String lastUsedAt, Integer usedCount) {
@@ -105,7 +112,7 @@ public record TopicQueueFile(String note, List<Entry> topics) {
          */
         public Entry usedOn(String date) {
             return new Entry(id, domain, topic, memo, date, (usedCount == null ? 0 : usedCount) + 1, usageResetAt,
-                    beginnerTopicBox, advancedTopicBox);
+                    beginnerTopicBox, advancedTopicBox, conceptTopicBox);
         }
 
         /** 사용 기록 파일의 기록을 합친 사본. 초기화한 날까지의 기록과 더 오래된 기록은 버린다 */
@@ -121,7 +128,8 @@ public record TopicQueueFile(String note, List<Entry> topics) {
                 return this;
             }
             int count = Math.max(usedCount == null ? 0 : usedCount, usage.usedCount() == null ? 1 : usage.usedCount());
-            return new Entry(id, domain, topic, memo, date, count, usageResetAt, beginnerTopicBox, advancedTopicBox);
+            return new Entry(id, domain, topic, memo, date, count, usageResetAt, beginnerTopicBox, advancedTopicBox,
+                    conceptTopicBox);
         }
     }
 }

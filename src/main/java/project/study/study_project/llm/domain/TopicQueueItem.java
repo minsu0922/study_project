@@ -107,6 +107,10 @@ public class TopicQueueItem {
     @Column(name = "advanced_topic_box", columnDefinition = "TEXT")
     private String advancedTopicBox;
 
+    /** 개념편 「글의 주제」 상자 본문(V59). 선택이다 — {@code null}이면 개념편 없이 두 편만 만든다. */
+    @Column(name = "concept_topic_box", columnDefinition = "TEXT")
+    private String conceptTopicBox;
+
     /** 노선도 역 이름(V54). {@code null}이면 주제 문장을 줄여 쓴다. */
     @Column(name = "short_name", length = 20)
     private String shortName;
@@ -272,6 +276,11 @@ public class TopicQueueItem {
     public void editTopicBoxes(String beginner, String advanced) {
         this.beginnerTopicBox = normalizeBox(beginner);
         this.advancedTopicBox = normalizeBox(advanced);
+    }
+
+    /** 개념편 상자를 고친다(V59). 빈 글은 "안 씀"으로 저장한다. */
+    public void editConceptTopicBox(String concept) {
+        this.conceptTopicBox = normalizeBox(concept);
     }
 
     /** 두 편 상자가 모두 있는가 — 없으면 배치가 이 주제를 건너뛴다. */
