@@ -50,6 +50,7 @@ import java.util.List;
  * @param readerFindings   편별 독자 점검 지적(2026-11-20). 독자 점검을 안 돌린 파일은 {@code null}
  * @param polishResults    편별 윤문 결과(2026-11-26). 윤문을 안 돌린 파일은 {@code null}
  * @param topicId          이 글의 주제 id(topic_queue). 주제 없이 만든 파일은 {@code null}
+ * @param conceptDocument  개념편(2026-12-03). 개념편 「글의 주제」가 없는 주제는 {@code null}
  */
 @JsonIgnoreProperties({FileFormats.FIELD}) // 형식 버전은 FileFormats가 확인한다. 직접 읽는 곳이 이 칸 때문에 실패하지 않게 한다
 public record GeneratedDocumentFile(
@@ -71,8 +72,20 @@ public record GeneratedDocumentFile(
         PolishResults polishResults,
         // 없으면 쓰지 않는다. 이유는 위 두 칸과 같다
         @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
-        Long topicId
+        Long topicId,
+        // 개념편(2026-12-03). 개념편은 선택이라 없는 날이 대부분이다 — 없으면 쓰지 않는다. 이유는 위 칸들과 같다
+        @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+        GeneratedDocumentItem conceptDocument
 ) {
+
+    public GeneratedDocumentFile(String note, String date, String generatedAt, DomainCode domain, String model,
+                                 GeneratedDocumentItem document, GeneratedDocumentItem advancedDocument,
+                                 List<FactCheckFinding> factFindings, GeneratedDocumentItem originalDocument,
+                                 GeneratedDocumentItem originalAdvancedDocument, ReaderFindings readerFindings,
+                                 PolishResults polishResults, Long topicId) {
+        this(note, date, generatedAt, domain, model, document, advancedDocument, factFindings,
+                originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, null);
+    }
 
     public GeneratedDocumentFile(String note, String date, String generatedAt, DomainCode domain, String model,
                                  GeneratedDocumentItem document, GeneratedDocumentItem advancedDocument,
@@ -112,12 +125,12 @@ public record GeneratedDocumentFile(
 
     public GeneratedDocumentFile withFactFindings(List<FactCheckFinding> findings) {
         return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument, findings,
-                originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId);
+                originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, conceptDocument);
     }
 
     public GeneratedDocumentFile withReaderFindings(ReaderFindings findings) {
         return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument, factFindings,
-                originalDocument, originalAdvancedDocument, findings, polishResults, topicId);
+                originalDocument, originalAdvancedDocument, findings, polishResults, topicId, conceptDocument);
     }
 
     /** 윤문본을 본문 칸에, 윤문 전 원고를 원본 칸에 둔다. 채택하지 않은 편은 원본 칸에 {@code null}을 넘긴다. */
@@ -126,11 +139,16 @@ public record GeneratedDocumentFile(
                                               GeneratedDocumentItem originalAdvancedDocument,
                                               PolishResults results) {
         return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument,
-                factFindings, originalDocument, originalAdvancedDocument, readerFindings, results, topicId);
+                factFindings, originalDocument, originalAdvancedDocument, readerFindings, results, topicId, conceptDocument);
     }
 
     public GeneratedDocumentFile withTopicId(Long topicId) {
         return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument,
-                factFindings, originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId);
+                factFindings, originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, conceptDocument);
+    }
+
+    public GeneratedDocumentFile withConceptDocument(GeneratedDocumentItem concept) {
+        return new GeneratedDocumentFile(note, date, generatedAt, domain, model, document, advancedDocument,
+                factFindings, originalDocument, originalAdvancedDocument, readerFindings, polishResults, topicId, concept);
     }
 }

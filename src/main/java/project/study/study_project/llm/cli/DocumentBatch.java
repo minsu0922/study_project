@@ -17,6 +17,7 @@ import project.study.study_project.llm.dto.ReaderFindings;
 import project.study.study_project.llm.client.FactCheckFinding;
 import project.study.study_project.llm.client.GeneratedDocumentItem;
 import project.study.study_project.llm.dto.GeneratedDocumentFile;
+import project.study.study_project.llm.support.ConceptMaterials;
 import project.study.study_project.llm.support.DomainSettings;
 import project.study.study_project.llm.support.GenerationSchedule;
 import project.study.study_project.llm.support.TopicBrief;
@@ -115,6 +116,7 @@ final class DocumentBatch {
                     brief = brief.withLaterTopics(queue.laterTopicsInBlock(picked));
                 }
                 brief = TopicBrief.withTopicBoxes(brief, picked.beginnerTopicBox(), picked.advancedTopicBox());
+                brief = TopicBrief.withConceptTopicBox(brief, picked.conceptTopicBox());
             } else if (queue.boxlessCount() > 0) {
                 // 글의 주제는 사람이 쓴다(V48). 쓴 주제가 없을 때 모델 자동 선택으로 흘리면
                 // 사람이 고르지도, 쓰지도 않은 문서가 나온다 — 그날은 만들지 않는다
@@ -155,7 +157,24 @@ final class DocumentBatch {
                 domain, topic, model, avoidTitles.size(), tags.size());
 
         ClaudeDocumentGenerator generator = new ClaudeDocumentGenerator(model, settings);
-        GeneratedDocumentItem document = generator.generate(domain, topic, brief, avoidTitles, tags);
+
+        // 개념편(설계 2026-12-03). 입문편이 이 글을 받아 겹치는 절을 줄이므로 먼저 만든다.
+        // 실패해도 job을 죽이지 않는다 — 입문편·심화편은 개념편이 없는 주제처럼 지금 규칙으로 만든다
+        GeneratedDocumentItem concept = null;
+        if (brief != null && brief.hasConceptTopicBox()) {
+            try {
+                concept = generator.generateConcept(domain, topic, brief, avoidTitles, tags,
+                        conceptRequest(docDir, queue, picked));
+            } catch (RuntimeException e) {
+                System.out.println("⚠️ 개념편 생성에 실패했습니다(입문편·심화편은 개념편 없이 만듭니다): " + e.getMessage());
+            }
+            if (concept != null && (concept.contentMd() == null || concept.contentMd().isBlank())) {
+                System.out.println("⚠️ 개념편 본문이 비어 버립니다 — 입문편·심화편만 만듭니다.");
+                concept = null;
+            }
+        }
+
+        GeneratedDocumentItem document = generator.generate(domain, topic, brief, avoidTitles, tags, concept);
 
         // 빈 응답은 성공이 아니다 — job을 실패시켜 메일을 받는 쪽이 낫다(문제 생성과 같은 판단)
         if (document == null || document.contentMd() == null || document.contentMd().isBlank()) {
@@ -179,15 +198,19 @@ final class DocumentBatch {
             advanced = null;
         }
 
-        GeneratedDocumentFile file = documentFile(date, domain, model, document, advanced, picked);
+        GeneratedDocumentFile file = documentFile(date, domain, model, document, advanced, picked)
+                .withConceptDocument(concept);
 
         Files.createDirectories(docDir);
         Files.writeString(outFile, FileFormats.toJson(MAPPER, FileFormats.Kind.DOCUMENTS, file));
         BatchReports.announce("✅ **%s 개념 문서 %d편** — %s → `%s`%n%n> 입문편(%,d자) %s%n%n> 심화편(%s) %s"
-                .formatted(date, advanced == null ? 1 : 2, domain, outFile,
+                .formatted(date, (advanced == null ? 1 : 2) + (concept == null ? 0 : 1), domain, outFile,
                         document.contentMd().length(), document.title(),
                         advanced == null ? "없음" : "%,d자".formatted(advanced.contentMd().length()),
                         advanced == null ? "— 고급 날은 입문편으로 폴백합니다" : advanced.title()));
+        if (concept != null) {
+            BatchReports.announce("> 개념편(%,d자) %s".formatted(concept.contentMd().length(), concept.slug()));
+        }
 
         // 윤문(설계 2026-11-18). 원본을 먼저 저장해 두었으므로 여기서 job이 죽어도 생성 요금은 남는다
         if (polishEnabled) {
@@ -204,6 +227,10 @@ final class DocumentBatch {
 
         // 문제 쪽의 수확량 점검에 해당하는 자리다. 윤문 뒤에 두어 실제로 나가는 본문을 검사한다.
         // 검증이 <며칠 뒤 승인 화면에서만> 돌면 그 사이 이 문서로 사흘 치 문제가 만들어진다.
+        if (concept != null) {
+            // 개념편 윤문·사실 검수·독자 점검은 아직 돌지 않는다(설계 6.1 12번). 형식 검사만 본다
+            BatchReports.reportDraftChecks(concept, date, brief.conceptTopicBox());
+        }
         BatchReports.reportDraftChecks(document, date, brief == null ? null : brief.beginnerTopicBox());
         if (advanced != null) {
             BatchReports.reportDraftChecks(advanced, date, brief == null ? null : brief.advancedTopicBox());
@@ -223,6 +250,47 @@ final class DocumentBatch {
             BatchReports.appendToStepSummary("⚠️ `%s`에 사용 기록을 못 남겼습니다 — \"%s\" 범위가 다음 문서일에 또 걸릴 수 있습니다.%n"
                     .formatted(TopicQueue.FILE_NAME, picked.topic()));
         }
+    }
+
+    /**
+     * 개념편 요청 재료 — 같은 노선 다른 역의 개념편을 문서 파일에서 찾는다(설계 6.2).
+     * 파일은 주제 id로 역과 잇는다. 같은 역에 개념편이 여러 번 나왔으면 가장 최근 것을 쓴다.
+     * 처음에는 개념편이 하나도 없어 빈 재료로 돈다. 그때 모델은 「선행 개념」을 직접 푼다.
+     */
+    static ClaudeDocumentGenerator.ConceptRequest conceptRequest(Path docDir, TopicQueue queue, TopicQueue.Picked picked) {
+        if (picked == null || !Files.isDirectory(docDir)) {
+            return ClaudeDocumentGenerator.ConceptRequest.EMPTY;
+        }
+        Map<Long, GeneratedDocumentItem> latest = new java.util.HashMap<>();
+        try (var files = Files.list(docDir)) {
+            for (Path f : files.filter(x -> x.getFileName().toString().endsWith(".json")).sorted().toList()) {
+                try {
+                    GeneratedDocumentFile parsed = FileFormats.read(MAPPER, f, FileFormats.Kind.DOCUMENTS, GeneratedDocumentFile.class);
+                    if (parsed.topicId() != null && parsed.conceptDocument() != null) {
+                        latest.put(parsed.topicId(), parsed.conceptDocument()); // 이름이 날짜라 뒤 파일이 최근이다
+                    }
+                } catch (Exception e) {
+                    // 한 파일이 깨져도 재료 하나가 빠질 뿐이다. 그날 생성을 막지 않는다
+                }
+            }
+        } catch (IOException e) {
+            return ClaudeDocumentGenerator.ConceptRequest.EMPTY;
+        }
+        int mine = queue.stationNumberOf(picked);
+        List<ConceptMaterials.Material> earlier = new ArrayList<>();
+        List<ConceptMaterials.Material> others = new ArrayList<>();
+        for (TopicQueue.Station st : queue.stationsInDomain(picked)) {
+            GeneratedDocumentItem doc = st.id() == null ? null : latest.get(st.id());
+            if (doc == null || st.number() == mine) {
+                continue;
+            }
+            ConceptMaterials.Material m = ConceptMaterials.of(st.number(), doc.title(), doc.contentMd());
+            others.add(m);
+            if (st.number() < mine) {
+                earlier.add(m);
+            }
+        }
+        return new ClaudeDocumentGenerator.ConceptRequest(null, null, earlier, others);
     }
 
     /** 파일 머리. 대기열에서 고른 주제면 그 id를 싣는다(--topic은 id가 없어 칸을 비운다) */
