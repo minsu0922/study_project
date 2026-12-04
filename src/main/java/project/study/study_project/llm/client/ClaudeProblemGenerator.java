@@ -76,7 +76,9 @@ public class ClaudeProblemGenerator implements ProblemGenerator {
      */
     public static final Map<Difficulty, List<String>> SOURCE_SECTIONS = Map.of(
             // 맨 뒤는 절을 합치기 전 입문편의 이름이다. 이미 나간 문서도 초급 재료를 찾게 남긴다.
-            Difficulty.BEGINNER, List.of("## 바탕이 되는 개념", "## 무엇이고 왜 필요한가", "## 무엇인가"),
+            // 개념편 표지는 맨 뒤에 붙인다. 앞자리는 sourceFocus가 get(0)~get(2)로 꺼내 쓴다
+            Difficulty.BEGINNER, List.of("## 바탕이 되는 개념", "## 무엇이고 왜 필요한가", "## 무엇인가",
+                    ClaudeDocumentGenerator.CONCEPT_MARKER_SECTION),
             // 중급은 2026-09-14부터 심화편을 근거로 삼는다(DraftGeneratorCli.editionFor).
             // 그래서 심화편 절이 맨 앞에 온다. 뒤의 두 입문편 절을 지우지 않은 이유:
             // 심화편이 없는 옛 문서(09-03 이전 단일 문서)와 심화편 생성만 실패한 날에는
@@ -92,6 +94,15 @@ public class ClaudeProblemGenerator implements ProblemGenerator {
             Difficulty.ADVANCED, List.of("## 어떤 때 통하지 않는가", "## 면접에서 이렇게 물어본다",
                     ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION)
     );
+
+    /**
+     * 개념편으로 내는 초급의 재료(설계 2026-12-03 「출제」). 개념편 프롬프트가 이 세 자리를 출제용으로 쓰게 한다.
+     * 「직접 확인」은 손으로 해 보는 절이라, 준비물·걸음을 문제로 내면 글을 외웠는지만 묻게 된다
+     */
+    static final String CONCEPT_SOURCE_FOCUS = "[이번 난이도에서 쓸 부분] 이 문서는 개념편이다. "
+            + "'## 개념 정의' 절의 용어 정의, '## 동작 원리' 절의 번호 목록(순서), "
+            + "'## 역할과 한계' 표의 「하지 않는 일」(오답 보기의 재료)을 쓴다. "
+            + "'## 직접 확인' 절의 준비물과 걸음은 문제로 내지 않는다. 문서를 읽은 사람이라면 풀 수 있어야 한다.";
 
     private final String model;
 
@@ -590,7 +601,7 @@ public class ClaudeProblemGenerator implements ProblemGenerator {
             sb.append("편: ").append(ClaudeDocumentGenerator.editionOf(doc.contentMd()).getDisplayName()).append('\n');
         }
         sb.append("--- 문서 시작 ---\n").append(doc.contentMd()).append("\n--- 문서 끝 ---\n");
-        sb.append('\n').append(sourceFocus(difficulty, doc.kind())).append('\n');
+        sb.append('\n').append(sourceFocus(difficulty, doc)).append('\n');
 
         // 근거 인용 — 위 지시들을 <검사 가능하게> 만드는 장치. 자세한 배경은 SourceQuoteRule.
         // "그대로 복사"를 못 박는 이유: 요약을 허용하면 문자열 대조가 성립하지 않아 검사가
@@ -646,9 +657,13 @@ public class ClaudeProblemGenerator implements ProblemGenerator {
      * 맞추려고 지어낸다. 시스템 프롬프트의 {@code [개수를 채우지 못할 때]}와 같은 원리이고,
      * 여기서 한 번 더 적는 이유는 <b>재료가 마를 가능성이 배치보다 훨씬 높은 경로</b>여서다.
      */
-    private String sourceFocus(Difficulty difficulty, SourceDocument.Kind kind) {
-        if (kind == SourceDocument.Kind.UPLOADED) {
+    private String sourceFocus(Difficulty difficulty, SourceDocument doc) {
+        if (doc.kind() == SourceDocument.Kind.UPLOADED) {
             return uploadedSourceFocus(difficulty);
+        }
+        if (difficulty == Difficulty.BEGINNER
+                && ClaudeDocumentGenerator.editionOf(doc.contentMd()) == DocumentEdition.CONCEPT) {
+            return CONCEPT_SOURCE_FOCUS;
         }
         List<String> sections = SOURCE_SECTIONS.get(difficulty);
         return switch (difficulty) {

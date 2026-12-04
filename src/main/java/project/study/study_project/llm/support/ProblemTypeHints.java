@@ -1,5 +1,7 @@
 package project.study.study_project.llm.support;
 
+import project.study.study_project.llm.client.ClaudeDocumentGenerator;
+
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -55,8 +57,17 @@ public final class ProblemTypeHints {
         }
     }
 
+    /**
+     * 개념편의 순서 재료는 「동작 원리」 번호 목록 하나다(설계 2026-12-03). 그 목록은 3~4줄로 쓰게 해서 문턱을 3으로 낮춘다.
+     * 「직접 확인」의 번호 목록은 해 보는 걸음이라 순서 문제로 내지 않는다
+     */
+    static final int CONCEPT_MIN_STEPS = 3;
+    private static final String CONCEPT_ORDER_SECTION = "동작 원리";
+
     /** 1부터 이어지는 번호 목록 가운데 MIN_STEPS줄 이상인 것. 절 이름은 목록 바로 위 소제목이다 */
     private static Hint ordering(List<String> lines) {
+        boolean concept = lines.stream().anyMatch(l -> l.startsWith(ClaudeDocumentGenerator.CONCEPT_MARKER_SECTION));
+        int minSteps = concept ? CONCEPT_MIN_STEPS : MIN_STEPS;
         int lists = 0;
         Set<String> sections = new LinkedHashSet<>();
         String heading = "";
@@ -72,7 +83,7 @@ public final class ProblemTypeHints {
                 continue;
             }
             // 목록이 끝났다. 소제목을 바꾸기 전에 센다 — 순서가 뒤집히면 다음 절 이름으로 적힌다
-            if (run >= MIN_STEPS) {
+            if (run >= minSteps && (!concept || heading.startsWith(CONCEPT_ORDER_SECTION))) {
                 lists++;
                 sections.add(heading);
             }
@@ -82,7 +93,7 @@ public final class ProblemTypeHints {
                 heading = clean(h.group(2));
             }
         }
-        if (run >= MIN_STEPS) {
+        if (run >= minSteps && (!concept || heading.startsWith(CONCEPT_ORDER_SECTION))) {
             lists++;
             sections.add(heading);
         }

@@ -79,6 +79,11 @@ public final class DocumentEditionRule {
         if (file == null) {
             return null;
         }
+        // 개념편이 있는 주제의 초급은 개념편에서 낸다(설계 2026-12-03). 개념편이 있으면 입문편이 줄어
+        // 초급 재료(정의·순서·역할)가 개념편으로 옮겨 가 있다
+        if (difficulty == Difficulty.BEGINNER && hasBody(file.conceptDocument())) {
+            return file.conceptDocument();
+        }
         if (difficulty != null && editionFor(difficulty) == DocumentEdition.ADVANCED
                 && hasBody(file.advancedDocument())) {
             return file.advancedDocument();

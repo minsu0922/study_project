@@ -157,7 +157,8 @@ class ClaudeProblemGeneratorPromptTest {
             assertThat(sections).filteredOn(section -> !LEGACY_SECTIONS.contains(section))
                     .allSatisfy(section ->
                             assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT
-                                    + ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT)
+                                    + ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT
+                                    + ClaudeDocumentGenerator.CONCEPT_SYSTEM_PROMPT)
                                     .as("%s가 지목한 '%s'를 어느 편의 프롬프트도 시키지 않는다 — 문서에 그 절이 안 생긴다",
                                             difficulty, section)
                                     .contains(section));
@@ -1336,4 +1337,17 @@ class ClaudeProblemGeneratorPromptTest {
 
         assertThat(prompt).contains("Spring DI/IoC");
     }
+
+    @Test
+    @DisplayName("개념편으로 내는 초급은 정의·동작 원리·「하지 않는 일」을 쓰라고 지목하고, 입문편 절 이름은 넣지 않는다")
+    void conceptBeginnerFocus() {
+        SourceDocument concept = new SourceDocument("lock-concept", "데드락",
+                "# 데드락\n\n## 개념 정의 — 금고실\n\n본문\n", SourceDocument.Kind.GENERATED);
+
+        assertThat(prompt(Difficulty.BEGINNER, concept))
+                .contains("편: 개념편").contains(ClaudeProblemGenerator.CONCEPT_SOURCE_FOCUS)
+                .doesNotContain("'## 바탕이 되는 개념' 절");
+        assertThat(project.study.study_project.llm.support.DifficultyMaterialRule.hasMaterialFor(concept.contentMd(), Difficulty.BEGINNER)).isTrue();
+    }
+
 }

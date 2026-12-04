@@ -195,4 +195,19 @@ class DocumentEditionRuleTest {
     private GeneratedDocumentItem item(String slug, String body) {
         return new GeneratedDocumentItem("제목", slug, body, List.of("net"));
     }
+
+    @Test
+    @DisplayName("개념편이 있는 주제의 초급은 개념편을 읽고, 중급·고급과 문서일은 그대로다")
+    void beginnerReadsConceptWhenPresent() {
+        GeneratedDocumentFile three = file(item("lock", "# 입문"), item("lock-advanced", "# 심화"))
+                .withConceptDocument(item("lock-concept", "# 개념"));
+
+        assertThat(DocumentEditionRule.pick(three, Difficulty.BEGINNER).slug()).isEqualTo("lock-concept");
+        assertThat(DocumentEditionRule.bodyFor(three, Difficulty.BEGINNER)).isEqualTo("# 개념");
+        assertThat(DocumentEditionRule.pick(three, Difficulty.INTERMEDIATE).slug()).isEqualTo("lock-advanced");
+        assertThat(DocumentEditionRule.pick(three, null).slug()).as("문서일은 만드는 날").isEqualTo("lock");
+        assertThat(DocumentEditionRule.pick(file(item("lock", "# 입문"), null), Difficulty.BEGINNER).slug())
+                .isEqualTo("lock");
+    }
+
 }

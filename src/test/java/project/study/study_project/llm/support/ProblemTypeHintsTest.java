@@ -121,4 +121,32 @@ class ProblemTypeHintsTest {
         assertThat(ProblemTypeHints.of(null)).isEmpty();
         assertThat(ProblemTypeHints.of("## 절\n\n문단만 있다.")).isEqualTo(List.of());
     }
+
+    @Test
+    @DisplayName("개념편은 「동작 원리」의 3줄 목록을 순서 재료로 세고, 「직접 확인」의 걸음 목록은 세지 않는다")
+    void conceptOrderingComesFromHowItWorks() {
+        String md = """
+                # 데드락
+
+                ## 개념 정의 — 금고실
+
+                ## 동작 원리 — 하나씩 쥐고
+
+                1. A가 1번 락을 잡는다.
+                2. B가 2번 락을 잡는다.
+                3. A가 2번을 달라고 기다린다.
+
+                ## 직접 확인 — 동전으로
+
+                1. 종이 두 장을 놓는다.
+                2. 동전을 올린다.
+                3. 서로 달라고 한다.
+                4. 기록표에 적는다.
+                """;
+
+        assertThat(summary(md)).isEqualTo("ORDERING:1:[동작 원리 — 하나씩 쥐고]");
+        assertThat(summary(md.replace("## 개념 정의 — 금고실", "## 무엇인가")))
+                .as("입문편은 예전처럼 4줄 이상 목록만 센다").isEqualTo("ORDERING:1:[직접 확인 — 동전으로]");
+    }
+
 }
