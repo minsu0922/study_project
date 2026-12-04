@@ -19,7 +19,8 @@ class ConceptEditionSupportTest {
     @Test
     void 개념편_전용_칸이_있으면_공통_칸_대신_싣는다() {
         TopicBrief brief = TopicBrief.parse("""
-                핵심 개념: TCP 연결
+                핵심 개념: TCP 연결, SYN, ACK
+                개념편 핵심 개념: TCP 연결
                 다루지 않을 것: 연결 종료 4단계
                 개념편 다루지 않을 것: 세 신호의 이름과 값
                 그림: 3-way handshake 순서도
@@ -29,12 +30,13 @@ class ConceptEditionSupportTest {
 
         String concept = brief.forConcept();
 
-        assertThat(concept).contains("다루지 않을 것: 세 신호의 이름과 값")
+        assertThat(concept).contains("핵심 개념: TCP 연결\n").doesNotContain("SYN")
+                .contains("다루지 않을 것: 세 신호의 이름과 값")
                 .contains("그림: 무전기 교신 장면")
                 .contains("직접 확인: netstat로 ESTABLISHED 보기")
                 .doesNotContain("연결 종료 4단계").doesNotContain("3-way handshake 순서도");
         assertThat(brief.forBeginner()).as("입문편은 개념편 칸을 받지 않는다")
-                .contains("다루지 않을 것: 연결 종료 4단계").doesNotContain("무전기").doesNotContain("직접 확인");
+                .contains("다루지 않을 것: 연결 종료 4단계").contains("핵심 개념: TCP 연결, SYN, ACK").doesNotContain("무전기").doesNotContain("직접 확인");
     }
 
     @Test

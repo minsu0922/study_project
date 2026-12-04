@@ -19,7 +19,7 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
                          String diagram, List<String> laterTopics,
                          String beginnerTopicBox, String advancedTopicBox,
                          String conceptTopicBox, String directCheck,
-                         String conceptOutOfScope, String conceptDiagram) {
+                         String conceptOutOfScope, String conceptDiagram, String conceptConcepts) {
 
     /** 글의 주제(V48)가 없는 지시 — 메모만 있는 경우와 V48 전의 호출부가 쓴다. */
     public TopicBrief(String concepts, String questions, String outOfScope, String facts,
@@ -32,7 +32,7 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
                       String diagram, List<String> laterTopics,
                       String beginnerTopicBox, String advancedTopicBox) {
         this(concepts, questions, outOfScope, facts, diagram, laterTopics, beginnerTopicBox, advancedTopicBox,
-                null, null, null, null);
+                null, null, null, null, null);
     }
 
     /** 사람이 쓴 글의 주제를 얹은 사본. 메모가 지시 형식이 아니면 {@code brief}가 없어 글만 담는다 */
@@ -43,7 +43,7 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
         TopicBrief base = brief != null ? brief : new TopicBrief(null, null, null, null, null, List.of());
         return new TopicBrief(base.concepts, base.questions, base.outOfScope, base.facts, base.diagram,
                 base.laterTopics, beginner, advanced, base.conceptTopicBox, base.directCheck,
-                base.conceptOutOfScope, base.conceptDiagram);
+                base.conceptOutOfScope, base.conceptDiagram, base.conceptConcepts);
     }
 
     /** 개념편 글의 주제(V59)를 얹은 사본. 개념편은 선택이라 비어 있으면 그대로 돌려준다 */
@@ -53,7 +53,8 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
         }
         TopicBrief b = brief != null ? brief : new TopicBrief(null, null, null, null, null, List.of());
         return new TopicBrief(b.concepts, b.questions, b.outOfScope, b.facts, b.diagram, b.laterTopics,
-                b.beginnerTopicBox, b.advancedTopicBox, concept, b.directCheck, b.conceptOutOfScope, b.conceptDiagram);
+                b.beginnerTopicBox, b.advancedTopicBox, concept, b.directCheck, b.conceptOutOfScope, b.conceptDiagram,
+                b.conceptConcepts);
     }
 
     /** 개념편을 만들 주제인가 — 사람이 개념편 글의 주제를 썼다 */
@@ -89,6 +90,8 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
     private static final String DIRECT_CHECK_LABEL = "직접 확인:";
     private static final String CONCEPT_OUT_OF_SCOPE_LABEL = "개념편 다루지 않을 것:";
     private static final String CONCEPT_DIAGRAM_LABEL = "개념편 그림:";
+    // 핵심 개념도 갈린다. 입문편의 핵심 개념(네 조건 이름)이 개념편의 "다루지 않을 것"과 부딪친다(12-04 데드락 시험)
+    private static final String CONCEPT_CONCEPTS_LABEL = "개념편 핵심 개념:";
 
     public TopicBrief {
         laterTopics = laterTopics == null ? List.of() : List.copyOf(laterTopics);
@@ -100,7 +103,8 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
      */
     public TopicBrief withLaterTopics(List<String> later) {
         return new TopicBrief(concepts, questions, outOfScope, facts, diagram, later,
-                beginnerTopicBox, advancedTopicBox, conceptTopicBox, directCheck, conceptOutOfScope, conceptDiagram);
+                beginnerTopicBox, advancedTopicBox, conceptTopicBox, directCheck, conceptOutOfScope, conceptDiagram,
+                conceptConcepts);
     }
 
     /** 형식을 갖춘 메모면 지시를, 아니면 {@code null}을 돌려준다. */
@@ -109,12 +113,14 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
             return null;
         }
         String concepts = null, questions = null, outOfScope = null, facts = null, diagram = null;
-        String directCheck = null, conceptOutOfScope = null, conceptDiagram = null;
+        String directCheck = null, conceptOutOfScope = null, conceptDiagram = null, conceptConcepts = null;
         for (String raw : memo.split("\\R")) {
             String line = raw.strip();
             // 개념편 이름표가 먼저다 — "개념편 그림:"을 "그림:"보다 늦게 보면 접두어가 달라 놓치진 않지만,
             // 앞에 두어야 공통 칸과 섞이지 않는다는 것이 한눈에 보인다
-            if (line.startsWith(CONCEPT_OUT_OF_SCOPE_LABEL)) {
+            if (line.startsWith(CONCEPT_CONCEPTS_LABEL)) {
+                conceptConcepts = value(line, CONCEPT_CONCEPTS_LABEL);
+            } else if (line.startsWith(CONCEPT_OUT_OF_SCOPE_LABEL)) {
                 conceptOutOfScope = value(line, CONCEPT_OUT_OF_SCOPE_LABEL);
             } else if (line.startsWith(CONCEPT_DIAGRAM_LABEL)) {
                 conceptDiagram = value(line, CONCEPT_DIAGRAM_LABEL);
@@ -136,7 +142,7 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
             return null;
         }
         return new TopicBrief(concepts, questions, outOfScope, facts, diagram, List.of(), null, null,
-                null, directCheck, conceptOutOfScope, conceptDiagram);
+                null, directCheck, conceptOutOfScope, conceptDiagram, conceptConcepts);
     }
 
     private static String value(String line, String label) {
@@ -174,7 +180,7 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
      */
     public String forConcept() {
         StringBuilder sb = new StringBuilder();
-        append(sb, CONCEPTS_LABEL, concepts);
+        append(sb, CONCEPTS_LABEL, conceptConcepts != null ? conceptConcepts : concepts);
         append(sb, OUT_OF_SCOPE_LABEL, conceptOutOfScope != null ? conceptOutOfScope : outOfScope);
         append(sb, FACTS_LABEL, facts);
         append(sb, DIAGRAM_LABEL, conceptDiagram != null ? conceptDiagram : diagram);
