@@ -366,6 +366,8 @@ function editionBadge(edition) {
 
 /** 심화편 slug의 꼬리 — 서버의 DocumentEditions.ADVANCED_SUFFIX와 같아야 한다. */
 const ADVANCED_SLUG_SUFFIX = "-advanced";
+/** 개념편 slug의 꼬리 — 서버의 DocumentEditions.CONCEPT_SUFFIX와 같아야 한다. */
+const CONCEPT_SLUG_SUFFIX = "-concept";
 
 /**
  * slug만 손에 쥐었을 때 붙일 편 이름 — 심화편이면 "심화편", 아니면 <빈 문자열>(2026-09-05).
@@ -385,7 +387,10 @@ const ADVANCED_SLUG_SUFFIX = "-advanced";
  * 만들므로, 그 꼬리가 붙었다면 심화편인 것은 <확실하다>. 아는 것만 말한다.
  */
 function editionOfSlug(slug) {
-  return typeof slug === "string" && slug.endsWith(ADVANCED_SLUG_SUFFIX) ? "심화편" : "";
+  if (typeof slug !== "string") return "";
+  if (slug.endsWith(ADVANCED_SLUG_SUFFIX)) return "심화편";
+  // 개념편 꼬리도 개념편 생성기만 붙인다. 꼬리뿐인 slug는 개념편이 아니다(서버 isConcept와 같은 판단)
+  return slug.length > CONCEPT_SLUG_SUFFIX.length && slug.endsWith(CONCEPT_SLUG_SUFFIX) ? "개념편" : "";
 }
 
 /**

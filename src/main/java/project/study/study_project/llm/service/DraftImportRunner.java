@@ -88,6 +88,14 @@ public class DraftImportRunner implements ApplicationRunner {
                 documentImportService::importFile, DocumentImportService::importKey);
         backfillFactFindings(documentFiles);
 
+        // 개념편만 만든 파일: generated/documents/concept/*.json(설계 2026-12-03 6.1 10번).
+        // 입문편 칸이 비어 있어 따로 둔 폴더다. 날짜 파일 뒤에 흡수해 같은 날 세 편이 들어온 뒤 줄을 선다
+        List<Path> conceptFiles = scan(dir.resolve(DocumentImportService.DOCUMENT_SUBDIR)
+                .resolve(DocumentImportService.CONCEPT_SUBDIR));
+        Result concepts = importAll(conceptFiles,
+                documentImportService::importFile, DocumentImportService::conceptImportKey);
+        documents = new Result(documents.files() + concepts.files(), documents.drafts() + concepts.drafts());
+
         int files = problems.files() + documents.files();
         if (files > 0) {
             log.info("생성 결과 흡수 완료: 파일 {}개에서 문제 초안 {}건 + 문서 초안 {}건 — 관리자 화면에서 검수하세요",

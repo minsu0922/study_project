@@ -1,5 +1,8 @@
 package project.study.study_project.llm.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import project.study.study_project.llm.client.DocumentEdition;
+
 import java.util.List;
 
 /**
@@ -8,8 +11,22 @@ import java.util.List;
  *
  * @param beginner 입문편 결과
  * @param advanced 심화편 결과. 심화편이 없으면 {@code null}
+ * @param concept  개념편 결과. 없으면 쓰지 않는다 — 이 칸을 모르는 옛 앱이 엄격한 읽기로 흡수에 실패하지 않게
  */
-public record PolishResults(Edition beginner, Edition advanced) {
+public record PolishResults(Edition beginner, Edition advanced,
+                            @JsonInclude(JsonInclude.Include.NON_NULL) Edition concept) {
+
+    public PolishResults(Edition beginner, Edition advanced) {
+        this(beginner, advanced, null);
+    }
+
+    public Edition of(DocumentEdition edition) {
+        return switch (edition) {
+            case CONCEPT -> concept;
+            case BEGINNER -> beginner;
+            case ADVANCED -> advanced;
+        };
+    }
 
     /**
      * @param applied 윤문본을 한 덩어리라도 썼는지

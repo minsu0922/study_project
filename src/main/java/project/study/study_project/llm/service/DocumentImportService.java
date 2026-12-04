@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import project.study.study_project.llm.client.ClaudeDocumentGenerator;
+import project.study.study_project.llm.client.DocumentEdition;
 import project.study.study_project.llm.client.GeneratedDocumentItem;
 import project.study.study_project.llm.domain.GeneratedDocumentDraft;
 import project.study.study_project.llm.domain.ImportedDraftFile;
@@ -80,12 +81,27 @@ public class DocumentImportService {
         return DOCUMENT_SUBDIR + "/" + filename;
     }
 
+    /** 개념편만 만든 파일이 놓이는 하위 폴더 — {@code DocumentBatch.CONCEPT_SUBDIR}과 같아야 한다 */
+    static final String CONCEPT_SUBDIR = "concept";
+
+    /** 개념편만 만든 파일의 흡수 열쇠. 날짜 파일과 이름이 겹치지 않아도 폴더까지 적어 둔다 */
+    public static String conceptImportKey(String filename) {
+        return DOCUMENT_SUBDIR + "/" + CONCEPT_SUBDIR + "/" + filename;
+    }
+
+    private static String keyOf(Path file) {
+        String name = file.getFileName().toString();
+        Path parent = file.getParent();
+        return parent != null && parent.getFileName() != null && CONCEPT_SUBDIR.equals(parent.getFileName().toString())
+                ? conceptImportKey(name) : importKey(name);
+    }
+
     /**
      * 파일 하나를 읽어 <b>그 안의 모든 편</b>을 초안으로 저장하고 흡수 이력을 남긴다.
      *
-     * @return 저장된 초안 수(1 또는 2) — 입문편만 있으면 1, 심화편까지 있으면 2
+     * @return 저장된 초안 수 — 들어 있는 편 수(개념편·입문편·심화편, 1~3)
      * @throws IOException              파일이 깨졌거나 형식이 다를 때 — 호출자가 그 파일만 건너뛴다
-     * @throws IllegalArgumentException 분야나 입문편 본문이 비었을 때
+     * @throws IllegalArgumentException 분야가 없거나, 입문편 본문도 개념편 본문도 비었을 때
      */
     // IOException은 검사 예외라 기본값으로는 롤백하지 않는다. 반쯤 저장하고 이력 없이 커밋하면
     // 다음 부팅에 같은 파일을 다시 들여와 초안이 겹친다
@@ -100,20 +116,29 @@ public class DocumentImportService {
             throw new IllegalArgumentException("domain이 없습니다: " + file.getFileName());
         }
         DraftFileChecks.requireRegisteredDomain(domainCatalog, parsed.domain(), file);
-        if (document == null || document.contentMd() == null || document.contentMd().isBlank()) {
+        // 개념편만 만든 파일(설계 2026-12-03 6.1 10번)은 입문편 칸이 비어 있는 게 정상이다
+        GeneratedDocumentItem concept = parsed.conceptDocument();
+        if (!hasBody(document) && !hasBody(concept)) {
             throw new IllegalArgumentException("문서 본문이 비어 있습니다: " + file.getFileName());
         }
 
         String model = DraftFileChecks.modelOf(parsed.model());
 
-        String key = importKey(file.getFileName().toString());
-        int saved = saveOne(parsed, document, false, model, key);
+        String key = keyOf(file);
+        int saved = 0;
+        // 개념편을 먼저 둔다. 검수함이 오래된 순이라 독자가 읽는 순서대로 줄을 선다
+        if (hasBody(concept)) {
+            saved += saveOne(parsed, concept, DocumentEdition.CONCEPT, model, key);
+        }
+        if (hasBody(document)) {
+            saved += saveOne(parsed, document, DocumentEdition.BEGINNER, model, key);
+        }
 
         // 심화편은 없을 수 있다 — 옛 파일과 심화편 생성만 실패한 날. 그건 결함이 아니라
         // 정상 경로이므로 예외를 던지지 않는다(GeneratedDocumentFile.advancedDocument 주석).
         GeneratedDocumentItem advanced = parsed.advancedDocument();
-        if (advanced != null && advanced.contentMd() != null && !advanced.contentMd().isBlank()) {
-            saved += saveOne(parsed, advanced, true, model, key);
+        if (hasBody(advanced)) {
+            saved += saveOne(parsed, advanced, DocumentEdition.ADVANCED, model, key);
         }
 
         importedFileRepository.save(ImportedDraftFile.of(key, saved));
@@ -134,7 +159,7 @@ public class DocumentImportService {
             return 0;
         }
         int filled = 0;
-        for (GeneratedDocumentItem item : java.util.Arrays.asList(parsed.document(), parsed.advancedDocument())) {
+        for (GeneratedDocumentItem item : java.util.Arrays.asList(parsed.conceptDocument(), parsed.document(), parsed.advancedDocument())) {
             if (item == null || item.contentMd() == null || item.slug() == null) {
                 continue;
             }
@@ -161,31 +186,35 @@ public class DocumentImportService {
                         .map(DraftFactFinding::of).toList());
     }
 
+    private static boolean hasBody(GeneratedDocumentItem item) {
+        return item != null && item.contentMd() != null && !item.contentMd().isBlank();
+    }
+
     /** 독자 점검은 파일에 편별로 나뉘어 있다. 칸이 없거나 그 편을 못 돌렸으면 {@code null}(안 돌림) */
-    private String readerFindingsJsonOf(GeneratedDocumentFile parsed, boolean advanced) throws IOException {
+    private String readerFindingsJsonOf(GeneratedDocumentFile parsed, DocumentEdition edition) throws IOException {
         if (parsed.readerFindings() == null) {
             return null;
         }
-        List<ReaderFinding> mine = advanced ? parsed.readerFindings().advanced() : parsed.readerFindings().beginner();
+        List<ReaderFinding> mine = parsed.readerFindings().of(edition);
         return mine == null ? null : objectMapper.writeValueAsString(mine.stream().map(DraftReaderFinding::of).toList());
     }
 
     /** 윤문 결과도 편별이다. 칸이 없거나 그 편 결과가 없으면 {@code null}(윤문 안 돌림) */
-    private String polishResultJsonOf(GeneratedDocumentFile parsed, boolean advanced) throws IOException {
+    private String polishResultJsonOf(GeneratedDocumentFile parsed, DocumentEdition edition) throws IOException {
         if (parsed.polishResults() == null) {
             return null;
         }
-        PolishResults.Edition mine = advanced ? parsed.polishResults().advanced() : parsed.polishResults().beginner();
+        PolishResults.Edition mine = parsed.polishResults().of(edition);
         return mine == null ? null : objectMapper.writeValueAsString(mine);
     }
 
     /** 한 편을 초안으로 저장하고 로그를 남긴다 — 두 편의 처리가 갈리지 않도록 한 곳에 둔다. */
-    private int saveOne(GeneratedDocumentFile parsed, GeneratedDocumentItem item, boolean advanced,
+    private int saveOne(GeneratedDocumentFile parsed, GeneratedDocumentItem item, DocumentEdition edition,
                         String model, String key) throws IOException {
         GeneratedDocumentDraft draft = llmDocumentService.saveDraft(parsed.domain(), item, model);
         draft.recordFactFindings(factFindingsJsonOf(parsed, item));
-        draft.recordReaderFindings(readerFindingsJsonOf(parsed, advanced));
-        draft.recordPolishResult(polishResultJsonOf(parsed, advanced));
+        draft.recordReaderFindings(readerFindingsJsonOf(parsed, edition));
+        draft.recordPolishResult(polishResultJsonOf(parsed, edition));
         draft.recordTopic(parsed.topicId());
         log.info("문서 초안 흡수: {} — \"{}\" ({}, {}, 본문 {}자)",
                 key, draft.getTitle(), parsed.domain(),
