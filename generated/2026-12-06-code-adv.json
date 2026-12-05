@@ -1,0 +1,55 @@
+{
+  "formatVersion" : 1,
+  "note" : "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
+  "date" : "2026-12-06",
+  "generatedAt" : "2026-12-05T23:32:19.768047301Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "ADVANCED",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-5",
+  "documentSlug" : null,
+  "problems" : [ {
+    "type" : null,
+    "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: ArrayList의 Iterator는 수정 여부를 next()에서만 검사하고, hasNext()는 꺼낸 개수(cursor)가 현재 크기와 다른지만 본다. 그래서 끝에서 두 번째 원소를 지우면 hasNext()가 false가 되어 예외 없이 반복이 끝난다.\n5행 list 생성: list는 [a, b, c]이고 크기는 3이다.\n6행 첫 반복: next()로 a를 꺼낸다 → cursor는 1이다.\n7행 출력: a를 출력한다.\n6행 둘째 반복: next()로 b를 꺼낸다 → cursor는 2다.\n7행 출력: b를 출력한다.\n9행 list.remove(s): b를 지운다 → list는 [a, c]이고 크기는 2다.\n6행 hasNext(): cursor 2와 크기 2가 같아 false다 → next()가 불리지 않아 예외도 없고 c도 꺼내지 않는다.\n12행 출력: [a, c]를 출력한다.\n그래서 출력은 a / b / [a, c]다.",
+    "choices" : [ {
+      "text" : "a / b / c / [a, c]",
+      "correct" : false,
+      "rationale" : "remove 뒤에도 남은 원소 c까지 순회가 이어진다고 오해한 답이다.",
+      "matchText" : ""
+    }, {
+      "text" : "a / b / ConcurrentModificationException",
+      "correct" : false,
+      "rationale" : "순회 중 remove는 언제나 예외를 부른다고 오해한 답이다. 끝에서 두 번째 원소를 지우면 next()가 다시 불리지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "a / b / [a, c]",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "a / c / [a, c]",
+      "correct" : false,
+      "rationale" : "지운 원소 b는 출력되지 않는다고 오해한 답이다. b는 지우기 전에 이미 출력된다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "끝에서 두 번째 원소를 지우는 향상된 for문",
+    "questionKind" : null,
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : [ ],
+  "codeTopic" : "리스트 순회 중 수정과 ConcurrentModificationException",
+  "codeParts" : [ {
+    "problemIndex" : 0,
+    "kind" : "CODE_OUTPUT",
+    "language" : "java",
+    "code" : "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> list = new ArrayList<>(List.of(\"a\", \"b\", \"c\"));\n        for (String s : list) {\n            System.out.println(s);\n            if (s.equals(\"b\")) {\n                list.remove(s);\n            }\n        }\n        System.out.println(list);\n    }\n}",
+    "expectedOutput" : "a\nb\n[a, c]",
+    "targetLine" : 0,
+    "errorType" : ""
+  } ]
+}

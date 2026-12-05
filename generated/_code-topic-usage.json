@@ -43,5 +43,11 @@
     "topic" : "참조형 매개변수의 값 전달과 재할당",
     "lastUsedAt" : "2026-11-29",
     "usedCount" : 1
+  }, {
+    "id" : 1089,
+    "domain" : "LANGUAGE_RUNTIME",
+    "topic" : "리스트 순회 중 수정과 ConcurrentModificationException",
+    "lastUsedAt" : "2026-12-06",
+    "usedCount" : 1
   } ]
 }

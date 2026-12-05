@@ -1,0 +1,94 @@
+{
+  "formatVersion" : 1,
+  "note" : "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
+  "date" : "2026-12-06",
+  "generatedAt" : "2026-12-05T23:32:19.716631466Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-5",
+  "documentSlug" : null,
+  "problems" : [ {
+    "type" : null,
+    "question" : "다음 코드를 실행하면 어떻게 되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 향상된 for문은 내부에서 Iterator(원소를 하나씩 꺼내 주는 객체)를 쓰고, 순회 중에 리스트를 직접 remove하면 다음 next() 호출에서 ConcurrentModificationException을 던진다.\n5행 names 생성: names는 [kim, lee, park, choi]이고 크기는 4다.\n6행 첫 반복: next()로 kim을 꺼낸다 → lee가 아니므로 넘어간다.\n6행 둘째 반복: next()로 lee를 꺼낸다.\n8행 names.remove(name): lee를 지운다 → names는 [kim, park, choi], 크기 3이 되고 수정 횟수가 늘어난다.\n6행 셋째 반복: 꺼낸 개수 2가 크기 3과 달라 hasNext()는 true다 → next()가 수정 횟수가 바뀐 것을 알아챈다 → ConcurrentModificationException이 난다.\n예외가 잡히지 않아 11행은 실행되지 않는다.\n그래서 답은 6행에서 ConcurrentModificationException이 난다는 보기다.",
+    "choices" : [ {
+      "text" : "8행에서 ConcurrentModificationException이 난다",
+      "correct" : false,
+      "rationale" : "remove 호출 자체가 예외를 던진다고 오해한 답이다. 실제로는 다음 원소를 꺼낼 때 검사한다.",
+      "matchText" : ""
+    }, {
+      "text" : "6행에서 ConcurrentModificationException이 난다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "6행에서 NoSuchElementException이 난다",
+      "correct" : false,
+      "rationale" : "원소가 줄어 꺼낼 것이 없어진다고 오해한 답이다. 아직 남은 원소가 있어 수정 검사에서 먼저 걸린다.",
+      "matchText" : ""
+    }, {
+      "text" : "예외 없이 끝난다",
+      "correct" : false,
+      "rationale" : "remove(Object)가 컬렉션을 안전하게 줄여 준다고 오해한 답이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "향상된 for문 안에서 원소 삭제하기",
+    "questionKind" : null,
+    "skipReason" : ""
+  }, {
+    "type" : null,
+    "question" : "짝수를 모두 지워 [1, 3, 5]를 출력하려고 한다. 빈칸에 들어갈 코드는 무엇인가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 순회 중에 원소를 지울 때는 Iterator의 remove()를 써야 한다. 이 메서드는 방금 next()로 꺼낸 원소를 지우고 Iterator 자신의 상태도 함께 맞춰 주므로 예외가 나지 않는다.\n5행 list 생성: list는 [1, 2, 3, 4, 5, 6]이다.\n8행 n = it.next(): n은 1이다 → 홀수라 넘어간다.\n8행 n = it.next(): n은 2다 → 짝수다.\n10행 it.remove(): 2를 지운다 → list는 [1, 3, 4, 5, 6]이고 Iterator도 이를 알고 있다.\n8~10행 반복: 3은 남기고, 4를 it.remove()로 지우고, 5는 남기고, 6을 지운다 → list는 [1, 3, 5]다.\n7행 it.hasNext(): 더 꺼낼 원소가 없어 false다 → 반복이 끝난다.\n13행 출력: [1, 3, 5]를 출력한다.\n가장 흔한 오답인 list.remove(n)은 2를 지운 뒤 8행의 다음 it.next()에서 ConcurrentModificationException이 나서 갈린다.\n그래서 빈칸의 답은 it.remove();다.",
+    "choices" : [ {
+      "text" : "it.remove();",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "list.remove(n);",
+      "correct" : false,
+      "rationale" : "리스트에서 직접 지워도 순회가 이어진다고 오해한 답이다. 다음 next()에서 ConcurrentModificationException이 난다.",
+      "matchText" : ""
+    }, {
+      "text" : "it.next();",
+      "correct" : false,
+      "rationale" : "다음 원소로 건너뛰면 지운 효과가 난다고 오해한 답이다. 리스트는 그대로이고 마지막에 NoSuchElementException이 난다.",
+      "matchText" : ""
+    }, {
+      "text" : "continue;",
+      "correct" : false,
+      "rationale" : "건너뛰기만 하면 출력에서 빠진다고 오해한 답이다. 리스트는 바뀌지 않아 [1, 2, 3, 4, 5, 6]이 나온다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "Iterator로 순회하며 짝수 지우기",
+    "questionKind" : null,
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : [ ],
+  "codeTopic" : "리스트 순회 중 수정과 ConcurrentModificationException",
+  "codeParts" : [ {
+    "problemIndex" : 0,
+    "kind" : "CODE_ERROR",
+    "language" : "java",
+    "code" : "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> names = new ArrayList<>(List.of(\"kim\", \"lee\", \"park\", \"choi\"));\n        for (String name : names) {\n            if (name.equals(\"lee\")) {\n                names.remove(name);\n            }\n        }\n        System.out.println(names);\n    }\n}",
+    "expectedOutput" : "",
+    "targetLine" : 6,
+    "errorType" : "ConcurrentModificationException"
+  }, {
+    "problemIndex" : 1,
+    "kind" : "CODE_BLANK",
+    "language" : "java",
+    "code" : "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> list = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));\n        Iterator<Integer> it = list.iterator();\n        while (it.hasNext()) {\n            Integer n = it.next();\n            if (n % 2 == 0) {\n                ____\n            }\n        }\n        System.out.println(list);\n    }\n}",
+    "expectedOutput" : "[1, 3, 5]",
+    "targetLine" : 0,
+    "errorType" : ""
+  } ]
+}

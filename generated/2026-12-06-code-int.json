@@ -1,0 +1,94 @@
+{
+  "formatVersion" : 1,
+  "note" : "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
+  "date" : "2026-12-06",
+  "generatedAt" : "2026-12-05T23:32:19.765999073Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "INTERMEDIATE",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-5",
+  "documentSlug" : null,
+  "problems" : [ {
+    "type" : null,
+    "question" : "짝수를 모두 지워 [5]를 출력하려고 한다. 8행을 어떻게 고쳐야 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 인덱스로 도는 for문에서 remove(int)로 원소를 지우면 뒤 원소들이 한 칸씩 앞으로 당겨진다. 이때 i를 그대로 늘리면 당겨진 원소를 건너뛰므로, 지운 뒤 i를 하나 줄여 같은 자리를 다시 봐야 한다. i--는 현재 값을 먼저 쓰고 나서 1을 뺀다.\n5행 list 생성: list는 [2, 4, 5, 6, 8]이다.\n8행 i가 0: 2가 짝수다 → remove(0) 후 i는 -1이 된다 → list는 [4, 5, 6, 8]이다.\n6행 i++: i는 0이다 → 4가 짝수라 remove(0) 후 i는 -1이 된다 → list는 [5, 6, 8]이다.\n6행 i++: i는 0이다 → 5는 홀수라 그대로 둔다.\n6행 i++: i는 1이다 → 6이 짝수라 remove(1) 후 i는 0이 된다 → list는 [5, 8]이다.\n6행 i++: i는 1이다 → 8이 짝수라 remove(1) 후 i는 0이 된다 → list는 [5]다.\n6행 i++: i는 1이고 크기도 1이라 반복이 끝난다.\n11행 출력: [5]를 출력한다.\n원래 코드 list.remove(i)는 2를 지운 뒤 i가 1로 넘어가 당겨진 4를 건너뛰고, 같은 식으로 8도 건너뛰어 [4, 5, 8]이 나온다.\n그래서 답은 list.remove(i--);다.",
+    "choices" : [ {
+      "text" : "list.remove(--i);",
+      "correct" : false,
+      "rationale" : "지운 뒤 인덱스를 미리 줄이면 된다고 오해한 답이다. i가 0일 때 remove(-1)이 되어 IndexOutOfBoundsException이 난다.",
+      "matchText" : ""
+    }, {
+      "text" : "list.remove(i--);",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "list.remove(list.get(i));",
+      "correct" : false,
+      "rationale" : "값으로 지우면 건너뜀이 사라진다고 오해한 답이다. 지운 뒤 i가 그대로 늘어나 [4, 5, 8]이 나온다.",
+      "matchText" : ""
+    }, {
+      "text" : "list.remove(i++);",
+      "correct" : false,
+      "rationale" : "증감 방향을 헷갈린 답이다. 한 칸을 더 건너뛰게 되어 [4, 5, 8]이 나온다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "인덱스 for문으로 원소 지울 때의 건너뜀",
+    "questionKind" : null,
+    "skipReason" : ""
+  }, {
+    "type" : null,
+    "question" : "다음 코드를 실행하면 어떻게 되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: ArrayList의 Iterator는 크기를 바꾸는 구조 변경(add, remove)만 수정 횟수로 센다. set처럼 값만 바꾸는 것은 세지 않는다. 수정 횟수 검사는 next()에서 일어난다.\n5행 list 생성: list는 [1, 2, 3]이고 크기는 3이다.\n6행 첫 반복: next()로 1을 꺼낸다.\n7행 list.set(0, 10): 값만 바뀌어 list는 [10, 2, 3]이다 → 수정 횟수는 그대로다.\n6행 둘째 반복: next()로 2를 꺼낸다 → 7행에서 list는 [20, 2, 3]이 된다.\n6행 셋째 반복: next()로 3을 꺼낸다 → 7행에서 list는 [30, 2, 3]이 된다.\n9행 list.add(4): x가 3이라 실행된다 → list는 [30, 2, 3, 4], 크기 4가 되고 수정 횟수가 늘어난다.\n6행 넷째 반복: 꺼낸 개수 3이 크기 4와 달라 hasNext()는 true다 → next()가 수정 횟수 변화를 알아챈다 → ConcurrentModificationException이 난다.\n예외가 잡히지 않아 12행은 실행되지 않는다.\n그래서 답은 6행에서 ConcurrentModificationException이 난다는 보기다.",
+    "choices" : [ {
+      "text" : "7행에서 ConcurrentModificationException이 난다",
+      "correct" : false,
+      "rationale" : "set도 리스트를 바꾸므로 예외를 부른다고 오해한 답이다. set은 크기를 바꾸지 않아 수정 검사에 걸리지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "9행에서 ConcurrentModificationException이 난다",
+      "correct" : false,
+      "rationale" : "add 호출 자체가 예외를 던진다고 오해한 답이다. 검사는 다음 next()에서 일어난다.",
+      "matchText" : ""
+    }, {
+      "text" : "6행에서 ConcurrentModificationException이 난다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "예외 없이 끝난다",
+      "correct" : false,
+      "rationale" : "마지막 원소에서 add하면 반복이 그냥 끝난다고 오해한 답이다. 크기가 늘어 hasNext()가 true가 된다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "순회 중 set과 add가 섞인 리스트",
+    "questionKind" : null,
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : [ ],
+  "codeTopic" : "리스트 순회 중 수정과 ConcurrentModificationException",
+  "codeParts" : [ {
+    "problemIndex" : 0,
+    "kind" : "CODE_FIX",
+    "language" : "java",
+    "code" : "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> list = new ArrayList<>(List.of(2, 4, 5, 6, 8));\n        for (int i = 0; i < list.size(); i++) {\n            if (list.get(i) % 2 == 0) {\n                list.remove(i);\n            }\n        }\n        System.out.println(list);\n    }\n}",
+    "expectedOutput" : "[5]",
+    "targetLine" : 8,
+    "errorType" : ""
+  }, {
+    "problemIndex" : 1,
+    "kind" : "CODE_ERROR",
+    "language" : "java",
+    "code" : "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> list = new ArrayList<>(List.of(1, 2, 3));\n        for (Integer x : list) {\n            list.set(0, x * 10);\n            if (x == 3) {\n                list.add(4);\n            }\n        }\n        System.out.println(list);\n    }\n}",
+    "expectedOutput" : "",
+    "targetLine" : 6,
+    "errorType" : "ConcurrentModificationException"
+  } ]
+}
