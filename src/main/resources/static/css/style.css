@@ -2447,6 +2447,7 @@ body.admin-shell .shell-link.active {
  * h2는 위 여백을 크게 주고 밑줄을 그어 "절이 바뀌었다"를 눈에 띄게, h3는 색으로만 구분한다
  * (h3까지 선을 그으면 문서가 줄무늬가 된다). */
 .doc-body h2 { font-size: 1.22rem; margin: 34px 0 12px; padding-bottom: 7px; border-bottom: 1px solid var(--border); letter-spacing: -.01em; }
+.doc-body h2 .sec-label { display: block; margin-bottom: 2px; font-size: .8rem; font-weight: 600; color: var(--primary); letter-spacing: 0; }
 .doc-body h3 { font-size: 1.02rem; margin: 24px 0 8px; color: var(--primary); }
 .doc-body h2:first-child, .doc-body h3:first-child { margin-top: 0; }
 

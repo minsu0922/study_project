@@ -214,6 +214,22 @@ function decorateBody(root) {
   }
 }
 
+/* 개념편의 「## 개념 정의 — 부제」를 작은 꼬리표 「3 · 개념 정의」와 큰 제목 「부제」로 나눈다(견본 아티팩트 모양).
+ * 본문은 그대로 둔다 — 출제·검증이 절 이름으로 절을 찾는다. 번호는 목차 번호와 맞춘다. */
+const CONCEPT_SECTIONS = ["선행 개념", "개념 정의", "필요한 이유", "동작 원리", "역할과 한계", "직접 확인", "이해 점검", "이어지는 질문"];
+function splitConceptHeadings(root) {
+  root.querySelectorAll("h2").forEach((h, i) => {
+    const m = h.textContent.trim().match(/^(.+?)\s+—\s+(.+)$/);
+    if (!m || !CONCEPT_SECTIONS.includes(m[1])) return;
+    const label = document.createElement("span");
+    label.className = "sec-label";
+    label.textContent = `${i + 1} · ${m[1]}`;
+    h.textContent = m[2];
+    h.prepend(label);
+    h.dataset.toc = m[1];   // 목차에는 견본처럼 절 이름만
+  });
+}
+
 async function renderFigures(root) {
   if (!window.DOMPurify) return;
   const imgs = [...root.querySelectorAll('img[src^="/images/docs/"][src$=".svg"]')];
@@ -352,6 +368,7 @@ async function loadDoc() {
     document.getElementById("doc").hidden = false;
 
     decorateBody(bodyEl);   // 목차보다 먼저 — 장면 배지를 넣어도 목차는 제목 글자만 읽는다
+    if (editionOfSlug(d.slug) === "개념편") splitConceptHeadings(bodyEl);
     buildToc(bodyEl);
     renderPracticeLink(d);
     renderDiagrams(bodyEl);   // 기다리지 않는다 — 그림은 늦게 와도 글은 먼저 읽힌다
@@ -426,7 +443,7 @@ function buildToc(bodyEl) {
     }
     const 아래 = 장면.length === 0 ? "" : `<ol class="toc-sub">${장면
       .map(s => `<li><a href="#${s.id}">${escapeHtml(s.textContent.trim())}</a></li>`).join("")}</ol>`;
-    return `<li><a href="#${h.id}">${escapeHtml(h.textContent.trim())}</a>${아래}</li>`;
+    return `<li><a href="#${h.id}">${escapeHtml(h.dataset.toc || h.textContent.trim())}</a>${아래}</li>`;
   });
 
   document.getElementById("tocSummary").textContent = `목차 · ${절.length}절`;
