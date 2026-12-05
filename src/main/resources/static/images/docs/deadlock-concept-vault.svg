@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="금고실 장면. 직원 A는 1번 열쇠를, 직원 B는 2번 열쇠를 쥐고 있다. 뒤에는 1번 금고와 2번 금고가 있다. A는 2번 열쇠를, B는 1번 열쇠를 달라고 하고, 두 사람 사이의 기다림 화살표 두 개가 원을 이룬다">
+<defs><marker id="deadlock-concept-vault-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<rect x="16" y="16" width="608" height="348" rx="8" class="f-house" fill="#f1f5f9" stroke="#556274" stroke-width="1.5"/>
+<text x="32" y="42" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="start">금고실</text>
+<rect x="150" y="56" width="110" height="80" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<circle cx="230" cy="96" r="12" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+<text x="190" y="101" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">1번 금고</text>
+<rect x="380" y="56" width="110" height="80" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<circle cx="460" cy="96" r="12" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+<text x="420" y="101" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">2번 금고</text>
+<circle cx="150" cy="215" r="18" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="126" y="238" width="48" height="70" rx="10" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="186" cy="262" r="10" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="186" y="266" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">1</text>
+<text x="150" y="332" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">직원 A</text>
+<rect x="24" y="150" width="120" height="32" rx="14" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="84" y="171" class="f-t" fill="#0f172a" font-size="13" text-anchor="middle">2번 열쇠 주세요</text>
+<line x1="120" y1="182" x2="138" y2="198" class="f-line" stroke="#0f172a" stroke-width="1.5"/>
+<circle cx="490" cy="215" r="18" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="466" y="238" width="48" height="70" rx="10" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="454" cy="262" r="10" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="454" y="266" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">2</text>
+<text x="490" y="332" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">직원 B</text>
+<rect x="496" y="150" width="120" height="32" rx="14" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="556" y="171" class="f-t" fill="#0f172a" font-size="13" text-anchor="middle">1번 열쇠 주세요</text>
+<line x1="520" y1="182" x2="502" y2="198" class="f-line" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M196 228 Q320 180 444 228" fill="none" class="f-strike" stroke="#dc2626" stroke-width="2.5" marker-end="url(#deadlock-concept-vault-h)"/>
+<path d="M444 286 Q320 334 196 286" fill="none" class="f-strike" stroke="#dc2626" stroke-width="2.5" marker-end="url(#deadlock-concept-vault-h)"/>
+<text x="320" y="262" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">서로 기다림</text>
+</svg>
