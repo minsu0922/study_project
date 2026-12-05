@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-label="공유기의 갈림길. 바깥에서 온 데이터가 오면 공유기는 먼저 변환 표에 맞는 줄이 있는지 본다. 있으면 줄에 적힌 집 안 기기로 넘긴다. 없으면 포트 포워딩 줄이 있는지 본다. 있으면 정해 둔 기기와 포트로 넘기고, 없으면 버린다">
+<defs><marker id="nat-inbound-fork-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="nat-inbound-fork-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="nat-inbound-fork-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<text x="64" y="118" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">바깥에서 온 데이터</text>
+<g transform="translate(18 128)"><rect x="0" y="0" width="92" height="56" rx="3" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><path d="M0 0 L46.0 25.2 L92 0" class="f-flap" fill="none" stroke="#0f172a" stroke-width="1.2"/></g>
+<path d="M112 150 L148 100" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-inbound-fork-p)"/>
+<rect x="150" y="66" width="200" height="56" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="250.0" y="89.68" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">① 변환 표에</text>
+<text x="250.0" y="107.68" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">맞는 줄이 있나?</text>
+<path d="M350 94 L444 94" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-inbound-fork-p)"/>
+<text x="397" y="86" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">있다</text>
+<g transform="translate(456 68) scale(1.0)"><rect x="8" y="2" width="44" height="30" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="13" y="7" width="34" height="20" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><path d="M2 36 h56 l-4 6 h-48 z" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="486" y="132" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">줄에 적힌 집 안 기기로</text>
+<path d="M250 122 L250 188" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#nat-inbound-fork-r)"/>
+<text x="258" y="160" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="start">없다</text>
+<rect x="150" y="190" width="200" height="56" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="250.0" y="213.68" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">② 포트 포워딩</text>
+<text x="250.0" y="231.68" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">줄이 있나?</text>
+<path d="M350 218 L444 218" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-inbound-fork-p)"/>
+<text x="397" y="210" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">있다</text>
+<g transform="translate(456 192) scale(1.0)"><rect x="8" y="2" width="44" height="30" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="13" y="7" width="34" height="20" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><path d="M2 36 h56 l-4 6 h-48 z" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="486" y="256" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">정해 둔 기기와 포트로</text>
+<path d="M250 246 L250 280" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#nat-inbound-fork-r)"/>
+<text x="258" y="270" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="start">없다</text>
+<g transform="translate(232 284)"><path d="M4 8 H32 M14 8 V3 H22 V8" class="f-strike" fill="none" stroke="#dc2626" stroke-width="2"/><path d="M7 11 L9 34 H27 L29 11 Z" class="f-bad" fill="#dc2626" fill-opacity="0.18"/><path d="M7 11 L9 34 H27 L29 11 Z M14 16 V29 M22 16 V29" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.8"/></g>
+<text x="276" y="310" class="f-bad" fill="#dc2626" font-size="13" font-weight="700" text-anchor="start">버린다</text>
+</svg>

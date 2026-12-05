@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="갈림길 그림. 응답이 오지 않았을 때 먼저 GET·PUT·DELETE인지 본다. 맞으면 같은 요청을 다시 보낸다. 아니면 멱등 키를 실었는지 본다. 실었으면 다시 보내고, 안 실었으면 다시 보내지 않고 주문 목록을 조회해 처리됐는지부터 확인한다">
+<defs><marker id="method-retry-fork-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="method-retry-fork-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="method-retry-fork-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<g transform="translate(20 14) scale(0.9)"><rect x="3" y="2" width="24" height="46" rx="5" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="7" y="8" width="16" height="30" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><circle cx="15" cy="43" r="2" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<rect x="60" y="20" width="240" height="40" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="180.0" y="45.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">응답이 오지 않았다</text>
+<path d="M180 60 L180 86" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#method-retry-fork-p)"/>
+<rect x="60" y="88" width="240" height="40" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="180.0" y="113.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">GET·PUT·DELETE인가?</text>
+<path d="M300 108 L418 108" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#method-retry-fork-p)"/>
+<text x="359" y="100" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">예</text>
+<rect x="420" y="84" width="200" height="50" rx="8" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="520.0" y="104.54" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">같은 요청을</text>
+<text x="520.0" y="123.54" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">다시 보낸다</text>
+<path d="M180 128 L180 170" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#method-retry-fork-r)"/>
+<text x="188" y="154" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="start">아니오</text>
+<rect x="60" y="172" width="240" height="40" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="180.0" y="197.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">멱등 키를 실었나?</text>
+<path d="M300 192 L520 192 L520 136" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#method-retry-fork-p)"/>
+<text x="410" y="184" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">예</text>
+<path d="M180 212 L180 250" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#method-retry-fork-r)"/>
+<text x="188" y="236" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="start">아니오</text>
+<rect x="40" y="252" width="280" height="56" rx="8" class="f-bad" fill="#dc2626" fill-opacity="0.14"/>
+<text x="180" y="276" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">다시 보내지 않는다</text>
+<text x="180" y="297" class="f-t" fill="#0f172a" font-size="12" text-anchor="middle">주문 목록으로 처리됐는지부터 확인</text>
+<text x="340" y="284" class="f-sm" fill="#556274" font-size="12" text-anchor="start">멱등 키 없는 POST가 여기로 온다</text>
+</svg>

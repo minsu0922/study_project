@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="회선 교환 장면. 나와 친구 사이에 대화방 한 시간 내내 잡아 둔 길이 있다. 메시지는 다 합쳐 몇 초만 흐르고 길은 대부분 비어 있다. 다른 사람이 이 길을 잠깐 쓰려 하자 잡혀 있어서 못 쓴다는 답을 받는다">
+<defs><marker id="packet-circuit-hold-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="packet-circuit-hold-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="packet-circuit-hold-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<g transform="translate(20 42) scale(1.0)"><rect x="3" y="2" width="24" height="46" rx="5" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="7" y="8" width="16" height="30" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><circle cx="15" cy="43" r="2" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="35" y="110" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">나</text>
+<g transform="translate(592 42) scale(1.0)"><rect x="3" y="2" width="24" height="46" rx="5" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="7" y="8" width="16" height="30" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><circle cx="15" cy="43" r="2" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="607" y="110" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">친구</text>
+<rect x="66" y="50" width="512" height="34" rx="17" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="322" y="38" class="f-acc" fill="#4f46e5" font-size="13" font-weight="700" text-anchor="middle">대화방 한 시간 내내 잡아 둔 길</text>
+<circle cx="110" cy="67" r="6" class="f-dot" fill="#4f46e5"/>
+<circle cx="530" cy="67" r="6" class="f-dot" fill="#4f46e5"/>
+<text x="322" y="72" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">대부분 비어 있다</text>
+<text x="110" y="104" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">메시지 몇 초</text>
+<text x="530" y="104" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">메시지 몇 초</text>
+<g transform="translate(298 172) scale(0.8)"><rect x="8" y="2" width="44" height="30" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="13" y="7" width="34" height="20" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><path d="M2 36 h56 l-4 6 h-48 z" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="322" y="226" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">다른 사람</text>
+<path d="M322 170 L322 92" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#packet-circuit-hold-r)"/>
+<text x="334" y="140" class="f-t" fill="#0f172a" font-size="12" text-anchor="start">"잠깐 써도 될까?"</text>
+<text x="334" y="158" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="start">잡혀 있어서 못 쓴다</text>
+<path d="M66 256 L578 256" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#packet-circuit-hold-d)"/>
+<text x="66" y="280" class="f-sm" fill="#556274" font-size="12" text-anchor="start">열며 길을 잡는다</text>
+<text x="578" y="280" class="f-sm" fill="#556274" font-size="12" text-anchor="end">닫으며 놓는다</text>
+<text x="322" y="280" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle">59분 넘게 아무것도 흐르지 않는다</text>
+</svg>

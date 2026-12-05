@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" role="img" aria-label="패킷 다섯 개를 같은 길이 띠로 그렸다. 헤더 40바이트가 차지하는 몫은 데이터 40바이트일 때 50%, 100바이트일 때 28.6%, 500바이트일 때 7.4%, 1000바이트일 때 3.8%, 1460바이트일 때 2.7%다">
+<defs><marker id="packet-header-ratio-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="packet-header-ratio-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="packet-header-ratio-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<text x="14" y="26" class="f-sm" fill="#556274" font-size="12" text-anchor="start">패킷 한 개를 같은 길이 띠로 놓고, 헤더 40바이트가 차지하는 몫을 칠했다</text>
+<text x="14" y="70" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">데이터 40바이트</text>
+<rect x="176" y="48" width="380" height="32" rx="4" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="176" y="48" width="190.0" height="32" rx="4" class="f-bad" fill="#dc2626" fill-opacity="0.35"/>
+<text x="271.0" y="69" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle">헤더</text>
+<text x="566" y="69" class="f-bad" fill="#dc2626" font-size="13" font-weight="700" text-anchor="start">50%</text>
+<text x="14" y="116" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">데이터 100바이트</text>
+<rect x="176" y="94" width="380" height="32" rx="4" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="176" y="94" width="108.68" height="32" rx="4" class="f-bad" fill="#dc2626" fill-opacity="0.35"/>
+<text x="230.34" y="115" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle">헤더</text>
+<text x="566" y="115" class="f-bad" fill="#dc2626" font-size="13" font-weight="700" text-anchor="start">28.6%</text>
+<text x="14" y="162" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">데이터 500바이트</text>
+<rect x="176" y="140" width="380" height="32" rx="4" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="176" y="140" width="28.12" height="32" rx="4" class="f-bad" fill="#dc2626" fill-opacity="0.35"/>
+<text x="566" y="161" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">7.4%</text>
+<text x="14" y="208" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">데이터 1000바이트</text>
+<rect x="176" y="186" width="380" height="32" rx="4" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="176" y="186" width="14.44" height="32" rx="4" class="f-bad" fill="#dc2626" fill-opacity="0.35"/>
+<text x="566" y="207" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">3.8%</text>
+<text x="14" y="254" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">데이터 1460바이트</text>
+<rect x="176" y="232" width="380" height="32" rx="4" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="176" y="232" width="10.26" height="32" rx="4" class="f-bad" fill="#dc2626" fill-opacity="0.35"/>
+<text x="566" y="253" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">2.7%</text>
+<text x="366" y="284" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">데이터가 작을수록 헤더 몫이 커진다</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="변환 표 한 줄의 일생 네 칸. 1) 집 안 기기가 먼저 보내면 줄이 생긴다. 2) 답장이 그 줄을 따라 들어오는 동안 쓰는 중이다. 3) 한동안 데이터가 오가지 않으면 조용한 상태가 되고, 다시 오가면 쓰는 중으로 돌아간다. 4) 정한 시간이 지나거나 통신이 끝나면 줄이 지워진다">
+<defs><marker id="nat-row-life-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="nat-row-life-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="nat-row-life-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<rect x="14" y="70" width="136" height="110" rx="8" class="f-house" fill="#f1f5f9" stroke="#556274" stroke-width="1.5"/>
+<text x="24" y="92" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">1. 줄 생김</text>
+<rect x="22" y="106" width="120" height="30" rx="4" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="82" y="126" class="f-new" fill="#4f46e5" font-size="12" font-weight="700" font-family="ui-monospace, Consolas, monospace" text-anchor="middle">40001 → 51000</text>
+<text x="82" y="162" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">노트북이 먼저 보냄</text>
+<path d="M150 125 L169 125" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-row-life-p)"/>
+<rect x="170" y="70" width="136" height="110" rx="8" class="f-house" fill="#f1f5f9" stroke="#556274" stroke-width="1.5"/>
+<text x="180" y="92" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">2. 쓰는 중</text>
+<rect x="178" y="106" width="120" height="30" rx="4" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="238" y="126" class="f-mono" fill="#0f172a" font-size="12" font-family="ui-monospace, Consolas, monospace" text-anchor="middle">40001 → 51000</text>
+<text x="238" y="162" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">답장이 줄을 따라 옴</text>
+<path d="M306 125 L325 125" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-row-life-p)"/>
+<rect x="326" y="70" width="136" height="110" rx="8" class="f-house" fill="#f1f5f9" stroke="#556274" stroke-width="1.5"/>
+<text x="336" y="92" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">3. 오가는 것 없음</text>
+<rect x="334" y="106" width="120" height="30" rx="4" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="394" y="126" class="f-mono" fill="#0f172a" font-size="12" font-family="ui-monospace, Consolas, monospace" text-anchor="middle">40001 → 51000</text>
+<text x="394" y="162" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">한동안 조용하다</text>
+<path d="M462 125 L481 125" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-row-life-p)"/>
+<rect x="482" y="70" width="136" height="110" rx="8" class="f-house" fill="#f1f5f9" stroke="#556274" stroke-width="1.5"/>
+<text x="492" y="92" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="start">4. 지워짐</text>
+<rect x="490" y="106" width="120" height="30" rx="4" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="550" y="126" class="f-mono" fill="#0f172a" font-size="12" font-family="ui-monospace, Consolas, monospace" text-anchor="middle">40001 → 51000</text>
+<path d="M488 121 L612 121" class="f-strike" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="550" y="162" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">줄을 지운다</text>
+<path d="M400 70 L400 46 L236 46 L236 68" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-row-life-p)"/>
+<text x="318" y="38" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">다시 오가면</text>
+<path d="M236 180 L236 214 L548 214 L548 182" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#nat-row-life-r)"/>
+<text x="392" y="238" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle">통신이 끝나면 지운다</text>
+</svg>

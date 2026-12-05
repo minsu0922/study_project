@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 356" role="img" aria-label="사다리 그림. 브라우저가 장바구니에 책을 담는 요청을 보내면 쇼핑몰 서버가 Set-Cookie로 cart=c-81을 맡긴다. 브라우저는 보관함에 저장했다가 새로고침 요청과 결제 화면 요청에 Cookie: cart=c-81을 실어 보낸다. 맡기는 화살표는 하나이고 돌려주는 화살표는 요청마다 있다">
+<defs><marker id="cookie-return-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="cookie-return-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="cookie-return-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<g transform="translate(120 16) scale(1.0)"><rect x="8" y="2" width="44" height="30" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="13" y="7" width="34" height="20" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><path d="M2 36 h56 l-4 6 h-48 z" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="150" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">브라우저</text>
+<g transform="translate(484 8) scale(0.85)"><rect x="4" y="2" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="12" r="3" class="f-dot" fill="#4f46e5"/><rect x="4" y="25" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="35" r="3" class="f-dot" fill="#4f46e5"/><rect x="4" y="48" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="58" r="3" class="f-dot" fill="#4f46e5"/></g>
+<text x="510" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">쇼핑몰 서버</text>
+<path d="M150 92 L150 322" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M510 92 L510 322" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M156 116 L504 116" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#cookie-return-p)"/>
+<rect x="274.4" y="96" width="111.2" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="109" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">장바구니에 책 담기</text>
+<path d="M504 152 L156 152" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#cookie-return-d)"/>
+<rect x="254.6" y="132" width="150.8" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="145" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">Set-Cookie: cart=c-81</text>
+<rect x="14" y="172" width="110" height="46" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="69.0" y="190.82" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">보관함</text>
+<text x="69.0" y="207.82" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">cart=c-81</text>
+<path d="M146 158 L100 170" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#cookie-return-p)"/>
+<path d="M110 218 L144 236" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#cookie-return-p)"/>
+<path d="M156 242 L504 242" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#cookie-return-p)"/>
+<rect x="237.4" y="222" width="185.1" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="235" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">새로고침 · Cookie: cart=c-81</text>
+<path d="M504 276 L156 276" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#cookie-return-d)"/>
+<rect x="272.5" y="256" width="115.0" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="269" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">c-81 장바구니 화면</text>
+<path d="M156 314 L504 314" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#cookie-return-p)"/>
+<rect x="235.6" y="294" width="188.7" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="307" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">결제 화면 · Cookie: cart=c-81</text>
+<text x="330" y="346" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">맡기는 화살표는 하나, 돌려주는 화살표는 요청마다</text>
+</svg>

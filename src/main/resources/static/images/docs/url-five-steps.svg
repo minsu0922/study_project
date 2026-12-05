@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 404" role="img" aria-label="사다리 그림. 브라우저가 DNS 서버에 shop.example.com의 IP를 묻고 93.184.216.34를 받는다. 쇼핑몰 서버와 TCP 인사로 연결을 연다. TLS 인사로 인증서를 확인하고 열쇠를 맞춘다. GET /products/42를 보내 200 OK와 HTML을 받는다. HTML을 받은 뒤 사진과 꾸밈 파일을 또 요청한다">
+<defs><marker id="url-five-steps-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="url-five-steps-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="url-five-steps-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<g transform="translate(120 16) scale(1.0)"><rect x="8" y="2" width="44" height="30" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="13" y="7" width="34" height="20" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><path d="M2 36 h56 l-4 6 h-48 z" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="150" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">브라우저</text>
+<rect x="282" y="18" width="116" height="46" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="340.0" y="45.32" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">DNS 서버</text>
+<text x="340" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle"></text>
+<g transform="translate(514 8) scale(0.85)"><rect x="4" y="2" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="12" r="3" class="f-dot" fill="#4f46e5"/><rect x="4" y="25" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="35" r="3" class="f-dot" fill="#4f46e5"/><rect x="4" y="48" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="58" r="3" class="f-dot" fill="#4f46e5"/></g>
+<text x="540" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">쇼핑몰 서버</text>
+<path d="M150 92 L150 392" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M340 92 L340 392" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M540 92 L540 392" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M156 112 L334 112" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#url-five-steps-p)"/>
+<rect x="161.1" y="92" width="167.8" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="245.0" y="105" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">shop.example.com의 IP는?</text>
+<path d="M334 140 L156 140" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#url-five-steps-d)"/>
+<rect x="195.8" y="120" width="98.5" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="245.0" y="133" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">93.184.216.34</text>
+<path d="M156 180 L534 180" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#url-five-steps-p)"/>
+<rect x="304.5" y="160" width="81.0" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="345.0" y="173" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">TCP 인사 SYN</text>
+<path d="M534 208 L156 208" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#url-five-steps-d)"/>
+<rect x="285.6" y="188" width="118.9" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="345.0" y="201" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">SYN-ACK, 연결 열림</text>
+<path d="M156 248 L534 248" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#url-five-steps-p)"/>
+<rect x="277.2" y="228" width="135.7" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="345.0" y="241" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">TLS 인사와 인증서 확인</text>
+<path d="M534 276 L156 276" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#url-five-steps-d)"/>
+<rect x="307.4" y="256" width="75.2" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="345.0" y="269" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">열쇠 맞춤 끝</text>
+<path d="M156 316 L534 316" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#url-five-steps-p)"/>
+<rect x="287.0" y="296" width="116.0" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="345.0" y="309" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">GET /products/42</text>
+<path d="M534 344 L156 344" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#url-five-steps-d)"/>
+<rect x="300.1" y="324" width="89.8" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="345.0" y="337" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">200 OK와 HTML</text>
+<path d="M156 384 L534 384" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#url-five-steps-p)"/>
+<rect x="281.6" y="364" width="126.8" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="345.0" y="377" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">사진과 꾸밈 파일 요청</text>
+<text x="14" y="130" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="start">① DNS</text>
+<text x="14" y="198" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="start">② TCP</text>
+<text x="14" y="266" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="start">③ TLS</text>
+<text x="14" y="334" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="start">④ HTTP</text>
+<text x="14" y="384" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="start">⑤ 더 받기</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" role="img" aria-label="갈림길 그림. 연결이 실패하면 먼저 이름을 주소로 바꿨는지 본다. 못 바꿨으면 이름 해석 실패라 패킷이 PC를 떠나지도 못했다. 바꿨으면 상대가 답을 보냈는지 본다. 거절이 돌아왔으면 연결 거절이고 패킷은 서버까지 갔다 왔다. 아무 답이 없으면 연결 타임아웃이고 패킷은 가는 길 어딘가에서 사라졌다">
+<defs><marker id="osi-three-forks-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="osi-three-forks-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="osi-three-forks-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<rect x="220" y="12" width="200" height="38" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="320.0" y="36.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">연결이 실패했다</text>
+<path d="M320 50 L320 78" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#osi-three-forks-p)"/>
+<rect x="175" y="80" width="290" height="40" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="320.0" y="105.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">이름을 주소로 바꿨는가?</text>
+<path d="M175 100 L115 100 L115 160" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#osi-three-forks-r)"/>
+<text x="123" y="140" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="start">못 바꿨다</text>
+<path d="M465 100 L489 100 L489 160" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#osi-three-forks-p)"/>
+<text x="497" y="140" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="start">바꿨다</text>
+<rect x="345" y="162" width="288" height="40" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="489.0" y="187.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">상대가 답을 보냈는가?</text>
+<path d="M420 202 L420 228 L335 228 L335 260" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#osi-three-forks-r)"/>
+<text x="343" y="250" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="start">거절을 보냈다</text>
+<path d="M560 202 L560 260" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#osi-three-forks-r)"/>
+<text x="552" y="236" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="end">아무 답이 없다</text>
+<rect x="20" y="162" width="190" height="58" rx="8" class="f-bad" fill="#dc2626" fill-opacity="0.14"/>
+<text x="115" y="186" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">이름 해석 실패</text>
+<text x="115" y="207" class="f-t" fill="#0f172a" font-size="12" text-anchor="middle">DNS 설정을 본다</text>
+<rect x="240" y="262" width="190" height="58" rx="8" class="f-bad" fill="#dc2626" fill-opacity="0.14"/>
+<text x="335" y="286" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">연결 거절</text>
+<text x="335" y="307" class="f-t" fill="#0f172a" font-size="12" text-anchor="middle">서버 프로세스와 포트를 본다</text>
+<rect x="444" y="262" width="190" height="58" rx="8" class="f-bad" fill="#dc2626" fill-opacity="0.14"/>
+<text x="539" y="286" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">연결 타임아웃</text>
+<text x="539" y="307" class="f-t" fill="#0f172a" font-size="12" text-anchor="middle">경로·보안그룹·백로그를 본다</text>
+<text x="24" y="248" class="f-sm" fill="#556274" font-size="11" text-anchor="start">PC</text>
+<text x="206" y="248" class="f-sm" fill="#556274" font-size="11" text-anchor="end">서버</text>
+<path d="M44 244 L174 244" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="6 5"/>
+<circle cx="52" cy="244" r="5" class="f-dot" fill="#4f46e5"/>
+<path d="M64 238 L76 250 M76 238 L64 250" class="f-strike" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<text x="115" y="272" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">PC를 떠나지 못했다</text>
+<text x="244" y="348" class="f-sm" fill="#556274" font-size="11" text-anchor="start">PC</text>
+<text x="426" y="348" class="f-sm" fill="#556274" font-size="11" text-anchor="end">서버</text>
+<path d="M268 336 L392 336" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#osi-three-forks-p)"/>
+<path d="M392 352 L268 352" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#osi-three-forks-r)"/>
+<text x="335" y="372" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">서버까지 갔다가 거절이 돌아왔다</text>
+<text x="448" y="348" class="f-sm" fill="#556274" font-size="11" text-anchor="start">PC</text>
+<text x="630" y="348" class="f-sm" fill="#556274" font-size="11" text-anchor="end">서버</text>
+<path d="M468 344 L598 344" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="6 5"/>
+<path d="M472 344 L536 344" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#osi-three-forks-p)"/>
+<text x="548" y="349" class="f-bad" fill="#dc2626" font-size="15" font-weight="700" text-anchor="middle">?</text>
+<text x="539" y="372" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">가는 길 어딘가에서 사라졌다</text>
+</svg>

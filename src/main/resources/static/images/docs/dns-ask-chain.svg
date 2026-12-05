@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 392" role="img" aria-label="사다리 그림. 브라우저와 운영체제가 리졸버에 shop.example.com의 IP를 묻는다. 리졸버가 루트 서버에 묻자 com 서버에 물으라는 답이 오고, com 서버에 묻자 example.com 권한 서버에 물으라는 답이 온다. 권한 서버가 203.0.113.10과 TTL 300초를 알려 주면 리졸버가 그 번호를 브라우저에 돌려준다. 브라우저는 한 번 묻고 한 번 받고, 리졸버가 세 번 왕복한다">
+<defs><marker id="dns-ask-chain-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="dns-ask-chain-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="dns-ask-chain-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<rect x="8" y="12" width="112" height="46" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="64.0" y="30.82" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">브라우저와</text>
+<text x="64.0" y="47.82" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">운영체제</text>
+<rect x="134" y="12" width="112" height="46" rx="8" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="190.0" y="39.32" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">리졸버</text>
+<rect x="264" y="12" width="112" height="46" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="320.0" y="39.32" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">루트 서버</text>
+<rect x="390" y="12" width="112" height="46" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="446.0" y="39.32" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">com 서버</text>
+<rect x="516" y="12" width="112" height="46" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="572.0" y="30.82" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">example.com</text>
+<text x="572.0" y="47.82" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">권한 서버</text>
+<rect x="230" y="67" width="180" height="18" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="320" y="80" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">묻는 이름: shop.example.com</text>
+<path d="M64 60 L64 346" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M190 60 L190 346" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M320 60 L320 346" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M446 60 L446 346" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M572 60 L572 346" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M70 110 L184 110" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#dns-ask-chain-p)"/>
+<rect x="82.4" y="90" width="89.1" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="127.0" y="103" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">IP를 알려 달라</text>
+<path d="M196 144 L314 144" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#dns-ask-chain-p)"/>
+<rect x="215.7" y="124" width="78.6" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="255.0" y="137" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">어디에 묻나?</text>
+<path d="M314 174 L196 174" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#dns-ask-chain-d)"/>
+<rect x="201.0" y="154" width="108.1" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="255.0" y="167" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">com 서버에 물어라</text>
+<path d="M196 210 L440 210" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#dns-ask-chain-p)"/>
+<rect x="278.7" y="190" width="78.6" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="318.0" y="203" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">어디에 묻나?</text>
+<path d="M440 240 L196 240" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#dns-ask-chain-d)"/>
+<rect x="262.4" y="220" width="111.2" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="318.0" y="233" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">권한 서버에 물어라</text>
+<path d="M196 276 L566 276" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#dns-ask-chain-p)"/>
+<rect x="360.6" y="256" width="40.9" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="381.0" y="269" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">IP는?</text>
+<path d="M566 306 L196 306" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#dns-ask-chain-d)"/>
+<rect x="301.3" y="286" width="159.4" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="381.0" y="299" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">203.0.113.10, TTL 300초</text>
+<path d="M184 338 L70 338" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#dns-ask-chain-p)"/>
+<rect x="81.2" y="318" width="91.5" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="127.0" y="331" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">203.0.113.10</text>
+<text x="14" y="376" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="start">브라우저: 묻기 한 번, 받기 한 번</text>
+<text x="626" y="376" class="f-sm" fill="#556274" font-size="12" text-anchor="end">리졸버: 루트·com·권한 서버와 세 번 왕복</text>
+</svg>

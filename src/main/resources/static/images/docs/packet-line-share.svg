@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-label="두 줄 시간표. 대화방 한 시간 동안 회선 교환은 내가 잡아 둔 길 하나가 0분부터 59분까지 회선을 차지한다. 패킷 교환은 5분과 30분에 내 메시지가 잠깐 지나가고, 10분부터 25분, 35분부터 55분까지는 다른 사람 데이터가 같은 회선을 쓴다">
+<defs><marker id="packet-line-share-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="packet-line-share-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="packet-line-share-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<text x="14" y="75" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="start">회선 교환</text>
+<rect x="128" y="52" width="472" height="38" rx="6" class="f-bad" fill="#dc2626" fill-opacity="0.14"/>
+<text x="364.0" y="76" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle">내가 잡아 둔 길. 실제로 쓰는 건 몇 초</text>
+<text x="14" y="145" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="start">패킷 교환</text>
+<rect x="208" y="122" width="120" height="38" rx="6" class="f-house" fill="#f1f5f9" stroke="#556274" stroke-width="1.5"/>
+<text x="268.0" y="146" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">다른 사람 데이터</text>
+<rect x="408" y="122" width="160" height="38" rx="6" class="f-house" fill="#f1f5f9" stroke="#556274" stroke-width="1.5"/>
+<text x="488.0" y="146" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">다른 사람 데이터</text>
+<rect x="168" y="122" width="12" height="38" rx="3" class="f-dot" fill="#4f46e5"/>
+<text x="174" y="114" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">나</text>
+<rect x="368" y="122" width="12" height="38" rx="3" class="f-dot" fill="#4f46e5"/>
+<text x="374" y="114" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">나</text>
+<path d="M128 186 L608 186" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#packet-line-share-d)"/>
+<path d="M128 182 L128 190" class="f-line" stroke="#0f172a" stroke-width="1.5"/>
+<text x="128" y="206" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">0분</text>
+<path d="M208 182 L208 190" class="f-line" stroke="#0f172a" stroke-width="1.5"/>
+<text x="208" y="206" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">10분</text>
+<path d="M288 182 L288 190" class="f-line" stroke="#0f172a" stroke-width="1.5"/>
+<text x="288" y="206" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">20분</text>
+<path d="M368 182 L368 190" class="f-line" stroke="#0f172a" stroke-width="1.5"/>
+<text x="368" y="206" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">30분</text>
+<path d="M448 182 L448 190" class="f-line" stroke="#0f172a" stroke-width="1.5"/>
+<text x="448" y="206" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">40분</text>
+<path d="M528 182 L528 190" class="f-line" stroke="#0f172a" stroke-width="1.5"/>
+<text x="528" y="206" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">50분</text>
+<path d="M608 182 L608 190" class="f-line" stroke="#0f172a" stroke-width="1.5"/>
+<text x="608" y="206" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">60분</text>
+<text x="368" y="236" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">같은 한 시간, 같은 회선</text>
+</svg>

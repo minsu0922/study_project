@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-label="길 지도. 내 휴대폰에서 우리 집 공유기를 지나 라우터 가에 닿는다. 라우터 가에는 다른 사람 노트북의 데이터도 들어온다. 가에서 라까지는 나를 거치는 길과 다를 거치는 길, 두 갈래가 있다. 라를 지나 친구 집 공유기와 친구 휴대폰에 닿는다">
+<defs><marker id="packet-route-map-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="packet-route-map-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="packet-route-map-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<g transform="translate(18 95) scale(1.0)"><rect x="3" y="2" width="24" height="46" rx="5" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="7" y="8" width="16" height="30" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><circle cx="15" cy="43" r="2" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="33" y="166" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">내 휴대폰</text>
+<g transform="translate(76 106) scale(0.8)"><path d="M18 18 L12 2 M62 18 L68 2" class="f-line" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="2" y="18" width="76" height="28" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/><circle cx="16" cy="32" r="3" class="f-dot" fill="#4f46e5"/><circle cx="28" cy="32" r="3" class="f-dot" fill="#4f46e5"/><circle cx="40" cy="32" r="3" class="f-dot" fill="#4f46e5"/></g>
+<text x="108" y="166" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">우리 집 공유기</text>
+<path d="M50 122 L76 126" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-route-map-p)"/>
+<path d="M228.7 116.4 L289.6 78.6" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-route-map-p)"/>
+<path d="M228.7 139.6 L289.6 177.4" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-route-map-p)"/>
+<path d="M328.7 77.6 L389.6 115.4" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-route-map-p)"/>
+<path d="M328.7 178.4 L389.6 140.6" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-route-map-p)"/>
+<path d="M142 128 L186 128" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-route-map-p)"/>
+<circle cx="210" cy="128" r="22" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="210" y="133" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">가</text>
+<circle cx="310" cy="66" r="22" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="310" y="71" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">나</text>
+<circle cx="310" cy="190" r="22" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="310" y="195" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">다</text>
+<circle cx="410" cy="128" r="22" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="410" y="133" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">라</text>
+<text x="310" y="133" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">길이 두 갈래</text>
+<text x="210" y="30" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">동그라미 하나가 라우터 하나</text>
+<g transform="translate(150 204) scale(0.7)"><rect x="8" y="2" width="44" height="30" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="13" y="7" width="34" height="20" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><path d="M2 36 h56 l-4 6 h-48 z" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="171" y="258" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">다른 사람 노트북</text>
+<path d="M184 204 L196 150" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-route-map-p)"/>
+<g transform="translate(460 106) scale(0.8)"><path d="M18 18 L12 2 M62 18 L68 2" class="f-line" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="2" y="18" width="76" height="28" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/><circle cx="16" cy="32" r="3" class="f-dot" fill="#4f46e5"/><circle cx="28" cy="32" r="3" class="f-dot" fill="#4f46e5"/><circle cx="40" cy="32" r="3" class="f-dot" fill="#4f46e5"/></g>
+<text x="492" y="166" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">친구 집 공유기</text>
+<path d="M432 128 L460 128" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-route-map-p)"/>
+<g transform="translate(582 95) scale(1.0)"><rect x="3" y="2" width="24" height="46" rx="5" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="7" y="8" width="16" height="30" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><circle cx="15" cy="43" r="2" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="597" y="166" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">친구 휴대폰</text>
+<path d="M524 128 L580 122" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-route-map-p)"/>
+</svg>

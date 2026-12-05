@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 344" role="img" aria-label="사다리 그림. 브라우저가 첫 인사로 암호 방식 목록, 키 재료, 사이트 이름을 보낸다. 서버가 고른 방식과 서버 키 재료로 답하고, 인증서와 비밀 키 확인 값을 보낸다. 브라우저가 인사 끝 신호를 보내면 그 뒤로 잠근 HTTP 요청과 응답이 오간다">
+<defs><marker id="tls-handshake-steps-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="tls-handshake-steps-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="tls-handshake-steps-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<g transform="translate(120 16) scale(1.0)"><rect x="8" y="2" width="44" height="30" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="13" y="7" width="34" height="20" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><path d="M2 36 h56 l-4 6 h-48 z" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="150" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">브라우저</text>
+<g transform="translate(484 8) scale(0.85)"><rect x="4" y="2" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="12" r="3" class="f-dot" fill="#4f46e5"/><rect x="4" y="25" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="35" r="3" class="f-dot" fill="#4f46e5"/><rect x="4" y="48" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="58" r="3" class="f-dot" fill="#4f46e5"/></g>
+<text x="510" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">서버</text>
+<path d="M150 92 L150 300" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M510 92 L510 300" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M156 118 L504 118" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#tls-handshake-steps-p)"/>
+<rect x="195.6" y="98" width="268.9" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="111" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">첫 인사: 암호 방식 목록 · 키 재료 · 사이트 이름</text>
+<path d="M504 150 L156 150" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#tls-handshake-steps-d)"/>
+<rect x="234.4" y="130" width="191.1" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="143" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">답 인사: 고른 방식 · 서버 키 재료</text>
+<path d="M504 182 L156 182" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#tls-handshake-steps-d)"/>
+<rect x="258.8" y="162" width="142.4" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="175" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">인증서와 비밀 키 확인 값</text>
+<path d="M156 214 L504 214" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#tls-handshake-steps-p)"/>
+<rect x="306.2" y="194" width="47.6" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="207" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">인사 끝</text>
+<path d="M156 254 L504 254" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#tls-handshake-steps-p)"/>
+<rect x="284.5" y="234" width="91.0" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="247" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">잠근 HTTP 요청</text>
+<path d="M504 286 L156 286" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#tls-handshake-steps-d)"/>
+<rect x="284.5" y="266" width="91.0" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="330.0" y="279" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">잠근 HTTP 응답</text>
+<g transform="translate(160 232)"><path d="M3 7 V5 a4 4 0 0 1 8 0 V7" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6"/><rect x="1" y="7" width="12" height="9" rx="2" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/></g>
+<g transform="translate(484 264)"><path d="M3 7 V5 a4 4 0 0 1 8 0 V7" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6"/><rect x="1" y="7" width="12" height="9" rx="2" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/></g>
+<path d="M124 104 L118 104 L118 220 L124 220" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+<text x="14" y="156" class="f-sm" fill="#556274" font-size="12" text-anchor="start">열쇠 맞추기</text>
+<text x="14" y="172" class="f-sm" fill="#556274" font-size="12" text-anchor="start">상대 확인</text>
+<path d="M124 240 L118 240 L118 292 L124 292" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+<text x="14" y="270" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="start">잠긴 통신</text>
+<text x="330" y="330" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">인증서 검사가 통과해야 첫 HTTP 요청이 나간다</text>
+</svg>

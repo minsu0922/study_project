@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 304" role="img" aria-label="왼쪽은 요청 한 통이다. 서버는 첫 줄을 읽어 시작줄로 할 일과 주소를 안다. 다음 줄을 읽어 빈 줄이 아니면 헤더로 담고 다시 다음 줄을 읽는다. 빈 줄을 만나면 Content-Length가 알려 준 32바이트만큼 본문을 읽는다">
+<defs><marker id="http-read-order-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="http-read-order-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="http-read-order-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<rect x="14" y="16" width="300" height="246" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="20" y="28" width="288" height="24" rx="3" class="f-hl" fill="#eef2ff"/>
+<text x="26" y="44" class="f-acc" fill="#4f46e5" font-size="11" font-weight="700" font-family="ui-monospace, Consolas, monospace" text-anchor="start">POST /api/cart/items HTTP/1.1</text>
+<text x="26" y="72" class="f-mono" fill="#0f172a" font-size="11" font-family="ui-monospace, Consolas, monospace" text-anchor="start">Host: shop.example.com</text>
+<text x="26" y="100" class="f-mono" fill="#0f172a" font-size="11" font-family="ui-monospace, Consolas, monospace" text-anchor="start">User-Agent: Mozilla/5.0</text>
+<text x="26" y="128" class="f-mono" fill="#0f172a" font-size="11" font-family="ui-monospace, Consolas, monospace" text-anchor="start">Accept: application/json</text>
+<text x="26" y="156" class="f-mono" fill="#0f172a" font-size="11" font-family="ui-monospace, Consolas, monospace" text-anchor="start">Content-Type: application/json</text>
+<text x="26" y="184" class="f-mono" fill="#0f172a" font-size="11" font-family="ui-monospace, Consolas, monospace" text-anchor="start">Content-Length: 32</text>
+<text x="26" y="240" class="f-mono" fill="#0f172a" font-size="11" font-family="ui-monospace, Consolas, monospace" text-anchor="start">{"productId": 42, "quantity": 2}</text>
+<rect x="20" y="196" width="288" height="22" rx="3" class="f-panel" fill="#f1f5f9"/>
+<text x="164" y="211" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">빈 줄</text>
+<rect x="360" y="24" width="266" height="40" rx="8" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="493.0" y="48.68" class="f-acc" fill="#4f46e5" font-size="13" font-weight="700" text-anchor="middle">① 첫 줄로 할 일과 주소를 안다</text>
+<rect x="360" y="84" width="266" height="40" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="493.0" y="108.68" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">② 다음 줄을 읽는다</text>
+<rect x="360" y="144" width="266" height="40" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="493.0" y="168.68" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">③ 빈 줄인가?</text>
+<path d="M493 64 L493 82" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#http-read-order-p)"/>
+<path d="M493 124 L493 142" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#http-read-order-p)"/>
+<path d="M400 184 L400 210" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#http-read-order-p)"/>
+<text x="392" y="202" class="f-sm" fill="#556274" font-size="12" text-anchor="end">아니오</text>
+<rect x="360" y="212" width="120" height="40" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="420.0" y="236.32" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">헤더로 담는다</text>
+<path d="M360 232 L344 232 L344 104 L358 104" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#http-read-order-p)"/>
+<path d="M586 184 L586 210" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#http-read-order-p)"/>
+<text x="594" y="202" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="start">예</text>
+<rect x="496" y="212" width="130" height="40" rx="8" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="561.0" y="236.32" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">본문 32바이트 읽기</text>
+<path d="M310 40 L356 44" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="6 5"/>
+<path d="M310 207 L340 207 L340 176 L356 170" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="320" y="290" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">빈 줄을 만날 때까지 헤더를 읽고, 빈 줄 뒤에는 32바이트만 본문으로 읽는다</text>
+</svg>

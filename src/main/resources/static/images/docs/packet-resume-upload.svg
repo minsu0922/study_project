@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-label="사다리 그림. 사진 앱이 토막 0번부터 3번까지 올리고 서버가 기록한다. 터널에서 연결이 끊긴다. 다시 연결한 앱이 받은 번호를 묻고, 서버가 0, 1, 2, 3번이 있다고 답한다. 앱은 없는 4번 토막만 올리고, 서버가 다섯 토막을 이어 저장한다. 아래 칸에는 0~3번이 차 있고 4번이 마지막에 들어온다">
+<defs><marker id="packet-resume-upload-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="packet-resume-upload-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="packet-resume-upload-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<g transform="translate(105 12) scale(1.0)"><rect x="3" y="2" width="24" height="46" rx="5" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="7" y="8" width="16" height="30" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><circle cx="15" cy="43" r="2" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="120" y="80" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">사진 앱</text>
+<g transform="translate(490 6) scale(0.85)"><rect x="4" y="2" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="12" r="3" class="f-dot" fill="#4f46e5"/><rect x="4" y="25" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="35" r="3" class="f-dot" fill="#4f46e5"/><rect x="4" y="48" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="58" r="3" class="f-dot" fill="#4f46e5"/></g>
+<text x="520" y="80" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">서버</text>
+<path d="M120 90 L120 344" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M520 90 L520 344" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M126 120 L514 120" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-resume-upload-p)"/>
+<rect x="260.0" y="100" width="120.1" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="320.0" y="113" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">토막 0~3번을 올린다</text>
+<path d="M514 150 L126 150" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#packet-resume-upload-d)"/>
+<rect x="267.8" y="130" width="104.5" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="320.0" y="143" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">0~3번을 기록했다</text>
+<rect x="60" y="168" width="520" height="30" rx="6" class="f-bad" fill="#dc2626" fill-opacity="0.14"/>
+<text x="320" y="188" class="f-bad" fill="#dc2626" font-size="13" font-weight="700" text-anchor="middle">터널에 들어가 연결이 끊긴다</text>
+<path d="M126 236 L514 236" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-resume-upload-p)"/>
+<rect x="230.8" y="216" width="178.4" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="320.0" y="229" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">다시 연결해 받은 번호를 묻는다</text>
+<path d="M514 266 L126 266" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#packet-resume-upload-d)"/>
+<rect x="260.4" y="246" width="119.1" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="320.0" y="259" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">0, 1, 2, 3번이 있다</text>
+<path d="M126 302 L514 302" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#packet-resume-upload-p)"/>
+<rect x="253.1" y="282" width="133.8" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="320.0" y="295" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">없는 4번 토막만 올린다</text>
+<path d="M514 334 L126 334" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#packet-resume-upload-d)"/>
+<rect x="244.6" y="314" width="150.8" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="320.0" y="327" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">다섯 토막을 이어 저장했다</text>
+<text x="224" y="392" class="f-sm" fill="#556274" font-size="12" text-anchor="end">서버의 토막 칸</text>
+<rect x="236" y="370" width="34" height="32" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="253.0" y="390.68" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">0</text>
+<rect x="276" y="370" width="34" height="32" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="293.0" y="390.68" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<rect x="316" y="370" width="34" height="32" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="333.0" y="390.68" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<rect x="356" y="370" width="34" height="32" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="373.0" y="390.68" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<rect x="396" y="370" width="34" height="32" rx="8" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="413.0" y="390.68" class="f-acc" fill="#4f46e5" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<text x="336" y="422" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">0~3번은 그대로 두고 4번만 새로 받는다</text>
+</svg>

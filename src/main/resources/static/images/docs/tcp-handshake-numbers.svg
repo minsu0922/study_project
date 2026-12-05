@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="사다리 그림. 클라이언트가 SYN에 시작 번호 1000을 보낸다. 서버가 SYN-ACK 한 통에 자기 시작 번호 5000과 ACK 1001을 함께 싣는다. 클라이언트가 ACK 5001을 보내고, 데이터를 1001번 바이트부터 보낸다">
+<defs><marker id="tcp-handshake-numbers-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="tcp-handshake-numbers-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="tcp-handshake-numbers-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<g transform="translate(120 16) scale(1.0)"><rect x="8" y="2" width="44" height="30" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="13" y="7" width="34" height="20" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><path d="M2 36 h56 l-4 6 h-48 z" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="150" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">클라이언트</text>
+<g transform="translate(474 8) scale(0.85)"><rect x="4" y="2" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="12" r="3" class="f-dot" fill="#4f46e5"/><rect x="4" y="25" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="35" r="3" class="f-dot" fill="#4f46e5"/><rect x="4" y="48" width="52" height="20" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="58" r="3" class="f-dot" fill="#4f46e5"/></g>
+<text x="500" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">서버</text>
+<path d="M150 92 L150 286" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M500 92 L500 286" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M156 118 L494 118" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#tcp-handshake-numbers-p)"/>
+<rect x="262.0" y="98" width="126.1" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="325.0" y="111" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">SYN · 시작 번호 1000</text>
+<path d="M494 164 L156 164" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#tcp-handshake-numbers-d)"/>
+<rect x="214.8" y="144" width="220.4" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="325.0" y="157" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">SYN-ACK · 시작 번호 5000 · ACK 1001</text>
+<text x="325" y="184" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">서버의 SYN과 ACK가 한 통에 실린다</text>
+<path d="M156 222 L494 222" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#tcp-handshake-numbers-p)"/>
+<rect x="294.8" y="202" width="60.3" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="325.0" y="215" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">ACK 5001</text>
+<path d="M156 272 L494 272" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#tcp-handshake-numbers-p)"/>
+<rect x="249.5" y="252" width="151.0" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="325.0" y="265" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">데이터 1001번 바이트부터</text>
+<circle cx="100" cy="114" r="11" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="100" y="119" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">1</text>
+<circle cx="100" cy="160" r="11" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="100" y="165" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">2</text>
+<circle cx="100" cy="218" r="11" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="100" y="223" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">3</text>
+<path d="M76 106 L70 106 L70 230 L76 230" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+<text x="14" y="172" class="f-sm" fill="#556274" font-size="12" text-anchor="start">인사</text>
+<text x="14" y="188" class="f-sm" fill="#556274" font-size="12" text-anchor="start">세 번</text>
+</svg>
