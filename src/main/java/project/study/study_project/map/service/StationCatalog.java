@@ -41,28 +41,35 @@ class StationCatalog {
 
         List<TopicRow> topics = mapRepository.conceptTopics(domains);
         List<Long> topicIds = topics.stream().map(TopicRow::getId).toList();
-        // 개념편은 역에 싣지 않는다 — 불 켜는 기준은 입문편·심화편이다(설계 2026-12-03). 개념편은 문서 화면에서 오간다
-        List<DocRow> docs = (topicIds.isEmpty() ? List.<DocRow>of() : mapRepository.linkedDocuments(topicIds,
-                ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION))
-                .stream().filter(d -> !DocumentEditions.isConcept(d.getSlug())).toList();
-        List<LooseDocRow> loose = mapRepository.looseDocuments(domains,
-                ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION)
-                .stream().filter(d -> !DocumentEditions.isConcept(d.getSlug())).toList();
+        // 개념편은 docs가 아니라 conceptSlug로 따로 싣는다 — 불 켜는 기준은 입문편·심화편이다(설계 2026-12-03)
+        List<DocRow> all = topicIds.isEmpty() ? List.of() : mapRepository.linkedDocuments(topicIds,
+                ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION);
+        List<DocRow> docs = all.stream().filter(d -> !DocumentEditions.isConcept(d.getSlug())).toList();
+        Map<Long, String> conceptByTopic = all.stream().filter(d -> DocumentEditions.isConcept(d.getSlug()))
+                .collect(Collectors.toMap(DocRow::getTopicId, DocRow::getSlug, (a, b) -> a));
+        List<LooseDocRow> allLoose = mapRepository.looseDocuments(domains,
+                ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION);
+        List<LooseDocRow> loose = allLoose.stream().filter(d -> !DocumentEditions.isConcept(d.getSlug())).toList();
+        Map<String, String> looseConceptByBase = allLoose.stream().filter(d -> DocumentEditions.isConcept(d.getSlug()))
+                .collect(Collectors.toMap(d -> DocumentEditions.baseSlugOf(d.getSlug()), LooseDocRow::getSlug, (a, b) -> a));
 
         Map<Long, List<DocRow>> docsByTopic = docs.stream().collect(Collectors.groupingBy(DocRow::getTopicId));
         for (TopicRow t : topics) {
             List<DocRow> mine = docsByTopic.getOrDefault(t.getId(), List.of());
+            // 입문편·심화편이 없으면 개념편만으로 역을 열지 않는다 — 열린 역의 기준이 docs다
             byDomain.get(t.getDomain()).add(new Station(t.getId(), t.getDomain(),
                     mine.isEmpty() ? StationNames.shorten(t.getTopic()) : titleOf(mine),
                     StationNames.of(t.getShortName(), t.getTopic()),
-                    StationNames.description(t.getTopic()), docsOf(mine)));
+                    StationNames.description(t.getTopic()), docsOf(mine),
+                    mine.isEmpty() ? null : conceptByTopic.get(t.getId())));
         }
         // 주제 없는 문서는 노선 끝에 선다. 주제를 대신 만들어 넣으면 배치가 그 주제로 글을 또 쓴다
         for (List<LooseDocRow> pair : pairs(loose)) {
             LooseDocRow first = pair.get(0);
             String title = titleOf(pair);
             byDomain.get(first.getDomain()).add(new Station(-first.getId(), first.getDomain(), title,
-                    StationNames.ofTitle(title), null, docsOf(pair)));
+                    StationNames.ofTitle(title), null, docsOf(pair),
+                    looseConceptByBase.get(DocumentEditions.baseSlugOf(first.getSlug()))));
         }
         byDomain.values().removeIf(List::isEmpty);
         return byDomain;
@@ -74,7 +81,7 @@ class StationCatalog {
         return topicRepository.findAllByKindOrderBySortOrderAsc(TopicKind.CODE).stream()
                 .filter(t -> enabled.contains(t.getDomain()))
                 .map(t -> new Station(t.getId(), t.getDomain(), t.getTopic(), StationNames.of(t.getShortName(), t.getTopic()),
-                        t.getShortName() == null ? null : t.getTopic(), List.of(), true))
+                        t.getShortName() == null ? null : t.getTopic(), List.of(), true, null))
                 .toList();
     }
 

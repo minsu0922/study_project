@@ -119,6 +119,10 @@ public class MapService {
         int required = 0, complete = 0;
         LocalDateTime litAt = null;
         List<DocLink> links = new ArrayList<>();
+        if (s.conceptSlug() != null) {
+            // 진도 0/0 — 개념편 문제는 역 진도에 넣지 않아서, 화면은 개념편에 막대를 그리지 않는다
+            links.add(new DocLink(s.conceptSlug(), s.title(), "CONCEPT", 0, 0));
+        }
         for (Station.Doc d : s.docs()) {
             long docTotal = totalBySlug.getOrDefault(d.slug(), 0L);
             total += docTotal;

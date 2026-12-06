@@ -364,6 +364,16 @@ function editionBadge(edition) {
   return `<span class="badge ${cls}">${escapeHtml(edition)}</span>`;
 }
 
+/** 노선도 응답(MapResponse.DocLink)의 편 코드 → 이름. 키 순서가 읽는 순서다 */
+const STATION_EDITION_NAMES = { CONCEPT: "개념편", BEGINNER: "입문편", ADVANCED: "심화편" };
+const stationEditionName = doc => STATION_EDITION_NAMES[doc.edition] || "입문편";
+/** 역의 편을 읽는 순서로. study=true면 개념편을 뺀다 — 진도·문제 풀기는 입문편·심화편만 센다 */
+function stationDocs(t, study = false) {
+  const order = Object.keys(STATION_EDITION_NAMES);
+  return t.documents.filter(d => !study || d.edition !== "CONCEPT")
+    .sort((a, b) => order.indexOf(a.edition) - order.indexOf(b.edition));
+}
+
 /** 심화편 slug의 꼬리 — 서버의 DocumentEditions.ADVANCED_SUFFIX와 같아야 한다. */
 const ADVANCED_SLUG_SUFFIX = "-advanced";
 /** 개념편 slug의 꼬리 — 서버의 DocumentEditions.CONCEPT_SUFFIX와 같아야 한다. */

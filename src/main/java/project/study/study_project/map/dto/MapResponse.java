@@ -38,7 +38,7 @@ public record MapResponse(List<DomainNode> domains, List<LinkNode> links) {
                             LocalDateTime openedAt, boolean watching) {
     }
 
-    /** @param edition "BEGINNER" 또는 "ADVANCED" */
+    /** @param edition "CONCEPT", "BEGINNER", "ADVANCED". CONCEPT는 맨 앞에 오고 진도는 늘 0/0이다 */
     public record DocLink(String slug, String title, String edition, long problemTotal, long solved) {
     }
 }

@@ -142,6 +142,42 @@ class MapApiIntegrationTest {
     }
 
     @Test
+    @DisplayName("개념편은 맨 앞 CONCEPT 링크로만 실리고, 문제 수와 불 켜기에는 들지 않는다")
+    void conceptEditionIsLinkOnly() throws Exception {
+        TopicQueueItem t = topic(TestDomains.NETWORK, "TCP 연결", 1000);
+        Document beginner = doc(t, "입문 글", "본문");
+        Document concept = Document.create(t.getDomain(), "입문 글", beginner.getSlug() + "-concept", "## 개념 정의\n\n내용",
+                null, Set.of());
+        concept.linkTopic(t.getId());
+        documentRepository.saveAndFlush(concept);
+        problem(beginner.getSlug());
+        Problem conceptProblem = problem(concept.getSlug());
+        User me = fixtures.user(Role.USER);
+        quizService.submit(me.getId(), new QuizSubmitRequest(conceptProblem.getId(), "O"));
+
+        mockMvc.perform(get("/api/map").header(HttpHeaders.AUTHORIZATION, fixtures.bearer(me)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath(node(t, "documents.length()"), hasItem(2)))
+                .andExpect(jsonPath(node(t, "documents[0].edition"), hasItem("CONCEPT")))
+                .andExpect(jsonPath(node(t, "documents[0].slug"), hasItem(concept.getSlug())))
+                .andExpect(jsonPath(node(t, "documents[0].problemTotal"), hasItem(0)))
+                .andExpect(jsonPath(node(t, "problemTotal"), hasItem(1)))
+                .andExpect(jsonPath(node(t, "light"), hasItem("NONE")));
+    }
+
+    @Test
+    @DisplayName("개념편만 있는 주제는 공사 중 역이다")
+    void conceptAloneDoesNotOpenStation() throws Exception {
+        TopicQueueItem t = topic(TestDomains.NETWORK, "TCP 연결", 1000);
+        Document concept = Document.create(t.getDomain(), "개념 글", "solo-concept", "## 개념 정의\n\n내용", null, Set.of());
+        concept.linkTopic(t.getId());
+        documentRepository.saveAndFlush(concept);
+
+        mockMvc.perform(get("/api/map")).andExpect(status().isOk())
+                .andExpect(jsonPath(node(t, "documents.length()"), hasItem(0)));
+    }
+
+    @Test
     @DisplayName("옛 절 이름이 든 글도 심화편이고, 편 판정이 배치와 같다")
     void editionMatchesGenerator() throws Exception {
         TopicQueueItem t = topic(TestDomains.NETWORK, "TCP 연결", 1000);

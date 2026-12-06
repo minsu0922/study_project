@@ -296,13 +296,13 @@ async function renderNearTopics(slug) {
   if (near.length === 0) return;
   const el = document.getElementById("nearTopics");
   el.innerHTML = `<div class="section-label">이어지는 주제</div><div class="next-reads-list">` + near.map(({ topic: t, domain: d, reason }) => {
-    const docs = [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"));
+    const docs = stationDocs(t);
     return `<div class="next-edition doc-near">
       <span class="label"><i class="doc-dot" style="--c:var(--line-${d.colorNo})" aria-hidden="true"></i>${escapeHtml(d.label)}</span>
       <span class="name">${escapeHtml(t.shortName)}</span>
       ${reason ? `<span class="hint">${escapeHtml(reason)}</span>` : ""}
       <span class="doc-near-go">${docs.map(doc => `<a href="/document.html?slug=${encodeURIComponent(doc.slug)}">${
-        doc.edition === "ADVANCED" ? "심화편" : "입문편"} 읽기</a>`).join("")}<a href="/map.html#${encodeURIComponent(d.code)}-${t.id}">노선도에서 보기</a></span>
+        stationEditionName(doc)} 읽기</a>`).join("")}<a href="/map.html#${encodeURIComponent(d.code)}-${t.id}">노선도에서 보기</a></span>
     </div>`;
   }).join("") + `</div>`;
   el.hidden = false;

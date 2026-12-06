@@ -283,8 +283,8 @@ function linePath(stops, width, start) {
   return path;
 }
 
-/** 입문편을 먼저 — 문서 화면의 차례와 같다 */
-const docsOf = t => [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"));
+/** 개념편·입문편·심화편 순 — 문서 화면의 차례와 같다 */
+const docsOf = t => stationDocs(t);
 const docUrl = doc => `/document.html?slug=${encodeURIComponent(doc.slug)}`;
 
 function infoHtml(id) {
@@ -302,7 +302,7 @@ function infoHtml(id) {
     body = `<p class="meta">${num}</p><ul class="map-docs">${docsOf(t).map(doc => {
       const adv = doc.edition === "ADVANCED";
       return `<li><a href="${docUrl(doc)}">
-        <span class="badge edition${adv ? " advanced" : ""}">${adv ? "심화편" : "입문편"}</span><span>${escapeHtml(doc.title)}</span><b>문서 읽기</b></a></li>`;
+        <span class="badge edition${adv ? " advanced" : ""}">${stationEditionName(doc)}</span><span>${escapeHtml(doc.title)}</span><b>문서 읽기</b></a></li>`;
     }).join("")}</ul>`;
   }
   return `<div class="map-info" id="mapInfo"><button type="button" class="map-info-close" data-close aria-label="닫기">✕</button>
@@ -321,8 +321,8 @@ function nearHtml(id) {
 
 function nearDocs(t) {
   if (t.documents.length === 0) return `<span class="meta">문서 준비 중</span>`;
-  return docsOf(t).map(doc => `<a href="${docUrl(doc)}" aria-label="${escapeHtml(`${doc.title} ${doc.edition === "ADVANCED" ? "심화편" : "입문편"} 읽기`)}">${
-    doc.edition === "ADVANCED" ? "심화편" : "입문편"} 읽기</a>`).join("");
+  return docsOf(t).map(doc => `<a href="${docUrl(doc)}" aria-label="${escapeHtml(`${doc.title} ${stationEditionName(doc)} 읽기`)}">${
+    stationEditionName(doc)} 읽기</a>`).join("");
 }
 
 /** 두 노선을 앞뒤 역까지 잘라 그리고 이어진 두 역을 세로로 잇는다 */

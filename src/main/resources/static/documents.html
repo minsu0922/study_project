@@ -172,14 +172,14 @@ function renderLineView(line) {
   list.innerHTML = `<div class="doc-line-head" style="--c:var(--line-${line.colorNo})"><span>${escapeHtml(line.label)}</span>
       <span class="meta">${isLoggedIn() ? `주제 ${open.length}개 중 ${lit}개 불 켜짐` : `주제 ${open.length}개`}</span></div>`
     + open.map(t => {
-      const docs = [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"));
-      const first = docs[0];
+      const docs = stationDocs(t);
+      const first = stationDocs(t, true)[0] || docs[0]; // 제목은 지금처럼 입문편으로 간다
       return `<div class="list-row doc-group doc-station">
         ${signHtml({ line, topic: t })}
         <div class="doc-station-body"><h2 class="doc-row-title"><a class="list-row-title" href="${href(first.slug)}">${escapeHtml(first.title)}</a></h2>
           <span class="meta">문제 ${t.problemTotal}개</span></div>
         <div class="doc-editions">${docs.map(d => `<a class="edition${d.edition === "ADVANCED" ? " advanced" : ""}${editionDone(d.slug) ? " is-done" : ""}" href="${href(d.slug)}">${
-          d.edition === "ADVANCED" ? "심화편" : "입문편"}${editionProgress(d.slug)}</a>`).join("")}</div>
+          stationEditionName(d)}${editionProgress(d.slug)}</a>`).join("")}</div>
       </div>`;
     }).join("");
   pager.update({ totalPages: 1, page: 0, totalElements: open.length });
@@ -284,6 +284,8 @@ async function loadDocs() {
         // 짝이 없으면 줄 전체가 링크다. 제목은 h2로 둔다 — 화면 제목(h1) 바로 아래 단계라
         // h3이면 스크린리더의 제목 목록에서 한 칸을 건너뛴다.
         const sign = signHtml(stationBySlug.get(입문.slug));
+        // 목록 API는 개념편을 싣지 않는다. 역(노선도 응답)에 붙은 개념편으로 칩을 단다
+        const 개념 = stationBySlug.get(입문.slug)?.topic.documents.find(d => d.edition === "CONCEPT");
         if (!심화) {
           return `
             <a class="list-row doc-station" href="${href(입문.slug)}">
@@ -295,7 +297,8 @@ async function loadDocs() {
         return `
           <div class="list-row doc-group doc-station">
             ${sign}
-            <div class="doc-station-body"><h2 class="doc-row-title"><a class="list-row-title" href="${href(입문.slug)}">${escapeHtml(입문.title)}</a>
+            <div class="doc-station-body"><h2 class="doc-row-title"><a class="list-row-title" href="${href(입문.slug)}">${escapeHtml(입문.title)}</a>${개념
+              ? `\n              <a class="edition" href="${href(개념.slug)}">개념편</a>` : ""}
               <a class="edition${editionDone(입문.slug) ? " is-done" : ""}" href="${href(입문.slug)}">입문편${editionProgress(입문.slug)}</a>
               <a class="edition advanced${editionDone(심화.slug) ? " is-done" : ""}" href="${href(심화.slug)}">심화편${editionProgress(심화.slug)}</a></h2>
             ${꼬리}</div>

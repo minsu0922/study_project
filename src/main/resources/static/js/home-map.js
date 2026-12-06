@@ -59,7 +59,7 @@ function renderBanner() {
     .sort((a, b) => Date.parse(b.t.openedAt) - Date.parse(a.t.openedAt));
   if (!fresh.length) { box.innerHTML = ""; return; }
   const { d, t } = fresh[0];
-  const eds = t.documents.map(x => x.edition);
+  const eds = stationDocs(t, true).map(x => x.edition);
   const edText = t.code ? "코드 문제" : eds.length > 1 ? "입문편과 심화편" : eds[0] === "ADVANCED" ? "심화편" : "입문편";
   box.innerHTML = `<section class="hm-newbar" aria-label="새 역 소식">
     <div class="hm-newbar-text"><b>${escapeHtml(d.label)} 노선에 새 역이 열렸어요</b>
@@ -181,22 +181,23 @@ function drawLine() {
 
 /** 이 역에서 다음에 풀 편 — 아직 다 못 맞힌 편 가운데 입문편이 먼저, 다 맞혔으면 첫 편 */
 function nextEdition(t) {
-  const docs = [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"));
+  const docs = stationDocs(t, true);
   return docs.find(d => d.problemTotal > 0 && d.solved < d.problemTotal) || docs.find(d => d.problemTotal > 0) || docs[0];
 }
 
 function renderStation() {
   const t = hmTopic, look = hmLook(t), k = hmLine.topics.indexOf(t);
   const prev = hmLine.topics[k - 1], next = hmLine.topics[k + 1], doc = nextEdition(t);
+  const concept = t.documents.find(d => d.edition === "CONCEPT");
   const side = (o, mark, text) => o
     ? `<button type="button" data-topic="${o.id}" aria-label="${text} ${escapeHtml(o.shortName)}">${mark === "◀" ? "◀ " : ""}${escapeHtml(o.shortName)}${mark === "▶" ? " ▶" : ""}</button>`
     : `<span>${text === "앞 역" ? "출발역" : "종점"}</span>`;
   const editions = t.code ? (t.problemTotal ? `<div class="hm-ed"><b>코드 문제</b>
       <span class="bar" role="progressbar" aria-label="코드 문제 진도" aria-valuemin="0" aria-valuemax="${t.problemTotal}" aria-valuenow="${t.solved}"><i style="width:${Math.round(t.solved / t.problemTotal * 100)}%"></i></span>
-      <span class="num">${t.solved} / ${t.problemTotal}</span></div>` : "") : [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED")).map(d => {
+      <span class="num">${t.solved} / ${t.problemTotal}</span></div>` : "") : stationDocs(t, true).map(d => {
     const pct = d.problemTotal ? Math.round(d.solved / d.problemTotal * 100) : 0;
-    return `<div class="hm-ed"><b>${d.edition === "ADVANCED" ? "심화편" : "입문편"}</b>
-      <span class="bar" role="progressbar" aria-label="${d.edition === "ADVANCED" ? "심화편" : "입문편"} 진도" aria-valuemin="0" aria-valuemax="${d.problemTotal}" aria-valuenow="${d.solved}"><i style="width:${pct}%"></i></span>
+    return `<div class="hm-ed"><b>${stationEditionName(d)}</b>
+      <span class="bar" role="progressbar" aria-label="${stationEditionName(d)} 진도" aria-valuemin="0" aria-valuemax="${d.problemTotal}" aria-valuenow="${d.solved}"><i style="width:${pct}%"></i></span>
       <span class="num">${d.problemTotal ? `${d.solved} / ${d.problemTotal}` : "준비 중"}</span></div>`;
   }).join("");
   document.getElementById("hmSide").innerHTML = `
@@ -211,7 +212,8 @@ function renderStation() {
       <p class="meta">${t.watching ? "다시 누르면 신청을 취소해요." : "역이 열리면 알림으로 알려 줘요."}</p></div>` : ""}
     ${t.code && t.problemTotal ? `<div class="hm-go"><button type="button" data-solve="">${look === "FULL" && !t.newProblems ? "다시 풀기" : t.solved ? "이어서 풀기" : "코드 문제 풀기"}</button></div>` : ""}
     ${doc ? `<div class="hm-go">${t.problemTotal ? `<button type="button" data-solve="${escapeHtml(doc.slug)}">${look === "FULL" && !t.newProblems ? "다시 풀기" : "문제 풀기"}</button>` : ""}
-      <a class="btn btn-outline" href="/document.html?slug=${encodeURIComponent(doc.slug)}">문서 읽기</a></div>` : ""}
+      <a class="btn btn-outline" href="/document.html?slug=${encodeURIComponent(doc.slug)}">문서 읽기</a>${concept
+        ? `<a class="btn btn-outline" href="/document.html?slug=${encodeURIComponent(concept.slug)}">개념편 읽기</a>` : ""}</div>` : ""}
     <div class="hm-buu">${buuSvg(hmMe ? hmMe.level : "APPRENTICE", look === "BUILD" && t.watching ? "happy" : HM_MOOD[look], hmMe ? hmMe.scarf : [])}<p>${look === "BUILD" && t.watching ? "열리는 날 바로 알려 줄게요!" : t.code && look === "NONE" ? `${t.problemTotal}문제를 다 맞히면 불이 켜져요. 코드를 한 줄씩 따라가 봐요.` : HM_TALK[look]}</p></div>
     ${hmMe ? `<p class="hm-level"><b>${BUU_LEVEL_NAMES[hmMe.level]}</b> · 불 켠 역 ${hmMe.litCount}${hmMe.nextLevelAt ? ` · 다음까지 ${hmMe.nextLevelAt - hmMe.litCount}역` : ""}
       <a href="/stamps.html">도장첩</a></p>` : ""}

@@ -312,7 +312,7 @@ function renderStationCard() {
   box.hidden = !at;
   if (!at) { box.innerHTML = ""; return; }
   const { line, topic: t } = at;
-  const doc = [...t.documents].sort((a, b) => (a.edition === "ADVANCED") - (b.edition === "ADVANCED"))[0];
+  const doc = stationDocs(t, true)[0];
   box.innerHTML = `<div class="pl-station" style="--c:var(--line-${line.colorNo})">
     <div class="pl-sign"><span>${escapeHtml(line.label)} 노선</span><b>${escapeHtml(t.shortName)}</b></div>
     <div class="pl-station-text"><b>${anon ? `문제 ${t.problemTotal}개` : LIGHT_TEXT[t.light] || ""}</b>
@@ -329,8 +329,9 @@ async function solveStation(btn, line, t) {
   const code = line.kind === "CODE", key = code ? "code:java" : `domain:${line.code}`;
   try {
     const course = await api(`/api/learning-paths/${encodeURIComponent(key)}`);
-    const slugs = t.documents.filter(d => d.problemTotal > 0 && d.solved < d.problemTotal).map(d => d.slug)
-      .concat(t.documents.map(d => d.slug));
+    const docs = stationDocs(t, true);
+    const slugs = docs.filter(d => d.problemTotal > 0 && d.solved < d.problemTotal).map(d => d.slug)
+      .concat(docs.map(d => d.slug));
     const step = code ? course.steps.find(s => s.topicId === t.id)
       : slugs.map(slug => course.steps.find(s => s.documentSlug === slug)).find(Boolean);
     if (!step) throw new Error("이 역의 문제를 찾지 못했어요");
