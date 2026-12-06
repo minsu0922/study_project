@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개념 문서 — csquiz</title>
-<meta name="description" content="백엔드 CS 개념을 입문편과 심화편으로 나눠 정리한 문서 목록이에요. 네트워크·운영체제·데이터베이스·보안·스프링을 다루고, 문서마다 그 내용으로 만든 문제가 붙어 있어요.">
+<meta name="description" content="백엔드 CS 개념을 개념편·입문편·심화편으로 나눠 정리한 문서 목록이에요. 네트워크·운영체제·데이터베이스·보안·스프링을 다루고, 문서마다 그 내용으로 만든 문제가 붙어 있어요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="csquiz">
 <meta property="og:title" content="개념 문서 — csquiz">
-<meta property="og:description" content="백엔드 CS 개념을 입문편과 심화편으로 나눠 정리한 문서 목록이에요.">
+<meta property="og:description" content="백엔드 CS 개념을 개념편·입문편·심화편으로 나눠 정리한 문서 목록이에요.">
 <script>
 /* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — 이 화면들에서 유일하게 인라인인 코드다.
    shell.js는 <body> 끝에서 도는데 거기서 붙이면 다크를 고른 사람도 첫 그림이 라이트로
@@ -173,12 +173,12 @@ function renderLineView(line) {
       <span class="meta">${isLoggedIn() ? `주제 ${open.length}개 중 ${lit}개 불 켜짐` : `주제 ${open.length}개`}</span></div>`
     + open.map(t => {
       const docs = stationDocs(t);
-      const first = stationDocs(t, true)[0] || docs[0]; // 제목은 지금처럼 입문편으로 간다
+      const first = docs.find(d => d.edition === "BEGINNER") || docs[0]; // 제목은 입문편으로 간다
       return `<div class="list-row doc-group doc-station">
         ${signHtml({ line, topic: t })}
         <div class="doc-station-body"><h2 class="doc-row-title"><a class="list-row-title" href="${href(first.slug)}">${escapeHtml(first.title)}</a></h2>
           <span class="meta">문제 ${t.problemTotal}개</span></div>
-        <div class="doc-editions">${docs.map(d => `<a class="edition${d.edition === "ADVANCED" ? " advanced" : ""}${editionDone(d.slug) ? " is-done" : ""}" href="${href(d.slug)}">${
+        <div class="doc-editions">${docs.map(d => `<a class="${editionClass(stationEditionName(d))}${editionDone(d.slug) ? " is-done" : ""}" href="${href(d.slug)}">${
           stationEditionName(d)}${editionProgress(d.slug)}</a>`).join("")}</div>
       </div>`;
     }).join("");
@@ -212,7 +212,7 @@ async function loadDocs() {
     // "심화편인가"를 가르는 비교는 공용 함수에 맡긴다 — 그 낱말이 두 곳에 박혀 있으면
     // 표시 이름을 바꾼 날 한쪽만 고쳐지고, 증상은 색이 조용히 틀리는 것뿐이다.
     const editionSubtitle = (edition) => edition
-      ? `<p class="doc-sub"><span class="edition${isAdvancedEdition(edition) ? " advanced" : ""}">${escapeHtml(edition)}</span></p>`
+      ? `<p class="doc-sub"><span class="${editionClass(edition)}">${escapeHtml(edition)}</span></p>`
       : "";
 
     if (data.content.length === 0) {
@@ -244,9 +244,9 @@ async function loadDocs() {
       const groups = [];
       const byTopic = new Map();
       for (const d of data.content) {
-        const topic = d.slug.endsWith(ADVANCED_SLUG_SUFFIX)
-          ? d.slug.slice(0, -ADVANCED_SLUG_SUFFIX.length)
-          : d.slug;
+        const ed = editionOfSlug(d.slug); // 개념편·심화편이면 꼬리를 떼어 입문편 slug로 묶는다
+        const topic = ed === "심화편" ? d.slug.slice(0, -ADVANCED_SLUG_SUFFIX.length)
+          : ed === "개념편" ? d.slug.slice(0, -CONCEPT_SLUG_SUFFIX.length) : d.slug;
         let g = byTopic.get(topic);
         if (!g) { g = []; byTopic.set(topic, g); groups.push(g); }
         g.push(d);
@@ -269,8 +269,11 @@ async function loadDocs() {
       // 가장 크고 먼저 읽히는 것이 그대로 눌리는 자리가 되게 했다.
       list.innerHTML = groups.map(docs => {
         // 대표는 입문편(접미사 없는 쪽)이다. 처음 읽는 사람이 갈 곳이 기본값이어야 한다.
-        const 입문 = docs.find(d => !d.slug.endsWith(ADVANCED_SLUG_SUFFIX)) ?? docs[0];
-        const 심화 = docs.find(d => d.slug.endsWith(ADVANCED_SLUG_SUFFIX));
+        const 입문 = docs.find(d => !editionOfSlug(d.slug)) ?? docs[0];
+        // 같은 주제의 편을 읽는 순서로. 꼬리 없는 slug가 입문편이다
+        const nameOf = d => editionOfSlug(d.slug) || "입문편";
+        const order = ["개념편", "입문편", "심화편"];
+        const editions = [...docs].sort((a, b) => order.indexOf(nameOf(a)) - order.indexOf(nameOf(b)));
         // 수정일은 <둘 중 최신>이다. 카드가 주제 하나를 뜻하므로 "이 주제가 마지막으로
         // 손질된 날"이 맞는 값이다.
         const 수정 = docs.map(d => d.updatedAt).sort().at(-1);
@@ -284,9 +287,7 @@ async function loadDocs() {
         // 짝이 없으면 줄 전체가 링크다. 제목은 h2로 둔다 — 화면 제목(h1) 바로 아래 단계라
         // h3이면 스크린리더의 제목 목록에서 한 칸을 건너뛴다.
         const sign = signHtml(stationBySlug.get(입문.slug));
-        // 목록 API는 개념편을 싣지 않는다. 역(노선도 응답)에 붙은 개념편으로 칩을 단다
-        const 개념 = stationBySlug.get(입문.slug)?.topic.documents.find(d => d.edition === "CONCEPT");
-        if (!심화) {
+        if (editions.length < 2) {
           return `
             <a class="list-row doc-station" href="${href(입문.slug)}">
               ${sign}
@@ -297,10 +298,9 @@ async function loadDocs() {
         return `
           <div class="list-row doc-group doc-station">
             ${sign}
-            <div class="doc-station-body"><h2 class="doc-row-title"><a class="list-row-title" href="${href(입문.slug)}">${escapeHtml(입문.title)}</a>${개념
-              ? `\n              <a class="edition" href="${href(개념.slug)}">개념편</a>` : ""}
-              <a class="edition${editionDone(입문.slug) ? " is-done" : ""}" href="${href(입문.slug)}">입문편${editionProgress(입문.slug)}</a>
-              <a class="edition advanced${editionDone(심화.slug) ? " is-done" : ""}" href="${href(심화.slug)}">심화편${editionProgress(심화.slug)}</a></h2>
+            <div class="doc-station-body"><h2 class="doc-row-title"><a class="list-row-title" href="${href(입문.slug)}">${escapeHtml(입문.title)}</a>
+              ${editions.map(d => `<a class="${editionClass(nameOf(d))}${editionDone(d.slug) ? " is-done" : ""}" href="${href(d.slug)}">${
+                nameOf(d)}${editionProgress(d.slug)}</a>`).join("\n              ")}</h2>
             ${꼬리}</div>
           </div>`;
       }).join("");

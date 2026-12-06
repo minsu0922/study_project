@@ -105,6 +105,25 @@ class StationArrivalIntegrationTest {
     }
 
     @Test
+    @DisplayName("개념편도 한 편으로 센다 — 개념편을 마치면 반 켜지고, 세 편을 다 마쳐야 켜진다")
+    void conceptEditionIsOneOfThree() {
+        TopicQueueItem t = topic("데드락");
+        Document beginner = doc(t, "본문");
+        Document concept = Document.create(t.getDomain(), "글", beginner.getSlug() + "-concept", "## 개념 정의\n\n내용",
+                null, Set.of());
+        concept.linkTopic(t.getId());
+        Problem c = problem(documentRepository.saveAndFlush(concept));
+        Problem b = problem(beginner);
+        Problem a = problem(doc(t, ADVANCED_BODY));
+
+        StationArrival half = submit(c, "O");
+        assertThat(half.light()).isEqualTo("HALF");
+        assertThat(half.clearedEdition()).isEqualTo("CONCEPT");
+        assertThat(submit(b, "O").light()).isEqualTo("HALF");
+        assertThat(submit(a, "O").light()).isEqualTo("FULL");
+    }
+
+    @Test
     @DisplayName("켜진 역의 문제를 다시 맞히거나 새 편을 마쳐도 소식이 없다")
     void litStationHasNoNews() {
         TopicQueueItem t = topic("쿠키");

@@ -135,10 +135,6 @@ public class CourseCatalog {
         }
         List<T> byDefault = new ArrayList<>();
         for (List<T> topic : byTopic.values()) {
-            // 개념편만 있는 주제는 세우지 않는다 — 노선도도 그 역을 열지 않는다
-            if (topic.stream().allMatch(d -> DocumentEditions.isConcept(d.getSlug()))) {
-                continue;
-            }
             topic.stream()
                     .sorted(Comparator.comparingInt((T d) -> editionRank(d.getSlug())))
                     .forEach(byDefault::add);
@@ -173,9 +169,9 @@ public class CourseCatalog {
                 "자바 코드 문제", "코드를 읽고 실행 결과·빈칸·오류 지점을 맞혀요. 단계 하나가 자바 코드 노선의 역 하나예요.", steps));
     }
 
-    /** 짝 문서가 공개돼 있을 때만 편 이름을 붙인다 — 한 편짜리 문서에 "입문편"을 달면 거짓말이 된다 */
+    /** 같은 주제의 다른 편이 공개돼 있을 때만 편 이름을 붙인다 — 한 편짜리 문서에 "입문편"을 달면 거짓말이 된다 */
     private static String editionOf(String slug, Set<String> publicSlugs) {
-        String pair = DocumentEditions.counterpartSlugOf(slug);
-        return pair != null && publicSlugs.contains(pair) ? DocumentEditions.labelOf(slug) : null;
+        return DocumentEditions.otherEditionsOf(slug).stream().anyMatch(publicSlugs::contains)
+                ? DocumentEditions.labelOf(slug) : null;
     }
 }

@@ -300,9 +300,8 @@ function infoHtml(id) {
       : loggedIn ? `${STATE_LABEL[look]}${t.litAt ? ` (${shortDay(t.litAt.slice(0, 10))})` : ""} · ${t.problemTotal}문제 중 ${t.solved}문제 맞힘${
         t.newProblems ? ` · 새 문제 ${t.newProblems}개` : ""}` : `문제 ${t.problemTotal}개`;
     body = `<p class="meta">${num}</p><ul class="map-docs">${docsOf(t).map(doc => {
-      const adv = doc.edition === "ADVANCED";
       return `<li><a href="${docUrl(doc)}">
-        <span class="badge edition${adv ? " advanced" : ""}">${stationEditionName(doc)}</span><span>${escapeHtml(doc.title)}</span><b>문서 읽기</b></a></li>`;
+        <span class="badge ${editionClass(stationEditionName(doc))}">${stationEditionName(doc)}</span><span>${escapeHtml(doc.title)}</span><b>문서 읽기</b></a></li>`;
     }).join("")}</ul>`;
   }
   return `<div class="map-info" id="mapInfo"><button type="button" class="map-info-close" data-close aria-label="닫기">✕</button>

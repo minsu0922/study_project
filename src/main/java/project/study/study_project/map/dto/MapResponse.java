@@ -38,7 +38,7 @@ public record MapResponse(List<DomainNode> domains, List<LinkNode> links) {
                             LocalDateTime openedAt, boolean watching) {
     }
 
-    /** @param edition "CONCEPT", "BEGINNER", "ADVANCED". CONCEPT는 맨 앞에 오고 진도는 늘 0/0이다 */
+    /** @param edition "CONCEPT", "BEGINNER", "ADVANCED". 순서는 문서 id 순이라 화면이 편 순서로 다시 세운다 */
     public record DocLink(String slug, String title, String edition, long problemTotal, long solved) {
     }
 }

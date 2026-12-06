@@ -131,7 +131,7 @@ function renderEdition(d) {
 
   const sub = document.getElementById("edition");
   sub.innerHTML =
-    `<span class="edition${d.edition === "심화편" ? " advanced" : ""}">${escapeHtml(d.edition)}</span>` +
+    `<span class="${editionClass(d.edition)}">${escapeHtml(d.edition)}</span>` +
     others.map(e => `<a href="${href(e.slug)}">${escapeHtml(e.label)} 보기 →</a>`).join(" ");
   sub.hidden = false;
 

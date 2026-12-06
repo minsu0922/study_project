@@ -163,7 +163,7 @@ public class StationLightService implements StationRecorder {
         return new StationArrival(litNow.contains(station.id()) ? "FULL" : "HALF",
                 station.id(), station.shortName(),
                 line.domain().value(), domainCatalog.displayName(line.domain()), colors.getOrDefault(line.domain(), 1),
-                doc.advanced() ? "ADVANCED" : "BEGINNER",
+                doc.edition(),
                 (int) line.open().stream().filter(line::isLit).count(), line.open().size(),
                 lit, level.name(), level != StationLevel.of(lit - litNow.size()), level.nextAt(),
                 clearedNow.contains(line.domain()), scarf, line.nextAfter(station).orElse(null));
@@ -222,7 +222,7 @@ public class StationLightService implements StationRecorder {
         private String readNext(Station station) {
             return required(station).stream()
                     .filter(d -> !clears.containsKey(d.id()))
-                    .min(Comparator.comparing(Station.Doc::advanced)).map(Station.Doc::slug).orElseThrow();
+                    .min(Comparator.comparingInt(Station.Doc::order)).map(Station.Doc::slug).orElseThrow();
         }
     }
 }

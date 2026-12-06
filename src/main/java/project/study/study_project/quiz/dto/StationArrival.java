@@ -6,7 +6,7 @@ import java.util.List;
  * 방금 낸 정답으로 역에 불이 켜졌다는 소식(설계 2026-12-01-station-light). 채점 응답에 실린다.
  *
  * @param light         HALF(편 하나를 마침) 또는 FULL(공개된 편을 다 마침)
- * @param clearedEdition 방금 마친 편. BEGINNER 또는 ADVANCED
+ * @param clearedEdition 방금 마친 편. CONCEPT, BEGINNER, ADVANCED
  * @param lineLit       노선의 켜진 역 수
  * @param lineTotal     노선의 켤 수 있는 역 수. 문제가 없는 역은 세지 않는다
  * @param litCount      지금까지 켠 역 수
@@ -27,7 +27,7 @@ public record StationArrival(
         NextStation next
 ) {
 
-    /** @param slug 읽을 문서. 아직 안 마친 편 가운데 입문편이 먼저다 */
+    /** @param slug 읽을 문서. 아직 안 마친 편 가운데 개념편·입문편·심화편 순으로 앞선 편이다 */
     public record NextStation(Long id, String name, String slug) {
     }
 }

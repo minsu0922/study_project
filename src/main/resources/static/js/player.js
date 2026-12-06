@@ -662,7 +662,7 @@ function startPlayer(mountEl, problems, opts = {}) {
       if (/^그래서\s/.test(l)) return `<p class="exp-conclusion">${escapeHtml(l)}</p>`;
       return `<p>${escapeHtml(l)}</p>`;
     }).join("");
-    return { html, reread: m ? m[1].replace(/^(입문편|심화편)의\s/, "$1 ") : null };
+    return { html, reread: m ? m[1].replace(/^(개념편|입문편|심화편)의\s/, "$1 ") : null };
   }
 
   /* 오답 분석 — 오답 보기마다 왜 틀렸는지를 <이 화면의 번호>와 함께 늘어놓는다(V15).

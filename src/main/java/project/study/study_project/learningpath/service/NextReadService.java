@@ -23,6 +23,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * 문서를 다 읽은 사람에게 다음에 읽을 글 두 편을 고른다.
@@ -67,10 +68,9 @@ public class NextReadService {
             pickByTags(slug, myTopic, bySlug, picks);
         }
 
-        boolean advanced = DocumentEditions.isAdvanced(slug);
         Map<String, String> chosen = new LinkedHashMap<>(); // 보여 줄 slug → 이유
         picks.forEach((topic, reason) -> {
-            String shown = editionToShow(topic, advanced, bySlug.keySet());
+            String shown = editionToShow(topic, slug, bySlug.keySet());
             if (shown != null) chosen.put(shown, reason);
         });
         if (chosen.isEmpty()) {
@@ -83,8 +83,8 @@ public class NextReadService {
         }
         List<NextReadItem> items = new ArrayList<>();
         chosen.forEach((shown, reason) -> {
-            String pair = DocumentEditions.counterpartSlugOf(shown);
-            String edition = pair != null && bySlug.containsKey(pair) ? DocumentEditions.labelOf(shown) : null;
+            String edition = DocumentEditions.otherEditionsOf(shown).stream().anyMatch(bySlug::containsKey)
+                    ? DocumentEditions.labelOf(shown) : null;
             items.add(new NextReadItem(shown, bySlug.get(shown).getTitle(), edition, reason, summaries.get(shown)));
         });
         return items;
@@ -158,12 +158,12 @@ public class NextReadService {
         }
     }
 
-    /** 심화편을 읽는 중이면 그 주제의 심화편을, 아니면 입문편(한 편짜리면 그 문서)을 보여 준다 */
-    static String editionToShow(String topic, boolean advanced, Set<String> publicSlugs) {
+    /** 읽는 편과 같은 편(개념편·입문편·심화편)을 보여 준다. 없으면 입문편, 그것도 없으면 남은 편 */
+    static String editionToShow(String topic, String reading, Set<String> publicSlugs) {
         String adv = topic + DocumentEditions.ADVANCED_SUFFIX;
-        if (advanced && publicSlugs.contains(adv)) return adv;
-        if (publicSlugs.contains(topic)) return topic;
-        return publicSlugs.contains(adv) ? adv : null;
+        String concept = DocumentEditions.conceptSlugOf(topic);
+        String same = DocumentEditions.isAdvanced(reading) ? adv : DocumentEditions.isConcept(reading) ? concept : topic;
+        return Stream.of(same, topic, concept, adv).filter(publicSlugs::contains).findFirst().orElse(null);
     }
 
     /** 세 편을 한 주제로 묶는 열쇠 — 입문편 slug */

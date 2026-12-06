@@ -1356,7 +1356,7 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
  * 그래서 편 표시는 장식이 아니라 <유일한 구별 수단>이다. 제목 바로 아래 한 줄로 두는 이유가
  * 그것이다 — 배지 줄(분야·태그)에만 두면 제목을 읽고 나서 눈이 한 번 더 아래로 내려가야 한다.
  *
- * 입문편은 옅은 남색, 심화편은 진한 남색이다(--ed1, --ed2). 모든 화면이 같은 색을 쓴다.
+ * 개념편은 테두리만, 입문편은 옅은 남색, 심화편은 진한 남색이다(--ed1, --ed2). 모든 화면이 같은 색을 쓴다.
  * 색만으로 알리지 않는 규칙은 여기서도 지킨다 — 글자가 항상 함께 있다. */
 .doc-sub {
   margin: 2px 0 8px;
@@ -1385,6 +1385,9 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
 .doc-group .edition:hover { background: var(--fill); }
 .badge.edition { background: var(--ed1-bg); color: var(--ed1-fg); }
 .badge.edition.advanced { background: var(--ed2-bg); color: var(--ed2-fg); }
+/* 개념편은 농도를 한 단계 더 뺀다 — 바탕 없이 테두리만. 칩은 원래 테두리라 점선으로 가른다 */
+.badge.edition.concept { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+.doc-group .edition.concept { border-style: dashed; }
 
 /* 다 읽은 사람이 갈 곳. 본문 끝에 두는 이유는 <읽기를 마친 순간>이 다음 편을 고를 유일한
  * 시점이기 때문이다. 상단 링크만 두면 아직 안 읽은 사람에게 이동을 권하는 셈이 된다. */

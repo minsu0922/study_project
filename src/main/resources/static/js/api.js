@@ -360,18 +360,21 @@ function isAdvancedEdition(edition) {
  */
 function editionBadge(edition) {
   if (!edition) return "";
-  const cls = isAdvancedEdition(edition) ? "edition advanced" : "edition";
-  return `<span class="badge ${cls}">${escapeHtml(edition)}</span>`;
+  return `<span class="badge ${editionClass(edition)}">${escapeHtml(edition)}</span>`;
+}
+
+/** 편 이름 → CSS 클래스. 개념편은 테두리, 입문편은 옅은 남색, 심화편은 진한 남색 */
+function editionClass(edition) {
+  return isAdvancedEdition(edition) ? "edition advanced" : edition === "개념편" ? "edition concept" : "edition";
 }
 
 /** 노선도 응답(MapResponse.DocLink)의 편 코드 → 이름. 키 순서가 읽는 순서다 */
 const STATION_EDITION_NAMES = { CONCEPT: "개념편", BEGINNER: "입문편", ADVANCED: "심화편" };
 const stationEditionName = doc => STATION_EDITION_NAMES[doc.edition] || "입문편";
-/** 역의 편을 읽는 순서로. study=true면 개념편을 뺀다 — 진도·문제 풀기는 입문편·심화편만 센다 */
-function stationDocs(t, study = false) {
+/** 역의 편을 읽는 순서로 */
+function stationDocs(t) {
   const order = Object.keys(STATION_EDITION_NAMES);
-  return t.documents.filter(d => !study || d.edition !== "CONCEPT")
-    .sort((a, b) => order.indexOf(a.edition) - order.indexOf(b.edition));
+  return [...t.documents].sort((a, b) => order.indexOf(a.edition) - order.indexOf(b.edition));
 }
 
 /** 심화편 slug의 꼬리 — 서버의 DocumentEditions.ADVANCED_SUFFIX와 같아야 한다. */

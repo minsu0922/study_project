@@ -134,8 +134,8 @@ class DocumentReadIntegrationTest {
     }
 
     @Test
-    @DisplayName("개념편을 새로 만들면 세 편 모두 편 목록에 개념편이 보이고, 공개 목록에는 개념편 줄이 따로 없다")
-    void conceptEditionJoinsEditionLinksButNotTheList() {
+    @DisplayName("개념편을 새로 만들면 세 편 모두 편 목록에 개념편이 보이고, 공개 목록에도 편 이름을 달고 나온다")
+    void conceptEditionJoinsEditionLinksAndTheList() {
         String beginner = newSlug();
         adminDocumentService.create(request(beginner, "입문편이다.", beginner));
         adminDocumentService.create(request(beginner + "-advanced", "심화편이다.", beginner));
@@ -151,8 +151,23 @@ class DocumentReadIntegrationTest {
         assertThat(concept.edition()).isEqualTo("개념편");
         assertThat(concept.counterpartSlug()).isEqualTo(beginner);
         assertThat(documentService.getDocuments(null, List.of(beginner), null, org.springframework.data.domain.PageRequest.of(0, 20))
-                .content()).extracting(project.study.study_project.document.dto.DocumentListItem::slug)
-                .containsExactlyInAnyOrder(beginner, beginner + "-advanced");
+                .content()).extracting(project.study.study_project.document.dto.DocumentListItem::slug,
+                        project.study.study_project.document.dto.DocumentListItem::edition)
+                .containsExactlyInAnyOrder(org.assertj.core.groups.Tuple.tuple(beginner, "입문편"),
+                        org.assertj.core.groups.Tuple.tuple(beginner + "-advanced", "심화편"),
+                        org.assertj.core.groups.Tuple.tuple(beginner + "-concept", "개념편"));
+    }
+
+    @Test
+    @DisplayName("개념편과 입문편만 있는 주제도 공개 목록에서 두 편 모두 편 이름을 단다")
+    void conceptAndBeginnerOnlyAreLabelled() {
+        String beginner = newSlug();
+        adminDocumentService.create(request(beginner, "입문편이다.", beginner));
+        adminDocumentService.create(request(beginner + "-concept", "개념편이다.", beginner));
+
+        assertThat(documentService.getDocuments(null, List.of(beginner), null, org.springframework.data.domain.PageRequest.of(0, 20))
+                .content()).extracting(project.study.study_project.document.dto.DocumentListItem::edition)
+                .containsExactlyInAnyOrder("입문편", "개념편");
     }
 
     /* ── 도우미 ─────────────────────────────────────────────── */

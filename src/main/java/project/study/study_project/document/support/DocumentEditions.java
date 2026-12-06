@@ -71,6 +71,11 @@ public final class DocumentEditions {
         return base == null ? List.of() : List.of(base + CONCEPT_SUFFIX, base, base + ADVANCED_SUFFIX);
     }
 
+    /** 같은 주제의 다른 두 편 slug. 이 가운데 하나라도 있으면 편 이름을 붙인다 */
+    public static List<String> otherEditionsOf(String slug) {
+        return topicSlugsOf(slug).stream().filter(s -> !s.equals(slug)).toList();
+    }
+
     /** 입문편 slug로 개념편 slug를 만든다. */
     public static String conceptSlugOf(String baseSlug) {
         return baseSlug == null || baseSlug.isBlank() ? null : baseSlug + CONCEPT_SUFFIX;

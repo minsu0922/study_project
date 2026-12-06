@@ -312,7 +312,7 @@ function renderStationCard() {
   box.hidden = !at;
   if (!at) { box.innerHTML = ""; return; }
   const { line, topic: t } = at;
-  const doc = stationDocs(t, true)[0];
+  const doc = stationDocs(t)[0];
   box.innerHTML = `<div class="pl-station" style="--c:var(--line-${line.colorNo})">
     <div class="pl-sign"><span>${escapeHtml(line.label)} 노선</span><b>${escapeHtml(t.shortName)}</b></div>
     <div class="pl-station-text"><b>${anon ? `문제 ${t.problemTotal}개` : LIGHT_TEXT[t.light] || ""}</b>
@@ -329,7 +329,7 @@ async function solveStation(btn, line, t) {
   const code = line.kind === "CODE", key = code ? "code:java" : `domain:${line.code}`;
   try {
     const course = await api(`/api/learning-paths/${encodeURIComponent(key)}`);
-    const docs = stationDocs(t, true);
+    const docs = stationDocs(t);
     const slugs = docs.filter(d => d.problemTotal > 0 && d.solved < d.problemTotal).map(d => d.slug)
       .concat(docs.map(d => d.slug));
     const step = code ? course.steps.find(s => s.topicId === t.id)

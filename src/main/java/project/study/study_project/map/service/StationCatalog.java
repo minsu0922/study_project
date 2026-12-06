@@ -41,35 +41,25 @@ class StationCatalog {
 
         List<TopicRow> topics = mapRepository.conceptTopics(domains);
         List<Long> topicIds = topics.stream().map(TopicRow::getId).toList();
-        // 개념편은 docs가 아니라 conceptSlug로 따로 싣는다 — 불 켜는 기준은 입문편·심화편이다(설계 2026-12-03)
-        List<DocRow> all = topicIds.isEmpty() ? List.of() : mapRepository.linkedDocuments(topicIds,
+        List<DocRow> docs = topicIds.isEmpty() ? List.of() : mapRepository.linkedDocuments(topicIds,
                 ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION);
-        List<DocRow> docs = all.stream().filter(d -> !DocumentEditions.isConcept(d.getSlug())).toList();
-        Map<Long, String> conceptByTopic = all.stream().filter(d -> DocumentEditions.isConcept(d.getSlug()))
-                .collect(Collectors.toMap(DocRow::getTopicId, DocRow::getSlug, (a, b) -> a));
-        List<LooseDocRow> allLoose = mapRepository.looseDocuments(domains,
+        List<LooseDocRow> loose = mapRepository.looseDocuments(domains,
                 ClaudeDocumentGenerator.FAILURE_MODE_SECTION, ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION);
-        List<LooseDocRow> loose = allLoose.stream().filter(d -> !DocumentEditions.isConcept(d.getSlug())).toList();
-        Map<String, String> looseConceptByBase = allLoose.stream().filter(d -> DocumentEditions.isConcept(d.getSlug()))
-                .collect(Collectors.toMap(d -> DocumentEditions.baseSlugOf(d.getSlug()), LooseDocRow::getSlug, (a, b) -> a));
 
         Map<Long, List<DocRow>> docsByTopic = docs.stream().collect(Collectors.groupingBy(DocRow::getTopicId));
         for (TopicRow t : topics) {
             List<DocRow> mine = docsByTopic.getOrDefault(t.getId(), List.of());
-            // 입문편·심화편이 없으면 개념편만으로 역을 열지 않는다 — 열린 역의 기준이 docs다
             byDomain.get(t.getDomain()).add(new Station(t.getId(), t.getDomain(),
                     mine.isEmpty() ? StationNames.shorten(t.getTopic()) : titleOf(mine),
                     StationNames.of(t.getShortName(), t.getTopic()),
-                    StationNames.description(t.getTopic()), docsOf(mine),
-                    mine.isEmpty() ? null : conceptByTopic.get(t.getId())));
+                    StationNames.description(t.getTopic()), docsOf(mine)));
         }
         // 주제 없는 문서는 노선 끝에 선다. 주제를 대신 만들어 넣으면 배치가 그 주제로 글을 또 쓴다
         for (List<LooseDocRow> pair : pairs(loose)) {
             LooseDocRow first = pair.get(0);
             String title = titleOf(pair);
             byDomain.get(first.getDomain()).add(new Station(-first.getId(), first.getDomain(), title,
-                    StationNames.ofTitle(title), null, docsOf(pair),
-                    looseConceptByBase.get(DocumentEditions.baseSlugOf(first.getSlug()))));
+                    StationNames.ofTitle(title), null, docsOf(pair)));
         }
         byDomain.values().removeIf(List::isEmpty);
         return byDomain;
@@ -81,16 +71,15 @@ class StationCatalog {
         return topicRepository.findAllByKindOrderBySortOrderAsc(TopicKind.CODE).stream()
                 .filter(t -> enabled.contains(t.getDomain()))
                 .map(t -> new Station(t.getId(), t.getDomain(), t.getTopic(), StationNames.of(t.getShortName(), t.getTopic()),
-                        t.getShortName() == null ? null : t.getTopic(), List.of(), true, null))
+                        t.getShortName() == null ? null : t.getTopic(), List.of(), true))
                 .toList();
     }
 
-    /** 입문편과 심화편을 한 역으로 묶는다. 짝은 슬러그로 찾는다(DocumentEditions) */
+    /** 한 주제의 세 편을 한 역으로 묶는다. 짝은 슬러그로 찾는다(DocumentEditions) */
     private static Collection<List<LooseDocRow>> pairs(List<LooseDocRow> docs) {
         return docs.stream().collect(Collectors.groupingBy(d -> {
-            String slug = d.getSlug();
-            return slug.endsWith(DocumentEditions.ADVANCED_SUFFIX)
-                    ? slug.substring(0, slug.length() - DocumentEditions.ADVANCED_SUFFIX.length()) : slug;
+            String base = DocumentEditions.baseSlugOf(d.getSlug());
+            return base == null ? d.getSlug() : base;
         }, LinkedHashMap::new, Collectors.toList())).values();
     }
 
@@ -100,6 +89,7 @@ class StationCatalog {
 
     /** 입문편 제목, 없으면 첫 문서 제목 */
     private static <T extends DocText> String titleOf(List<T> docs) {
-        return docs.stream().filter(d -> !d.getAdvanced()).findFirst().orElse(docs.get(0)).getTitle();
+        return docs.stream().filter(d -> !d.getAdvanced() && !DocumentEditions.isConcept(d.getSlug())).findFirst()
+                .orElse(docs.get(0)).getTitle();
     }
 }

@@ -50,7 +50,7 @@ public class DocumentService {
     public PageResponse<DocumentListItem> getDocuments(DomainCode domain, List<String> tags,
                                                       String keyword, Pageable pageable) {
         return PageResponse.from(withEditions(withDomainLabels(
-                documentRepository.searchListItems(domain, tags, keyword, false, false, true, pageable))));
+                documentRepository.searchListItems(domain, tags, keyword, false, pageable))));
     }
 
     /** 문서 목록 옆 기둥의 수 — 분야별·태그별. 공개 문서만 센다(목록과 같은 기준). */
@@ -122,20 +122,18 @@ public class DocumentService {
      * 위에서 먼저 막는다.
      */
     private Page<DocumentListItem> withEditions(Page<DocumentListItem> page) {
+        // 짝은 같은 주제의 다른 편 아무것이나다 — 개념편·입문편만 있는 주제도 편 이름을 단다
         List<String> candidates = page.getContent().stream()
-                .map(item -> DocumentEditions.counterpartSlugOf(item.slug()))
-                .filter(Objects::nonNull)
+                .flatMap(item -> DocumentEditions.otherEditionsOf(item.slug()).stream())
+                .distinct()
                 .toList();
         if (candidates.isEmpty()) {
             return page;
         }
         Set<String> existing = new HashSet<>(documentRepository.findExistingSlugs(candidates));
-        return page.map(item -> {
-            String counterpart = DocumentEditions.counterpartSlugOf(item.slug());
-            return counterpart != null && existing.contains(counterpart)
-                    ? item.withEdition(DocumentEditions.labelOf(item.slug()))
-                    : item;
-        });
+        return page.map(item -> DocumentEditions.otherEditionsOf(item.slug()).stream().anyMatch(existing::contains)
+                ? item.withEdition(DocumentEditions.labelOf(item.slug()))
+                : item);
     }
 
     /** slug로 문서 단건. 없으면 {@link ErrorCode#DOC_001}(404).

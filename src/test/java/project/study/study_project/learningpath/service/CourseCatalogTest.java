@@ -58,7 +58,7 @@ class CourseCatalogTest {
     }
 
     @Test
-    @DisplayName("개념편은 입문편 앞 단계로 서고, 개념편만 있는 주제는 세우지 않는다")
+    @DisplayName("개념편은 입문편 앞 단계로 서고, 개념편만 있는 주제도 한 편짜리 단계로 선다")
     void conceptEditionComesBeforeBeginner() {
         List<DocumentRow> docs = List.of(row(1, "tcp-advanced", "TCP"), row(2, "tcp", "TCP"), row(3, "tcp-concept", "TCP"),
                 row(4, "udp-concept", "UDP"));
@@ -66,7 +66,8 @@ class CourseCatalogTest {
 
         assertThat(CourseCatalog.domainCourse(NETWORK, "네트워크", docs, slugs).steps())
                 .extracting(Course.Step::documentSlug, Course.Step::edition)
-                .containsExactly(tuple("tcp-concept", "개념편"), tuple("tcp", "입문편"), tuple("tcp-advanced", "심화편"));
+                .containsExactly(tuple("tcp-concept", "개념편"), tuple("tcp", "입문편"), tuple("tcp-advanced", "심화편"),
+                        tuple("udp-concept", null));   // 짝이 없으면 편 이름을 달지 않는다
         assertThat(NextReadService.topicOf("tcp-concept")).isEqualTo("tcp");
     }
 

@@ -39,7 +39,7 @@ function arrivalHtml(list) {
         ${list.some(a => a.levelUp) ? `<p class="ar-news">${BUU_LEVEL_NAMES[last.level]}가 됐어요!</p>` : ""}
         ${cleared.map(a => `<p class="ar-news">${escapeHtml(a.lineLabel)} 노선을 다 켰어요! 부우가 새 목도리를 둘렀어요.</p>`).join("")}
         <p>${full ? `${escapeHtml(main.lineLabel)} ${main.lineTotal}역 중 <b>${main.lineLit}역</b>이 환해요.`
-          : `${main.clearedEdition === "BEGINNER" ? "심화편" : "입문편"}을 마치면 이 역이 환해져요.`}</p>
+          : `${STATION_EDITION_NAMES[main.clearedEdition] || "이 편"}을 마쳤어요. 남은 편까지 마치면 이 역이 환해져요.`}</p>
         <div class="ar-dots" aria-hidden="true">${dots}</div>
         ${rest.length ? `<ul class="ar-rest">${rest.map(a => `<li>${escapeHtml(arrivalTitle(a))}</li>`).join("")}</ul>` : ""}
         <div class="actions">

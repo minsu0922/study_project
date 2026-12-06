@@ -301,7 +301,8 @@ function updateEditionHint() {
   }
 
   const wanted = difficulty === "ADVANCED" ? "심화편" : "입문편";
-  if (edition === wanted) {
+  // 초급은 개념편에서도 뽑는다(DocumentEditionRule — 개념편이 있으면 초급의 근거가 개념편이다)
+  if (edition === wanted || (difficulty === "BEGINNER" && edition === "개념편")) {
     hint.hidden = true;
     return;
   }
