@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 360 220" role="img" aria-label="아파트 주소 3동 502호가 동과 호수로 나뉘듯, IP 주소 192.168.0.10은 앞 세 칸 192.168.0이 무리 번호, 마지막 칸 10이 기기 번호다. 서브넷 마스크 255.255.255.0은 앞 세 칸이 255라서 무리 번호 칸, 마지막 칸이 0이라서 기기 번호 칸임을 알려 준다"><g font-size="12" class="cf-mut" fill="#5a5975"><text x="8" y="39">아파트 주소</text><text x="8" y="97">IP 주소</text><text x="8" y="169">서브넷 마스크</text></g><g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="104" y="20" width="168" height="28" rx="8" class="cf-ss" fill="#eeedfb" /><text x="188" y="39" class="cf-sc" fill="#4f46e5">3동</text>
+    <rect x="280" y="20" width="56" height="28" rx="8" class="cf-rs" fill="#fffbeb" /><text x="308" y="39" class="cf-rc" fill="#92400e">502호</text>
+    <rect x="104" y="78" width="52" height="28" rx="6" class="cf-sc" fill="#4f46e5" /><text x="130" y="97" fill="#ffffff" class="cf-pp">192</text>
+    <rect x="162" y="78" width="52" height="28" rx="6" class="cf-sc" fill="#4f46e5" /><text x="188" y="97" fill="#ffffff" class="cf-pp">168</text>
+    <rect x="220" y="78" width="52" height="28" rx="6" class="cf-sc" fill="#4f46e5" /><text x="246" y="97" fill="#ffffff" class="cf-pp">0</text>
+    <rect x="280" y="78" width="56" height="28" rx="6" class="cf-rc" fill="#92400e" /><text x="308" y="97" fill="#ffffff" class="cf-pp">10</text>
+    <rect x="104" y="150" width="52" height="28" rx="6" class="cf-ss" fill="#eeedfb" /><text x="130" y="169" class="cf-sc" fill="#4f46e5">255</text>
+    <rect x="162" y="150" width="52" height="28" rx="6" class="cf-ss" fill="#eeedfb" /><text x="188" y="169" class="cf-sc" fill="#4f46e5">255</text>
+    <rect x="220" y="150" width="52" height="28" rx="6" class="cf-ss" fill="#eeedfb" /><text x="246" y="169" class="cf-sc" fill="#4f46e5">255</text>
+    <rect x="280" y="150" width="56" height="28" rx="6" class="cf-rs" fill="#fffbeb" /><text x="308" y="169" class="cf-rc" fill="#92400e">0</text>
+  </g><path d="M106 114 L106 120 L270 120 L270 114" fill="none" class="cs-sc" stroke-width="1.5" stroke="#4f46e5" /><text x="188" y="136" text-anchor="middle" font-size="12" class="cf-sc" fill="#4f46e5">어느 무리인가</text><text x="308" y="136" text-anchor="middle" font-size="12" class="cf-rc" fill="#92400e">누구인가</text><text x="188" y="200" text-anchor="middle" font-size="12" class="cf-sc" fill="#4f46e5">무리 번호 칸</text><text x="308" y="200" text-anchor="middle" font-size="12" class="cf-rc" fill="#92400e">기기 번호 칸</text></svg>

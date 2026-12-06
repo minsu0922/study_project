@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 360 648" role="img" aria-label="요청 A의 조각 하나가 사라졌을 때 HTTP/1.1, HTTP/2, HTTP/3에서 요청 B와 C가 기다리는지 받는지 위에서 아래로 비교하는 그림. 단계별 내용은 아래 설명 글에 함께 적혀 있다"><g>
+    <rect x="246" y="10" width="106" height="196" rx="12" class="cf-pn" fill="#f1f2f6" />
+    <text x="299" y="32" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">브라우저</text>
+    <g font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a"><text x="258" y="74">A</text><text x="258" y="124">B</text><text x="258" y="174">C</text></g>
+    <text x="8" y="24" font-size="13" font-weight="700" class="cf-rc" fill="#92400e">HTTP/1.1</text>
+    <rect x="8" y="104" width="228" height="26" rx="4" fill="#dfe0ea" class="cf-ln" />
+    <g font-size="11" font-weight="700" text-anchor="middle"><rect x="196" y="108" width="22" height="18" rx="3" class="cf-rc" fill="#92400e" /><text x="207" y="121" fill="#ffffff" class="cf-pp">A</text><rect x="168" y="108" width="22" height="18" rx="3" fill="none" stroke="#dc2626" stroke-dasharray="3 2" class="cs-bd" /><text x="179" y="121" class="cf-bd" fill="#dc2626">✕</text><rect x="140" y="108" width="22" height="18" rx="3" class="cf-rc" fill="#92400e" /><text x="151" y="121" fill="#ffffff" class="cf-pp">A</text></g>
+    <g font-size="11" font-weight="700" text-anchor="middle"><rect x="14" y="150" width="22" height="18" rx="3" class="cf-pp cs-rc" stroke="#92400e" fill="#ffffff" /><text x="25" y="163" class="cf-rc" fill="#92400e">B</text><rect x="42" y="150" width="22" height="18" rx="3" class="cf-pp cs-rc" stroke="#92400e" fill="#ffffff" /><text x="53" y="163" class="cf-rc" fill="#92400e">C</text></g>
+    <text x="72" y="163" font-size="11" class="cf-mut" fill="#5a5975">A가 끝나야 출발</text>
+    <g font-size="11" font-weight="700"><text x="276" y="74" class="cf-bd" fill="#dc2626">기다림</text><text x="276" y="124" class="cf-bd" fill="#dc2626">출발 못 함</text><text x="276" y="174" class="cf-bd" fill="#dc2626">출발 못 함</text></g>
+  </g><g transform="translate(0 216)">
+    <rect x="246" y="10" width="106" height="196" rx="12" class="cf-pn" fill="#f1f2f6" />
+    <text x="299" y="32" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">브라우저</text>
+    <g font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a"><text x="258" y="74">A</text><text x="258" y="124">B</text><text x="258" y="174">C</text></g>
+    <text x="8" y="24" font-size="13" font-weight="700" class="cf-sc" fill="#4f46e5">HTTP/2</text>
+    <rect x="8" y="104" width="228" height="26" rx="4" fill="#dfe0ea" class="cf-ln" />
+    <g font-size="11" font-weight="700" text-anchor="middle"><rect x="208" y="108" width="22" height="18" rx="3" class="cf-sc" fill="#4f46e5" /><text x="219" y="121" fill="#ffffff" class="cf-pp">A</text><rect x="180" y="108" width="22" height="18" rx="3" class="cf-sc" fill="#4f46e5" /><text x="191" y="121" fill="#ffffff" class="cf-pp">B</text><rect x="152" y="108" width="22" height="18" rx="3" class="cf-sc" fill="#4f46e5" /><text x="163" y="121" fill="#ffffff" class="cf-pp">C</text><rect x="124" y="108" width="22" height="18" rx="3" fill="none" stroke="#dc2626" stroke-dasharray="3 2" class="cs-bd" /><text x="135" y="121" class="cf-bd" fill="#dc2626">✕</text><rect x="96" y="108" width="22" height="18" rx="3" class="cf-sc" fill="#4f46e5" /><text x="107" y="121" fill="#ffffff" class="cf-pp">B</text><rect x="68" y="108" width="22" height="18" rx="3" class="cf-sc" fill="#4f46e5" /><text x="79" y="121" fill="#ffffff" class="cf-pp">C</text></g>
+    <text x="8" y="160" font-size="11" class="cf-mut" fill="#5a5975">A의 빠진 조각 뒤로 B, C 조각이 줄 서 있다</text>
+    <g font-size="11" font-weight="700"><text x="276" y="74" class="cf-bd" fill="#dc2626">기다림</text><text x="276" y="124" class="cf-bd" fill="#dc2626">기다림</text><text x="276" y="174" class="cf-bd" fill="#dc2626">기다림</text></g>
+  </g><g transform="translate(0 432)">
+    <rect x="246" y="10" width="106" height="196" rx="12" class="cf-pn" fill="#f1f2f6" />
+    <text x="299" y="32" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">브라우저</text>
+    <g font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a"><text x="258" y="74">A</text><text x="258" y="124">B</text><text x="258" y="174">C</text></g>
+    <text x="8" y="24" font-size="13" font-weight="700" class="cf-sc" fill="#4f46e5">HTTP/3</text>
+    <rect x="8" y="60" width="228" height="22" rx="4" fill="#dfe0ea" class="cf-ln" /><rect x="8" y="110" width="228" height="22" rx="4" fill="#dfe0ea" class="cf-ln" /><rect x="8" y="160" width="228" height="22" rx="4" fill="#dfe0ea" class="cf-ln" />
+    <g font-size="11" font-weight="700" text-anchor="middle">
+      <rect x="196" y="62" width="22" height="18" rx="3" class="cf-sc" fill="#4f46e5" /><text x="207" y="75" fill="#ffffff" class="cf-pp">A</text><rect x="168" y="62" width="22" height="18" rx="3" fill="none" stroke="#dc2626" stroke-dasharray="3 2" class="cs-bd" /><text x="179" y="75" class="cf-bd" fill="#dc2626">✕</text>
+      <rect x="196" y="112" width="22" height="18" rx="3" class="cf-sc" fill="#4f46e5" /><text x="207" y="125" fill="#ffffff" class="cf-pp">B</text><rect x="168" y="112" width="22" height="18" rx="3" class="cf-sc" fill="#4f46e5" /><text x="179" y="125" fill="#ffffff" class="cf-pp">B</text>
+      <rect x="196" y="162" width="22" height="18" rx="3" class="cf-sc" fill="#4f46e5" /><text x="207" y="175" fill="#ffffff" class="cf-pp">C</text><rect x="168" y="162" width="22" height="18" rx="3" class="cf-sc" fill="#4f46e5" /><text x="179" y="175" fill="#ffffff" class="cf-pp">C</text>
+    </g>
+    <g font-size="11" font-weight="700"><text x="276" y="74" class="cf-bd" fill="#dc2626">기다림</text><text x="276" y="124" class="cf-sc" fill="#4f46e5">받음</text><text x="276" y="174" class="cf-sc" fill="#4f46e5">받음</text></g>
+  </g></svg>

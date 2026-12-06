@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 360 268" role="img" aria-label="표 그림. GET 상품 목록 보기, PUT 배송지를 서울로, DELETE 장바구니 비우기는 두 번 보내도 결과가 한 번과 같다. POST 주문 만들기는 두 번 보내면 주문이 두 건이 된다. 단계별 내용은 아래 설명 글에 함께 적혀 있다"><g font-size="11.5" font-weight="700" class="cf-mut" fill="#5a5975"><text x="8" y="20">요청</text><text x="196" y="20" text-anchor="middle">한 번 보냄</text><text x="300" y="20" text-anchor="middle">두 번 보냄</text></g><g font-size="12">
+    <rect x="6" y="30" width="348" height="52" rx="10" class="cf-pn" fill="#f1f2f6" />
+    <text x="16" y="52" font-weight="700" class="cf-sc" fill="#4f46e5">GET</text><text x="16" y="70" font-size="11" class="cf-mut" fill="#5a5975">상품 목록 보기</text>
+    <rect x="142" y="40" width="108" height="32" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" /><text x="196" y="61" text-anchor="middle" class="cf-ink" fill="#1b1a3a">목록 그대로</text>
+    <rect x="6" y="88" width="348" height="52" rx="10" class="cf-pn" fill="#f1f2f6" />
+    <text x="16" y="110" font-weight="700" class="cf-sc" fill="#4f46e5">PUT</text><text x="16" y="128" font-size="11" class="cf-mut" fill="#5a5975">배송지를 서울로</text>
+    <rect x="142" y="98" width="108" height="32" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" /><text x="196" y="119" text-anchor="middle" class="cf-ink" fill="#1b1a3a">배송지 서울</text>
+    <rect x="6" y="146" width="348" height="52" rx="10" class="cf-pn" fill="#f1f2f6" />
+    <text x="16" y="168" font-weight="700" class="cf-sc" fill="#4f46e5">DELETE</text><text x="16" y="186" font-size="11" class="cf-mut" fill="#5a5975">장바구니 비우기</text>
+    <rect x="142" y="156" width="108" height="32" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" /><text x="196" y="177" text-anchor="middle" class="cf-ink" fill="#1b1a3a">장바구니 빔</text>
+    <rect x="6" y="204" width="348" height="52" rx="10" class="cf-pn" fill="#f1f2f6" />
+    <text x="16" y="226" font-weight="700" class="cf-rc" fill="#92400e">POST</text><text x="16" y="244" font-size="11" class="cf-mut" fill="#5a5975">주문 만들기</text>
+    <rect x="142" y="214" width="108" height="32" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" /><text x="196" y="235" text-anchor="middle" class="cf-ink" fill="#1b1a3a">주문 1건</text>
+  </g><g font-size="12">
+    <rect x="256" y="40" width="92" height="32" rx="8" class="cf-ss" fill="#eeedfb" /><text x="302" y="61" text-anchor="middle" font-weight="700" class="cf-sc" fill="#4f46e5">목록 그대로</text>
+    <rect x="256" y="98" width="92" height="32" rx="8" class="cf-ss" fill="#eeedfb" /><text x="302" y="119" text-anchor="middle" font-weight="700" class="cf-sc" fill="#4f46e5">배송지 서울</text>
+    <rect x="256" y="156" width="92" height="32" rx="8" class="cf-ss" fill="#eeedfb" /><text x="302" y="177" text-anchor="middle" font-weight="700" class="cf-sc" fill="#4f46e5">여전히 빔</text>
+    <rect x="256" y="214" width="92" height="32" rx="8" class="cf-pp cs-bd" stroke="#dc2626" stroke-width="1.5" fill="#ffffff" /><text x="302" y="235" text-anchor="middle" font-weight="700" class="cf-bd" fill="#dc2626">주문 2건</text>
+  </g></svg>

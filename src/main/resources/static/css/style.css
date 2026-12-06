@@ -2443,6 +2443,19 @@ body.admin-shell .shell-link.active {
 :is(.doc-figure, .q-figure) .f-sm { fill: var(--muted); }
 :is(.doc-figure, .q-figure) .f-new, :is(.doc-figure, .q-figure) .f-acc { fill: var(--primary); }
 :is(.doc-figure, .q-figure) .f-bad { fill: var(--wrong); }
+/* 네트워크 개념편 그림(2026-12-06, 아티팩트에서 옮김). cf-는 칠하는 색, cs-는 선 색이다.
+   폭 360으로 휴대폰에 맞춰 그려서, 600px로 늘리지 않고 560px까지만 키운다. */
+.doc-body .doc-figure svg.concept-fig { min-width: 0; width: 100%; max-width: 560px; height: auto; }
+.doc-figure .cf-pn { fill: var(--fill); }      .doc-figure .cs-pn { stroke: var(--fill); }
+.doc-figure .cf-pp { fill: var(--card); }      .doc-figure .cs-pp { stroke: var(--card); }
+.doc-figure .cf-ink { fill: var(--text); }     .doc-figure .cs-ink { stroke: var(--text); }
+.doc-figure .cf-mut { fill: var(--muted); }    .doc-figure .cs-mut { stroke: var(--muted); }
+.doc-figure .cf-ln { fill: var(--border); }    .doc-figure .cs-ln { stroke: var(--border); }
+.doc-figure .cf-sc { fill: var(--primary); }   .doc-figure .cs-sc { stroke: var(--primary); }
+.doc-figure .cf-ss { fill: var(--primary-soft); } .doc-figure .cs-ss { stroke: var(--primary-soft); }
+.doc-figure .cf-rc { fill: var(--lv2-fg); }    .doc-figure .cs-rc { stroke: var(--lv2-fg); }
+.doc-figure .cf-rs { fill: var(--lv2-bg); }    .doc-figure .cs-rs { stroke: var(--lv2-bg); }
+.doc-figure .cf-bd { fill: var(--wrong); }     .doc-figure .cs-bd { stroke: var(--wrong); }
 
 /* 제목 위계 — 생성 프롬프트가 "### 왜 이렇게 설계됐는가"를 쓰게 바뀌면서 필요해졌다.
  * 전에는 그 자리를 **굵은 글씨** 한 줄로 썼는데, 마크다운에서 그건 그냥 문단이라

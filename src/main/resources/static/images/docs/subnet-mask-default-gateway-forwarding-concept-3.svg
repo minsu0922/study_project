@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 360 330" role="img" aria-label="노트북이 마스크로 자기 무리 번호를 구한 뒤, 프린터와 바깥 서버의 무리 번호와 견줘 길을 고르는 과정을 네 단계로 보여 주는 그림. 단계별 내용은 아래 설명 글에 함께 적혀 있다"><defs><marker id="subnet-mask-default-gateway-forwarding-concept-3-an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5" /></marker><marker id="subnet-mask-default-gateway-forwarding-concept-3-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e" /></marker></defs><rect x="8" y="8" width="344" height="54" rx="12" class="cf-ss" fill="#eeedfb" /><text x="22" y="31" font-size="13.5" font-weight="700" class="cf-sc" fill="#4f46e5">노트북</text><text x="22" y="51" font-size="12" class="cf-ink" fill="#1b1a3a">주소 192.168.0.10 · 마스크 255.255.255.0</text><g>
+    <text x="22" y="92" font-size="12.5" class="cf-ink" fill="#1b1a3a">내 무리 번호</text>
+    <rect x="104" y="74" width="100" height="26" rx="7" class="cf-sc" fill="#4f46e5" />
+    <text x="154" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" class="cf-pp">192.168.0</text>
+    <text x="214" y="92" font-size="11.5" class="cf-mut" fill="#5a5975">마스크 255 칸만 본다</text>
+  </g><g>
+    <rect x="8" y="116" width="168" height="96" rx="12" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" />
+    <text x="20" y="138" font-size="13" font-weight="700" class="cf-ink" fill="#1b1a3a">프린터</text>
+    <text x="20" y="156" font-size="12" class="cf-mut" fill="#5a5975">192.168.0.77</text>
+    <rect x="20" y="166" width="90" height="24" rx="6" class="cf-sc" fill="#4f46e5" />
+    <text x="65" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" class="cf-pp">192.168.0</text>
+    <text x="120" y="183" font-size="12.5" font-weight="700" class="cf-sc" fill="#4f46e5">같다</text>
+    <line x1="92" y1="216" x2="92" y2="246" class="cs-sc" stroke-width="2" marker-end="url(#subnet-mask-default-gateway-forwarding-concept-3-an)" stroke="#4f46e5" />
+    <rect x="8" y="252" width="168" height="40" rx="10" class="cf-ss" fill="#eeedfb" />
+    <text x="92" y="277" text-anchor="middle" font-size="13" font-weight="700" class="cf-sc" fill="#4f46e5">직접 건넨다</text>
+  </g><g>
+    <rect x="184" y="116" width="168" height="96" rx="12" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" />
+    <text x="196" y="138" font-size="13" font-weight="700" class="cf-ink" fill="#1b1a3a">바깥 서버</text>
+    <text x="196" y="156" font-size="12" class="cf-mut" fill="#5a5975">203.0.113.50</text>
+    <rect x="196" y="166" width="90" height="24" rx="6" class="cf-rc" fill="#92400e" />
+    <text x="241" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" class="cf-pp">203.0.113</text>
+    <text x="296" y="183" font-size="12.5" font-weight="700" class="cf-rc" fill="#92400e">다르다</text>
+    <line x1="268" y1="216" x2="268" y2="246" class="cs-rc" stroke-width="2" marker-end="url(#subnet-mask-default-gateway-forwarding-concept-3-ah)" stroke="#92400e" />
+    <rect x="184" y="252" width="168" height="40" rx="10" class="cf-rs" fill="#fffbeb" />
+    <text x="268" y="277" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-rc" fill="#92400e">기본 게이트웨이에 맡긴다</text>
+  </g><g>
+    <text x="268" y="316" text-anchor="middle" font-size="12" class="cf-mut" fill="#5a5975">게이트웨이가 바깥으로 넘긴다</text>
+  </g></svg>

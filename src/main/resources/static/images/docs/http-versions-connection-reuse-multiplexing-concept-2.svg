@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 360 160" role="img" aria-label="시간 막대 비교. 요청마다 새 연결을 열면 인사, 잠금, 사진이 세 번 되풀이된다. 연결을 다시 쓰면 인사와 잠금은 한 번이고 사진 세 장이 바로 이어진다"><defs><marker id="http-versions-connection-reuse-multiplexing-concept-2-am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5a5975" class="cf-mut" /></marker></defs><text x="8" y="20" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">요청마다 새 연결</text><g font-size="10" font-weight="700" text-anchor="middle">
+    <rect x="8" y="30" width="34" height="22" class="cf-pn cs-mut" stroke="#5a5975" fill="#f1f2f6" /><text x="25" y="45" class="cf-ink" fill="#1b1a3a">인사</text>
+    <rect x="42" y="30" width="34" height="22" class="cf-ss" fill="#eeedfb" /><text x="59" y="45" class="cf-sc" fill="#4f46e5">잠금</text>
+    <rect x="76" y="30" width="30" height="22" class="cf-rc" fill="#92400e" /><text x="91" y="45" fill="#ffffff" class="cf-pp">사진</text>
+    <rect x="114" y="30" width="34" height="22" class="cf-pn cs-mut" stroke="#5a5975" fill="#f1f2f6" /><text x="131" y="45" class="cf-ink" fill="#1b1a3a">인사</text>
+    <rect x="148" y="30" width="34" height="22" class="cf-ss" fill="#eeedfb" /><text x="165" y="45" class="cf-sc" fill="#4f46e5">잠금</text>
+    <rect x="182" y="30" width="30" height="22" class="cf-rc" fill="#92400e" /><text x="197" y="45" fill="#ffffff" class="cf-pp">사진</text>
+    <rect x="220" y="30" width="34" height="22" class="cf-pn cs-mut" stroke="#5a5975" fill="#f1f2f6" /><text x="237" y="45" class="cf-ink" fill="#1b1a3a">인사</text>
+    <rect x="254" y="30" width="34" height="22" class="cf-ss" fill="#eeedfb" /><text x="271" y="45" class="cf-sc" fill="#4f46e5">잠금</text>
+    <rect x="288" y="30" width="30" height="22" class="cf-rc" fill="#92400e" /><text x="303" y="45" fill="#ffffff" class="cf-pp">사진</text>
+  </g><text x="8" y="88" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">연결을 다시 쓰면</text><g font-size="10" font-weight="700" text-anchor="middle">
+    <rect x="8" y="98" width="34" height="22" class="cf-pn cs-mut" stroke="#5a5975" fill="#f1f2f6" /><text x="25" y="113" class="cf-ink" fill="#1b1a3a">인사</text>
+    <rect x="42" y="98" width="34" height="22" class="cf-ss" fill="#eeedfb" /><text x="59" y="113" class="cf-sc" fill="#4f46e5">잠금</text>
+    <rect x="76" y="98" width="30" height="22" class="cf-rc" fill="#92400e" /><text x="91" y="113" fill="#ffffff" class="cf-pp">사진</text>
+    <rect x="106" y="98" width="30" height="22" class="cf-rc" opacity=".85" fill="#92400e" /><text x="121" y="113" fill="#ffffff" class="cf-pp">사진</text>
+    <rect x="136" y="98" width="30" height="22" class="cf-rc" opacity=".7" fill="#92400e" /><text x="151" y="113" fill="#ffffff" class="cf-pp">사진</text>
+  </g><text x="176" y="113" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">← 여기서 끝</text><line x1="8" y1="138" x2="350" y2="138" class="cs-mut" stroke-width="1" marker-end="url(#http-versions-connection-reuse-multiplexing-concept-2-am)" stroke="#5a5975" /><text x="344" y="154" text-anchor="end" font-size="11" class="cf-mut" fill="#5a5975">시간</text></svg>
