@@ -132,8 +132,7 @@ function renderHead(s, steps, groups) {
            aria-valuemax="${s.total}" aria-valuenow="${s.solved}"><i style="width:${pct}%"></i></div>`
       : `<p class="meta">로그인하면 단계마다 맞힌 문제가 쌓여요. 지금은 풀어도 기록이 남지 않아요.
            <a href="/login.html">로그인</a></p>`}
-    <div class="lp-actions">${nextBtn}${stopBtn}${s.kind === "CUSTOM"
-      ? `<a class="btn btn-outline" href="/map.html?course=${encodeURIComponent(s.key)}">노선도에서 보기</a>` : ""}</div>
+    <div class="lp-actions">${nextBtn}${stopBtn}</div>
     ${!s.nextSeq && s.total > 0 ? `<p class="meta">${s.solved < s.total
       ? `모든 단계의 문제를 한 번씩 풀었어요. 못 맞힌 ${s.total - s.solved}문제는 여기서 다시 풀거나 복습에서 다시 만나요.`
       : "모든 문제를 맞혔어요."}</p>` : ""}`;

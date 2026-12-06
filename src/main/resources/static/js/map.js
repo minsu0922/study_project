@@ -128,8 +128,6 @@ async function loadMap() {
     }
     wire();
     render();
-    // 코스 줄이 노선도 위에 들어오며 밀리므로, 주소의 역으로는 코스까지 그린 뒤에 간다
-    await loadCourse();
     if (selected) stopOf(selected).scrollIntoView({ block: "center", behavior: "instant" });
   } catch (e) {
     showErrorAlert(message, e, "노선도를 불러오지 못했어요");
@@ -200,7 +198,7 @@ function render() {
   const wide = window.matchMedia("(min-width: 768px)").matches;
   const width = Math.max(240, view.clientWidth - 2 - (wide ? 182 : 0));
   const all = domains.every(d => openLines.has(d.code));
-  view.innerHTML = `${courseHtml(Math.max(240, view.clientWidth - 2))}${wide ? "" : `<button type="button" class="btn-outline ml-all" data-all="${all ? "close" : "open"}">${all ? "모두 접기" : "모두 펴기"}</button>`}
+  view.innerHTML = `${wide ? "" : `<button type="button" class="btn-outline ml-all" data-all="${all ? "close" : "open"}">${all ? "모두 접기" : "모두 펴기"}</button>`}
     <div class="ml">${domains.map(d => lineHtml(d, width, wide)).join("")}</div>`;
 }
 
@@ -305,7 +303,7 @@ function infoHtml(id) {
     }).join("")}</ul>`;
   }
   return `<div class="map-info" id="mapInfo"><button type="button" class="map-info-close" data-close aria-label="닫기">✕</button>
-    <h3>${escapeHtml(t.shortName)}</h3>${courseNote(id)}${t.description ? `<p>${escapeHtml(t.description)}</p>` : ""}${nearHtml(id)}${body}</div>`;
+    <h3>${escapeHtml(t.shortName)}</h3>${t.description ? `<p>${escapeHtml(t.description)}</p>` : ""}${nearHtml(id)}${body}</div>`;
 }
 
 /* ── 이어지는 주제 ── 설명 바로 아래에 둔다. 문서 목록 뒤에 두면 펼친 칸을 끝까지 내려야 보여서 거의 안 읽혔다 */
@@ -411,16 +409,14 @@ function clearSelected() {
   syncAddress();
 }
 
-/** 고른 코스와 펼친 역을 주소에 남긴다 */
+/** 펼친 역을 주소에 남긴다 */
 function syncAddress() {
-  const query = course ? `?course=${encodeURIComponent(course.summary.key)}` : "";
   const hash = selected ? `#${topicIndex.get(selected).domain.code}-${selected}` : "";
-  history.replaceState(null, "", location.pathname + query + hash);
+  history.replaceState(null, "", location.pathname + hash);
 }
 
 function wire() {
   $("mapView").addEventListener("click", e => {
-    if (onCourseClick(e)) return;
     const fold = e.target.closest("[data-fold]"), all = e.target.closest("[data-all]");
     if (fold) { foldLine(fold.dataset.fold); return; }
     if (all) { foldAll(all.dataset.all === "open"); return; }

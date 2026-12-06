@@ -35,7 +35,6 @@ renderShell({ active: isLoggedIn() ? "today" : "paths", title: "모든 노선" }
 // 비로그인의 첫 화면은 소개라 돌아갈 노선도가 없다
 if (!isLoggedIn()) Object.assign(document.querySelector(".map-back"), { href: "/paths.html", textContent: "← 코스" });
 </script>
-<script src="/js/map-course.js"></script>
 <script src="/js/map.js"></script>
 </body>
 </html>

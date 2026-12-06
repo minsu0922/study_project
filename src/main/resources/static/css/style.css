@@ -4152,7 +4152,7 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .ml-strip > svg { position: absolute; inset: 0; overflow: visible; }
 /* 선이 이름표에서 나오게 칸 사이 틈을 메운다 */
 .ml-strip::before { content: ""; position: absolute; left: -12px; top: 30px; width: 13px; height: 8px; background: var(--c); }
-.ml .ml-stop, .mc .ml-stop {
+.ml .ml-stop {
   position: absolute; display: block; min-height: 62px; padding: 30px 0 2px; border: 0; border-radius: 0; background: none; color: var(--text);
   transform: translateX(-50%); font: inherit; font-size: var(--fs-2); font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; cursor: pointer;
 }
@@ -4160,7 +4160,7 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .ml .ml-stop.is-none { color: var(--muted); font-weight: 500; }
 .ml .ml-stop:hover span { background: var(--fill); }
 .ml .ml-stop.is-near span { outline: 2px solid var(--text); }
-.ml .ml-stop.is-on span, .mc .ml-stop.is-on span { background: var(--text); color: var(--card); }
+.ml .ml-stop.is-on span { background: var(--text); color: var(--card); }
 /* 역을 누르면 그 노선 아래에 펼쳐진다 */
 .map-info {
   position: relative; grid-column: 1 / -1; margin: 4px 12px 8px; padding: 14px 52px 14px 18px;
@@ -4212,15 +4212,6 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   .map-info { margin: 4px 10px 8px; padding-left: 14px; }
 }
 
-/* 노선도 위의 추천 코스 한 줄(js/map-course.js) */
-.mc { margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
-.mc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-.mc-bar b { font-size: var(--fs-4); }
-.mc-go { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
-.mc .ml-strip { margin-top: 10px; }
-.mc .ml-strip::before { display: none; }
-.ml-stop.is-next span { background: var(--primary); color: var(--on-primary); }
-.mc-note { font-weight: 700; color: var(--primary-dark); }
 .map-go .btn, .map-go .btn-outline { min-height: 38px; }
 
 /* 관리자 「이어지는 주제」 */
