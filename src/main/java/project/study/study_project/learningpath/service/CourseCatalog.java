@@ -111,14 +111,14 @@ public class CourseCatalog {
 
     /**
      * 분야별 코스 — 사람이 순번을 정한 문서(V44)가 순번대로 앞에 선다. 나머지는 기본 규칙으로 뒤에 붙는다.
-     * 기본 규칙: 주제마다 입문편 다음 심화편, 주제끼리는 먼저 만든 문서가 앞(행은 id 오름차순으로 온다).
+     * 기본 규칙: 주제마다 개념편·입문편·심화편 순, 주제끼리는 먼저 만든 문서가 앞(행은 id 오름차순으로 온다).
      */
     static Course domainCourse(DomainCode domain, String name, List<DocumentRow> docs, Set<String> publicSlugs) {
         List<Course.Step> steps = new ArrayList<>();
         for (DocumentRow d : orderedForDomain(docs)) {
             steps.add(Course.Step.document(steps.size() + 1, d.getTitle(), editionOf(d.getSlug(), publicSlugs), d.getSlug()));
         }
-        String description = name + " 개념 문서 " + steps.size() + "편을 주제마다 입문편부터 차례로 읽고 풀어요.";
+        String description = name + " 개념 문서 " + steps.size() + "편을 주제마다 쉬운 편부터 차례로 읽고 풀어요.";
         return new Course(PathKey.domain(domain.value()), name + " 코스", description, steps);
     }
 
@@ -130,17 +130,17 @@ public class CourseCatalog {
     static <T extends DocumentRow> List<T> orderedForDomain(List<T> docs) {
         Map<String, List<T>> byTopic = new LinkedHashMap<>();
         for (T d : docs) {
-            if (DocumentEditions.isConcept(d.getSlug())) {
-                continue; // 개념편은 코스 단계가 아니다. 입문편 화면에서 오간다(설계 2026-12-03)
-            }
-            String topic = DocumentEditions.isAdvanced(d.getSlug())
-                    ? DocumentEditions.counterpartSlugOf(d.getSlug()) : d.getSlug();
-            byTopic.computeIfAbsent(topic, k -> new ArrayList<>()).add(d);
+            String base = DocumentEditions.baseSlugOf(d.getSlug());
+            byTopic.computeIfAbsent(base == null ? d.getSlug() : base, k -> new ArrayList<>()).add(d);
         }
         List<T> byDefault = new ArrayList<>();
         for (List<T> topic : byTopic.values()) {
+            // 개념편만 있는 주제는 세우지 않는다 — 노선도도 그 역을 열지 않는다
+            if (topic.stream().allMatch(d -> DocumentEditions.isConcept(d.getSlug()))) {
+                continue;
+            }
             topic.stream()
-                    .sorted(Comparator.comparing((T d) -> DocumentEditions.isAdvanced(d.getSlug())))
+                    .sorted(Comparator.comparingInt((T d) -> editionRank(d.getSlug())))
                     .forEach(byDefault::add);
         }
         // 안정 정렬이라 순번 없는 문서끼리는 위 기본 순서가 그대로 남는다
@@ -150,8 +150,13 @@ public class CourseCatalog {
                 .toList();
     }
 
+    /** 한 주제 안 읽는 순서 — 개념편, 입문편, 심화편 */
+    private static int editionRank(String slug) {
+        return DocumentEditions.isConcept(slug) ? 0 : DocumentEditions.isAdvanced(slug) ? 2 : 1;
+    }
+
     /**
-     * 자바 코드 코스 — 코드 주제 하나가 단계 하나이고, 자바 코드 노선의 역 하나다(설계 2026-12-02-station-admin-code-line).
+     * 자바 코드 코스 —코드 주제 하나가 단계 하나이고, 자바 코드 노선의 역 하나다(설계 2026-12-02-station-admin-code-line).
      * 문제가 있는 주제만 대기열 순서로 세우고, 주제가 없는 코드 문제는 맨 끝 단계에 모은다.
      */
     private Optional<Course> codeCourse() {

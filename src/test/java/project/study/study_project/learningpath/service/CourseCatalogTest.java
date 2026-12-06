@@ -58,12 +58,15 @@ class CourseCatalogTest {
     }
 
     @Test
-    @DisplayName("개념편은 코스 단계로 세우지 않는다 — 입문편 화면에서 오간다")
-    void conceptEditionIsNotAStep() {
-        List<DocumentRow> docs = List.of(row(1, "tcp-concept", "TCP"), row(2, "tcp", "TCP"), row(3, "tcp-advanced", "TCP"));
+    @DisplayName("개념편은 입문편 앞 단계로 서고, 개념편만 있는 주제는 세우지 않는다")
+    void conceptEditionComesBeforeBeginner() {
+        List<DocumentRow> docs = List.of(row(1, "tcp-advanced", "TCP"), row(2, "tcp", "TCP"), row(3, "tcp-concept", "TCP"),
+                row(4, "udp-concept", "UDP"));
+        Set<String> slugs = docs.stream().map(DocumentRow::getSlug).collect(Collectors.toSet());
 
-        assertThat(CourseCatalog.orderedForDomain(docs)).extracting(DocumentRow::getSlug)
-                .containsExactly("tcp", "tcp-advanced");
+        assertThat(CourseCatalog.domainCourse(NETWORK, "네트워크", docs, slugs).steps())
+                .extracting(Course.Step::documentSlug, Course.Step::edition)
+                .containsExactly(tuple("tcp-concept", "개념편"), tuple("tcp", "입문편"), tuple("tcp-advanced", "심화편"));
         assertThat(NextReadService.topicOf("tcp-concept")).isEqualTo("tcp");
     }
 
