@@ -33,7 +33,7 @@ class DocumentDraftValidatorNewRulesTest {
 
     @Test
     void 있는_그림_파일은_조용하다() {
-        String doc = "# 제목\n\n" + BOX + "\n![그림](/images/docs/cookie-flow.svg)\n";
+        String doc = "# 제목\n\n" + BOX + "\n![그림](/images/docs/cookie-return.svg)\n";
 
         assertThat(messages(doc)).noneMatch(m -> m.contains("그림 파일이 없습니다"));
     }
