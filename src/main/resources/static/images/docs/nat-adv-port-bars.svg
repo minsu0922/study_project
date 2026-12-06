@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="막대 두 개. 초당 1,000건을 60초 동안 보낸 뒤 쥐고 있는 바깥 포트는, 요청마다 새 연결을 열면 60,000개이고 커넥션 풀 50개를 돌려 쓰면 50개다. 오른쪽 막대는 너무 낮아 바닥에 붙어 보인다">
+<defs><marker id="nat-adv-port-bars-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="nat-adv-port-bars-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="nat-adv-port-bars-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<text x="320" y="24" class="f-sm" fill="#556274" font-size="13" text-anchor="middle">60초 뒤 쥐고 있는 바깥 포트</text>
+<path d="M120 250 L560 250" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+<path d="M120 250 L120 38" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+<text x="112" y="254.0" class="f-sm" fill="#556274" font-size="11" text-anchor="end">0</text>
+<text x="112" y="158.9230769230769" class="f-sm" fill="#556274" font-size="11" text-anchor="end">30,000</text>
+<path d="M120 154.9230769230769 L560 154.9230769230769" class="f-line" fill="none" stroke="#0f172a" stroke-width="0.6" stroke-dasharray="6 5"/>
+<text x="112" y="63.84615384615384" class="f-sm" fill="#556274" font-size="11" text-anchor="end">60,000</text>
+<path d="M120 59.84615384615384 L560 59.84615384615384" class="f-line" fill="none" stroke="#0f172a" stroke-width="0.6" stroke-dasharray="6 5"/>
+<rect x="180" y="59.84615384615384" width="120" height="190.15384615384616" rx="4" class="f-bad" fill="#dc2626" fill-opacity="0.3"/>
+<text x="240" y="51.84615384615384" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">60,000개</text>
+<rect x="380" y="248" width="120" height="2" class="f-dot" fill="#4f46e5"/>
+<text x="440" y="240" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">50개</text>
+<text x="240" y="272" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">요청마다 새 연결</text>
+<text x="440" y="272" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">커넥션 풀 50개</text>
+<text x="440" y="292" class="f-sm" fill="#556274" font-size="11" text-anchor="middle">바닥에 붙을 만큼 낮다</text>
+</svg>

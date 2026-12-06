@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="사다리 그림. 기기 A가 B의 바깥 주소로 보내면 A의 공유기 장부에 B를 향한 줄이 생긴다. 기기 B도 A의 바깥 주소로 보내 B의 공유기 장부에 A를 향한 줄이 생긴다. A의 데이터가 B의 공유기에 닿으면 방금 적은 줄에 맞아 B로 넘어간다">
+<defs><marker id="nat-adv-punch-seq-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="nat-adv-punch-seq-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="nat-adv-punch-seq-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<g transform="translate(40 16) scale(1.0)"><rect x="8" y="2" width="44" height="30" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="13" y="7" width="34" height="20" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><path d="M2 36 h56 l-4 6 h-48 z" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="70" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">기기 A</text>
+<g transform="translate(208 20) scale(0.8)"><path d="M18 18 L12 2 M62 18 L68 2" class="f-line" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="2" y="18" width="76" height="28" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/><circle cx="16" cy="32" r="3" class="f-dot" fill="#4f46e5"/><circle cx="28" cy="32" r="3" class="f-dot" fill="#4f46e5"/><circle cx="40" cy="32" r="3" class="f-dot" fill="#4f46e5"/></g>
+<text x="240" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">A의 공유기</text>
+<g transform="translate(368 20) scale(0.8)"><path d="M18 18 L12 2 M62 18 L68 2" class="f-line" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><rect x="2" y="18" width="76" height="28" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/><circle cx="16" cy="32" r="3" class="f-dot" fill="#4f46e5"/><circle cx="28" cy="32" r="3" class="f-dot" fill="#4f46e5"/><circle cx="40" cy="32" r="3" class="f-dot" fill="#4f46e5"/></g>
+<text x="400" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">B의 공유기</text>
+<g transform="translate(540 16) scale(1.0)"><rect x="8" y="2" width="44" height="30" rx="3" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><rect x="13" y="7" width="34" height="20" rx="1" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><path d="M2 36 h56 l-4 6 h-48 z" class="f-dev" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></g>
+<text x="570" y="82" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">기기 B</text>
+<path d="M70 92 L70 320" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M240 92 L240 320" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M400 92 L400 320" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M570 92 L570 320" class="f-line" fill="none" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M76 118 L234 118" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-adv-punch-seq-p)"/>
+<rect x="88.1" y="98" width="133.8" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="155.0" y="111" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">B의 바깥 주소로 보낸다</text>
+<rect x="176" y="132" width="128" height="32" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="240.0" y="152.32" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">장부: B를 향한 줄</text>
+<path d="M564 198 L406 198" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-adv-punch-seq-p)"/>
+<rect x="418.1" y="178" width="133.8" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="485.0" y="191" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">A의 바깥 주소로 보낸다</text>
+<rect x="336" y="212" width="128" height="32" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="400.0" y="232.32" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">장부: A를 향한 줄</text>
+<path d="M246 276 L394 276" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-adv-punch-seq-p)"/>
+<rect x="260.9" y="256" width="118.2" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="320.0" y="269" class="f-b" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">A의 데이터가 닿는다</text>
+<path d="M406 310 L564 310" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-adv-punch-seq-p)"/>
+<rect x="424.1" y="290" width="121.8" height="16" class="f-paper" fill="#ffffff" style="stroke:none"/>
+<text x="485.0" y="303" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">줄에 맞아 B로 넘긴다</text>
+</svg>

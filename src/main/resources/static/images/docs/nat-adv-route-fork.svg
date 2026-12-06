@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" role="img" aria-label="갈림길 그림. 밖에서 먼저 들어와야 할 때, 공유기를 설정할 수 있으면 포트 포워딩을 쓴다. 없으면 기기끼리 직접 잇는 기능인지 본다. 그렇다면 홀 펀칭을 먼저 시도하고, 대칭형 NAT라 실패하면 TURN으로 중계한다. 아니면 터널 서비스로 중계한다. 중계는 늘 마지막 갈래다">
+<defs><marker id="nat-adv-route-fork-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker><marker id="nat-adv-route-fork-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-t" fill="#0f172a"/></marker><marker id="nat-adv-route-fork-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-bad" fill="#dc2626"/></marker></defs>
+<rect x="60" y="14" width="260" height="40" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="190.0" y="39.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">밖에서 먼저 들어와야 한다</text>
+<path d="M190 54 L190 78" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-adv-route-fork-p)"/>
+<rect x="60" y="80" width="260" height="40" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="190.0" y="105.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">공유기를 설정할 수 있나?</text>
+<path d="M320 100 L418 100" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-adv-route-fork-p)"/>
+<text x="369" y="92" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">있다</text>
+<rect x="420" y="76" width="200" height="48" rx="8" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="520.0" y="105.04" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">포트 포워딩</text>
+<path d="M190 120 L190 162" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#nat-adv-route-fork-r)"/>
+<text x="198" y="146" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="start">없다</text>
+<rect x="60" y="164" width="260" height="40" rx="8" class="f-ledger" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="190.0" y="189.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">기기끼리 직접 잇는 기능인가?</text>
+<path d="M320 184 L418 184" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#nat-adv-route-fork-p)"/>
+<text x="369" y="176" class="f-acc" fill="#4f46e5" font-size="12" font-weight="700" text-anchor="middle">그렇다</text>
+<rect x="420" y="160" width="200" height="48" rx="8" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="520.0" y="189.04" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">홀 펀칭을 먼저 시도</text>
+<path d="M520 208 L520 260" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#nat-adv-route-fork-r)"/>
+<text x="512" y="238" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="end">대칭형 NAT라 실패</text>
+<rect x="420" y="262" width="200" height="48" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="520.0" y="291.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">TURN으로 중계</text>
+<path d="M190 204 L190 260" class="f-strike" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#nat-adv-route-fork-r)"/>
+<text x="198" y="236" class="f-bad" fill="#dc2626" font-size="12" font-weight="700" text-anchor="start">아니다</text>
+<rect x="60" y="262" width="260" height="48" rx="8" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="190.0" y="291.04" class="f-b" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">터널 서비스로 중계</text>
+<text x="340" y="350" class="f-sm" fill="#556274" font-size="12" text-anchor="middle">중계는 앞의 길이 막혔을 때만 가는 마지막 갈래다</text>
+</svg>
