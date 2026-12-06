@@ -279,8 +279,8 @@ function syncKindOptions() {
  * 고른 문서의 편과 난이도가 맞는지 <고르는 자리에서> 알려 준다 — 2026-09-05 신설.
  *
  * <p><b>왜 필요한가.</b> 입문편과 심화편은 제목이 완전히 같고 slug만 {@code -advanced}로
- * 갈린다. 배치는 난이도에 따라 편을 <자동으로> 고르지만(DraftGeneratorCli.editionFor:
- * 고급은 심화편, 초급·중급은 입문편) 이 화면은 사람이 둘을 <따로> 고른다. 어긋나게 고르면
+ * 갈린다. 배치는 난이도에 따라 편을 <자동으로> 고르지만(DocumentEditionRule.editionFor:
+ * 초급은 입문편, 중급·고급은 심화편) 이 화면은 사람이 둘을 <따로> 고른다. 어긋나게 고르면
  * 프롬프트가 없는 절을 지목하고, 모델은 멈추지 않고 알아서 다른 절을 판다.
  *
  * <p><b>왜 잠그지 않고 안내만 하나.</b> 2026-09-03 이전 문서 15편은 두 편으로 갈리기 전의
@@ -300,8 +300,9 @@ function updateEditionHint() {
     return;
   }
 
-  const wanted = difficulty === "ADVANCED" ? "심화편" : "입문편";
-  // 초급은 개념편에서도 뽑는다(DocumentEditionRule — 개념편이 있으면 초급의 근거가 개념편이다)
+  // 서버 DocumentEditionRule.editionFor와 같다 — 초급만 입문편, 중급·고급은 심화편
+  const wanted = difficulty === "BEGINNER" ? "입문편" : "심화편";
+  // 초급은 개념편에서도 뽑는다(DocumentEditionRule.pick — 개념편이 있으면 초급의 근거가 개념편이다)
   if (edition === wanted || (difficulty === "BEGINNER" && edition === "개념편")) {
     hint.hidden = true;
     return;

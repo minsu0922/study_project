@@ -2,6 +2,7 @@ package project.study.study_project.llm.support;
 
 import project.study.study_project.global.common.Difficulty;
 import project.study.study_project.llm.client.ClaudeProblemGenerator;
+import project.study.study_project.llm.client.DocumentEdition;
 
 import java.util.List;
 
@@ -29,7 +30,7 @@ import java.util.List;
  *
  * <p>slug의 {@code -advanced} 꼬리로 판정하고 싶어지지만 그러면 안 된다. 2026-09-03 이전
  * 문서 15편은 <b>한 편짜리</b>라 꼬리가 없는데 {@code ## 언제 깨지는가}를 실제로 갖고 있다
- * ({@code DraftGeneratorCli.editionFor} 주석의 판단과 같다). 꼬리로 막으면 그 문서들로는
+ * ({@code DocumentEditionRule.pick} 주석의 판단과 같다). 꼬리로 막으면 그 문서들로는
  * 고급을 못 뽑는데, 재료는 멀쩡히 있다. <b>있는 것을 보고 판정하지, 이름으로 짐작하지 않는다.</b>
  *
  * <h2>"하나라도 있으면 통과"</h2>
@@ -83,11 +84,11 @@ public final class DifficultyMaterialRule {
 
     /**
      * 어느 편을 고르라는 한 줄 — 배치가 난이도별로 고르는 편과 같아야 한다
-     * ({@code DraftGeneratorCli.editionFor}: 고급은 심화편, 초급·중급은 입문편).
+     * ({@link DocumentEditionRule#editionFor}: 초급은 입문편, 중급·고급은 심화편).
      */
     private static String adviceFor(Difficulty difficulty) {
-        return difficulty == Difficulty.ADVANCED
-                ? "고급은 심화편에서 뽑습니다 — 같은 제목의 심화편을 고르세요."
-                : "초급·중급은 입문편에서 뽑습니다 — 같은 제목의 입문편을 고르세요.";
+        return DocumentEditionRule.editionFor(difficulty) == DocumentEdition.ADVANCED
+                ? "중급·고급은 심화편에서 뽑습니다 — 같은 제목의 심화편을 고르세요."
+                : "초급은 입문편(개념편이 있으면 개념편)에서 뽑습니다 — 같은 제목의 입문편이나 개념편을 고르세요.";
     }
 }

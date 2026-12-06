@@ -92,6 +92,19 @@ class DifficultyMaterialRuleTest {
         }
 
         @Test
+        @DisplayName("중급 사유는 심화편을 고르라고 적는다 — 배치가 중급을 심화편에서 낸다")
+        void intermediateReasonNamesAdvancedEdition() {
+            String bare = "# 제목\n## 핵심 요약\n";
+            String current = bare + "## 실무에서 어디에 나타나는가\n";
+
+            assertThat(DifficultyMaterialRule.missingMaterialOf(current, Difficulty.INTERMEDIATE)).isNull();
+            assertThat(DifficultyMaterialRule.missingMaterialOf(bare, Difficulty.INTERMEDIATE))
+                    .contains("중급·고급은 심화편");
+            assertThat(DifficultyMaterialRule.missingMaterialOf(bare, Difficulty.BEGINNER))
+                    .contains("초급은 입문편");
+        }
+
+        @Test
         @DisplayName("재료가 있으면 사유가 없다")
         void noReasonWhenMaterialExists() {
             assertThat(DifficultyMaterialRule.missingMaterialOf(BEGINNER_DOC, Difficulty.BEGINNER)).isNull();
