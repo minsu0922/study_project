@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-06T09:00:00Z",
   "domain": "NETWORK",
   "model": "claude-code/claude-opus-5-5",
-  "topicId": null,
+  "topicId": 1106,
   "conceptDocument": {
     "title": "HTTP 메시지의 시작줄·헤더·본문 구조",
     "slug": "http-message-start-line-headers-body-concept",

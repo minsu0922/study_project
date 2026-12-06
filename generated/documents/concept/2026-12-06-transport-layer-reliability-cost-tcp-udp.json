@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-06T09:00:00Z",
   "domain": "NETWORK",
   "model": "claude-code/claude-opus-5-5",
-  "topicId": null,
+  "topicId": 1153,
   "conceptDocument": {
     "title": "전송 계층의 신뢰성 보장 비용 (TCP, UDP)",
     "slug": "transport-layer-reliability-cost-tcp-udp-concept",

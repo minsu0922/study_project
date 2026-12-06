@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-06T09:00:00Z",
   "domain": "NETWORK",
   "model": "claude-code/claude-opus-5-5",
-  "topicId": null,
+  "topicId": 1107,
   "conceptDocument": {
     "title": "무상태 HTTP에서 상태를 이어 주는 쿠키 (Set-Cookie)",
     "slug": "http-cookie-stateless-set-cookie-concept",

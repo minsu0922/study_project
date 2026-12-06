@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-06T09:00:00Z",
   "domain": "NETWORK",
   "model": "claude-code/claude-opus-5-5",
-  "topicId": null,
+  "topicId": 1103,
   "conceptDocument": {
     "title": "공인 IP와 사설 IP 사이의 네트워크 주소 변환",
     "slug": "public-private-ip-network-address-translation-concept",

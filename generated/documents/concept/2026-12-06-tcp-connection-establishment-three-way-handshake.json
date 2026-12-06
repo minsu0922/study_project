@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-06T09:00:00Z",
   "domain": "NETWORK",
   "model": "claude-code/claude-opus-5-5",
-  "topicId": null,
+  "topicId": 1105,
   "conceptDocument": {
     "title": "TCP 연결 수립 과정 (3-way handshake)",
     "slug": "tcp-connection-establishment-three-way-handshake-concept",

@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-06T09:00:00Z",
   "domain": "NETWORK",
   "model": "claude-code/claude-opus-5-5",
-  "topicId": null,
+  "topicId": 1070,
   "conceptDocument": {
     "title": "HTTP 메서드와 상태 코드에 따른 재시도 판단 (멱등성)",
     "slug": "http-methods-status-codes-idempotent-retry-concept",

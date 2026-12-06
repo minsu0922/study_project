@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-06T09:00:00Z",
   "domain": "NETWORK",
   "model": "claude-code/claude-opus-5-5",
-  "topicId": null,
+  "topicId": 1108,
   "conceptDocument": {
     "title": "URL 입력부터 화면 표시까지의 접속 순서 (DNS·TCP·TLS·HTTP)",
     "slug": "url-to-page-load-dns-tcp-tls-http-concept",

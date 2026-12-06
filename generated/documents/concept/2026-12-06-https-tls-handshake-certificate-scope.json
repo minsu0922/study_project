@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-06T09:00:00Z",
   "domain": "NETWORK",
   "model": "claude-code/claude-opus-5-5",
-  "topicId": null,
+  "topicId": 1076,
   "conceptDocument": {
     "title": "HTTPS의 TLS 핸드셰이크와 인증서 검증 범위",
     "slug": "https-tls-handshake-certificate-scope-concept",

@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-06T09:00:00Z",
   "domain": "NETWORK",
   "model": "claude-code/claude-opus-5-5",
-  "topicId": null,
+  "topicId": 1152,
   "conceptDocument": {
     "title": "서브넷 마스크로 정하는 패킷의 전달 경로",
     "slug": "subnet-mask-default-gateway-forwarding-concept",

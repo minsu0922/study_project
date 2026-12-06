@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-06T09:00:00Z",
   "domain": "NETWORK",
   "model": "claude-code/claude-opus-5-5",
-  "topicId": null,
+  "topicId": 1104,
   "conceptDocument": {
     "title": "포트 번호로 통신을 프로그램에 나눠 주는 방식",
     "slug": "port-number-program-demultiplexing-concept",
