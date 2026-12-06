@@ -58,9 +58,34 @@ function autoSolve() {
   if (!q.has("solve")) return;
   q.delete("solve");
   history.replaceState(null, "", `${location.pathname}?${q}`);
-  const btn = overviewEl.querySelector(`.lp-step [data-solve="${seq}"]`);
-  if (btn) solveStep(seq, btn);
+  // 편을 묶은 줄은 단추가 한 편 것만 있어, 단추가 없어도 그 단계를 연다
+  if (seq) solveStep(seq, overviewEl.querySelector(`.lp-step [data-solve="${seq}"]`));
 }
+
+/* 같은 주제의 편(개념·입문·심화) 단계를 한 줄로 묶어 주제가 처음 나온 자리에 세운다. 이웃끼리만 묶으면
+   입문편에만 순번을 매긴 분야 코스(V44)는 심화편이 뒤에 따로 줄을 선다.
+   slug 꼬리로 묶는다 — 단계의 edition 값은 다른 편이 있을 때만 채워진다(documents.html과 같은 판단) */
+const topicSlugOf = slug => {
+  const ed = editionOfSlug(slug);
+  return ed === "심화편" ? slug.slice(0, -ADVANCED_SLUG_SUFFIX.length)
+    : ed === "개념편" ? slug.slice(0, -CONCEPT_SLUG_SUFFIX.length) : slug;
+};
+function groupSteps(steps) {
+  const groups = [], byTopic = new Map();
+  for (const s of steps) {
+    const topic = s.documentSlug && topicSlugOf(s.documentSlug);
+    const g = topic && byTopic.get(topic);
+    if (g) { g.push(s); continue; }
+    groups.push([s]);
+    if (topic) byTopic.set(topic, groups.at(-1));
+  }
+  return groups;
+}
+/** 묶은 줄 번호. 단계 번호(seq)는 편마다 하나라 화면에는 주제 번호를 적는다 */
+const groupNo = (groups, seq) => groups.findIndex(g => g.some(s => s.seq === seq)) + 1;
+const editionNameOf = s => s.edition || editionOfSlug(s.documentSlug) || "입문편";
+/** 줄 제목은 입문편 제목으로 — 문서 목록과 같다 */
+const titleOf = g => (g.find(s => s.documentSlug && !editionOfSlug(s.documentSlug)) || g[0]).title;
 
 async function loadDetail() {
   const head = document.getElementById("head");
@@ -68,8 +93,9 @@ async function loadDetail() {
   try {
     detail = await api(`/api/learning-paths/${encodeURIComponent(key)}`);
     document.title = `${detail.summary.title} — csquiz`;
-    renderHead(detail.summary, detail.steps);
-    renderSteps(detail);
+    const groups = groupSteps(detail.steps);
+    renderHead(detail.summary, detail.steps, groups);
+    renderSteps(detail, groups);
   } catch (e) {
     document.getElementById("steps").innerHTML = "";
     showErrorAlert(document.getElementById("message"), e, "코스를 불러오지 못했어요");
@@ -78,14 +104,19 @@ async function loadDetail() {
   }
 }
 
-function renderHead(s, steps) {
+function renderHead(s, steps, groups) {
   const pct = s.total > 0 ? Math.round(s.solved / s.total * 100) : 0;
   // 다 풀어 본 뒤에는 못 맞힌 문제가 남은 첫 단계로 보낸다. 단계 세트는 못 맞힌 문제를 앞에 낸다
   const retry = !s.nextSeq && isLoggedIn() ? steps.find(st => st.total > 0 && st.solved < st.total) : null;
+  // "3단계 입문편"처럼 주제 번호와 편을 함께 적는다. 편이 하나뿐인 주제는 번호만
+  const where = seq => {
+    const st = steps.find(x => x.seq === seq);
+    return `${groupNo(groups, seq)}단계${st?.edition ? ` ${st.edition}` : ""}`;
+  };
   // 첫 단계면 바로 아래 카드에 같은 단추가 있다
   const nextBtn = s.nextSeq
-    ? s.nextSeq > 1 ? `<button type="button" class="btn-lg" data-solve="${s.nextSeq}">이어서 하기 · ${s.nextSeq}단계 →</button>` : ""
-    : retry ? `<button type="button" class="btn-lg" data-solve="${retry.seq}">못 맞힌 문제 다시 풀기 · ${retry.seq}단계 →</button>`
+    ? groupNo(groups, s.nextSeq) > 1 ? `<button type="button" class="btn-lg" data-solve="${s.nextSeq}">이어서 하기 · ${escapeHtml(where(s.nextSeq))} →</button>` : ""
+    : retry ? `<button type="button" class="btn-lg" data-solve="${retry.seq}">못 맞힌 문제 다시 풀기 · ${escapeHtml(where(retry.seq))} →</button>`
     : "";
   // 시작 기록은 단계 문제를 받을 때 저절로 남는다. 단추는 "진행 중"에서 빼는 쪽만 둔다
   const stopBtn = s.started ? `<button type="button" class="btn-outline" id="stopBtn">진행 중에서 빼기</button>` : "";
@@ -111,46 +142,66 @@ function renderHead(s, steps) {
 
 /* 다음 단계 하나만 카드로 펴고 나머지는 한 줄로 둔다. 채운 단추도 거기에만 있다 —
    단계마다 채우면 28단계 코스에서 다음 할 일이 묻힌다 */
-function renderSteps(d) {
+function renderSteps(d, groups) {
   const next = d.summary.nextSeq;
-  document.getElementById("steps").innerHTML =
-    d.steps.map(s => s.seq === next ? nextStepHtml(s) : stepRowHtml(s)).join("");
+  document.getElementById("steps").innerHTML = groups.map((g, i) =>
+    g.some(s => s.seq === next) ? nextStepHtml(g, i + 1, g.find(s => s.seq === next)) : stepRowHtml(g, i + 1)).join("");
 }
 
 const stepDocUrl = s => `/document.html?slug=${encodeURIComponent(s.documentSlug)}&course=${encodeURIComponent(key)}&step=${s.seq}`;
+const sumOf = (g, f) => g.reduce((n, s) => n + s[f], 0);
 
-function nextStepHtml(s) {
-  const pct = s.total > 0 ? Math.round(s.solved / s.total * 100) : 0;
+/** 편 칩 — 문서 목록(documents.html)과 같은 생김새. 누르면 그 편 문서로, 맞힌 수는 로그인했을 때만 */
+function editionChips(g) {
+  if (g.length < 2 && !g[0].edition) return "";
+  return `<span class="doc-editions">${g.map(s => {
+    const progress = !isLoggedIn() || !s.total || !s.solved ? "" : s.solved >= s.total ? " ✓" : ` ${s.solved}/${s.total}`;
+    const name = editionNameOf(s);
+    return s.documentSlug
+      ? `<a class="${editionClass(name)}${s.done ? " is-done" : ""}" href="${stepDocUrl(s)}">${escapeHtml(name)}${progress}</a>`
+      : `<span class="${editionClass(name)}">${escapeHtml(name)}${progress}</span>`;
+  }).join("")}</span>`;
+}
+
+function nextStepHtml(g, no, s) {
+  const total = sumOf(g, "total"), solved = sumOf(g, "solved");
+  const pct = total > 0 ? Math.round(solved / total * 100) : 0;
+  // 단추는 다음 추천 편 하나만 가리킨다. 다른 편은 칩으로 간다
+  const ed = g.length > 1 || s.edition ? ` · ${escapeHtml(editionNameOf(s))}` : "";
   return `
-    <li class="lp-step next" aria-current="step">
-      <span class="lp-seq" aria-hidden="true">${s.seq}</span>
+    <li class="lp-step next doc-group" aria-current="step">
+      <span class="lp-seq" aria-hidden="true">${no}</span>
       <div class="lp-body">
         <div class="lp-step-title">
-          <b>${escapeHtml(s.title)}</b>${editionBadge(s.edition)}
+          <b>${escapeHtml(titleOf(g))}</b>${editionChips(g)}
           <span class="badge orange">다음 추천</span>
         </div>
-        <div class="meta">문제 ${s.total}개${isLoggedIn() ? ` · 맞힘 ${s.solved} · 푼 문제 ${s.attempted}` : ""}</div>
-        ${isLoggedIn() ? `<div class="bar" role="progressbar" aria-label="${s.seq}단계 진도" aria-valuemin="0"
-             aria-valuemax="${s.total}" aria-valuenow="${s.solved}"><i style="width:${pct}%"></i></div>` : ""}
+        <div class="meta">문제 ${total}개${isLoggedIn() ? ` · 맞힘 ${solved} · 푼 문제 ${sumOf(g, "attempted")}` : ""}</div>
+        ${isLoggedIn() ? `<div class="bar" role="progressbar" aria-label="${no}단계 진도" aria-valuemin="0"
+             aria-valuemax="${total}" aria-valuenow="${solved}"><i style="width:${pct}%"></i></div>` : ""}
         <div class="lp-actions">
-          ${s.documentSlug ? `<a class="btn btn-outline" href="${stepDocUrl(s)}">${icon("book")} 문서 읽기</a>` : ""}
-          <button type="button" class="btn" data-solve="${s.seq}">문제 풀기 ${s.total}</button>
+          ${s.documentSlug ? `<a class="btn btn-outline" href="${stepDocUrl(s)}">${icon("book")} 문서 읽기${ed}</a>` : ""}
+          <button type="button" class="btn" data-solve="${s.seq}">문제 풀기${ed} ${s.total}</button>
         </div>
       </div>
     </li>`;
 }
 
-function stepRowHtml(s) {
-  const count = s.total === 0 ? "문제 준비 중" : isLoggedIn() ? `${s.solved} / ${s.total}` : `${s.total}문제`;
-  const label = `${s.seq}단계 ${s.title}${s.edition ? ` ${s.edition}` : ""}`;
+function stepRowHtml(g, no) {
+  const total = sumOf(g, "total"), solved = sumOf(g, "solved");
+  const done = g.every(s => s.done);
+  const count = total === 0 ? "문제 준비 중" : isLoggedIn() ? `${solved} / ${total}` : `${total}문제`;
+  // 여러 편이면 풀기는 아직 다 못 맞힌 첫 편을 연다. 문서는 칩으로 간다
+  const target = g.find(s => s.total > 0 && !s.done) || g.find(s => s.total > 0);
+  const label = s => `${no}단계 ${titleOf(g)}${s.edition ? ` ${s.edition}` : ""}`;
   return `
-    <li class="lp-step row${s.done ? " done" : ""}">
-      <span class="lp-seq" aria-hidden="true">${s.done ? icon("checkCircle") : s.seq}</span>
-      <div class="lp-step-title"><b>${escapeHtml(s.title)}</b>${editionBadge(s.edition)}</div>
-      <span class="lp-count">${count}${s.done ? `<span class="visually-hidden"> 다 맞힘</span>` : ""}</span>
+    <li class="lp-step row doc-group${done ? " done" : ""}">
+      <span class="lp-seq" aria-hidden="true">${done ? icon("checkCircle") : no}</span>
+      <div class="lp-step-title"><b>${escapeHtml(titleOf(g))}</b>${editionChips(g)}</div>
+      <span class="lp-count">${count}${done ? `<span class="visually-hidden"> 다 맞힘</span>` : ""}</span>
       <span class="lp-links">
-        ${s.documentSlug ? `<a href="${stepDocUrl(s)}" aria-label="${escapeHtml(label)} 문서 읽기">문서</a>` : ""}
-        ${s.total > 0 ? `<button type="button" data-solve="${s.seq}" aria-label="${escapeHtml(label)} 문제 풀기">풀기</button>` : ""}
+        ${g.length === 1 && g[0].documentSlug ? `<a href="${stepDocUrl(g[0])}" aria-label="${escapeHtml(label(g[0]))} 문서 읽기">문서</a>` : ""}
+        ${target ? `<button type="button" data-solve="${target.seq}" aria-label="${escapeHtml(label(target))} 문제 풀기">풀기</button>` : ""}
       </span>
     </li>`;
 }
@@ -161,7 +212,7 @@ overviewEl.addEventListener("click", e => {
 });
 
 async function solveStep(seq, btn) {
-  btn.disabled = true;
+  if (btn) btn.disabled = true;
   try {
     const data = await api(`/api/learning-paths/${encodeURIComponent(key)}/steps/${seq}/problems`);
     if (data.problems.length === 0) {
@@ -178,7 +229,7 @@ async function solveStep(seq, btn) {
   } catch (e) {
     showErrorAlert(document.getElementById("message"), e, "문제를 불러오지 못했어요");
   } finally {
-    btn.disabled = false;
+    if (btn) btn.disabled = false;
   }
 }
 

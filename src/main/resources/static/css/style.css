@@ -3399,6 +3399,15 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   .lp-links { min-width: 0; margin-right: -10px; }
 }
 .lp-step-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+/* 코스 단계의 편 칩(path.html) — 문서 목록 칩을 그대로 쓰고, 간격만 flex에 맡긴다 */
+.lp-step .doc-editions { flex-wrap: wrap; }
+.lp-step .doc-editions .edition { margin-left: 0; }
+.lp-step .edition.is-done { border-color: var(--text); background: var(--go); color: var(--on-go); }
+@media (max-width: 560px) {
+  .lp-step.row .doc-editions { grid-column: 2 / 4; }
+  .lp-step.row:has(.doc-editions) .lp-count { grid-column: 2 / 4; grid-row: 3; }
+  .lp-step.row:has(.doc-editions) .lp-links { grid-column: 4; grid-row: 2 / 4; align-self: center; }
+}
 /* 관리 콘솔의 코스 편집 — 왼쪽 고른 단계, 오른쪽 문서 고르기. 고르기 목록은 길어서 칸 안에서 스크롤한다 */
 .lp-editor { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); margin-top: var(--sp-3); }
 @media (min-width: 900px) { .lp-editor { grid-template-columns: 1fr 1fr; } }
