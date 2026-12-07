@@ -36,7 +36,7 @@ public record AdminDashboardResponse(
      * 두면 행동을 부르는 숫자가 배경 숫자에 묻힌다.
      *
      * <p><b>"커밋 안 한 스냅샷"은 넣지 못했다.</b> 그건 git 상태이고 앱은 git을 돌리지 않는다
-     * (docs/14 — 권한·인증·충돌 때문에 앱이 push하지 않기로 한 결정). 알 수 없는 것을
+     * (앱은 관리 콘솔 「배치로 보내기」를 누를 때만 push한다, docs/29). 알 수 없는 것을
      * 짐작해 띄우느니 빼는 편이 낫다.
      *
      * @param pendingProblemDrafts  검수 대기 문제 초안

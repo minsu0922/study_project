@@ -19,7 +19,7 @@
 
 세 단계가 모두 끝났다(2026-08-29). 아래 2장의 미결 항목 넷은 그때 전부 결론이 났고,
 각 절 머리에 **결정**으로 적어 두었다 — 스펙과 결과가 갈린 자리를 남기는 것이 이 문서의 목적이다.
-API 스펙은 [03-api-spec](03-api-spec.md), 화면 개편의 뒷이야기는 [19-ui-refresh](19-ui-refresh.md).
+API 스펙은 [03-api-spec](03-api-spec.md), 화면 개편의 뒷이야기는 [20-ui-redesign](20-ui-redesign.md).
 
 ---
 
@@ -74,6 +74,8 @@ API 스펙은 [03-api-spec](03-api-spec.md), 화면 개편의 뒷이야기는 [1
 게이지를 되살리려면 서버부터 고쳐야 하고, 그 순간 이 결정을 다시 만나게 된다.
 목표치 고정 안은 버렸다. "네트워크 30문제"의 30에 근거가 없다.
 
+이후 바뀜: [20](20-ui-redesign.md) §3에서 `total`을 추가했다.
+
 ### 2.4 "미풀이 우선" 정렬과 페이지네이션이 부딪힌다 → **정렬을 고정했다**
 
 한 문제를 풀고 목록으로 돌아오면 그 행이 뒤로 밀려 목록 전체가 한 칸 당겨진다.
@@ -100,7 +102,7 @@ API 스펙은 [03-api-spec](03-api-spec.md), 화면 개편의 뒷이야기는 [1
 **결정(3단계 → 그 뒤)**: 일단 `--pl-*` 접두사로 격리해 화면을 띄운 뒤, 네 번의 커밋으로
 공용 토큰에 흡수했다(bb2ac5d → 60465c2). 격리는 이 화면을 내보내기 위한 임시 조치였고,
 그대로 두면 같은 뜻의 색이 두 벌 남아 다음 화면에서 어느 쪽을 쓸지 매번 정해야 한다.
-과정과 그때 깨진 것들은 [19-ui-refresh](19-ui-refresh.md)에 따로 적었다.
+단계를 나눈 이유는 [20](20-ui-redesign.md) §0에 적었다.
 
 ### 2.6 스트릭 금지 규칙이 기존 화면과 충돌한다 → **앱 전체에서 뺐다**
 
@@ -192,39 +194,7 @@ ALTER TABLE generated_problem_draft  ADD COLUMN title VARCHAR(120) NULL AFTER ty
 
 ### 4.1 디자인 토큰
 
-```css
-:root {
-  --surface-0: #f8fafc;   /* 페이지 배경 */
-  --surface-1: #f1f5f9;   /* 통계 카드, 게이지 트랙 */
-  --surface-2: #ffffff;   /* 목록 카드 */
-
-  --text-primary:   #0f172a;
-  --text-secondary: #475569;
-  --text-muted:     #94a3b8;
-
-  --border:        #e2e8f0;
-  --border-strong: #cbd5e1;
-
-  --accent:    #2563eb;   /* 진척 게이지, 선택 상태 — 2.5의 충돌 주의 */
-  --accent-bg: #eff6ff;
-
-  --lv1-bg: #ecfdf5; --lv1-fg: #047857; --lv1-solid: #10b981;  /* 초급 */
-  --lv2-bg: #fffbeb; --lv2-fg: #b45309; --lv2-solid: #f59e0b;  /* 중급 */
-  --lv3-bg: #fef2f2; --lv3-fg: #b91c1c; --lv3-solid: #ef4444;  /* 고급 */
-
-  --radius:    8px;
-  --radius-lg: 12px;
-  --sidebar-w: 170px;
-  --max-w:     980px;
-}
-```
-
-> **구현 결과**: 이 표는 `--pl-*`로 격리해 들어갔다가 공용 토큰으로 흡수됐다.
-> 지금 실제 이름은 `style.css`의 `:root`에 있다(`--surface-0`→`--bg`, `--surface-1`→`--fill`,
-> `--surface-2`→`--card`, `--text-secondary`→`--text-2`, `--text-muted`→`--muted`).
-> **값이 바뀐 것은 `--muted` 하나다.** 스펙의 `#94a3b8`은 흰 배경 대비가 2.56:1이라 AA(4.5:1)에
-> 못 미친다. 11px 라벨에만 쓸 때는 티가 덜 났지만 앱 전체의 보조 글자에 올리면 다 읽기 어려워져
-> 한 단계 진한 `#64748b`(4.76:1)로 올렸다. 자세히는 [19-ui-refresh](19-ui-refresh.md).
+실제 값은 `src/main/resources/static/css/style.css` `:root`에 있다.
 
 평면. 그림자 없음. 테두리는 1px hairline. 포인트색 하나.
 폰트는 Pretendard 한 종, 굵기는 400과 500만 (600·700 금지).
@@ -298,10 +268,7 @@ ALTER TABLE generated_problem_draft  ADD COLUMN title VARCHAR(120) NULL AFTER ty
 
 ### 4.4 접근성
 
-- 정답·오답을 **색으로만** 알리지 않는다. 아이콘 + 텍스트(`aria-label="정답"`).
-- 난이도 세로 스트립도 색 단독이므로 2줄 메타에 "초급/중급/고급" 글자를 반드시 남긴다.
-- 필터 칩은 `role="radio"` 또는 `aria-pressed`. 키보드 포커스 링을 지운 채로 두지 않는다.
-- 최소 글자 11px, 터치 타깃 44px 이상.
+대비와 색 규칙은 [20](20-ui-redesign.md) §6에 모았다.
 
 ---
 
@@ -333,6 +300,8 @@ interface Stats { solvedTotal: number; correctRate: number | null; solvedThisWee
 스펙 초안과 갈린 곳: `total` 제거(2.3), `lastAttemptedAt` 추가(2.2), `correctRate`에 `null` 허용,
 그리고 이 두 엔드포인트는 **로그인 전용**이 됐다(비로그인 `UNSOLVED` 응답을 내리지 않는다 —
 그런 목록은 `GET /api/quiz`가 이미 한다).
+
+이후 바뀜: [20](20-ui-redesign.md) §3에서 `total`을 추가했다. 문제 목록(`GET /api/problems`)은 지금 비로그인도 연다.
 
 - `title`의 **빈 값 대체는 서버가 한다.** 화면마다 각자 대체하면 규칙이 갈라진다.
   단, 관리 화면은 예외로 `null`을 그대로 받는다 — 거기서는 "제목이 없다"가 **고쳐야 할 정보**이고,

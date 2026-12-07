@@ -74,7 +74,7 @@ DB 접속·JPA·Flyway·JWT·로깅을 담는다. 값마다 "왜 이 값인지"�
 | `llm.generation.batch-enabled` | `true` | 생성 중단 스위치 → [16 §5](16-llm-pipeline-operations.md). |
 | `llm.generation.batch-type` | `auto` | `auto`\|`problem`\|`document` — 한쪽만 돌리기. |
 | `llm.generation.batch-count` | `5` | 폴백 회당 문제 수. 아래 난이도별 값이 없을 때만 쓴다. |
-| `llm.generation.batch-count-by-difficulty` | 초7·중5·고3 | 난이도별 회당 문제 수. 초급을 가장 많이, 고급을 가장 적게 쌓는다 → [16 §5](16-llm-pipeline-operations.md). |
+| `llm.generation.batch-count-by-difficulty` | 초7·중5·고3 | 난이도별 회당 문제 수. 초급을 가장 많이, 고급을 가장 적게 쌓는다 → [16 §3](16-llm-pipeline-operations.md). |
 | `llm.generation.batch-domains` | 8개 | **원본이 아니라 폴백**이다 — 원본은 `domain_setting` 테이블([21](21-domain-settings.md)). 새 설정 행의 초기값, 그리고 파일·DB가 둘 다 없을 때 배치가 쓰는 값으로만 쓰인다. |
 | `llm.import.enabled` / `dir` | `true` / `generated` | 기동 시 생성 파일 들여오기. **`dir`는 GitHub Actions가 커밋하는 위치와 반드시 같아야 한다.** |
 | `management.endpoints.web.exposure.include` | `health,info` | **적은 것만 열린다.** 기본 묶음에는 `env`(환경변수 전체)·`beans`처럼 설정과 비밀이 그대로 비치는 자리가 있어, 노출 목록을 유일한 관문으로 둔다. |
@@ -150,7 +150,7 @@ docker compose up -d          # MySQL 8 기동 (healthy 될 때까지 몇 초)
 
 들여오기(`@Order 10`)가 내보내기(20·30·40)보다 **먼저** 돌아야 한다. 순서를 안 정하면 스프링이
 `ApplicationRunner`를 **맨 뒤로** 돌려서, 오늘 들어온 초안이 오늘 스냅샷에 안 담기고
-**하루 늦게 반영**된다. 실제로 그렇게 돼 있었고 `@Order`를 붙여 고쳤다(docs/16 §6).
+**하루 늦게 반영**된다. 실제로 그렇게 돼 있었고 `@Order`를 붙여 고쳤다(docs/28 6장).
 
 ---
 

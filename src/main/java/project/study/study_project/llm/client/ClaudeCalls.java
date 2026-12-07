@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Claude API를 부르는 단 하나의 창구 — 바로 호출과 Batch API 호출을 가른다(docs/23).
+ * Claude API를 부르는 단 하나의 창구 — 바로 호출과 Batch API 호출을 가른다(docs/14 "Batch API로 부르기").
  *
  * <p><b>배치 모드는 배치 실행에서만 켠다.</b> Batch API는 모든 토큰이 반값인 대신 답이 늦다
  * (대부분 1시간 안, 최대 24시간). 새벽 배치는 기다리는 사람이 없지만, 관리자 화면의
