@@ -171,28 +171,48 @@ public final class DocumentEditionRule {
         return excerpt.isEmpty() ? body : body + BEGINNER_EXCERPT_HEADER + excerpt;
     }
 
-    /** 개념편이 다루지 않는 입문편 절 — 본론 앞뒤의 고정 절. 본론은 주제마다 이름이 달라 사이를 통째로 자른다. */
-    static final String BEGINNER_BODY_AFTER = "## 무엇이고 왜 필요한가";
+    /**
+     * 개념편이 다루지 않는 입문편 절 — 본론 앞뒤의 고정 절. 본론은 주제마다 이름이 달라 사이를 통째로 자른다.
+     * 뒤 항목은 옛 이름이다. 2026-12 개념편이 붙은 13편 중 12편이 옛 이름이고, 그 본론에는 {@code ## 용어 한눈에}가 들어 있다
+     */
+    static final List<String> BEGINNER_BODY_AFTER = List.of("## 무엇이고 왜 필요한가", "## 왜 필요한가");
     static final String BEGINNER_BODY_BEFORE = "## 실무에서는 이렇게 쓴다";
     static final String GLOSSARY_SECTION = "### 용어 한눈에";
+    static final String DESIGN_SUBSECTION = BEGINNER_SECTIONS_FOR_INTERMEDIATE.get(0);
 
     /**
-     * 개념편 뒤에 붙일 입문편 부분(2026-12-07, SR #49): 본론과 {@code ### 용어 한눈에}.
-     * 「바탕이 되는 개념」·「무엇이고 왜 필요한가」는 개념편과 겹치고, 실무 절은 중급이 읽어서 뺀다.
+     * 개념편 뒤에 붙일 입문편 부분(2026-12-07, SR #49·#51): 본론과 {@code ### 용어 한눈에}.
+     * 「바탕이 되는 개념」·「무엇이고 왜 필요한가」는 개념편과 겹치고, 실무 절과 본론 속
+     * 「왜 이렇게 설계됐는가」는 중급이 읽어서 뺀다.
      */
     private static String beginnerExcerptOf(String beginnerBody) {
         String structure = maskFencedCode(beginnerBody);
         String main = "";
-        int after = structure.indexOf("\n" + BEGINNER_BODY_AFTER);
         int before = structure.indexOf("\n" + BEGINNER_BODY_BEFORE);
-        if (after >= 0 && before > after) {
-            Matcher next = NEXT_SECTION.matcher(structure);
-            if (next.find(after + 1 + BEGINNER_BODY_AFTER.length()) && next.start() < before) {
-                main = beginnerBody.substring(next.start(), before).strip();
+        for (String heading : BEGINNER_BODY_AFTER) {
+            int after = structure.indexOf("\n" + heading);
+            if (after < 0) {
+                continue;
             }
+            Matcher next = NEXT_SECTION.matcher(structure);
+            if (before > after && next.find(after + 1 + heading.length()) && next.start() < before) {
+                main = withoutDesignSubsection(beginnerBody, structure, next.start(), before).strip();
+            }
+            break;
         }
         String glossary = excerptOf(beginnerBody, List.of(GLOSSARY_SECTION));
         return main.isEmpty() ? glossary : glossary.isEmpty() ? main : main + "\n\n" + glossary;
+    }
+
+    /** [start, end) 구간에서 「왜 이렇게 설계됐는가」 소절(다음 제목 앞까지)을 뺀다. */
+    private static String withoutDesignSubsection(String body, String structure, int start, int end) {
+        int at = structure.indexOf("\n" + DESIGN_SUBSECTION, start);
+        if (at < 0 || at >= end) {
+            return body.substring(start, end);
+        }
+        Matcher next = NEXT_HEADING.matcher(structure);
+        int stop = next.find(at + 1 + DESIGN_SUBSECTION.length()) ? Math.min(next.start(), end) : end;
+        return body.substring(start, at + 1) + body.substring(stop, end);
     }
 
     /**
