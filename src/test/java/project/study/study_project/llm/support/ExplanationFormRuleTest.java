@@ -82,6 +82,16 @@ class ExplanationFormRuleTest {
     }
 
     @Test
+    void 개념편_초급은_개념편과_입문편_발췌를_편으로_가려_찾는다() {
+        String slug = "port-number-concept";
+        String md = "# 포트 번호\n## 개념 정의\n본문\n" + DocumentEditionRule.BEGINNER_EXCERPT_HEADER
+                + "## 포트는 어떻게 고르는가\n본문\n";
+        assertThat(criteria(item(withPointer("개념편", "개념 정의")), slug, md)).isEmpty();
+        assertThat(criteria(item(withPointer("입문편", "포트는 어떻게 고르는가")), slug, md)).isEmpty();
+        assertThat(criteria(item(withPointer("개념편", "포트는 어떻게 고르는가")), slug, md)).containsExactly("A4");
+    }
+
+    @Test
     void 절_이름_뒤에_대목을_덧붙인_안내도_받는다() {
         String detailed = BODY + "(심화편의 '리슨 소켓 하나가 연결 수천 개를 받는 방식' 절의 네 값 표를 다시 읽어 보라)";
         assertThat(criteria(item(detailed), ADV_SLUG, ADV_MD)).isEmpty();

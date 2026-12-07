@@ -146,7 +146,9 @@ public final class DocumentEditionRule {
      * 그 전제를 흔들면 세 경로의 검증이 같이 흔들린다. 문자열을 합치면 그 모든 검사가
      * <b>그대로</b> 통한다 — 오려 붙인 문장도 근거로 인용할 수 있어야 하므로 그게 맞기도 하다.
      *
-     * @return 합친 본문. 중급이 아니거나 붙일 것이 없으면 {@code pick}이 고른 편의 본문 그대로
+     * <p>개념편을 읽는 초급도 입문편 본론과 용어 표를 붙여 읽는다({@link #beginnerExcerptOf}).
+     *
+     * @return 합친 본문. 고급이거나 붙일 것이 없으면 {@code pick}이 고른 편의 본문 그대로
      */
     public static String bodyFor(GeneratedDocumentFile file, Difficulty difficulty) {
         GeneratedDocumentItem picked = pick(file, difficulty);
@@ -154,17 +156,43 @@ public final class DocumentEditionRule {
             return null;
         }
         String body = picked.contentMd();
-        if (difficulty != Difficulty.INTERMEDIATE || file == null) {
+        if (difficulty == null || difficulty == Difficulty.ADVANCED || file == null) {
             return body;
         }
         GeneratedDocumentItem beginner = file.document();
-        // 심화편으로 못 가서 입문편을 읽는 날(옛 문서·심화편 실패)에는 붙일 것이 없다 —
+        // 입문편을 그대로 읽는 날(개념편 없는 초급, 옛 문서·심화편 실패인 중급)에는 붙일 것이 없다 —
         // 이미 그 절들이 본문 안에 있다. 여기서 또 붙이면 같은 글이 두 번 실린다.
         if (!hasBody(beginner) || beginner.contentMd().equals(body)) {
             return body;
         }
-        String excerpt = excerptOf(beginner.contentMd());
+        String excerpt = difficulty == Difficulty.BEGINNER
+                ? beginnerExcerptOf(beginner.contentMd())
+                : excerptOf(beginner.contentMd(), BEGINNER_SECTIONS_FOR_INTERMEDIATE);
         return excerpt.isEmpty() ? body : body + BEGINNER_EXCERPT_HEADER + excerpt;
+    }
+
+    /** 개념편이 다루지 않는 입문편 절 — 본론 앞뒤의 고정 절. 본론은 주제마다 이름이 달라 사이를 통째로 자른다. */
+    static final String BEGINNER_BODY_AFTER = "## 무엇이고 왜 필요한가";
+    static final String BEGINNER_BODY_BEFORE = "## 실무에서는 이렇게 쓴다";
+    static final String GLOSSARY_SECTION = "### 용어 한눈에";
+
+    /**
+     * 개념편 뒤에 붙일 입문편 부분(2026-12-07, SR #49): 본론과 {@code ### 용어 한눈에}.
+     * 「바탕이 되는 개념」·「무엇이고 왜 필요한가」는 개념편과 겹치고, 실무 절은 중급이 읽어서 뺀다.
+     */
+    private static String beginnerExcerptOf(String beginnerBody) {
+        String structure = maskFencedCode(beginnerBody);
+        String main = "";
+        int after = structure.indexOf("\n" + BEGINNER_BODY_AFTER);
+        int before = structure.indexOf("\n" + BEGINNER_BODY_BEFORE);
+        if (after >= 0 && before > after) {
+            Matcher next = NEXT_SECTION.matcher(structure);
+            if (next.find(after + 1 + BEGINNER_BODY_AFTER.length()) && next.start() < before) {
+                main = beginnerBody.substring(next.start(), before).strip();
+            }
+        }
+        String glossary = excerptOf(beginnerBody, List.of(GLOSSARY_SECTION));
+        return main.isEmpty() ? glossary : glossary.isEmpty() ? main : main + "\n\n" + glossary;
     }
 
     /**
@@ -174,10 +202,10 @@ public final class DocumentEditionRule {
      * <p>{@code ###} 절은 다음 제목에서, {@code ##} 절은 다음 {@code ##}에서 끊는다. 실무 절을 첫
      * 소제목에서 끊으면 본문 대부분이 빠진다. 코드 속 {@code #} 주석은 제목으로 보지 않는다.
      */
-    private static String excerptOf(String beginnerBody) {
+    private static String excerptOf(String beginnerBody, List<String> headings) {
         String structure = maskFencedCode(beginnerBody);
         StringBuilder sb = new StringBuilder();
-        for (String heading : BEGINNER_SECTIONS_FOR_INTERMEDIATE) {
+        for (String heading : headings) {
             int start = structure.indexOf("\n" + heading);
             if (start < 0) {
                 continue;

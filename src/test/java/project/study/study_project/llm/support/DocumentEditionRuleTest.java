@@ -146,7 +146,7 @@ class DocumentEditionRuleTest {
     }
 
     @Test
-    @DisplayName("초급·고급 본문은 그대로다 — 붙이는 것은 재료가 마른 중급뿐이다")
+    @DisplayName("개념편 없는 초급과 고급 본문은 그대로다")
     void otherDifficultiesKeepTheirEditionBody() {
         assertThat(DocumentEditionRule.bodyFor(both(), Difficulty.BEGINNER)).isEqualTo("# 입문편");
         assertThat(DocumentEditionRule.bodyFor(both(), Difficulty.ADVANCED)).isEqualTo("# 심화편");
@@ -208,6 +208,40 @@ class DocumentEditionRuleTest {
         assertThat(DocumentEditionRule.pick(three, null).slug()).as("문서일은 만드는 날").isEqualTo("lock");
         assertThat(DocumentEditionRule.pick(file(item("lock", "# 입문"), null), Difficulty.BEGINNER).slug())
                 .isEqualTo("lock");
+    }
+
+    @Test
+    @DisplayName("개념편을 읽는 초급에 입문편 본론과 용어 표가 붙고, 개념편과 겹치는 절·중급 절은 빠진다")
+    void conceptBeginnerBodyCarriesBeginnerMainAndGlossary() {
+        String beginner = """
+                # 입문
+                ## 바탕이 되는 개념
+                바탕 설명
+                ## 무엇이고 왜 필요한가
+                정의 설명
+                ## 락은 어떻게 걸리는가
+                ### 공유 락
+                본론 설명
+                ```sql
+                ## 코드 속 주석
+                ```
+                ## 실무에서는 이렇게 쓴다
+                실무 설명
+                ## 정리
+                정리 문장
+                ### 용어 한눈에
+                | 용어 | 뜻 |
+                ## 참고 자료
+                링크""";
+        GeneratedDocumentFile three = file(item("lock", beginner), item("lock-advanced", "# 심화"))
+                .withConceptDocument(item("lock-concept", "# 개념\n## 개념 정의\n개념 설명"));
+
+        String body = DocumentEditionRule.bodyFor(three, Difficulty.BEGINNER);
+
+        assertThat(body).startsWith("# 개념\n## 개념 정의\n개념 설명")
+                .contains(DocumentEditionRule.BEGINNER_EXCERPT_HEADER.strip())
+                .contains("## 락은 어떻게 걸리는가", "본론 설명", "## 코드 속 주석", "### 용어 한눈에", "| 용어 | 뜻 |")
+                .doesNotContain("바탕 설명", "정의 설명", "실무 설명", "정리 문장", "링크");
     }
 
 }
