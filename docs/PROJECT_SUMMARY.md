@@ -233,7 +233,7 @@ ADR(Architecture Decision Record)로 남겼고, 핵심 주장(인덱스 효과 �
 | 복습 추천 | `docs/10-review-recommendation.md`, `docs/adr/0004-*.md` |
 | Flyway | `docs/11-flyway-migrations.md` |
 | 오늘의 퀴즈 | `docs/12-daily-quiz.md`, `docs/adr/0005-*.md` |
-| LLM 문제 생성 | `docs/13-llm-problem-generation.md`, `docs/adr/0006-*.md` |
+| LLM 문제 생성 | `docs/14-llm-batch-automation.md`, `docs/adr/0006-*.md` |
 | 생성 배치 자동화 | `docs/14-llm-batch-automation.md` |
 | 개념 문서 생성·검수 | `docs/15-llm-concept-documents.md` |
 | **파이프라인 운영·코드 지도** | `docs/16-llm-pipeline-operations.md` |
