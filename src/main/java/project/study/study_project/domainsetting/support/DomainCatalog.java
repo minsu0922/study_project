@@ -11,8 +11,8 @@ import java.util.List;
  *
  * <p>앱(관리자 화면·API 서빙)은 {@code domain_setting} 테이블을 읽는 구현을 쓰고, 배치(날짜
  * 순환 생성기)는 {@code generated/_domain-settings.json} 파일을 읽는 구현을 쓴다. 두 프로세스가
- * DB 커넥션을 공유하지 않기 때문이다(docs/superpowers/specs/2026-09-22-domain-registry-design.md
- * 8절) — 배치는 GitHub Actions에서 별도로 돌고, 그 시점엔 앱 DB에 손이 안 닿는다.
+ * DB 커넥션을 공유하지 않기 때문이다(docs/21-domain-settings.md
+ * "값이 흐르는 길") — 배치는 GitHub Actions에서 별도로 돌고, 그 시점엔 앱 DB에 손이 안 닿는다.
  *
  * <h2>쓰는 순간에 읽어야 한다</h2>
  *

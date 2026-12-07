@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.regex.Pattern;
 
 /**
- * 분야 코드 — 예전 {@code Domain} enum의 자리를 잇는 값 타입(docs/superpowers/specs/2026-09-22-domain-registry-design.md).
+ * 분야 코드 — 예전 {@code Domain} enum의 자리를 잇는 값 타입(docs/21-domain-settings.md).
  *
  * <p><b>왜 그냥 String이 아닌가.</b> 분야 코드와 주제 문자열·제목이 모두 String이면 자리를 바꿔
  * 넘겨도 컴파일된다. enum이 막아 주던 그 실수를 이 타입이 계속 막는다.

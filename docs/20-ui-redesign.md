@@ -6,7 +6,6 @@
 [18](18-problem-list-ui.md) → [19](19-ui-refresh.md)에서 이어진다. 19가 "토큰 두 벌을
 한 벌로" 였다면, 이번은 **그 한 벌 위에 앱을 다시 지은** 작업이다.
 
-설계 합의문은 `docs/superpowers/specs/2026-09-06-ui-redesign-design.md`에 있다.
 
 ---
 

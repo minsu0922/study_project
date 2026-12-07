@@ -5,10 +5,7 @@
 > [14-llm-batch-automation](14-llm-batch-automation.md)(날짜 순환·과거 사고) ·
 > [16-llm-pipeline-operations](16-llm-pipeline-operations.md)(설정 표·운영 절차)
 >
-> 이 문서는 **지금 무엇이 있는가**를 남긴다. "왜 이 구조를 골랐나"의 논거는
-> `docs/superpowers/specs/2026-09-21-domain-settings-cms-design.md`(관리창 자체)와
-> `docs/superpowers/specs/2026-09-22-domain-registry-design.md`(화면에서 분야 추가·삭제,
-> `Domain` enum → `DomainCode` + 외래키)에 더 자세히 있다.
+> 이 문서는 **지금 무엇이 있는가**와 그 구조를 고른 이유를 함께 남긴다.
 
 ## 쉽게 말하면
 

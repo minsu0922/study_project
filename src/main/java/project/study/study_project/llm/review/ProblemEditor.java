@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
- * 편집 호출 — 정답을 아는 AI가 해설·오답 설명을 기준표(docs/superpowers/specs/2026-11-16-explanation-review-design.md)로
+ * 편집 호출 — 정답을 아는 AI가 해설·오답 설명을 기준표(docs/22-ai-review.md 11.1)로
  * 보고 고친 글을 낸다. 고친 글은 코드가 다시 검사해, 통과한 해설·오답 설명만 "고쳐 넣음"으로 내보낸다.
  * 질문 고침은 정답을 바꿀 수 있어 늘 제안으로만 둔다.
  */

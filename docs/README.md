@@ -34,6 +34,10 @@ CS(컴퓨터 과학) 개념을 정리해 두고 문제로 풀어 보는 학습 �
 | [26-learning-paths](26-learning-paths.md) | 학습 로드맵 — 추천·분야별·자바 코드 코스, 문서 한 편이 한 단계, 진도는 제출 기록에서 |
 | [28-content-flow](28-content-flow.md) | **콘텐츠 흐름도 (인수인계용)** — 문서·문제가 배치에서 검수를 거쳐 학습자에게 닿는 길, 판단 없이 사실만 |
 | [29-generated-publish](29-generated-publish.md) | 앱이 고친 파일을 배치로 보내기 (설계) — 관리 콘솔 버튼으로 현황 파일·원문 문서만 커밋·push, 사용자 작업을 건드리지 않는 점검 넷 |
+| [30-problem-discussion](30-problem-discussion.md) | 문제별 토론 — 푼 사람만 쓰고 누구나 읽는 토론방, 관리자 가림, 처음 설계와 바뀐 구조 |
+| [31-document-pipeline-steps](31-document-pipeline-steps.md) | 개념 문서 생성 단계 — 윤문·보존 대조, 독자 점검과 나란히 검수, 입문·심화 절 구조, 개념편 |
+| [32-problem-type-mix](32-problem-type-mix.md) | 문제 세트에 유형 섞기 — 초급 4·1·1·1, 중급 4·1, 재료 없는 유형은 객관식으로 |
+| [33-subway-map](33-subway-map.md) | 기술 노선도와 지하철 콘셉트 — 문서와 주제 잇기, 이어지는 주제, 불 켜기·레벨, 새 역, 자바 코드 노선 |
 | [GLOSSARY](GLOSSARY.md) | **용어집** — 이 저장소에서 쓰는 말과 쓰지 않는 말 (빠진 값 채우기·들여오기·현황 파일…) |
 | [adr/](adr/README.md) | 기술 결정 기록 (Architecture Decision Records) |
 
