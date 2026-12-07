@@ -11,7 +11,8 @@ $ErrorActionPreference = "Stop"
 
 function Get-Section([string]$body, [string]$name) {
     if (-not $body) { return "" }
-    $m = [regex]::Match($body, "(?ms)^##\s*$([regex]::Escape($name))\s*$(.*?)(?=^##\s|\z)")
+    # 패턴은 작은따옴표로 잇는다. 큰따옴표 안의 $(...)는 PowerShell이 명령으로 실행한다.
+    $m = [regex]::Match($body, '(?ms)^##\s*' + [regex]::Escape($name) + '\s*$(.*?)(?=^##\s|\z)')
     if (-not $m.Success) { return "" }
     $text = [regex]::Replace($m.Groups[1].Value, "(?s)<!--.*?-->", "")
     foreach ($line in $text -split "`r?`n") {
