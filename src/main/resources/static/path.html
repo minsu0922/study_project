@@ -152,8 +152,18 @@ const sumOf = (g, f) => g.reduce((n, s) => n + s[f], 0);
 
 /** 편 칩 — 문서 목록(documents.html)과 같은 생김새. 누르면 그 편 문서로, 맞힌 수는 로그인했을 때만 */
 function editionChips(g) {
-  if (g.length < 2 && !g[0].edition) return "";
-  return `<span class="doc-editions">${g.map(s => {
+  // 코스에 없는 편(추천 코스는 입문편만 담기도 한다)도 칩으로 잇는다. 그 칩은 진도 없이 문서로만 간다
+  const inCourse = new Set(g.map(s => s.documentSlug));
+  const extra = [...new Set(g.flatMap(s => s.otherEditions || []))].filter(slug => !inCourse.has(slug));
+  if (g.length < 2 && !g[0].edition && !extra.length) return "";
+  const rank = slug => ({ "개념편": 0, "심화편": 2 })[editionOfSlug(slug)] ?? 1;
+  const items = [...g, ...extra.map(slug => ({ slug }))]
+    .sort((a, b) => rank(a.documentSlug || a.slug || "") - rank(b.documentSlug || b.slug || ""));
+  return `<span class="doc-editions">${items.map(s => {
+    if (s.slug) {
+      const name = editionOfSlug(s.slug) || "입문편";
+      return `<a class="${editionClass(name)}" href="/document.html?slug=${encodeURIComponent(s.slug)}">${escapeHtml(name)}</a>`;
+    }
     const progress = !isLoggedIn() || !s.total || !s.solved ? "" : s.solved >= s.total ? " ✓" : ` ${s.solved}/${s.total}`;
     const name = editionNameOf(s);
     return s.documentSlug

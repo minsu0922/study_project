@@ -13,6 +13,7 @@ public record LearningPathDetail(
      * @param documentTitle 문서 단계의 문서 제목(= 단계 이름)
      * @param topicId       코드 단계의 코드 주제(자바 코드 노선의 역 번호). 주제 없는 코드 문제를 모은 단계와 문서 단계는 null
      * @param done          단계 문제를 전부 맞혔다
+     * @param otherEditions 같은 주제의 공개된 다른 편 slug. 코스에 없는 편도 화면이 칩으로 잇는다
      */
     public record StepItem(
             int seq,
@@ -23,7 +24,8 @@ public record LearningPathDetail(
             long total,
             long attempted,
             long solved,
-            boolean done
+            boolean done,
+            List<String> otherEditions
     ) {
     }
 }
