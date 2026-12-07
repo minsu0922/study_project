@@ -533,10 +533,10 @@ public class TopicQueueService {
             return;
         }
 
-        // 이웃은 같은 무리(안 쓴 것끼리, 쓴 것끼리)에서 찾는다. 목록은 무리별로 갈려 서므로,
+        // 이웃은 같은 무리(상자 유무 × 사용 여부)에서 찾는다. 목록은 positionsOf대로 무리별로 갈려 서므로,
         // 다른 무리의 줄과 맞바꾸면 화면에서는 한 칸도 안 움직인다
         List<TopicQueueItem> group = all.stream()
-                .filter(i -> i.isNeverUsed() == item.isNeverUsed())
+                .filter(i -> i.isNeverUsed() == item.isNeverUsed() && isBoxless(i) == isBoxless(item))
                 .toList();
         int at = indexOf(group, id);
         int target = direction == Direction.UP ? at - 1 : at + 1;
@@ -545,18 +545,13 @@ public class TopicQueueService {
         }
 
         TopicQueueItem neighbor = group.get(target);
-        // 두 값을 <바꾸기 전에> 붙잡아 둔다. 맞바꾼 뒤에 비교하면 neighbor는 이미 내 값이라
-        // 아래 조건이 <항상> 참이 되어, 멀쩡한 이동에도 보정이 끼어든다(테스트가 잡은 버그).
-        int mine = item.getSortOrder();
-        int theirs = neighbor.getSortOrder();
-        item.changeOrder(theirs);
-        neighbor.changeOrder(mine);
-
-        // 순서값이 같으면(옛 데이터나 흡수 과정에서 겹칠 수 있다) 맞바꿔도 목록이 그대로다.
-        // 그때는 이웃을 한 칸 밀어 확실히 갈라 준다 — "눌렀는데 안 움직인다"를 막는 보정.
-        if (mine == theirs) {
-            neighbor.changeOrder(mine + (direction == Direction.UP ? 1 : -1));
+        // 순서값이 겹친 줄이 있으면(옛 데이터·흡수, 2026-12-07에 5쌍) 맞바꿔도 그대로라 먼저 1부터 다시 매긴다
+        for (int i = 0; i < all.size(); i++) {
+            all.get(i).changeOrder(i + 1);
         }
+        int mine = item.getSortOrder();
+        item.changeOrder(neighbor.getSortOrder());
+        neighbor.changeOrder(mine);
         events.publishEvent(new TopicQueueChanged());
     }
 
