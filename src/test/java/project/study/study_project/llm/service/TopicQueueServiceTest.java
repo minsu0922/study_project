@@ -482,6 +482,37 @@ class TopicQueueServiceTest {
     }
 
     @Test
+    @DisplayName("아래로 이동은 상자 없는 줄을 건너 화면의 다음 줄과 바꾼다")
+    void moveDownSkipsBoxlessRanges() {
+        TopicQueueItem mtu = item(1L, TestDomains.NETWORK, "MTU", 1);
+        TopicQueueItem boxless = item(2L, TestDomains.NETWORK, "TCP와 UDP", 2);
+        boxless.editTopicBoxes(null, null);
+        TopicQueueItem key = item(3L, TestDomains.DATABASE, "기본키", 3);
+        when(repository.findById(1L)).thenReturn(Optional.of(mtu));
+        when(repository.findAllByKindOrderBySortOrderAsc(any())).thenReturn(List.of(mtu, boxless, key));
+
+        service.move(1L, TopicQueueService.Direction.DOWN);
+
+        assertThat(mtu.getSortOrder()).isEqualTo(3);
+        assertThat(key.getSortOrder()).isEqualTo(1);
+        assertThat(boxless.getSortOrder()).isEqualTo(2);
+    }
+
+    @Test
+    @DisplayName("순서값이 겹친 줄도 이동하면 1부터 다시 매겨 자리가 갈린다")
+    void moveRenumbersDuplicateOrders() {
+        TopicQueueItem a = item(1L, TestDomains.OS, "A", 5);
+        TopicQueueItem b = item(2L, TestDomains.OS, "B", 5);
+        TopicQueueItem c = item(3L, TestDomains.OS, "C", 5);
+        when(repository.findById(3L)).thenReturn(Optional.of(c));
+        when(repository.findAllByKindOrderBySortOrderAsc(any())).thenReturn(List.of(a, b, c));
+
+        service.move(3L, TopicQueueService.Direction.UP);
+
+        assertThat(List.of(a.getSortOrder(), b.getSortOrder(), c.getSortOrder())).containsExactly(1, 3, 2);
+    }
+
+    @Test
     @DisplayName("맨 위에서 위로 눌러도 아무 일도 일어나지 않는다 — 오류가 아니라 할 일이 없는 것")
     void moveUpAtTopDoesNothing() {
         TopicQueueItem first = item(1L, TestDomains.OS, "메모리 관리", 1);
