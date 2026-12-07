@@ -189,7 +189,7 @@ function renderBoxes(t) {
   if (t.kind === "CODE") { card.hidden = true; return; }   // 코드 문제 주제에는 문서가 없다
   const status = t.hasTopicBoxes
     ? `<span class="badge green">두 편 다 씀</span>`
-    : `<span class="badge orange">상자 없음 · 배치가 건너뜀</span>`;
+    : `<span class="badge orange">주제 없음 · 배치가 건너뜀</span>`;
   card.innerHTML = `
     <h2>글의 주제 ${status}</h2>
     <h3>입문편</h3><div class="doc-body">${topicBoxHtml(t.beginnerTopicBox)}</div>
