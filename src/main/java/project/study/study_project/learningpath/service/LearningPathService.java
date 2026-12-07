@@ -3,6 +3,7 @@ package project.study.study_project.learningpath.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import project.study.study_project.document.support.DocumentEditions;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
 import project.study.study_project.learningpath.domain.PathKey;
@@ -73,10 +74,14 @@ public class LearningPathService {
         CourseProgress progress = progressService.progressOf(userId, course);
         UserLearningPath started = userId == null ? null : mineByKey(userId).get(course.key().toString());
 
+        Set<String> publicSlugs = statsRepository.findPublicDocuments().stream()
+                .map(LearningPathStatsRepository.DocumentRow::getSlug).collect(Collectors.toSet());
         List<LearningPathDetail.StepItem> steps = course.steps().stream().map(s -> {
             CourseProgress.StepProgress p = progress.steps().get(s.seq() - 1);
+            List<String> others = DocumentEditions.otherEditionsOf(s.documentSlug()).stream()
+                    .filter(publicSlugs::contains).toList();
             return new LearningPathDetail.StepItem(s.seq(), s.title(), s.edition(), s.documentSlug(),
-                    s.topicId(), p.total(), p.attempted(), p.solved(), p.done());
+                    s.topicId(), p.total(), p.attempted(), p.solved(), p.done(), others);
         }).toList();
         return new LearningPathDetail(summaryOf(course, progress, started, null), steps);
     }
