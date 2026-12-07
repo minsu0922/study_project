@@ -19,7 +19,7 @@ import java.util.List;
  * 정식 문서(DB {@code document})가 원본 배치 파일의 최신본이 되게 한다.
  *
  * <p>둘이 어긋나면 문제 배치가 승인 뒤 고친 내용을 모른 채 옛 본문으로 문제를 만든다
- * (docs/REVIEW_2026-11-01-flow.md 순위 1).
+ * (docs/IMPROVEMENTS.md 2026-11-01 시점 점검 순위 1).
  *
  * <ul>
  *   <li>문서 관리에서 고치거나 되돌리면 커밋 직후 그 편을 맞춘다.</li>

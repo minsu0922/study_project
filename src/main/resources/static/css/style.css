@@ -3158,7 +3158,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
  * 이 제품이 내건 약속은 "매일 조금씩"이고, 매일 하는 행동은 폰에서 일어난다.
  * 그래서 여기서 손보는 것은 여백·글자 크기만이 아니라 <b>손으로 쓸 때 달라지는 것</b>이다:
  * 누를 수 있는 크기, 엄지가 닿는 위치, 스크롤해도 사라지면 안 되는 정보.
- * (2026-08-20 개편 — docs/REVIEW_2026-08-20 §2.1) */
+ * (2026-08-20 개편 — docs/IMPROVEMENTS.md 2026-08-20 시점 점검) */
 @media (max-width: 560px) {
   .container { padding-top: 18px; }
   .player-card { padding: 20px 16px; }

@@ -41,7 +41,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  *
  * <h2>왜 이 기능이 뒤늦게 생겼나</h2>
  *
- * <p>기능 점검(REVIEW_2026-09-07-features 4장)에서 나온 3순위다. 한 번 정한 비밀번호를
+ * <p>기능 점검(docs/IMPROVEMENTS.md 2026-09-07)에서 나온 3순위다. 한 번 정한 비밀번호를
  * <b>바꿀 수도, 계정을 지울 수도 없었다.</b> 가입 화면에 확인 칸을 넣어 오타로 잃는 일은
  * 막았지만(2026-09-07), 스스로 관리할 수단이 아예 없는 것은 그대로였다.
  *

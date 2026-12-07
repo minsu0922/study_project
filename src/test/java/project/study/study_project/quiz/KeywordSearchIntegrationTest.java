@@ -34,7 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  *
  * <h2>왜 필요해졌나</h2>
  *
- * <p>기능 점검(REVIEW_2026-09-07-features 3장)에서 나온 2순위다. 문제 목록은 도메인·난이도·
+ * <p>기능 점검(docs/IMPROVEMENTS.md 2026-09-07)에서 나온 2순위다. 문제 목록은 도메인·난이도·
  * 상태만, 문서 목록은 도메인만 받고 있어 <b>말로 찾는 길이 어디에도 없었다.</b>
  * 지금은 문제 98개라 필터로 견디지만, 이 프로젝트는 배치가 <b>매일 문제를 만들어 쌓는</b>
  * 구조다. 200~300개가 되면 "그 TIME_WAIT 문제 다시 보고 싶다"를 할 방법이 없어진다.
