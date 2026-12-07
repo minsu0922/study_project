@@ -1,0 +1,37 @@
+name: SR (서비스 요청)
+description: 오류 수정, 기능 개선·신규, 데이터 작업, 문서 요청을 접수한다
+title: "[SR] "
+labels: ["SR"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: 유형
+      description: 접수 뒤 같은 이름의 `유형:` 라벨을 단다
+      options:
+        - 오류
+        - 개선
+        - 신규
+        - 데이터
+        - 문서
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: 요청 내용
+      description: 무엇이 어떻게 되어야 하는가. 오류면 재현 순서와 실제 결과
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대 결과
+      description: 끝났다고 판단할 기준
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 요청 배경
+      description: 왜 필요한가 (선택)
