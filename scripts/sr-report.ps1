@@ -12,7 +12,7 @@ $ErrorActionPreference = "Stop"
 function Get-Section([string]$body, [string]$name) {
     if (-not $body) { return "" }
     # 패턴은 작은따옴표로 잇는다. 큰따옴표 안의 $(...)는 PowerShell이 명령으로 실행한다.
-    $m = [regex]::Match($body, '(?ms)^##\s*' + [regex]::Escape($name) + '\s*$(.*?)(?=^##\s|\z)')
+    $m = [regex]::Match($body, '(?ms)^#{2,3}\s*' + [regex]::Escape($name) + '\s*$(.*?)(?=^#{2,3}\s|\z)')
     if (-not $m.Success) { return "" }
     $text = [regex]::Replace($m.Groups[1].Value, "(?s)<!--.*?-->", "")
     foreach ($line in $text -split "`r?`n") {
@@ -28,15 +28,24 @@ function Format-Day($iso) {
 }
 
 $issues = gh issue list --label SR --state all --limit 1000 `
-    --json number,title,labels,createdAt,closedAt,state,closedByPullRequestsReferences | ConvertFrom-Json
+    --json number,title,body,labels,createdAt,closedAt,state,closedByPullRequestsReferences | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw "gh issue list 실패" }
 
 $rows = foreach ($i in ($issues | Sort-Object number)) {
-    if ($Since -and (Format-Day $i.createdAt) -lt $Since) { continue }
     $type = ($i.labels | Where-Object { $_.name -like "유형:*" } | Select-Object -First 1).name
     $prs = @($i.closedByPullRequestsReferences)
     $summary = ""; $test = ""; $prRef = ""
-    if ($prs.Count -gt 0 -and $prs[0].number) {
+    $opened = Format-Day $i.createdAt; $closed = Format-Day $i.closedAt
+    $legacy = [bool]($i.labels | Where-Object { $_.name -eq "이관" })
+    if ($legacy) {
+        # 이관 SR은 PR이 없다. 날짜·처리 내용·확인·커밋을 Issue 본문에서 읽는다.
+        $period = (Get-Section $i.body "실제 기간") -split "~"
+        if ($period.Count -ge 1 -and $period[0].Trim()) { $opened = $period[0].Trim() }
+        $closed = if ($period.Count -ge 2) { $period[1].Trim() } else { $opened }
+        $summary = Get-Section $i.body "처리 내용"
+        $test = Get-Section $i.body "확인"
+        $prRef = Get-Section $i.body "커밋"
+    } elseif ($prs.Count -gt 0 -and $prs[0].number) {
         $pr = gh pr view $prs[0].number --json number,body,mergeCommit | ConvertFrom-Json
         $summary = Get-Section $pr.body "처리 내용"
         $test = Get-Section $pr.body "테스트 결과"
@@ -47,15 +56,15 @@ $rows = foreach ($i in ($issues | Sort-Object number)) {
         "SR번호"   = "SR-$($i.number)"
         "유형"     = if ($type) { $type -replace "^유형:", "" } else { "" }
         "제목"     = $i.title -replace "^\[SR\]\s*", ""
-        "요청일"   = Format-Day $i.createdAt
-        "완료일"   = Format-Day $i.closedAt
+        "요청일"   = $opened
+        "완료일"   = $closed
         "처리 내용" = $summary
         "PR·커밋"  = $prRef
         "테스트 결과" = $test
-        "상태"     = if ($i.state -eq "CLOSED") { "완료" } else { "진행" }
+        "상태"     = if ($i.state -ne "CLOSED") { "진행" } elseif ($legacy) { "완료(이관)" } else { "완료" }
     }
 }
-$rows = @($rows)
+$rows = @($rows | Where-Object { -not $Since -or $_."요청일" -ge $Since } | Sort-Object "요청일", { [int]($_."SR번호" -replace '\D', '') })
 
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 $csv = Join-Path $OutDir "SR_LIST.csv"
