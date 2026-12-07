@@ -20,7 +20,7 @@ public final class ExplanationFormRule {
      * 해설 맨 끝의 다시 읽을 절 안내. 첫 따옴표 안이 절 이름이다. "'바탕이 되는 개념' 3단계 표를",
      * "'X' 절의 'Y' 항목을"처럼 뒤에 붙는 말은 받는다. 승인된 538문제 중 이런 꼴이 75개다(2026-11-17)
      */
-    private static final Pattern POINTER = Pattern.compile("\\((입문편|심화편|문서|이 글)의 '([^']+)'[^()]*다시 [^()]+\\)\\.?$");
+    private static final Pattern POINTER = Pattern.compile("\\((개념편|입문편|심화편|문서|이 글)의 '([^']+)'[^()]*다시 [^()]+\\)\\.?$");
     private static final Pattern HEADING = Pattern.compile("(?m)^#{2,4}\\s+(.+)$");
     private static final int MIN_STEPS = 3;
 
@@ -120,7 +120,7 @@ public final class ExplanationFormRule {
     }
 
     private static String editionOf(String slug) {
-        return slug.endsWith("-advanced") ? "심화편" : "입문편";
+        return slug.endsWith("-advanced") ? "심화편" : slug.endsWith("-concept") ? "개념편" : "입문편";
     }
 
     private static boolean hasHeading(String body, String section) {
