@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 160" role="img" aria-label="회복실 침대에 누운 환자에게 시계를 든 간호사가 들리세요라고 묻고 환자가 네라고 답한다. 벽의 확인표에는 30초 간격 칸마다 대답함 표시가 이어지고 마지막 칸은 비어 있다"><defs><marker id="failed-deploy-health-check-rollback-concept-1-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="failed-deploy-health-check-rollback-concept-1-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="failed-deploy-health-check-rollback-concept-1-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="failed-deploy-health-check-rollback-concept-1-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="failed-deploy-health-check-rollback-concept-1-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="10" y="118" width="140" height="20" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<path d="M14 138 V152 M146 138 V152" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70" cy="88" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M58 116 Q58 98 70 98 Q82 98 82 116 Z" class="cf-mut" fill="#5a5975"/>
+<rect x="56.775" y="44" width="26.45" height="23" rx="11.5" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<path d="M65 66.5 L70 73 L75 66.5" class="cs-ln cf-pp" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70" y="59.46" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">네</text>
+<circle cx="180" cy="84" r="7.5" class="cf-sc" fill="#4f46e5"/>
+<path d="M168 112 Q168 94 180 94 Q192 94 192 112 Z" class="cf-sc" fill="#4f46e5"/>
+<text x="180" y="126" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">간호사</text>
+<circle cx="196" cy="102" r="6" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="147.965" y="34" width="64.07" height="23" rx="11.5" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<path d="M175 56.5 L180 63 L185 56.5" class="cs-sc cf-ss" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="49.46" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">들리세요?</text>
+<rect x="238" y="14" width="154" height="116" rx="6" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="315" y="34" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">확인표</text>
+<rect x="248" y="50" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<path d="M255 62 L258.5 66 L265.5 57.5" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="276" y="50" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<path d="M283 62 L286.5 66 L293.5 57.5" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="304" y="50" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<path d="M311 62 L314.5 66 L321.5 57.5" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="332" y="50" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<path d="M339 62 L342.5 66 L349.5 57.5" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="360" y="50" width="24" height="24" rx="3" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="315" y="96" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">30초 간격</text>
+<text x="315" y="116" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">칸마다 대답함</text>
+</svg>

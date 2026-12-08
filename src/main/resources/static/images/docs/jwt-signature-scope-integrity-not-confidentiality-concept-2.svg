@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 230" role="img" aria-label="서버가 로그인한 사용자에게 role USER와 서명이 담긴 토큰을 건넨다. 사용자가 내용을 role ADMIN으로 고치고 서명은 그대로 둔 채 관리 화면을 요청하자, 서버가 비밀 키로 서명을 다시 계산해 맞지 않아 거절한다"><defs><marker id="jwt-signature-scope-integrity-not-confidentiality-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="jwt-signature-scope-integrity-not-confidentiality-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="jwt-signature-scope-integrity-not-confidentiality-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="jwt-signature-scope-integrity-not-confidentiality-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="jwt-signature-scope-integrity-not-confidentiality-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="60.5" y="8" width="120" height="30" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="120.5" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">사용자</text>
+<path d="M120.5 38 V212" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="241.5" y="8" width="120" height="30" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="301.5" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">서버</text>
+<path d="M301.5 38 V212" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="14" cy="66" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="70" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<path d="M297.5 70 L126.5 70" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#jwt-signature-scope-integrity-not-confidentiality-concept-2-asc)"/>
+<text x="211.0" y="64" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">토큰 role USER + 서명</text>
+<circle cx="14" cy="106" r="9" class="cf-bd" fill="#dc2626"/>
+<text x="14" y="110" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<rect x="39.90000000000002" y="94" width="161.19999999999996" height="24" rx="6" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="120.5" y="107.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">ADMIN으로 고침, 서명 그대로</text>
+<circle cx="14" cy="146" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="150" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<path d="M124.5 150 L295.5 150" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#jwt-signature-scope-integrity-not-confidentiality-concept-2-amut)"/>
+<text x="211.0" y="144" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">고친 토큰으로 관리 화면 요청</text>
+<circle cx="14" cy="186" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="190" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<rect x="227.94" y="174" width="147.11999999999998" height="24" rx="6" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="301.5" y="187.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">다시 계산 → 맞지 않음, 거절</text>
+</svg>

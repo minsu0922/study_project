@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 170" role="img" aria-label="가운데 학교 도장이 찍힌 홍길동 장려상 상장이 있다. 왼쪽 사람이 장려상을 대상으로 고쳐 쓰다가 도장과 어긋나 들키고, 오른쪽 지나가던 사람은 상장 글씨를 그냥 읽는다"><defs><marker id="jwt-signature-scope-integrity-not-confidentiality-concept-1-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="jwt-signature-scope-integrity-not-confidentiality-concept-1-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="jwt-signature-scope-integrity-not-confidentiality-concept-1-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="jwt-signature-scope-integrity-not-confidentiality-concept-1-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="jwt-signature-scope-integrity-not-confidentiality-concept-1-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="130" y="20" width="140" height="132" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<rect x="136" y="26" width="128" height="120" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<text x="200" y="50" text-anchor="middle" font-size="14" font-weight="700" class="cf-ink" fill="#1b1a3a">상장</text>
+<text x="200" y="76" text-anchor="middle" font-size="12" class="cf-ink" fill="#1b1a3a">홍길동</text>
+<text x="200" y="98" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">장려상</text>
+<circle cx="200" cy="126" r="13" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="200" y="131" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">인</text>
+<circle cx="36" cy="58" r="7.5" class="cf-bd" fill="#dc2626"/>
+<path d="M24 86 Q24 68 36 68 Q48 68 48 86 Z" class="cf-bd" fill="#dc2626"/>
+<rect x="25.92" y="108" width="76.16" height="19.5" rx="9.75" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.2"/>
+<text x="64" y="121.5" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">장려상 → 대상</text>
+<path d="M78 70 L160 96" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#jwt-signature-scope-integrity-not-confidentiality-concept-1-abd)" stroke-dasharray="5 4"/>
+<text x="64" y="152" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">도장과 어긋남</text>
+<circle cx="352" cy="58" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M340 86 Q340 68 352 68 Q364 68 364 86 Z" class="cf-mut" fill="#5a5975"/>
+<path d="M338 70 L266 80" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#jwt-signature-scope-integrity-not-confidentiality-concept-1-amut)" stroke-dasharray="5 4"/>
+<text x="352" y="120" text-anchor="middle" font-size="11" font-weight="700" class="cf-mut" fill="#5a5975">그냥 읽음</text>
+</svg>

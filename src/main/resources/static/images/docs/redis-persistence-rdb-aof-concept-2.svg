@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 170" role="img" aria-label="데이터베이스 디스크에서 읽기 막대는 길고 메모리 저장소에서 읽기 막대는 아주 짧다. 전원을 끄면 메모리 저장소의 데이터는 사라진다"><defs><marker id="redis-persistence-rdb-aof-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="redis-persistence-rdb-aof-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="redis-persistence-rdb-aof-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="redis-persistence-rdb-aof-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="redis-persistence-rdb-aof-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="140" y="34" text-anchor="end" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">DB 디스크에서 읽기</text>
+<rect x="150" y="20" width="236" height="22" rx="4" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<text x="140" y="80" text-anchor="end" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">메모리 저장소에서 읽기</text>
+<rect x="150" y="66" width="30" height="22" rx="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="165" cy="116" r="9" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="2"/>
+<path d="M165 104 V114" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="182" y="120" text-anchor="start" font-size="10.5" class="cf-bd" fill="#dc2626">전원 끄기</text>
+<text x="140" y="154" text-anchor="end" font-size="11" font-weight="700" class="cf-mut" fill="#5a5975">메모리 저장소</text>
+<rect x="150" y="140" width="120" height="22" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="210" y="155" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">데이터 사라짐</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 160" role="img" aria-label="왼쪽 접시 더미에는 아래부터 1, 2, 3번 접시가 쌓이고, 맨 위에 올리고 맨 위에서 집어 간다. 오른쪽 배식 줄에서는 새 손님이 줄 끝에 서고 맨 앞 1번 손님이 식판을 받는다"><defs><marker id="recursion-call-stack-overflow-concept-1-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="recursion-call-stack-overflow-concept-1-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="recursion-call-stack-overflow-concept-1-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="recursion-call-stack-overflow-concept-1-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="recursion-call-stack-overflow-concept-1-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="24" y="118" width="104" height="20" rx="6" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="76.0" y="129.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">1</text>
+<rect x="24" y="94" width="104" height="20" rx="6" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="76.0" y="105.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">2</text>
+<rect x="24" y="70" width="104" height="20" rx="6" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="76.0" y="81.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">3</text>
+<path d="M52 20 L52 66" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#recursion-call-stack-overflow-concept-1-asc)"/>
+<text x="52" y="14" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">올리기</text>
+<path d="M100 66 L100 20" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#recursion-call-stack-overflow-concept-1-asc)"/>
+<text x="100" y="14" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">집기</text>
+<text x="76" y="154" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">접시 더미</text>
+<rect x="176" y="50" width="48" height="60" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="200.0" y="81.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">배식대</text>
+<circle cx="246" cy="68" r="7.5" class="cf-rc" fill="#92400e"/>
+<path d="M234 96 Q234 78 246 78 Q258 78 258 96 Z" class="cf-rc" fill="#92400e"/>
+<text x="246" y="112" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">1</text>
+<circle cx="286" cy="68" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M274 96 Q274 78 286 78 Q298 78 298 96 Z" class="cf-mut" fill="#5a5975"/>
+<text x="286" y="112" text-anchor="middle" font-size="11" font-weight="700" class="cf-mut" fill="#5a5975">2</text>
+<circle cx="326" cy="68" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M314 96 Q314 78 326 78 Q338 78 338 96 Z" class="cf-mut" fill="#5a5975"/>
+<text x="326" y="112" text-anchor="middle" font-size="11" font-weight="700" class="cf-mut" fill="#5a5975">3</text>
+<circle cx="374" cy="68" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M362 96 Q362 78 374 78 Q386 78 386 96 Z" class="cf-mut" fill="#5a5975"/>
+<text x="374" y="112" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">새 손님</text>
+<text x="300" y="154" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">배식 줄</text>
+</svg>

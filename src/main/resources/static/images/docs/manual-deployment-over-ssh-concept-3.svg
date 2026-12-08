@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 244" role="img" aria-label="노트북과 서버 사이 순서. 노트북 안에서 빌드해 app.jar를 만들고, 자물쇠 달린 SSH로 app.jar를 복사하고, 옛 프로그램을 멈추고, app.jar를 실행하면 서버에서 실행 중이 된다"><defs><marker id="manual-deployment-over-ssh-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="manual-deployment-over-ssh-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="manual-deployment-over-ssh-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="manual-deployment-over-ssh-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="manual-deployment-over-ssh-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="60.5" y="8" width="120" height="30" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="120.5" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">노트북</text>
+<path d="M120.5 38 V212" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="241.5" y="8" width="120" height="30" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="301.5" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">서버</text>
+<path d="M301.5 38 V212" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="14" cy="66" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="70" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<rect x="62.78" y="54" width="115.44" height="24" rx="6" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="120.5" y="67.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">빌드 → app.jar 생김</text>
+<circle cx="14" cy="106" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="110" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<path d="M124.5 110 L295.5 110" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#manual-deployment-over-ssh-concept-3-asc)"/>
+<text x="211.0" y="104" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">SSH로 app.jar 복사</text>
+<circle cx="14" cy="146" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="150" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<path d="M124.5 150 L295.5 150" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#manual-deployment-over-ssh-concept-3-asc)"/>
+<text x="211.0" y="144" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">옛 프로그램 멈춤</text>
+<circle cx="14" cy="186" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="190" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<path d="M124.5 190 L295.5 190" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#manual-deployment-over-ssh-concept-3-asc)"/>
+<text x="211.0" y="184" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">app.jar 실행</text>
+<path d="M139.0 109 V106 A3.5 3.5 0 0 1 146.0 106 V109" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="137.5" y="109" width="10" height="8" rx="1.5" class="cf-sc" fill="#4f46e5"/>
+<path d="M139.0 149 V146 A3.5 3.5 0 0 1 146.0 146 V149" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="137.5" y="149" width="10" height="8" rx="1.5" class="cf-sc" fill="#4f46e5"/>
+<path d="M139.0 189 V186 A3.5 3.5 0 0 1 146.0 186 V189" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="137.5" y="189" width="10" height="8" rx="1.5" class="cf-sc" fill="#4f46e5"/>
+<rect x="257.5" y="208" width="88" height="24" rx="12" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="301.5" y="221.4" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">실행 중</text>
+</svg>

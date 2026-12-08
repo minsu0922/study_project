@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 200" role="img" aria-label="프로세스 안에서 코드, 데이터, 힙은 스레드가 함께 쓰고, 스레드 1, 2, 3의 스택은 각자 쓴다. 새 스레드 4를 만들면 스택 칸이 하나 더 생긴다"><defs><marker id="what-a-new-thread-adds-in-memory-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="what-a-new-thread-adds-in-memory-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="what-a-new-thread-adds-in-memory-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="what-a-new-thread-adds-in-memory-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="what-a-new-thread-adds-in-memory-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="8" y="8" width="384" height="184" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="24" y="30" text-anchor="start" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">프로세스</text>
+<text x="200" y="52" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">함께 씀</text>
+<rect x="24" y="60" width="112" height="34" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="80.0" y="78.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">코드</text>
+<rect x="144" y="60" width="112" height="34" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="200.0" y="78.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">데이터</text>
+<rect x="264" y="60" width="112" height="34" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="320.0" y="78.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">힙</text>
+<text x="150" y="120" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">각자 씀</text>
+<rect x="24" y="128" width="84" height="46" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="66.0" y="144.7" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 1</text>
+<text x="66.0" y="160.2" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">스택</text>
+<rect x="114" y="128" width="84" height="46" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="156.0" y="144.7" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 2</text>
+<text x="156.0" y="160.2" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">스택</text>
+<rect x="204" y="128" width="84" height="46" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="246.0" y="144.7" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 3</text>
+<text x="246.0" y="160.2" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">스택</text>
+<rect x="296" y="128" width="84" height="46" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="338.0" y="144.7" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 4</text>
+<text x="338.0" y="160.2" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">스택</text>
+<text x="338" y="120" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">새 스레드</text>
+</svg>

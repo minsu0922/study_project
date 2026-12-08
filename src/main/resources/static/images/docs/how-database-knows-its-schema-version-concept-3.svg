@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 312" role="img" aria-label="앱이 시작하면 Flyway가 데이터베이스의 기록 테이블을 읽고 V2까지라는 답을 받는다. 파일 목록 V1부터 V4와 비교해 V3, V4를 고르고, V3과 V4를 실행한 뒤 기록 테이블에 두 줄을 더한다"><defs><marker id="how-database-knows-its-schema-version-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="how-database-knows-its-schema-version-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="how-database-knows-its-schema-version-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="how-database-knows-its-schema-version-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="how-database-knows-its-schema-version-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="35.00000000000001" y="8" width="110.66666666666667" height="30" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="90.33333333333334" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">앱</text>
+<path d="M90.33333333333334 38 V292" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="155.66666666666666" y="8" width="110.66666666666667" height="30" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="211.0" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">Flyway</text>
+<path d="M211.0 38 V292" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="276.33333333333337" y="8" width="110.66666666666667" height="30" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="331.6666666666667" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">데이터베이스</text>
+<path d="M331.6666666666667 38 V292" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="14" cy="66" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="70" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<path d="M94.33333333333334 70 L205.0 70" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#how-database-knows-its-schema-version-concept-3-amut)"/>
+<text x="150.66666666666669" y="64" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">앱 시작</text>
+<circle cx="14" cy="106" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="110" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<path d="M215.0 110 L325.6666666666667 110" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#how-database-knows-its-schema-version-concept-3-amut)"/>
+<text x="271.33333333333337" y="104" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">기록 테이블 읽기</text>
+<circle cx="14" cy="146" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="150" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<path d="M327.6666666666667 150 L217.0 150" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#how-database-knows-its-schema-version-concept-3-amut)"/>
+<text x="271.33333333333337" y="144" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">V2까지</text>
+<circle cx="14" cy="186" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="190" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<rect x="146.95499999999998" y="174" width="128.09000000000003" height="24" rx="6" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="211.0" y="187.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">V1~V4와 비교 → V3 V4</text>
+<circle cx="14" cy="226" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="230" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">5</text>
+<path d="M215.0 230 L325.6666666666667 230" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#how-database-knows-its-schema-version-concept-3-asc)"/>
+<text x="271.33333333333337" y="224" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">V3, V4 실행</text>
+<circle cx="14" cy="266" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="270" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">6</text>
+<path d="M215.0 270 L325.6666666666667 270" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#how-database-knows-its-schema-version-concept-3-asc)"/>
+<text x="271.33333333333337" y="264" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">기록에 V3 V4 추가</text>
+</svg>

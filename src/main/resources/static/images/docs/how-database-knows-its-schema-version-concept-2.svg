@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 210" role="img" aria-label="개발자가 손으로 nickname 칸을 더하는 SQL을 실행하자 내 노트북의 회원 테이블에만 nickname이 있고, 팀원 노트북과 운영 서버에는 없다. 운영 서버에 새 코드를 올리면 오류가 난다"><defs><marker id="how-database-knows-its-schema-version-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="how-database-knows-its-schema-version-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="how-database-knows-its-schema-version-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="how-database-knows-its-schema-version-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="how-database-knows-its-schema-version-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="8" y="74" width="124" height="48" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="70.0" y="91.7" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">손으로 실행한 SQL</text>
+<text x="70.0" y="107.2" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">+ nickname</text>
+<rect x="190" y="10" width="130" height="44" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="255.0" y="25.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">내 노트북</text>
+<text x="255.0" y="41.6" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">nickname 있음</text>
+<path d="M132 98 L186 32" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#how-database-knows-its-schema-version-concept-2-amut)"/>
+<rect x="190" y="74" width="130" height="44" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="255.0" y="89.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">팀원 노트북</text>
+<text x="255.0" y="105.6" text-anchor="middle" font-size="11" class="cf-bd" fill="#dc2626">nickname 없음</text>
+<path d="M132 98 L186 96" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#how-database-knows-its-schema-version-concept-2-amut)"/>
+<rect x="190" y="138" width="130" height="44" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="255.0" y="153.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">운영 서버</text>
+<text x="255.0" y="169.6" text-anchor="middle" font-size="11" class="cf-bd" fill="#dc2626">nickname 없음</text>
+<path d="M132 98 L186 160" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#how-database-knows-its-schema-version-concept-2-amut)"/>
+<path d="M320 160 L340 160" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#how-database-knows-its-schema-version-concept-2-abd)"/>
+<rect x="342" y="144" width="50" height="32" rx="8" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="367.0" y="161.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-bd" fill="#dc2626">오류</text>
+<text x="326" y="200" text-anchor="middle" font-size="10.5" class="cf-bd" fill="#dc2626">새 코드 올리면</text>
+</svg>

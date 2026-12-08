@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 156" role="img" aria-label="본점 주방의 요리사가 완성품 밀키트 상자를 트럭에 실어 불 꺼진 무인 분점으로 보내고, 자물쇠 달린 전화선으로 진열대에 올리라고 지시한다"><defs><marker id="manual-deployment-over-ssh-concept-1-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="manual-deployment-over-ssh-concept-1-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="manual-deployment-over-ssh-concept-1-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="manual-deployment-over-ssh-concept-1-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="manual-deployment-over-ssh-concept-1-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="77.0" y="6" width="82.0" height="23" rx="11.5" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<path d="M113 28.5 L118 35 L123 28.5" class="cs-sc cf-ss" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="21.46" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">진열대에 올려</text>
+<path d="M58 52 V40 H296" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M186.5 39 V36 A3.5 3.5 0 0 1 193.5 36 V39" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="185" y="39" width="10" height="8" rx="1.5" class="cf-sc" fill="#4f46e5"/>
+<circle cx="40" cy="60" r="7.5" class="cf-sc" fill="#4f46e5"/>
+<path d="M28 88 Q28 70 40 70 Q52 70 52 88 Z" class="cf-sc" fill="#4f46e5"/>
+<text x="40" y="102" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">요리사</text>
+<rect x="52" y="66" width="8" height="12" rx="2" class="cf-ink" fill="#1b1a3a"/>
+<rect x="96" y="72" width="74" height="40" rx="3" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<rect x="104" y="80" width="58" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="133.0" y="93.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">완성품</text>
+<rect x="170" y="84" width="30" height="28" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<circle cx="116" cy="116" r="6" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<circle cx="184" cy="116" r="6" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<path d="M206 94 L290 94" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#manual-deployment-over-ssh-concept-1-asc)"/>
+<text x="150" y="142" text-anchor="middle" font-size="11" class="cf-mut" fill="#5a5975">트럭에 실어 보냄</text>
+<rect x="296" y="24" width="96" height="120" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="298" y="26" width="92" height="116" rx="3" class="cf-ink" fill="#1b1a3a" fill-opacity="0.07"/>
+<text x="344" y="46" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">무인 분점</text>
+<text x="344" y="62" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">불 꺼짐</text>
+<path d="M306 96 H382 M306 118 H382" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="344" y="136" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">빈 진열대</text>
+</svg>

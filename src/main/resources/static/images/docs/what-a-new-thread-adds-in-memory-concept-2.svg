@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 200" role="img" aria-label="0초부터 스레드 1, 2, 3이 요청 A, B, C를 동시에 처리한다. 스레드가 하나뿐이면 요청 A, B, C를 차례로 처리해 세 배 걸린다"><defs><marker id="what-a-new-thread-adds-in-memory-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="what-a-new-thread-adds-in-memory-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="what-a-new-thread-adds-in-memory-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="what-a-new-thread-adds-in-memory-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="what-a-new-thread-adds-in-memory-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="78" y="28.0" text-anchor="end" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">스레드 1</text>
+<rect x="86.0" y="10" width="96.85000000000002" height="28" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="134.425" y="28.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">요청 A</text>
+<text x="78" y="66.0" text-anchor="end" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">스레드 2</text>
+<rect x="86.0" y="48" width="96.85000000000002" height="28" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="134.425" y="66.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">요청 B</text>
+<text x="78" y="104.0" text-anchor="end" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">스레드 3</text>
+<rect x="86.0" y="86" width="96.85000000000002" height="28" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="134.425" y="104.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">요청 C</text>
+<text x="78" y="142.0" text-anchor="end" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">스레드 하나</text>
+<rect x="86.0" y="124" width="96.85000000000002" height="28" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="134.425" y="142.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="182.85000000000002" y="124" width="96.85000000000002" height="28" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="231.27500000000003" y="142.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">B</text>
+<rect x="279.70000000000005" y="124" width="96.84999999999997" height="28" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="328.125" y="142.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">C</text>
+<path d="M86 162 H384" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M86.0 162 V166" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="86.0" y="178" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">0초</text>
+<path d="M384.0 162 V166" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="384.0" y="178" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">1초</text>
+</svg>

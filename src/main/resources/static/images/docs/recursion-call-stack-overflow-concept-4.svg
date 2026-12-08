@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 180" role="img" aria-label="왼쪽 세로 상자 스택은 위쪽 입구 하나로 넣고 꺼내며 안에 아래부터 1, 2, 3이 있어 다음에 나올 칸은 3이다. 오른쪽 가로 상자 큐는 오른쪽 끝으로 넣고 왼쪽 끝으로 꺼내며 안에 왼쪽부터 1, 2, 3이 있어 다음에 나올 칸은 1이다"><defs><marker id="recursion-call-stack-overflow-concept-4-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="recursion-call-stack-overflow-concept-4-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="recursion-call-stack-overflow-concept-4-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="recursion-call-stack-overflow-concept-4-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="recursion-call-stack-overflow-concept-4-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="80" y="176" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">스택</text>
+<path d="M40 52 V160 H120 V52" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="46" y="130" width="68" height="28" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="80.0" y="145.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">1</text>
+<rect x="46" y="96" width="68" height="28" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="80.0" y="111.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">2</text>
+<rect x="46" y="62" width="68" height="28" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="80.0" y="77.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">3</text>
+<path d="M62 6 L62 40" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#recursion-call-stack-overflow-concept-4-amut)"/>
+<path d="M98 40 L98 6" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#recursion-call-stack-overflow-concept-4-asc)"/>
+<text x="40" y="24" text-anchor="end" font-size="10" class="cf-mut" fill="#5a5975">넣기</text>
+<text x="106" y="24" text-anchor="start" font-size="10" class="cf-sc" fill="#4f46e5">꺼내기</text>
+<text x="274" y="176" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">큐</text>
+<path d="M200 70 H350 M200 120 H350" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="204" y="78" width="44" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="226.0" y="96.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">1</text>
+<rect x="254" y="78" width="44" height="34" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="276.0" y="96.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">2</text>
+<rect x="304" y="78" width="44" height="34" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="326.0" y="96.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">3</text>
+<path d="M392 95 L356 95" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#recursion-call-stack-overflow-concept-4-amut)"/>
+<text x="374" y="86" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">넣기</text>
+<path d="M198 95 L160 95" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#recursion-call-stack-overflow-concept-4-asc)"/>
+<text x="176" y="86" text-anchor="middle" font-size="10" class="cf-sc" fill="#4f46e5">꺼내기</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 160" role="img" aria-label="스택의 회원 저장 칸은 메서드가 시작해서 끝날 때까지만 짧게 있고 끝나면 치운다. 힙의 회원 객체는 같은 때 생겨 메서드가 끝난 뒤에도 이어지다가 아무도 가리키지 않으면 치운다"><defs><marker id="jvm-stack-heap-memory-error-distinction-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="62" y="51.0" text-anchor="end" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">스택 칸</text>
+<rect x="101.4" y="30" width="94.19999999999999" height="34" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="148.5" y="51.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">회원 저장 칸</text>
+<text x="62" y="97.0" text-anchor="end" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">힙 객체</text>
+<rect x="101.4" y="76" width="251.20000000000002" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="227.0" y="97.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">회원 객체</text>
+<path d="M70 122 H384" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M195.6 22 V122" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="195.6" y="16" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">메서드 끝</text>
+<text x="203.6" y="51" text-anchor="start" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">치움</text>
+<text x="384.0" y="138" text-anchor="end" font-size="10.5" class="cf-sc" fill="#4f46e5">아무도 안 가리키면 치움</text>
+<text x="72.0" y="138" text-anchor="start" font-size="10" class="cf-mut" fill="#5a5975">시간 →</text>
+</svg>

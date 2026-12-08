@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 160" role="img" aria-label="손님의 주문서를 홀 직원이 받아 주방장에게 넘기고, 주방장은 주문서를 보고 요리하며 창고 직원과 재료를 주고받는다. 창고 직원이 보는 장부에는 창고 밖 반출 금지 표시가 있다"><defs><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-1-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-1-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-1-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-1-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-1-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<circle cx="26" cy="38" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M14 66 Q14 48 26 48 Q38 48 38 66 Z" class="cf-mut" fill="#5a5975"/>
+<text x="26" y="80" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">손님</text>
+<circle cx="110" cy="38" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M98 66 Q98 48 110 48 Q122 48 122 66 Z" class="cf-mut" fill="#5a5975"/>
+<text x="110" y="80" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">홀 직원</text>
+<circle cx="210" cy="38" r="7.5" class="cf-sc" fill="#4f46e5"/>
+<path d="M198 66 Q198 48 210 48 Q222 48 222 66 Z" class="cf-sc" fill="#4f46e5"/>
+<text x="210" y="80" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">주방장</text>
+<circle cx="330" cy="38" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M318 66 Q318 48 330 48 Q342 48 342 66 Z" class="cf-mut" fill="#5a5975"/>
+<text x="330" y="80" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">창고 직원</text>
+<path d="M40 52 L94 52" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-1-amut)"/>
+<path d="M126 52 L192 52" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-1-asc)"/>
+<text x="159" y="40" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">주문서</text>
+<path d="M228 52 L312 52" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-1-arc)" marker-start="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-1-arc)"/>
+<text x="270" y="40" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">재료</text>
+<rect x="278" y="102" width="114" height="46" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="335.0" y="118.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">장부</text>
+<text x="335.0" y="134.6" text-anchor="middle" font-size="11" class="cf-rc" fill="#92400e">창고 밖 반출 금지</text>
+</svg>

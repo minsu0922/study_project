@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 312" role="img" aria-label="서버가 Redis 메모리에 값 A와 값 B를 쓰고, 메모리가 디스크 파일에 A B를 남긴다. 값 C를 쓴 뒤 Redis가 멈춰 메모리가 비고, 다시 켜지면 디스크에서 A B만 읽어 와 C는 없다"><defs><marker id="redis-persistence-rdb-aof-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="redis-persistence-rdb-aof-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="redis-persistence-rdb-aof-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="redis-persistence-rdb-aof-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="redis-persistence-rdb-aof-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="35.00000000000001" y="8" width="110.66666666666667" height="30" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="90.33333333333334" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">서버</text>
+<path d="M90.33333333333334 38 V292" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="155.66666666666666" y="8" width="110.66666666666667" height="30" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="211.0" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">Redis 메모리</text>
+<path d="M211.0 38 V292" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="276.33333333333337" y="8" width="110.66666666666667" height="30" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="331.6666666666667" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">디스크 파일</text>
+<path d="M331.6666666666667 38 V292" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="14" cy="66" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="70" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<path d="M94.33333333333334 70 L205.0 70" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#redis-persistence-rdb-aof-concept-3-amut)"/>
+<text x="150.66666666666669" y="64" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">값 A, 값 B 쓰기</text>
+<circle cx="14" cy="106" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="110" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<path d="M215.0 110 L325.6666666666667 110" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#redis-persistence-rdb-aof-concept-3-asc)"/>
+<text x="271.33333333333337" y="104" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">남기기: A B</text>
+<circle cx="14" cy="146" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="150" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<path d="M94.33333333333334 150 L205.0 150" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#redis-persistence-rdb-aof-concept-3-amut)"/>
+<text x="150.66666666666669" y="144" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">값 C 쓰기</text>
+<circle cx="14" cy="186" r="9" class="cf-bd" fill="#dc2626"/>
+<text x="14" y="190" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<rect x="140.41000000000003" y="174" width="141.17999999999995" height="24" rx="6" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="211.0" y="187.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">Redis 멈춤 → 메모리 비움</text>
+<circle cx="14" cy="226" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="230" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">5</text>
+<path d="M327.6666666666667 230 L217.0 230" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#redis-persistence-rdb-aof-concept-3-asc)"/>
+<text x="271.33333333333337" y="224" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">다시 켜짐 → A B 읽어 옴</text>
+<circle cx="14" cy="266" r="9" class="cf-bd" fill="#dc2626"/>
+<text x="14" y="270" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">6</text>
+<rect x="181.935" y="254" width="58.13" height="24" rx="6" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="211.0" y="267.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">C는 없음</text>
+</svg>

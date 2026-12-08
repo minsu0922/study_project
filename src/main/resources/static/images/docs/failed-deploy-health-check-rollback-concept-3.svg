@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 216" role="img" aria-label="시작 중에서 첫 대답에 성공하면 정상이 되고, 정상은 30초마다 대답에 성공하며 정상으로 돌아온다. 잇달아 대답에 실패하면 비정상이 되고, 옛 판 태그로 다시 띄우는 롤백을 한다"><defs><marker id="failed-deploy-health-check-rollback-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="failed-deploy-health-check-rollback-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="failed-deploy-health-check-rollback-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="failed-deploy-health-check-rollback-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="failed-deploy-health-check-rollback-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<circle cx="58" cy="100" r="34" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="2"/>
+<text x="58" y="105" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-ink" fill="#1b1a3a">시작 중</text>
+<circle cx="200" cy="100" r="34" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="200" y="105" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-sc" fill="#4f46e5">정상</text>
+<circle cx="342" cy="100" r="34" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="2"/>
+<text x="342" y="105" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-bd" fill="#dc2626">비정상</text>
+<path d="M94 100 L162 100" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#failed-deploy-health-check-rollback-concept-3-asc)"/>
+<text x="128" y="90" text-anchor="middle" font-size="10" class="cf-sc" fill="#4f46e5">첫 대답 성공</text>
+<path d="M236 100 L304 100" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#failed-deploy-health-check-rollback-concept-3-abd)"/>
+<text x="270" y="90" text-anchor="middle" font-size="10" class="cf-bd" fill="#dc2626">잇달아 실패</text>
+<path d="M186 69 C176 30 224 30 214 69" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M215 64 L214 68" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#failed-deploy-health-check-rollback-concept-3-asc)"/>
+<text x="200" y="22" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">30초마다 대답 성공</text>
+<path d="M342 134 L342 160" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#failed-deploy-health-check-rollback-concept-3-abd)"/>
+<rect x="272" y="162" width="120" height="44" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="332.0" y="177.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">롤백</text>
+<text x="332.0" y="193.6" text-anchor="middle" font-size="11" class="cf-rc" fill="#92400e">옛 판 태그로 다시 띄움</text>
+</svg>

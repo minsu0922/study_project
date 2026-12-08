@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 190" role="img" aria-label="왼쪽 서비스에는 new로 직접 만든 리포지토리가 용접되어 붙어 있어 가짜 리포지토리가 들어가지 못하고 튕긴다. 오른쪽 서비스에는 빈 꽂는 구멍이 있어 진짜와 가짜 리포지토리를 번갈아 꽂는다"><defs><marker id="why-constructor-injection-in-spring-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="why-constructor-injection-in-spring-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="why-constructor-injection-in-spring-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="why-constructor-injection-in-spring-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="why-constructor-injection-in-spring-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="110" y="6" width="74" height="26" rx="8" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="147.0" y="20.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-mut" fill="#5a5975">가짜</text>
+<path d="M146 32 L146 50" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#why-constructor-injection-in-spring-concept-2-amut)"/>
+<path d="M140 54 L152 66 M152 54 L140 66" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="8" y="64" width="176" height="86" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="96" y="84" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">서비스</text>
+<rect x="40" y="98" width="112" height="36" rx="8" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="96.0" y="117.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-bd" fill="#dc2626">리포지토리</text>
+<path d="M36 104 L44 110 M36 112 L44 118 M36 120 L44 126" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M148 104 L156 110 M148 112 L156 118 M148 120 L156 126" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="96" y="172" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">new로 직접 만듦</text>
+<rect x="222" y="6" width="74" height="26" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="259.0" y="20.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">진짜</text>
+<rect x="318" y="6" width="74" height="26" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="355.0" y="20.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">가짜</text>
+<rect x="216" y="64" width="176" height="86" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="224" y="84" text-anchor="start" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">서비스</text>
+<rect x="264" y="98" width="80" height="36" rx="6" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="304" y="121" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">꽂는 구멍</text>
+<path d="M259 32 L290 94" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#why-constructor-injection-in-spring-concept-2-asc)"/>
+<path d="M355 32 L318 94" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#why-constructor-injection-in-spring-concept-2-arc)" stroke-dasharray="5 4"/>
+<text x="304" y="172" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">바꿔 꽂음</text>
+</svg>

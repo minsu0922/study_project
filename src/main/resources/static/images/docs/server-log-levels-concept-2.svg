@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 166" role="img" aria-label="02:00부터 02:50까지 INFO 줄이 촘촘히 찍힌다. 02:40과 02:55에 WARN DB 연결 느림, 03:05에 ERROR DB 연결 실패가 찍히고 그 뒤로는 서버가 멈춰 아무 줄도 없다"><defs><marker id="server-log-levels-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="server-log-levels-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="server-log-levels-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="server-log-levels-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="server-log-levels-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="52" y="50" text-anchor="end" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">ERROR</text>
+<path d="M60 46 H384" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="52" y="90" text-anchor="end" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">WARN</text>
+<path d="M60 86 H384" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="52" y="124" text-anchor="end" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">INFO</text>
+<path d="M60 120 H384" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="60.0" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="83.14285714285714" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="106.28571428571428" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="129.42857142857144" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="152.57142857142856" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="175.71428571428572" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="198.85714285714286" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="222.0" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="245.14285714285714" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="268.2857142857143" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="291.42857142857144" cy="120" r="4" class="cf-sc" fill="#4f46e5"/>
+<circle cx="245.14285714285714" cy="86" r="5.5" class="cf-rc" fill="#92400e"/>
+<circle cx="314.57142857142856" cy="86" r="5.5" class="cf-rc" fill="#92400e"/>
+<text x="245.14285714285714" y="104" text-anchor="middle" font-size="10" class="cf-rc" fill="#92400e">DB 연결 느림</text>
+<text x="318.57142857142856" y="72" text-anchor="middle" font-size="10" class="cf-rc" fill="#92400e">DB 연결 느림</text>
+<circle cx="360.85714285714283" cy="46" r="7" class="cf-bd" fill="#dc2626"/>
+<text x="348.85714285714283" y="30" text-anchor="end" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">DB 연결 실패 → 서버 멈춤</text>
+<rect x="369.85714285714283" y="36" width="14.142857142857167" height="92" rx="2" class="cf-mut" fill="#5a5975" fill-opacity="0.12"/>
+<path d="M60 136 H384" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60.0 136 V140" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.0" y="154" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">02:00</text>
+<path d="M152.57142857142856 136 V140" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="152.57142857142856" y="154" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">02:20</text>
+<path d="M245.14285714285714 136 V140" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="245.14285714285714" y="154" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">02:40</text>
+<path d="M337.7142857142857 136 V140" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="337.7142857142857" y="154" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">03:00</text>
+</svg>

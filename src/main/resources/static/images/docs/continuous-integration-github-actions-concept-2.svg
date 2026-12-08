@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 150" role="img" aria-label="월요일부터 금요일까지. 사람이 검사하면 월요일과 화요일만 검사하고 바쁜 수요일부터는 건너뛰어 목요일에 깨진 코드가 들어간다. 기계가 검사하면 push마다 빠짐없이 검사하고 목요일에 깨진 코드를 막는다"><defs><marker id="continuous-integration-github-actions-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="continuous-integration-github-actions-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="continuous-integration-github-actions-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="continuous-integration-github-actions-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="continuous-integration-github-actions-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="82" y="31.0" text-anchor="end" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">사람이 검사</text>
+<rect x="90.0" y="10" width="58.80000000000001" height="34" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="119.4" y="31.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">검사</text>
+<rect x="148.8" y="10" width="58.79999999999998" height="34" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="178.2" y="31.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">검사</text>
+<rect x="207.6" y="10" width="58.79999999999998" height="34" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="266.4" y="10" width="58.80000000000001" height="34" rx="4" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="295.79999999999995" y="31.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">깨진 코드</text>
+<rect x="325.2" y="10" width="58.80000000000001" height="34" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="82" y="77.0" text-anchor="end" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">기계가 검사</text>
+<rect x="90.0" y="56" width="58.80000000000001" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="119.4" y="77.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">검사</text>
+<rect x="148.8" y="56" width="58.79999999999998" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="178.2" y="77.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">검사</text>
+<rect x="207.6" y="56" width="58.79999999999998" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="237.0" y="77.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">검사</text>
+<rect x="266.4" y="56" width="58.80000000000001" height="34" rx="4" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="295.79999999999995" y="77.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">막음</text>
+<rect x="325.2" y="56" width="58.80000000000001" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="354.6" y="77.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">검사</text>
+<path d="M90 102 H384" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="119.4" y="118" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">월</text>
+<text x="178.2" y="118" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">화</text>
+<text x="237.0" y="118" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">수</text>
+<text x="295.79999999999995" y="118" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">목</text>
+<text x="354.6" y="118" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">금</text>
+<text x="237.0" y="31" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">건너뜀</text>
+</svg>

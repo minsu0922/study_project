@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 226" role="img" aria-label="push가 빌드로, 빌드가 테스트로 간다. 빌드가 실패하면 빌드 실패, 테스트가 통과하면 성공, 테스트가 실패하면 테스트 실패로 갈리고, 실패한 갈래는 개발자에게 알림을 보낸다"><defs><marker id="continuous-integration-github-actions-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="continuous-integration-github-actions-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="continuous-integration-github-actions-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="continuous-integration-github-actions-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="continuous-integration-github-actions-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="30" y="74" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">push</text>
+<path d="M52 80 L84 80" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#continuous-integration-github-actions-concept-3-amut)"/>
+<rect x="86" y="62" width="84" height="36" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="128.0" y="81.8" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-ink" fill="#1b1a3a">빌드</text>
+<path d="M170 80 L204 80" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#continuous-integration-github-actions-concept-3-asc)"/>
+<rect x="206" y="62" width="84" height="36" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="248.0" y="81.8" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-ink" fill="#1b1a3a">테스트</text>
+<path d="M290 72 L310 34" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#continuous-integration-github-actions-concept-3-asc)"/>
+<rect x="312" y="14" width="80" height="32" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="352.0" y="31.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">성공</text>
+<path d="M128 98 L128 128" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#continuous-integration-github-actions-concept-3-abd)"/>
+<rect x="86" y="130" width="84" height="30" rx="8" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="128.0" y="146.4" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-bd" fill="#dc2626">빌드 실패</text>
+<path d="M290 88 L310 136" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#continuous-integration-github-actions-concept-3-abd)"/>
+<rect x="312" y="130" width="80" height="30" rx="8" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="352.0" y="146.4" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-bd" fill="#dc2626">테스트 실패</text>
+<rect x="140" y="184" width="140" height="32" rx="3" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<path d="M142 186 L210.0 196.16 L278 186" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="210.0" y="209" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">개발자에게 알림</text>
+<path d="M128 160 L170 182" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#continuous-integration-github-actions-concept-3-abd)"/>
+<path d="M352 160 L266 182" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#continuous-integration-github-actions-concept-3-abd)"/>
+</svg>

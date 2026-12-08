@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 440 274" role="img" aria-label="개발자가 엔티티 Member에 name 칸을 적고, 빌드 때 Q클래스 QMember에도 name 칸이 생긴다. 개발자는 QMember의 칸을 골라 쿼리를 쓰고, 컴파일러가 검사해 name은 통과, 오타 nmae에는 빨간 줄을 긋는다"><defs><marker id="querydsl-compile-time-query-typos-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="querydsl-compile-time-query-typos-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="querydsl-compile-time-query-typos-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="querydsl-compile-time-query-typos-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="querydsl-compile-time-query-typos-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="35.0" y="8" width="90.5" height="30" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="80.25" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">개발자</text>
+<path d="M80.25 38 V252" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="135.5" y="8" width="90.5" height="30" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="180.75" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">Member</text>
+<path d="M180.75 38 V252" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="236.0" y="8" width="90.5" height="30" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="281.25" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">QMember</text>
+<path d="M281.25 38 V252" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="336.5" y="8" width="90.5" height="30" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="381.75" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">컴파일러</text>
+<path d="M381.75 38 V252" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="14" cy="66" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="70" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<path d="M84.25 70 L174.75 70" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#querydsl-compile-time-query-typos-concept-3-amut)"/>
+<text x="130.5" y="64" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">name 칸 적음</text>
+<circle cx="14" cy="106" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="110" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<path d="M184.75 110 L275.25 110" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#querydsl-compile-time-query-typos-concept-3-asc)"/>
+<text x="231.0" y="104" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">빌드 → 칸 생김</text>
+<circle cx="14" cy="146" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="150" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<path d="M84.25 150 L275.25 150" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#querydsl-compile-time-query-typos-concept-3-amut)"/>
+<text x="180.75" y="144" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">QMember 칸 골라 작성</text>
+<circle cx="14" cy="186" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="190" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<rect x="348.505" y="174" width="66.49" height="24" rx="6" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="381.75" y="187.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">name 통과</text>
+<circle cx="14" cy="226" r="9" class="cf-bd" fill="#dc2626"/>
+<text x="14" y="230" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">5</text>
+<rect x="341.63" y="214" width="80.24" height="24" rx="6" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="381.75" y="227.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">nmae 빨간 줄</text>
+</svg>
