@@ -75,49 +75,53 @@ try {
       <div id="bWaiting" class="meta"></div>
     </details>
 
-    <!-- "고쳐라"가 아니라 "그날은 안 나온다는 것을 알고 있으라"는 목록이다(DTO 주석). -->
+    <!-- 매일 볼 것이 아닌 칸 넷은 하나로 접는다 -->
     <details class="card fold-panel">
-      <summary>막힌 주기 <span class="q-tip" tabindex="0" title="결과 파일이 이미 있어 그날 예약 실행이 건너뛰어요" aria-label="결과 파일이 이미 있어 그날 예약 실행이 건너뛰어요">?</span></summary>
-      <div id="bBlocked" class="meta"></div>
-    </details>
+      <summary>더 보기</summary>
+      <!-- "고쳐라"가 아니라 "그날은 안 나온다는 것을 알고 있으라"는 목록이다(DTO 주석). -->
+      <section class="more-section">
+        <h4>막힌 주기 <span class="q-tip" tabindex="0" title="결과 파일이 이미 있어 그날 예약 실행이 건너뛰어요" aria-label="결과 파일이 이미 있어 그날 예약 실행이 건너뛰어요">?</span></h4>
+        <div id="bBlocked" class="meta"></div>
+      </section>
 
-    <details class="card fold-panel">
-      <summary>오늘의 주기와 설정 <span class="q-tip" tabindex="0" title="달력이 요약한 것의 원본 값" aria-label="달력이 요약한 것의 원본 값">?</span></summary>
-      <div id="bState" class="meta"></div>
-      <div id="bPlan" class="meta" style="margin-top:14px"></div>
-    </details>
+      <section class="more-section">
+        <h4>오늘의 주기와 설정 <span class="q-tip" tabindex="0" title="달력이 요약한 것의 원본 값" aria-label="달력이 요약한 것의 원본 값">?</span></h4>
+        <div id="bState" class="meta"></div>
+        <div id="bPlan" class="meta" style="margin-top:14px"></div>
+      </section>
 
-    <details class="card fold-panel">
-      <summary>최근 들여오기 <span class="q-tip" tabindex="0" title="최신 15건" aria-label="최신 15건">?</span></summary>
-      <div id="bImports" class="meta"></div>
-    </details>
+      <section class="more-section">
+        <h4>최근 들여오기 <span class="q-tip" tabindex="0" title="최신 15건" aria-label="최신 15건">?</span></h4>
+        <div id="bImports" class="meta"></div>
+      </section>
 
-    <!-- 배치 자체는 <읽기만> 한다(위 "배치로 보내기"는 파일을 올릴 뿐 배치를 돌리지 않는다). 배치는 GitHub Actions에서 돌고 스위치는 application.yml에 있어
-         앱에는 켜거나 즉시 실행할 수단이 없다. 버튼을 두면 눌러 놓고 안 돌아간 이유를 다시
-         찾게 되므로, 대신 "어디서 하면 되는지"를 적어 둔다. 맨 위에 있던 것을 아래로 내렸다 —
-         한 번 읽으면 되는 안내가 매번 첫 화면을 차지할 이유가 없다. -->
-    <details class="card fold-panel">
-      <summary>켜고 끄는 법 · 손으로 돌리는 법</summary>
-      <p class="meta">
-        배치는 <b>GitHub Actions에서 돌아요</b> — 이 화면에서 켜거나 즉시 실행할 수 없어요.<br>
-        켜고 끄기: <code>application.yml</code>의 <code>batch-enabled</code>를 고쳐 커밋해요.<br>
-        한 번 돌리기: 저장소의 <b>Actions → llm-daily → Run workflow</b>.
-        코드 문제는 <b>Actions → LLM 코드 문제</b>이고, <code>batch-enabled</code>를 보지 않아요 —
-        멈추려면 코드 문제 주제를 비워요.
-        주제 범위 목록의 <b>복사</b> 버튼이 거기 넣을 값을 만들어 줘요.<br>
-        지나간 날짜를 손으로 채울 때는 <code>--suffix</code>를 붙여요 — 안 붙이면 그날 예약 실행이 죽어요.
-      </p>
-      <!-- 2026-09-14에 실제로 헛돌았다. 문서에 suffix를 주려다 안 먹는다는 것을 눌러 보고서야
-           알았고, 그다음엔 같은 날짜에 문서가 이미 있어 또 건너뛰었다. 두 번 다 요금은 0원이지만
-           "왜 아무 일도 안 일어나지"를 로그에서 찾아야 했다. 규칙이 코드 주석에만 있었다. -->
-      <p class="meta" style="margin-top:8px">
-        <b>문서는 문제와 규칙이 달라요.</b> <code>--suffix</code>가 <b>안 먹어요</b> —
-        근거 문서를 가리키는 유일한 통로가 <code>--document-date</code>, 즉 날짜라서
-        접미사가 붙으면 아무도 못 부르는 파일이 돼요(문서는 날짜로, 문제는 이름으로 불러요).<br>
-        그래서 <b>같은 날짜에 문서를 두 편 만들 수 없어요.</b> 이미 있으면 조용히 건너뛰어요
-        (요금은 안 나가요). 한 편 더 뽑아 보려면 <code>date</code>를 <b>문서일이 아닌 날짜</b>로
-        주세요 — 그날 예약 실행은 문제 파일을 쓰므로 경로가 달라 안 부딪혀요.
-      </p>
+      <!-- 배치 자체는 <읽기만> 한다(위 "배치로 보내기"는 파일을 올릴 뿐 배치를 돌리지 않는다). 배치는 GitHub Actions에서 돌고 스위치는 application.yml에 있어
+           앱에는 켜거나 즉시 실행할 수단이 없다. 버튼을 두면 눌러 놓고 안 돌아간 이유를 다시
+           찾게 되므로, 대신 "어디서 하면 되는지"를 적어 둔다. 맨 위에 있던 것을 아래로 내렸다 —
+           한 번 읽으면 되는 안내가 매번 첫 화면을 차지할 이유가 없다. -->
+      <section class="more-section">
+        <h4>켜고 끄는 법 · 손으로 돌리는 법</h4>
+        <p class="meta">
+          배치는 <b>GitHub Actions에서 돌아요</b> — 이 화면에서 켜거나 즉시 실행할 수 없어요.<br>
+          켜고 끄기: <code>application.yml</code>의 <code>batch-enabled</code>를 고쳐 커밋해요.<br>
+          한 번 돌리기: 저장소의 <b>Actions → llm-daily → Run workflow</b>.
+          코드 문제는 <b>Actions → LLM 코드 문제</b>이고, <code>batch-enabled</code>를 보지 않아요 —
+          멈추려면 코드 문제 주제를 비워요.
+          주제 범위 목록의 <b>복사</b> 버튼이 거기 넣을 값을 만들어 줘요.<br>
+          지나간 날짜를 손으로 채울 때는 <code>--suffix</code>를 붙여요 — 안 붙이면 그날 예약 실행이 죽어요.
+        </p>
+        <!-- 2026-09-14에 실제로 헛돌았다. 문서에 suffix를 주려다 안 먹는다는 것을 눌러 보고서야
+             알았고, 그다음엔 같은 날짜에 문서가 이미 있어 또 건너뛰었다. 두 번 다 요금은 0원이지만
+             "왜 아무 일도 안 일어나지"를 로그에서 찾아야 했다. 규칙이 코드 주석에만 있었다. -->
+        <p class="meta" style="margin-top:8px">
+          <b>문서는 문제와 규칙이 달라요.</b> <code>--suffix</code>가 <b>안 먹어요</b> —
+          근거 문서를 가리키는 유일한 통로가 <code>--document-date</code>, 즉 날짜라서
+          접미사가 붙으면 아무도 못 부르는 파일이 돼요(문서는 날짜로, 문제는 이름으로 불러요).<br>
+          그래서 <b>같은 날짜에 문서를 두 편 만들 수 없어요.</b> 이미 있으면 조용히 건너뛰어요
+          (요금은 안 나가요). 한 편 더 뽑아 보려면 <code>date</code>를 <b>문서일이 아닌 날짜</b>로
+          주세요 — 그날 예약 실행은 문제 파일을 쓰므로 경로가 달라 안 부딪혀요.
+        </p>
+      </section>
     </details>
   </div>
 </main>

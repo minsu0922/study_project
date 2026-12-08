@@ -134,7 +134,7 @@ function render(t) {
       <button class="btn-outline" id="editBtn">수정</button>
       <button class="btn-outline" id="copyBtn" title="Actions 수동 실행에 넣을 값을 복사해요">실행값 복사</button>
       ${used ? `<button class="btn-outline" id="resetBtn" title="사용 기록을 지워 '아직 안 씀'으로 되돌려요">이력 지우기</button>` : ""}
-      <button class="danger" id="deleteBtn">삭제</button>
+      <button class="btn-outline danger-text" id="deleteBtn">삭제</button>
     </div>`;
   head.hidden = false;
 
@@ -187,8 +187,9 @@ let viewSide = "Beginner";
 function renderBoxes(t) {
   const card = document.getElementById("boxCard");
   if (t.kind === "CODE") { card.hidden = true; return; }   // 코드 문제 주제에는 문서가 없다
+  // 배치가 쓰는 조건은 입문·심화 둘이다. 개념편은 선택이라 따로 적는다
   const status = t.hasTopicBoxes
-    ? `<span class="badge green">두 편 다 씀</span>`
+    ? `<span class="badge green">${t.conceptTopicBox ? "세 편 다 씀" : "입문·심화 씀"}</span>`
     : `<span class="badge orange">주제 없음 · 배치가 건너뜀</span>`;
   const texts = { Beginner: t.beginnerTopicBox, Advanced: t.advancedTopicBox, Concept: t.conceptTopicBox };
   const tab = (side, label) =>
@@ -259,7 +260,8 @@ function openBoxEdit() {
 /** 쓰는 동안 위 카드들을 감춘다 — 저장 전 글과 저장된 글이 두 벌 보이지 않게 */
 function showBoxEditing(on) {
   document.getElementById("boxEdit").hidden = !on;
-  for (const id of ["head", "brief", "boxCard"]) document.getElementById(id).hidden = on;
+  for (const id of ["head", "boxCard"]) document.getElementById(id).hidden = on;
+  document.getElementById("brief").hidden = on || !current.memo;
 }
 
 async function saveBoxes() {
@@ -315,7 +317,7 @@ function closeEdit() {
 function showEditing(on) {
   document.getElementById("editCard").hidden = !on;
   document.getElementById("head").hidden = on;
-  document.getElementById("brief").hidden = on;
+  document.getElementById("brief").hidden = on || !current.memo;
   if (current && current.kind !== "CODE") document.getElementById("boxCard").hidden = on;
 }
 
@@ -373,8 +375,9 @@ function renderBrief(memo) {
   const box = document.getElementById("brief");
   box.hidden = false;
   if (!memo) {
-    box.innerHTML = `<h2>작성 지시</h2>
-      <p class="meta">작성 지시가 없어요. 모델이 주제 문장만 보고 범위를 정해요.</p>`;
+    box.hidden = true;   // 없으면 머리 카드에 한 줄로만 적는다
+    document.querySelector("#head .topic-facts")
+      .insertAdjacentHTML("beforeend", `<span>작성 지시 <b>없음</b></span>`);
     return;
   }
   const { valid, fields, questions } = parseTopicMemo(memo);
