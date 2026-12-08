@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 170" role="img" aria-label="왼쪽은 n이 5인 가로 한 줄 5칸을 화살표가 한 번 지나간다. 오른쪽은 가로 5칸 세로 5칸 격자 25칸이 모두 채워져 있다"><defs><marker id="time-complexity-big-o-for-beginners-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="time-complexity-big-o-for-beginners-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="time-complexity-big-o-for-beginners-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="time-complexity-big-o-for-beginners-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="time-complexity-big-o-for-beginners-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="20" y="70" width="24" height="24" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="46" y="70" width="24" height="24" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="72" y="70" width="24" height="24" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="98" y="70" width="24" height="24" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="124" y="70" width="24" height="24" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<path d="M20 56 L150 56" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#time-complexity-big-o-for-beginners-concept-3-arc)"/>
+<text x="85" y="124" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">n칸 = 5칸</text>
+<rect x="236" y="14" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="262" y="14" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="288" y="14" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="314" y="14" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="340" y="14" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="236" y="40" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="262" y="40" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="288" y="40" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="314" y="40" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="340" y="40" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="236" y="66" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="262" y="66" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="288" y="66" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="314" y="66" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="340" y="66" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="236" y="92" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="262" y="92" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="288" y="92" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="314" y="92" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="340" y="92" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="236" y="118" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="262" y="118" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="288" y="118" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="314" y="118" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="340" y="118" width="24" height="24" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="299" y="160" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">n × n칸 = 25칸</text>
+</svg>

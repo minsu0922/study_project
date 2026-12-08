@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 420 250" role="img" aria-label="접속 넷이 보안 그룹 문으로 들어온다. 8080 누구나와 22 개발자 집은 통과해 가상 서버의 앱과 SSH에 닿고, 3306과 6379는 막혀 MySQL과 Redis에 닿지 못한다"><defs><marker id="firewall-port-access-security-group-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="firewall-port-access-security-group-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="firewall-port-access-security-group-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="firewall-port-access-security-group-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="firewall-port-access-security-group-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="170" y="18" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">보안 그룹</text>
+<rect x="164" y="28" width="12" height="210" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="262" y="28" width="150" height="210" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="337" y="18" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">가상 서버</text>
+<text x="8" y="60" text-anchor="start" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">8080 누구나</text>
+<rect x="274" y="38" width="126" height="36" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="337.0" y="57.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">앱 8080</text>
+<path d="M90 56 L270 56" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#firewall-port-access-security-group-concept-3-asc)"/>
+<text x="8" y="110" text-anchor="start" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">22 개발자 집</text>
+<rect x="274" y="88" width="126" height="36" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="337.0" y="107.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">SSH 22</text>
+<path d="M90 106 L270 106" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#firewall-port-access-security-group-concept-3-asc)"/>
+<text x="8" y="160" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">3306 누구나</text>
+<rect x="274" y="138" width="126" height="36" rx="8" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="337.0" y="157.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-mut" fill="#5a5975">MySQL 3306</text>
+<path d="M90 156 L158 156" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#firewall-port-access-security-group-concept-3-abd)"/>
+<path d="M208 150 L220 162 M220 150 L208 162" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="8" y="210" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">6379 누구나</text>
+<rect x="274" y="188" width="126" height="36" rx="8" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="337.0" y="207.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-mut" fill="#5a5975">Redis 6379</text>
+<path d="M90 206 L158 206" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#firewall-port-access-security-group-concept-3-abd)"/>
+<path d="M208 200 L220 212 M220 200 L208 212" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 176" role="img" aria-label="냄비, 양념, 가스레인지가 적힌 체크리스트로 봉인 테이프가 붙은 부엌 세트 하나를 만들고, 그 세트로 집 세 채에 똑같은 부엌을 차린다"><defs><marker id="docker-image-container-basics-concept-1-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="docker-image-container-basics-concept-1-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="docker-image-container-basics-concept-1-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="docker-image-container-basics-concept-1-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="docker-image-container-basics-concept-1-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="8" y="44" width="92" height="80" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="54.0" y="70.0" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">체크리스트</text>
+<text x="54.0" y="85.5" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">냄비 · 양념</text>
+<text x="54.0" y="101.0" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">가스레인지</text>
+<path d="M100 84 L130 84" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#docker-image-container-basics-concept-1-amut)"/>
+<rect x="132" y="50" width="104" height="68" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="184.0" y="77.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">부엌 세트</text>
+<text x="184.0" y="93.6" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">봉인됨</text>
+<rect x="132" y="108" width="104" height="6" rx="0" class="cf-sc" fill="#4f46e5" fill-opacity="0.5"/>
+<path d="M286 24 L338 10 L390 24" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="290" y="24" width="96" height="34" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="338.0" y="42.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">같은 부엌</text>
+<path d="M236 84 L284 41" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#docker-image-container-basics-concept-1-asc)"/>
+<path d="M286 80 L338 66 L390 80" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="290" y="80" width="96" height="34" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="338.0" y="98.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">같은 부엌</text>
+<path d="M236 84 L284 97" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#docker-image-container-basics-concept-1-asc)"/>
+<path d="M286 136 L338 122 L390 136" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="290" y="136" width="96" height="34" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="338.0" y="154.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">같은 부엌</text>
+<path d="M236 84 L284 153" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#docker-image-container-basics-concept-1-asc)"/>
+</svg>

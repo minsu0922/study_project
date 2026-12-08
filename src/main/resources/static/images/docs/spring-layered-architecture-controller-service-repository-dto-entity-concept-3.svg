@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 440 168" role="img" aria-label="손님의 요청이 컨트롤러, 서비스, 리포지토리를 지나 DB까지 가고 응답은 반대로 돌아온다. 손님과 서비스 사이에서는 DTO가, 서비스와 DB 사이에서는 엔티티가 오가고, 서비스가 둘을 바꾼다"><defs><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="8" y="66" width="66" height="44" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="41.0" y="89.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">손님</text>
+<rect x="96" y="66" width="66" height="44" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="129.0" y="89.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">컨트롤러</text>
+<rect x="184" y="66" width="66" height="44" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="217.0" y="89.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">서비스</text>
+<rect x="272" y="66" width="66" height="44" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="305.0" y="89.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">리포지토리</text>
+<rect x="360" y="66" width="66" height="44" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="393.0" y="89.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">DB</text>
+<path d="M74 80 L94 80" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-3-amut)"/>
+<path d="M96 98 L76 98" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-3-amut)" stroke-dasharray="5 4"/>
+<path d="M162 80 L182 80" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-3-amut)"/>
+<path d="M184 98 L164 98" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-3-amut)" stroke-dasharray="5 4"/>
+<path d="M250 80 L270 80" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-3-amut)"/>
+<path d="M272 98 L252 98" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-3-amut)" stroke-dasharray="5 4"/>
+<path d="M338 80 L358 80" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-3-amut)"/>
+<path d="M360 98 L340 98" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#spring-layered-architecture-controller-service-repository-dto-entity-concept-3-amut)" stroke-dasharray="5 4"/>
+<path d="M41 50 H217" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="110.78" y="26" width="36.44" height="20" rx="10.0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="129.0" y="40" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">DTO</text>
+<path d="M217 50 H393" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="282.325" y="26" width="45.349999999999994" height="20" rx="10.0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="305.0" y="40" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">엔티티</text>
+<text x="217" y="132" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">DTO ↔ 엔티티 바꿈</text>
+<text x="220" y="158" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">아래 점선: 응답이 반대로 돌아온다</text>
+</svg>

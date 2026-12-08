@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 196" role="img" aria-label="왼쪽은 요청 읽기, 할인 규칙, DB 조회가 섞인 큰 주문 처리 코드 한 덩어리라 돋보기가 전체를 훑으며 어디서 틀렸는지 찾는다. 오른쪽은 컨트롤러, 서비스, 리포지토리 세 층이라 돋보기가 할인 규칙이 있는 서비스 한 칸만 비춘다"><defs><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="spring-layered-architecture-controller-service-repository-dto-entity-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="8" y="20" width="176" height="136" rx="8" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="96" y="40" text-anchor="middle" font-size="12" font-weight="700" class="cf-bd" fill="#dc2626">주문 처리 코드</text>
+<text x="28" y="64" text-anchor="start" font-size="10.5" class="cf-mut" fill="#5a5975">요청 읽기</text>
+<text x="106" y="64" text-anchor="start" font-size="10.5" class="cf-mut" fill="#5a5975">DB 조회</text>
+<text x="28" y="90" text-anchor="start" font-size="10.5" class="cf-mut" fill="#5a5975">할인 규칙</text>
+<text x="106" y="90" text-anchor="start" font-size="10.5" class="cf-mut" fill="#5a5975">요청 읽기</text>
+<text x="28" y="116" text-anchor="start" font-size="10.5" class="cf-mut" fill="#5a5975">할인 규칙</text>
+<text x="106" y="116" text-anchor="start" font-size="10.5" class="cf-mut" fill="#5a5975">DB 조회</text>
+<circle cx="148" cy="136" r="13" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M157 145 L167 155" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="96" y="180" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">어디서 틀렸지?</text>
+<rect x="224" y="20" width="168" height="38" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="308.0" y="40.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">컨트롤러</text>
+<rect x="224" y="66" width="168" height="38" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="308.0" y="86.8" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-sc" fill="#4f46e5">서비스</text>
+<rect x="224" y="112" width="168" height="38" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="308.0" y="132.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">리포지토리</text>
+<circle cx="358" cy="84" r="13" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2.5"/>
+<path d="M367 93 L377 103" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="308" y="180" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">할인 규칙은 여기</text>
+</svg>

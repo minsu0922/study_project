@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 166" role="img" aria-label="휴대폰, 공유기, 인터넷 라우터, 서버, DB 다섯 칸이 이어진다. 요청 새 글 목록이 휴대폰에서 서버를 지나 DB까지 가고, 응답 새 글 3개가 반대로 돌아온다. 휴대폰 주소는 192.168.0.10, 서버 주소는 203.0.113.10이다"><defs><marker id="client-server-request-response-with-ip-address-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="client-server-request-response-with-ip-address-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="client-server-request-response-with-ip-address-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="client-server-request-response-with-ip-address-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="client-server-request-response-with-ip-address-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="8" y="58" width="70" height="44" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="43.0" y="81.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">휴대폰</text>
+<rect x="86" y="58" width="70" height="44" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="121.0" y="81.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">공유기</text>
+<rect x="164" y="58" width="70" height="44" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="199.0" y="73.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">인터넷</text>
+<text x="199.0" y="89.6" text-anchor="middle" font-size="11" class="cf-rc" fill="#92400e">라우터</text>
+<rect x="242" y="58" width="70" height="44" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="277.0" y="81.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">서버</text>
+<rect x="320" y="58" width="70" height="44" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="355.0" y="81.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">DB</text>
+<path d="M78 80 H86" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M156 80 H164" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M234 80 H242" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M312 80 H320" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="24" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">요청: 새 글 목록</text>
+<path d="M43 40 L355 40" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#client-server-request-response-with-ip-address-concept-3-asc)"/>
+<path d="M355 120 L43 120" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" marker-end="url(#client-server-request-response-with-ip-address-concept-3-arc)"/>
+<text x="200" y="138" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">응답: 새 글 3개</text>
+<text x="43" y="158" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">192.168.0.10</text>
+<text x="277" y="158" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">203.0.113.10</text>
+</svg>

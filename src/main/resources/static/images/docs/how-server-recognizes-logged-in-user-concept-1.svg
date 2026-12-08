@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 190" role="img" aria-label="명단 방식에서는 손님이 번호표 17을 내밀면 직원이 뒤쪽 사무실 명단 책을 펼쳐 17번 줄을 찾는다. 밴드 방식에서는 손님 손목에 자유이용권 오늘 하루 밴드가 있어 직원이 밴드만 보고 통과시킨다"><defs><marker id="how-server-recognizes-logged-in-user-concept-1-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="how-server-recognizes-logged-in-user-concept-1-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="how-server-recognizes-logged-in-user-concept-1-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="how-server-recognizes-logged-in-user-concept-1-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="how-server-recognizes-logged-in-user-concept-1-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="8" y="16" text-anchor="start" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">명단 방식</text>
+<circle cx="24" cy="34" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M12 62 Q12 44 24 44 Q36 44 36 62 Z" class="cf-mut" fill="#5a5975"/>
+<rect x="50.477500000000006" y="34" width="59.04499999999999" height="19.5" rx="9.75" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="80" y="47.5" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">번호표 17</text>
+<circle cx="152" cy="34" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M140 62 Q140 44 152 44 Q164 44 164 62 Z" class="cf-mut" fill="#5a5975"/>
+<text x="152" y="76" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">직원</text>
+<path d="M170 48 L236 48" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#how-server-recognizes-logged-in-user-concept-1-arc)"/>
+<rect x="240" y="22" width="152" height="52" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="316.0" y="41.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">사무실 명단 책</text>
+<text x="316.0" y="57.6" text-anchor="middle" font-size="11" class="cf-rc" fill="#92400e">17번 줄 찾는 중</text>
+<path d="M8 96 H392" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="8" y="116" text-anchor="start" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">밴드 방식</text>
+<circle cx="24" cy="134" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M12 162 Q12 144 24 144 Q36 144 36 162 Z" class="cf-mut" fill="#5a5975"/>
+<rect x="60.962500000000006" y="134" width="110.07499999999999" height="19.5" rx="9.75" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="116" y="147.5" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">자유이용권 오늘 하루</text>
+<circle cx="230" cy="134" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M218 162 Q218 144 230 144 Q242 144 242 162 Z" class="cf-mut" fill="#5a5975"/>
+<text x="230" y="176" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">직원</text>
+<rect x="281.55" y="126" width="36.9" height="23" rx="11.5" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<path d="M295 148.5 L300 155 L305 148.5" class="cs-sc cf-ss" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300" y="141.46" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">통과</text>
+</svg>

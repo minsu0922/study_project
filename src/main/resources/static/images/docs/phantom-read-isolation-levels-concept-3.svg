@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 196" role="img" aria-label="가림막이 낮으면 B가 넣은 새 줄이 A 쪽에서 보여 A의 두 번째 셈이 4건이 된다. 가림막이 높으면 같은 새 줄이 가려져 A의 두 번째 셈이 3건 그대로다"><defs><marker id="phantom-read-isolation-levels-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="phantom-read-isolation-levels-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="phantom-read-isolation-levels-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="phantom-read-isolation-levels-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="phantom-read-isolation-levels-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="8" y="22" text-anchor="start" font-size="11.5" font-weight="700" class="cf-bd" fill="#dc2626">가림막 낮음</text>
+<rect x="100" y="10" width="150" height="80" rx="6" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<rect x="112" y="20" width="126" height="8" rx="2" class="cf-mut" fill="#5a5975" fill-opacity="0.25"/>
+<rect x="112" y="34" width="126" height="8" rx="2" class="cf-mut" fill="#5a5975" fill-opacity="0.25"/>
+<rect x="112" y="48" width="126" height="8" rx="2" class="cf-mut" fill="#5a5975" fill-opacity="0.25"/>
+<rect x="112" y="64" width="126" height="18" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="175.0" y="74.0" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">새 줄 150만 원</text>
+<rect x="262" y="54" width="9" height="36" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<circle cx="312" cy="28" r="7.5" class="cf-bd" fill="#dc2626"/>
+<path d="M300 56 Q300 38 312 38 Q324 38 324 56 Z" class="cf-bd" fill="#dc2626"/>
+<text x="312" y="76" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">A 두 번째 셈</text>
+<text x="360" y="44" text-anchor="middle" font-size="13" font-weight="700" class="cf-bd" fill="#dc2626">4건</text>
+<text x="8" y="116" text-anchor="start" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">가림막 높음</text>
+<rect x="100" y="104" width="150" height="80" rx="6" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<rect x="112" y="114" width="126" height="8" rx="2" class="cf-mut" fill="#5a5975" fill-opacity="0.25"/>
+<rect x="112" y="128" width="126" height="8" rx="2" class="cf-mut" fill="#5a5975" fill-opacity="0.25"/>
+<rect x="112" y="142" width="126" height="8" rx="2" class="cf-mut" fill="#5a5975" fill-opacity="0.25"/>
+<rect x="112" y="158" width="126" height="18" rx="3" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="175" y="171" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">새 줄 가려짐</text>
+<rect x="262" y="104" width="9" height="80" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<circle cx="312" cy="122" r="7.5" class="cf-sc" fill="#4f46e5"/>
+<path d="M300 150 Q300 132 312 132 Q324 132 324 150 Z" class="cf-sc" fill="#4f46e5"/>
+<text x="312" y="170" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">A 두 번째 셈</text>
+<text x="360" y="138" text-anchor="middle" font-size="13" font-weight="700" class="cf-sc" fill="#4f46e5">3건</text>
+</svg>

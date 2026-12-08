@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 184" role="img" aria-label="요리사가 접시를 검사대에 올린다. 검사대는 온도, 간, 재료 순서로 검사한다. 초록 불을 받은 접시는 출구로 나가 손님 상에 오르고, 빨간 불을 받은 접시는 간이 짬 꼬리표를 달고 요리사에게 되돌아온다"><defs><marker id="continuous-integration-github-actions-concept-1-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="continuous-integration-github-actions-concept-1-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="continuous-integration-github-actions-concept-1-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="continuous-integration-github-actions-concept-1-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="continuous-integration-github-actions-concept-1-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<circle cx="30" cy="54" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M18 82 Q18 64 30 64 Q42 64 42 82 Z" class="cf-mut" fill="#5a5975"/>
+<text x="30" y="96" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">요리사</text>
+<path d="M52 74 L106 74" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#continuous-integration-github-actions-concept-1-amut)"/>
+<rect x="108" y="40" width="136" height="70" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="176.0" y="68.5" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-sc" fill="#4f46e5">검사대</text>
+<text x="176.0" y="85.0" text-anchor="middle" font-size="11.5" class="cf-sc" fill="#4f46e5">1 온도 2 간 3 재료</text>
+<path d="M244 74 L298 74" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#continuous-integration-github-actions-concept-1-asc)"/>
+<rect x="246.4625" y="44" width="47.074999999999996" height="19.5" rx="9.75" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="270" y="57.5" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">초록 불</text>
+<rect x="300" y="56" width="92" height="36" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="346.0" y="75.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">손님 상</text>
+<path d="M176 110 V150 H30 V124" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 128 L30 112" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#continuous-integration-github-actions-concept-1-abd)"/>
+<rect x="130.9375" y="156" width="90.125" height="19.5" rx="9.75" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.2"/>
+<text x="176" y="169.5" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">빨간 불 · 간이 짬</text>
+</svg>

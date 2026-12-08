@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 150" role="img" aria-label="계산대 옆 직원이 업무 일지를 쓴다. 02:10 손님 결제에는 보통, 02:40 영수증 종이 얼마 안 남음에는 주의, 03:05 카드 단말기 멈춤에는 사고 도장이 찍혀 있고, 아침에 온 점장이 사고 줄을 짚는다"><defs><marker id="server-log-levels-concept-1-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="server-log-levels-concept-1-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="server-log-levels-concept-1-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="server-log-levels-concept-1-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="server-log-levels-concept-1-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<circle cx="36" cy="54" r="7.5" class="cf-mut" fill="#5a5975"/>
+<path d="M24 82 Q24 64 36 64 Q48 64 48 82 Z" class="cf-mut" fill="#5a5975"/>
+<text x="36" y="96" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">직원</text>
+<rect x="74" y="10" width="236" height="130" rx="6" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="192" y="30" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">업무 일지</text>
+<text x="84" y="60" text-anchor="start" font-size="11" class="cf-ink" fill="#1b1a3a">02:10 손님 결제</text>
+<rect x="263.025" y="46" width="33.95" height="19.5" rx="9.75" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.2"/>
+<text x="280" y="59.5" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-mut" fill="#5a5975">보통</text>
+<text x="84" y="90" text-anchor="start" font-size="11" class="cf-ink" fill="#1b1a3a">02:40 영수증 종이 얼마 안 남음</text>
+<rect x="263.025" y="76" width="33.95" height="19.5" rx="9.75" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="280" y="89.5" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">주의</text>
+<text x="84" y="120" text-anchor="start" font-size="11" class="cf-bd" fill="#dc2626">03:05 카드 단말기 멈춤</text>
+<rect x="263.025" y="106" width="33.95" height="19.5" rx="9.75" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.2"/>
+<text x="280" y="119.5" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">사고</text>
+<circle cx="364" cy="58" r="7.5" class="cf-sc" fill="#4f46e5"/>
+<path d="M352 86 Q352 68 364 68 Q376 68 376 86 Z" class="cf-sc" fill="#4f46e5"/>
+<text x="364" y="100" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">점장</text>
+<path d="M350 82 L306 112" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#server-log-levels-concept-1-asc)"/>
+</svg>

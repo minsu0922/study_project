@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 170" role="img" aria-label="휴대폰을 든 사람이 받는 곳 203.0.113.10이 적힌 주문서 봉투를 출판사로 보내고, 출판사는 소식지 새 글 3개가 담긴 답장 봉투를 돌려보낸다"><defs><marker id="client-server-request-response-with-ip-address-concept-1-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="client-server-request-response-with-ip-address-concept-1-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="client-server-request-response-with-ip-address-concept-1-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="client-server-request-response-with-ip-address-concept-1-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="client-server-request-response-with-ip-address-concept-1-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<circle cx="42" cy="58" r="7.5" class="cf-sc" fill="#4f46e5"/>
+<path d="M30 86 Q30 68 42 68 Q54 68 54 86 Z" class="cf-sc" fill="#4f46e5"/>
+<text x="42" y="100" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">휴대폰 든 나</text>
+<rect x="52" y="70" width="9" height="14" rx="2" class="cf-ink" fill="#1b1a3a"/>
+<rect x="110" y="22" width="180" height="32" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<path d="M112 24 L200.0 34.16 L288 24" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200.0" y="47" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">주문서 · 받는 곳 203.0.113.10</text>
+<path d="M80 64 L300 64" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#client-server-request-response-with-ip-address-concept-1-asc)"/>
+<rect x="110" y="84" width="180" height="32" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<path d="M112 86 L200.0 96.16 L288 86" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200.0" y="109" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">답장 · 소식지 새 글 3개</text>
+<path d="M300 126 L80 126" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" marker-end="url(#client-server-request-response-with-ip-address-concept-1-arc)"/>
+<rect x="312" y="30" width="78" height="104" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<path d="M306 32 L351 10 L396 32" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="326" y="46" width="16" height="14" rx="3" class="cf-rc" fill="#92400e" fill-opacity="0.35"/>
+<rect x="360" y="46" width="16" height="14" rx="3" class="cf-rc" fill="#92400e" fill-opacity="0.35"/>
+<rect x="326" y="70" width="16" height="14" rx="3" class="cf-rc" fill="#92400e" fill-opacity="0.35"/>
+<rect x="360" y="70" width="16" height="14" rx="3" class="cf-rc" fill="#92400e" fill-opacity="0.35"/>
+<rect x="330" y="118" width="40" height="4" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.6"/>
+<rect x="332" y="113" width="40" height="4" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.6"/>
+<rect x="334" y="108" width="40" height="4" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.6"/>
+<text x="351" y="154" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">출판사와 소식지</text>
+</svg>

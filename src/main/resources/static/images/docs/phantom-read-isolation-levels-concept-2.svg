@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 312" role="img" aria-label="트랜잭션 A가 100만 원 넘는 거래를 세자 장부가 3건이라 답한다. 트랜잭션 B가 150만 원 거래를 넣고 커밋한다. A가 같은 조건으로 합계를 조회하자 장부가 4건의 합을 답해, A의 보고서 첫 장은 3건, 둘째 장은 4건 합계로 어긋난다"><defs><marker id="phantom-read-isolation-levels-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="phantom-read-isolation-levels-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="phantom-read-isolation-levels-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="phantom-read-isolation-levels-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="phantom-read-isolation-levels-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="35.00000000000001" y="8" width="110.66666666666667" height="30" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="90.33333333333334" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">트랜잭션 A</text>
+<path d="M90.33333333333334 38 V292" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="155.66666666666666" y="8" width="110.66666666666667" height="30" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="211.0" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">거래 장부</text>
+<path d="M211.0 38 V292" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="276.33333333333337" y="8" width="110.66666666666667" height="30" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="331.6666666666667" y="24.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">트랜잭션 B</text>
+<path d="M331.6666666666667 38 V292" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="14" cy="66" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="70" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<path d="M94.33333333333334 70 L205.0 70" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#phantom-read-isolation-levels-concept-2-amut)"/>
+<text x="150.66666666666669" y="64" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">100만 원 넘는 거래 세기</text>
+<circle cx="14" cy="106" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="110" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<path d="M207.0 110 L96.33333333333334 110" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#phantom-read-isolation-levels-concept-2-asc)"/>
+<text x="150.66666666666669" y="104" text-anchor="middle" font-size="11" class="cf-sc" fill="#4f46e5">3건</text>
+<circle cx="14" cy="146" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="150" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<path d="M327.6666666666667 150 L217.0 150" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#phantom-read-isolation-levels-concept-2-amut)"/>
+<text x="271.33333333333337" y="144" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">150만 원 넣고 커밋</text>
+<circle cx="14" cy="186" r="9" class="cf-sc" fill="#4f46e5"/>
+<text x="14" y="190" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<path d="M94.33333333333334 190 L205.0 190" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#phantom-read-isolation-levels-concept-2-amut)"/>
+<text x="150.66666666666669" y="184" text-anchor="middle" font-size="11" class="cf-ink" fill="#1b1a3a">같은 조건 합계</text>
+<circle cx="14" cy="226" r="9" class="cf-bd" fill="#dc2626"/>
+<text x="14" y="230" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">5</text>
+<path d="M207.0 230 L96.33333333333334 230" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#phantom-read-isolation-levels-concept-2-abd)"/>
+<text x="150.66666666666669" y="224" text-anchor="middle" font-size="11" class="cf-bd" fill="#dc2626">4건의 합</text>
+<circle cx="14" cy="266" r="9" class="cf-bd" fill="#dc2626"/>
+<text x="14" y="270" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">6</text>
+<rect x="27.663333333333348" y="254" width="125.33999999999999" height="24" rx="6" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="90.33333333333334" y="267.3" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">첫 장 3건 · 둘째 장 4건</text>
+</svg>

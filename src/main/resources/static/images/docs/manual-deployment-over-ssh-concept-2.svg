@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 150" role="img" aria-label="0시부터 24시까지 켜져 있는 시간. 노트북은 9시부터 18시까지만 켜져 있고 나머지는 접속이 안 된다. 서버는 하루 종일 켜져 있다. 22시에 친구가 접속하면 노트북에서는 실패하고 서버에서는 성공한다"><defs><marker id="manual-deployment-over-ssh-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="manual-deployment-over-ssh-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="manual-deployment-over-ssh-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="manual-deployment-over-ssh-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="manual-deployment-over-ssh-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="62" y="51.0" text-anchor="end" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">노트북</text>
+<rect x="70.0" y="30" width="117.75" height="34" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="128.875" y="51.0" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">접속 안 됨</text>
+<rect x="187.75" y="30" width="117.75" height="34" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="246.625" y="51.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">켜짐</text>
+<rect x="305.5" y="30" width="78.5" height="34" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="62" y="97.0" text-anchor="end" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">서버</text>
+<rect x="70.0" y="76" width="314.0" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="227.0" y="97.0" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">24시간 켜짐</text>
+<path d="M70 122 H384" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70.0 122 V126" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70.0" y="138" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">0시</text>
+<path d="M148.5 122 V126" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="148.5" y="138" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">6시</text>
+<path d="M227.0 122 V126" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="227.0" y="138" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">12시</text>
+<path d="M305.5 122 V126" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="305.5" y="138" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">18시</text>
+<path d="M384.0 122 V126" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="384.0" y="138" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">24시</text>
+<text x="357.8333333333333" y="18" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">22시 친구 접속</text>
+<path d="M357.8333333333333 22 V110" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M351.8333333333333 41 L363.8333333333333 53 M363.8333333333333 41 L351.8333333333333 53" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M352.8333333333333 93 L356.3333333333333 97 L363.3333333333333 88.5" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

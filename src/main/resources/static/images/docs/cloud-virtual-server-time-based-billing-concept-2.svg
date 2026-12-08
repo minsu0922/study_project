@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 200" role="img" aria-label="1월부터 12월까지 나가는 돈. 직접 산 컴퓨터는 1월에 컴퓨터 값이 크게 나가고 나머지 달은 전기료만 조금 나간다. 빌린 가상 서버는 달마다 비슷한 작은 돈이 나가고 명절이 든 달만 조금 높다"><defs><marker id="cloud-virtual-server-time-based-billing-concept-2-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="cloud-virtual-server-time-based-billing-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="cloud-virtual-server-time-based-billing-concept-2-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="cloud-virtual-server-time-based-billing-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="cloud-virtual-server-time-based-billing-concept-2-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="38" y="66" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">직접 산</text>
+<text x="38" y="81" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">컴퓨터</text>
+<text x="38" y="146" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">빌린</text>
+<text x="38" y="161" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">가상 서버</text>
+<rect x="82" y="30" width="16" height="62" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="82" y="155" width="16" height="15" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="90" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">1월</text>
+<rect x="108" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="108" y="146" width="16" height="24" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="116" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">2월</text>
+<rect x="134" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="134" y="155" width="16" height="15" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="142" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">3월</text>
+<rect x="160" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="160" y="155" width="16" height="15" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="168" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">4월</text>
+<rect x="186" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="186" y="155" width="16" height="15" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="194" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">5월</text>
+<rect x="212" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="212" y="155" width="16" height="15" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="220" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">6월</text>
+<rect x="238" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="238" y="155" width="16" height="15" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="246" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">7월</text>
+<rect x="264" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="264" y="155" width="16" height="15" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="272" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">8월</text>
+<rect x="290" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="290" y="146" width="16" height="24" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="298" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">9월</text>
+<rect x="316" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="316" y="155" width="16" height="15" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="324" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">10월</text>
+<rect x="342" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="342" y="155" width="16" height="15" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="350" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">11월</text>
+<rect x="368" y="86" width="16" height="6" rx="2" class="cf-rc" fill="#92400e" fill-opacity="0.85"/>
+<rect x="368" y="155" width="16" height="15" rx="2" class="cf-sc" fill="#4f46e5" fill-opacity="0.85"/>
+<text x="376" y="188" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">12월</text>
+<path d="M78 92 H392 M78 170 H392" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="104" y="38" text-anchor="start" font-size="11" class="cf-rc" fill="#92400e">컴퓨터 값</text>
+<text x="150" y="80" text-anchor="middle" font-size="10.5" class="cf-rc" fill="#92400e">전기료</text>
+<text x="160" y="138" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">명절 든 달</text>
+</svg>

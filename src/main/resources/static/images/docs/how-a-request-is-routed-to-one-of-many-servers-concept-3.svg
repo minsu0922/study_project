@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 420 176" role="img" aria-label="같은 요청 1초 1000건을 스케일 업은 큰 서버 한 대가 받고, 스케일 아웃은 1초 100건을 처리하는 작은 서버 10대가 나눠 받는다"><defs><marker id="how-a-request-is-routed-to-one-of-many-servers-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="how-a-request-is-routed-to-one-of-many-servers-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="how-a-request-is-routed-to-one-of-many-servers-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="how-a-request-is-routed-to-one-of-many-servers-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="how-a-request-is-routed-to-one-of-many-servers-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="8" y="30" text-anchor="start" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">스케일 업</text>
+<text x="8" y="50" text-anchor="start" font-size="10.5" class="cf-mut" fill="#5a5975">요청 1초 1,000건</text>
+<path d="M110 44 L168 44" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#how-a-request-is-routed-to-one-of-many-servers-concept-3-amut)"/>
+<rect x="172" y="16" width="230" height="56" rx="8" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="287.0" y="37.5" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-rc" fill="#92400e">큰 서버 한 대</text>
+<text x="287.0" y="54.0" text-anchor="middle" font-size="11.5" class="cf-rc" fill="#92400e">1초 1,000건</text>
+<path d="M8 90 H412" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="8" y="122" text-anchor="start" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">스케일 아웃</text>
+<text x="8" y="142" text-anchor="start" font-size="10.5" class="cf-mut" fill="#5a5975">요청 1초 1,000건</text>
+<path d="M110 136 L140 136" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#how-a-request-is-routed-to-one-of-many-servers-concept-3-amut)"/>
+<rect x="144" y="112" width="38" height="48" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="163.0" y="129.9" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">서버</text>
+<text x="163.0" y="144.4" text-anchor="middle" font-size="9.5" class="cf-sc" fill="#4f46e5">100건</text>
+<rect x="188" y="112" width="38" height="48" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="207.0" y="129.9" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">서버</text>
+<text x="207.0" y="144.4" text-anchor="middle" font-size="9.5" class="cf-sc" fill="#4f46e5">100건</text>
+<rect x="232" y="112" width="38" height="48" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="251.0" y="129.9" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">서버</text>
+<text x="251.0" y="144.4" text-anchor="middle" font-size="9.5" class="cf-sc" fill="#4f46e5">100건</text>
+<rect x="276" y="112" width="38" height="48" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="295.0" y="129.9" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">서버</text>
+<text x="295.0" y="144.4" text-anchor="middle" font-size="9.5" class="cf-sc" fill="#4f46e5">100건</text>
+<rect x="320" y="112" width="38" height="48" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="339.0" y="129.9" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">서버</text>
+<text x="339.0" y="144.4" text-anchor="middle" font-size="9.5" class="cf-sc" fill="#4f46e5">100건</text>
+<text x="364" y="132" text-anchor="start" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">…</text>
+<text x="366" y="152" text-anchor="start" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">모두 10대</text>
+</svg>

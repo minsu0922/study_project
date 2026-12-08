@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 176" role="img" aria-label="왼쪽 스택의 맨 위 칸 save 메서드에는 count 3과 m이 있고 아래 칸은 main이다. 오른쪽 힙에는 이름이 홍길동인 Member 객체가 있고, m의 화살표가 그 객체를 가리킨다"><defs><marker id="jvm-stack-heap-memory-error-distinction-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="90" y="18" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">스택</text>
+<rect x="14" y="28" width="152" height="84" rx="6" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="90" y="46" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">save 메서드</text>
+<rect x="24" y="60" width="64" height="40" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="56.0" y="73.8" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">count</text>
+<text x="56.0" y="88.8" text-anchor="middle" font-size="10" class="cf-rc" fill="#92400e">3</text>
+<rect x="96" y="60" width="60" height="40" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="126.0" y="81.6" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">m</text>
+<rect x="14" y="118" width="152" height="34" rx="6" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="90.0" y="136.4" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">main</text>
+<text x="304" y="18" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">힙</text>
+<rect x="216" y="28" width="176" height="132" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="244" y="70" width="122" height="50" rx="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="305.0" y="88.7" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">Member 객체</text>
+<text x="305.0" y="104.2" text-anchor="middle" font-size="10.5" class="cf-sc" fill="#4f46e5">이름 홍길동</text>
+<path d="M156 80 L240 92" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" marker-end="url(#jvm-stack-heap-memory-error-distinction-concept-3-asc)"/>
+</svg>

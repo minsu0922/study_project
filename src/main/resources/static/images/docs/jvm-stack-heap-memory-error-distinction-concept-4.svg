@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 196" role="img" aria-label="메모리가 넘쳤다. 끝없이 자기를 부르는 메서드로 스택 칸이 천장까지 쌓이면 StackOverflowError, 힙 창고 선반이 상자로 꽉 차면 OutOfMemoryError가 난다"><defs><marker id="jvm-stack-heap-memory-error-distinction-concept-4-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-4-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-4-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-4-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="jvm-stack-heap-memory-error-distinction-concept-4-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="8" y="76" width="82" height="44" rx="8" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="49.0" y="91.7" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">메모리가</text>
+<text x="49.0" y="107.2" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">넘쳤다</text>
+<path d="M90 88 L128 46" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#jvm-stack-heap-memory-error-distinction-concept-4-amut)"/>
+<path d="M90 108 L128 150" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#jvm-stack-heap-memory-error-distinction-concept-4-amut)"/>
+<path d="M132 8 H206" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="140" y="76" width="58" height="8" rx="1" class="cf-sc" fill="#4f46e5" fill-opacity="0.4"/>
+<rect x="140" y="66" width="58" height="8" rx="1" class="cf-sc" fill="#4f46e5" fill-opacity="0.48000000000000004"/>
+<rect x="140" y="56" width="58" height="8" rx="1" class="cf-sc" fill="#4f46e5" fill-opacity="0.56"/>
+<rect x="140" y="46" width="58" height="8" rx="1" class="cf-sc" fill="#4f46e5" fill-opacity="0.64"/>
+<rect x="140" y="36" width="58" height="8" rx="1" class="cf-sc" fill="#4f46e5" fill-opacity="0.72"/>
+<rect x="140" y="26" width="58" height="8" rx="1" class="cf-sc" fill="#4f46e5" fill-opacity="0.8"/>
+<rect x="140" y="16" width="58" height="8" rx="1" class="cf-sc" fill="#4f46e5" fill-opacity="0.88"/>
+<rect x="226" y="22" width="166" height="44" rx="8" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="309.0" y="37.7" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-bd" fill="#dc2626">스택이 넘침</text>
+<text x="309.0" y="53.2" text-anchor="middle" font-size="10.5" class="cf-bd" fill="#dc2626">StackOverflowError</text>
+<rect x="132" y="118" width="74" height="70" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<path d="M134 140 H204" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="137" y="122" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<rect x="154" y="122" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<rect x="171" y="122" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<rect x="188" y="122" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<path d="M134 164 H204" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="137" y="146" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<rect x="154" y="146" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<rect x="171" y="146" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<rect x="188" y="146" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<path d="M134 186 H204" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="137" y="168" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<rect x="154" y="168" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<rect x="171" y="168" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<rect x="188" y="168" width="14" height="16" rx="1" class="cf-rc" fill="#92400e" fill-opacity="0.55"/>
+<rect x="226" y="130" width="166" height="44" rx="8" class="cf-bd cs-bd" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="309.0" y="145.7" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-bd" fill="#dc2626">힙이 가득 참</text>
+<text x="309.0" y="161.2" text-anchor="middle" font-size="10.5" class="cf-bd" fill="#dc2626">OutOfMemoryError</text>
+</svg>

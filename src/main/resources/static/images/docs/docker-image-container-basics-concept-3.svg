@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 180" role="img" aria-label="종이 한 장 Dockerfile에서 이미지 app 1.0을 만들고, 그 이미지 하나로 컨테이너 1, 2, 3을 실행한다"><defs><marker id="docker-image-container-basics-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="docker-image-container-basics-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="docker-image-container-basics-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="docker-image-container-basics-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="docker-image-container-basics-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="8" y="60" width="84" height="60" rx="3" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<path d="M78 60 L92 74 L78 74 Z" class="cs-ln cf-pn" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="95" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">Dockerfile</text>
+<path d="M92 90 L136 90" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2" stroke-linejoin="round" marker-end="url(#docker-image-container-basics-concept-3-amut)"/>
+<text x="114" y="80" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">만들기</text>
+<rect x="138" y="50" width="96" height="80" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="186.0" y="83.5" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-sc" fill="#4f46e5">이미지</text>
+<text x="186.0" y="100.0" text-anchor="middle" font-size="11.5" class="cf-sc" fill="#4f46e5">app 1.0</text>
+<rect x="290" y="10" width="102" height="40" rx="20" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="341.0" y="31.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">컨테이너 1</text>
+<path d="M234 90 L286 30" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#docker-image-container-basics-concept-3-asc)"/>
+<rect x="290" y="68" width="102" height="40" rx="20" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="341.0" y="89.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">컨테이너 2</text>
+<path d="M234 90 L286 88" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#docker-image-container-basics-concept-3-asc)"/>
+<rect x="290" y="126" width="102" height="40" rx="20" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="341.0" y="147.4" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">컨테이너 3</text>
+<path d="M234 90 L286 146" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#docker-image-container-basics-concept-3-asc)"/>
+<text x="262" y="100" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">실행</text>
+</svg>
