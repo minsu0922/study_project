@@ -44,7 +44,7 @@ public class ImportedDraftFile {
      * 순간 이미 흡수한 파일이 전부 "처음 보는 파일"이 되어 초안이 통째로 복제된다.
      */
     @Id
-    @Column(length = 100)
+    @Column(length = 255)
     private String filename;
 
     @Column(name = "imported_at", nullable = false)
