@@ -172,15 +172,17 @@ function render(t) {
  * 개념편 상자는 선택이다. 비어 있으면 배치가 개념편 없이 두 편만 만든다.
  *   PUT /api/admin/topic-queue/{id}/topic-boxes  { beginner, advanced, concept } */
 
-/** 상자 미리보기 — 문서 화면의 「글의 주제」와 같은 class라 모양이 같다. 굵게(**)만 살린다 */
+/** 문단만 보인다. 굵게(**)만 살린다 */
 function topicBoxHtml(text) {
   const paras = (text || "").trim().split(/\n[ \t]*\n/).filter(p => p.trim());
   if (!paras.length) return `<p class="meta">아직 안 씀</p>`;
   const inline = p => escapeHtml(p.replace(/\s*\n\s*/g, " ").trim())
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  return `<blockquote class="topic-box"><p><strong>글의 주제</strong></p>${
-    paras.map(p => `<p>${inline(p)}</p>`).join("")}</blockquote>`;
+  return paras.map(p => `<p>${inline(p)}</p>`).join("");
 }
+
+/** 카드에서 보고 있는 편. 쓰기 버튼은 이 탭으로 연다 */
+let viewSide = "Beginner";
 
 function renderBoxes(t) {
   const card = document.getElementById("boxCard");
@@ -188,13 +190,24 @@ function renderBoxes(t) {
   const status = t.hasTopicBoxes
     ? `<span class="badge green">두 편 다 씀</span>`
     : `<span class="badge orange">주제 없음 · 배치가 건너뜀</span>`;
+  const texts = { Beginner: t.beginnerTopicBox, Advanced: t.advancedTopicBox, Concept: t.conceptTopicBox };
+  const tab = (side, label) =>
+    `<button type="button" class="seg-btn${side === viewSide ? " active" : ""}" data-side="${side}">${label}</button>`;
   card.innerHTML = `
     <h2>글의 주제 ${status}</h2>
-    <h3>입문편</h3><div class="doc-body">${topicBoxHtml(t.beginnerTopicBox)}</div>
-    <h3>심화편</h3><div class="doc-body">${topicBoxHtml(t.advancedTopicBox)}</div>
-    <h3>개념편 <span class="meta">(선택)</span></h3><div class="doc-body">${topicBoxHtml(t.conceptTopicBox)}</div>
-    <div class="topic-actions"><button class="btn-outline" id="boxEditBtn">글의 주제 쓰기</button></div>`;
+    <div class="seg" id="vTabs" style="margin:6px 0 12px">
+      ${tab("Beginner", "입문편")}${tab("Advanced", "심화편")}${tab("Concept", "개념편(선택)")}
+    </div>
+    <div class="doc-body" id="vBody">${topicBoxHtml(texts[viewSide])}</div>
+    <div class="topic-actions"><button class="btn-outline" id="boxEditBtn">쓰기</button></div>`;
   card.hidden = false;
+  for (const btn of card.querySelectorAll("#vTabs .seg-btn")) {
+    btn.addEventListener("click", () => {
+      viewSide = btn.dataset.side;
+      for (const b of card.querySelectorAll("#vTabs .seg-btn")) b.classList.toggle("active", b === btn);
+      document.getElementById("vBody").innerHTML = topicBoxHtml(texts[viewSide]);
+    });
+  }
   document.getElementById("boxEditBtn").addEventListener("click", openBoxEdit);
 }
 
@@ -240,7 +253,7 @@ function openBoxEdit() {
        <ol class="brief-questions">${questions.map(q => `<li>${escapeHtml(q)}</li>`).join("")}</ol>`
     : "";
   showBoxEditing(true);
-  showBoxSide("Beginner");
+  showBoxSide(viewSide);
 }
 
 /** 쓰는 동안 위 카드들을 감춘다 — 저장 전 글과 저장된 글이 두 벌 보이지 않게 */
