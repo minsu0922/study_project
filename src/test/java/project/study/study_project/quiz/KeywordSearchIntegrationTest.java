@@ -16,6 +16,8 @@ import project.study.study_project.document.repository.DocumentRepository;
 import project.study.study_project.global.common.Difficulty;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.global.common.ProblemType;
+import project.study.study_project.llm.domain.TopicQueueItem;
+import project.study.study_project.llm.repository.TopicQueueItemRepository;
 import project.study.study_project.quiz.domain.Problem;
 import project.study.study_project.quiz.repository.ProblemRepository;
 import project.study.study_project.user.domain.Role;
@@ -56,6 +58,7 @@ class KeywordSearchIntegrationTest {
     @Autowired ProblemRepository problemRepository;
     @Autowired DocumentRepository documentRepository;
     @Autowired JwtTokenProvider jwtTokenProvider;
+    @Autowired TopicQueueItemRepository topicRepository;
 
     private String token;
     /** 이 실행에서만 쓰는 말. 다른 데이터에 절대 없으므로 걸리는 것은 우리가 넣은 것뿐이다. */
@@ -184,6 +187,27 @@ class KeywordSearchIntegrationTest {
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.content").value(hasSize(1)));
+    }
+
+    @Test
+    @DisplayName("문서 — 나중에 생긴 편도 같은 주제 편 옆에 선다")
+    void laterEditionStaysWithItsTopic() throws Exception {
+        Long topicId = topicRepository.save(TopicQueueItem.fresh(TestDomains.NETWORK, "정렬 주제 " + 고유어, null, 9_999)).getId();
+        Document 입문 = doc(고유어 + " 입문", "본문", "a");
+        입문.linkTopic(topicId);
+        documentRepository.saveAndFlush(입문);
+        Thread.sleep(5);
+        documentRepository.saveAndFlush(doc(고유어 + " 다른 주제", "본문", "b"));
+        Thread.sleep(5);
+        Document 개념 = doc(고유어 + " 개념", "본문", "c");
+        개념.linkTopic(topicId);
+        documentRepository.saveAndFlush(개념);
+
+        // 만든 날 순이면 개념·다른 주제·입문으로 갈라진다
+        mockMvc.perform(get("/api/documents").param("keyword", 고유어))
+                .andExpect(jsonPath("$.data.content[0].title").value(고유어 + " 다른 주제"))
+                .andExpect(jsonPath("$.data.content[1].title").value(고유어 + " 개념"))
+                .andExpect(jsonPath("$.data.content[2].title").value(고유어 + " 입문"));
     }
 
     /* ── 헬퍼 ── */

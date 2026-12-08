@@ -2,8 +2,12 @@ package project.study.study_project.document.repository;
 
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.Tuple;
+import com.querydsl.core.types.Expression;
+import com.querydsl.core.types.Order;
 import com.querydsl.core.types.OrderSpecifier;
 import com.querydsl.core.types.Projections;
+import com.querydsl.core.types.dsl.Coalesce;
+import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -170,7 +174,9 @@ public class DocumentRepositoryImpl implements DocumentRepositoryCustom {
         List<OrderSpecifier<?>> orders = new ArrayList<>();
         for (Sort.Order o : sort) {
             OrderSpecifier<?> spec = switch (o.getProperty()) {
-                case "createdAt" -> o.isAscending() ? d.createdAt.asc() : d.createdAt.desc();
+                // 편은 주제마다 다른 날 생긴다(개념편은 나중에 붙는다). 주제가 처음 생긴 날로 세워야
+                // 같은 주제 편이 한 쪽에 붙어 나오고, 화면이 한 카드로 묶는다(documents.html)
+                case "createdAt" -> new OrderSpecifier<>(o.isAscending() ? Order.ASC : Order.DESC, topicCreatedAt(d));
                 case "updatedAt" -> o.isAscending() ? d.updatedAt.asc() : d.updatedAt.desc();
                 case "title" -> o.isAscending() ? d.title.asc() : d.title.desc();
                 default -> null; // 허용 목록 밖 속성은 조용히 무시
@@ -182,7 +188,15 @@ public class DocumentRepositoryImpl implements DocumentRepositoryCustom {
         if (orders.isEmpty()) {
             orders.add(d.createdAt.desc()); // 스펙(docs/03)의 기본 정렬
         }
+        orders.add(d.topicId.desc()); // 같은 날 생긴 두 주제가 섞이지 않게
         orders.add(d.id.desc());
         return orders.toArray(OrderSpecifier[]::new);
+    }
+
+    /** 이 문서 주제의 첫 편이 생긴 날. 주제가 없는 옛 문서는 자기 생성일이다 */
+    private static Expression<LocalDateTime> topicCreatedAt(QDocument d) {
+        QDocument sibling = new QDocument("sibling");
+        return new Coalesce<>(LocalDateTime.class, JPAExpressions.select(sibling.createdAt.min()).from(sibling)
+                .where(sibling.topicId.eq(d.topicId)), d.createdAt);
     }
 }
