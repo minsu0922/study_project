@@ -18,39 +18,36 @@ try {
 <div id="shell"></div>
 
 <main class="container admin">
-  <h1>AI 품질</h1>
+  <h1>AI 품질 <span class="q-tip" tabindex="0" title="AI가 만든 초안이 검수를 얼마나 통과하는지 봐요. 승인율은 검수를 마친 것 중의 비율이에요 — 대기까지 넣으면 검수를 미루기만 해도 떨어져, 모델 품질이 아니라 검수 속도를 재게 돼요." aria-label="AI가 만든 초안이 검수를 얼마나 통과하는지 봐요. 승인율은 검수를 마친 것 중의 비율이에요 — 대기까지 넣으면 검수를 미루기만 해도 떨어져, 모델 품질이 아니라 검수 속도를 재게 돼요.">?</span></h1>
   <div id="guard"></div>
 
   <div id="adminUi" hidden>
-    <p class="meta" style="margin-bottom:12px">AI가 만든 초안이 검수를 얼마나 통과하는지 봐요.
-      승인율은 <b>검수를 마친 것</b> 중의 비율이에요 — 대기까지 넣으면 검수를 미루기만 해도 떨어져,
-      모델 품질이 아니라 검수 속도를 재게 돼요.</p>
 
     <!-- 두 표는 같은 승인율을 다른 축으로 자른다. 예전에는 하나는 현황에, 하나는 배치 현황에 있었다. -->
     <div class="card">
-      <h3>최근 30일 <span class="meta">(들어온 문제 초안 기준)</span></h3>
+      <h3>최근 30일 <span class="q-tip" tabindex="0" title="들어온 문제 초안 기준" aria-label="들어온 문제 초안 기준">?</span></h3>
       <div id="harvest" class="meta">불러오는 중…</div>
     </div>
 
     <!-- 아래 넷은 GET /api/admin/quality 하나로 그린다. 전부 문제 초안 기준이다(문서는 표본이 작다). -->
     <div class="card">
-      <h3>주별 승인율 <span class="meta">(최근 12주 · 만든 주 기준 · 막대 하나가 한 주)</span></h3>
+      <h3>주별 승인율 <span class="q-tip" tabindex="0" title="최근 12주 · 만든 주 기준 · 막대 하나가 한 주" aria-label="최근 12주 · 만든 주 기준 · 막대 하나가 한 주">?</span></h3>
       <div id="qWeekly" class="meta">불러오는 중…</div>
     </div>
 
     <div class="card">
-      <h3>왜 거절됐나 <span class="meta">(거절 유형별)</span></h3>
+      <h3>왜 거절됐나 <span class="q-tip" tabindex="0" title="거절 유형별" aria-label="거절 유형별">?</span></h3>
       <div id="qReasons" class="meta">불러오는 중…</div>
     </div>
 
     <div class="card">
-      <h3>AI 검수가 맞혔나 <span class="meta">(AI 지적 유무에 따른 사람 검수 결과)</span></h3>
+      <h3>AI 검수가 맞혔나 <span class="q-tip" tabindex="0" title="AI 지적 유무에 따른 사람 검수 결과" aria-label="AI 지적 유무에 따른 사람 검수 결과">?</span></h3>
       <div id="qAi" class="meta">불러오는 중…</div>
     </div>
 
     <div class="card">
       <div class="usage-top" style="margin-bottom:6px">
-        <h3>어디가 약한가 <span class="meta">(승인율 낮은 순)</span></h3>
+        <h3>어디가 약한가 <span class="q-tip" tabindex="0" title="승인율 낮은 순" aria-label="승인율 낮은 순">?</span></h3>
         <div class="seg" id="qAxis" role="group" aria-label="나눠 볼 기준">
           <button type="button" data-axis="byDomain" aria-pressed="true">분야</button>
           <button type="button" data-axis="byDifficulty">난이도</button>
@@ -61,7 +58,7 @@ try {
     </div>
 
     <div class="card">
-      <h3>모델별 <span class="meta">(전체 기간 · 모델이나 프롬프트를 바꿨을 때 품질이 올랐는지 보는 저울 · 행을 누르면 검수함)</span></h3>
+      <h3>모델별 <span class="q-tip" tabindex="0" title="전체 기간 · 모델이나 프롬프트를 바꿨을 때 품질이 올랐는지 보는 저울 · 행을 누르면 검수함" aria-label="전체 기간 · 모델이나 프롬프트를 바꿨을 때 품질이 올랐는지 보는 저울 · 행을 누르면 검수함">?</span></h3>
       <div class="table-wrap" style="margin-bottom:0"><table class="grid" id="llmReviewTable"></table></div>
     </div>
   </div>
@@ -229,7 +226,7 @@ function renderAiReview(q) {
     <div class="table-wrap"><table class="grid">${head("AI 검수 결과")}
       ${q.aiBuckets.map(b => row(...names[b.key], b.counts)).join("")}</table></div>
     ${q.findingTypes.length ? `
-    <h4 style="margin:16px 0 6px">지적 종류별 <span class="meta">(한 초안에 지적이 여럿이면 종류마다 센다 · 의견은 뺌)</span></h4>
+    <h4 style="margin:16px 0 6px">지적 종류별 <span class="q-tip" tabindex="0" title="한 초안에 지적이 여럿이면 종류마다 센다 · 의견은 뺌" aria-label="한 초안에 지적이 여럿이면 종류마다 센다 · 의견은 뺌">?</span></h4>
     <div class="table-wrap"><table class="grid">${head("지적")}
       ${q.findingTypes.map(f => row(
         `${escapeHtml(f.label)} <span class="badge ${f.grade === "DEFECT" ? "orange" : "gray"}">${f.grade === "DEFECT" ? "결함" : "다듬기"}</span>`,

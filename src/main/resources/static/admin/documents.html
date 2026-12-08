@@ -75,7 +75,7 @@ try {
     <!-- 수정 중에는 목록을 통째로 숨겨 수정 화면만 남긴다(editDocument). 폼이 목록 위에
          펼쳐지기만 하면 행을 눌렀는데 무엇이 바뀌었는지 눈에 잘 안 들어왔다. -->
     <section id="dListSection">
-    <h3>문서 목록 <span class="meta">(행을 누르면 수정 화면 · [보기]는 실제 문서 화면 · [MD 복사]는 본문 마크다운을 클립보드로)</span></h3>
+    <h3>문서 목록 <span class="q-tip" tabindex="0" title="행을 누르면 수정 화면 · [보기]는 실제 문서 화면 · [MD 복사]는 본문 마크다운을 클립보드로" aria-label="행을 누르면 수정 화면 · [보기]는 실제 문서 화면 · [MD 복사]는 본문 마크다운을 클립보드로">?</span></h3>
     <!-- 필터 줄은 문제 관리 화면과 같은 모양이다(wireFilterBar). 검색은 제목과 본문을 함께 본다 —
          "TIME_WAIT 얘기가 나온 글"처럼 찾는다(학습 화면의 문서 검색과 같은 조건) -->
     <div class="filters" style="margin-bottom:12px">
@@ -519,7 +519,7 @@ function renderParagraphs(savedIndex) {
   const editable = paras.filter(p => p.type === "text").length;
   box.hidden = false;
   box.innerHTML = `
-    <h4>본문 <span class="meta">(고칠 덩이 ${editable}개 · [고치기]로 절 하나씩 고치고 바로 저장해요)</span></h4>
+    <h4>본문 <span class="meta">고칠 덩이 ${editable}개</span> <span class="q-tip" tabindex="0" title="[고치기]로 절 하나씩 고치고 바로 저장해요" aria-label="[고치기]로 절 하나씩 고치고 바로 저장해요">?</span></h4>
     ${paras.map((p, i) => {
       if (p.type === "heading") return `<div class="para-head lv${p.level}">${escapeHtml(p.text)}</div>`;
       if (p.type === "figure") return p.request === null || p.request === undefined

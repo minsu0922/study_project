@@ -39,7 +39,7 @@ try {
     <!-- 배치로 보낼 변경(docs/29). 이 화면에서 누르는 유일한 버튼이다. 배치를 돌리는 것이 아니라
          앱이 고친 파일을 저장소에 올려 다음 배치가 읽게 한다. 보낼 것이 없으면 한 줄로 줄어든다. -->
     <div class="card" id="publish">
-      <h3>배치로 보낼 변경 <span class="meta">(앱이 고친 현황 파일·원문 문서 · 보내야 다음 배치가 읽어요)</span></h3>
+      <h3>배치로 보낼 변경 <span class="q-tip" tabindex="0" title="앱이 고친 현황 파일·원문 문서 · 보내야 다음 배치가 읽어요" aria-label="앱이 고친 현황 파일·원문 문서 · 보내야 다음 배치가 읽어요">?</span></h3>
       <div id="bPublish" class="meta">불러오는 중…</div>
       <div id="bPublishResult"></div>
     </div>
@@ -47,7 +47,7 @@ try {
     <!-- 이 화면의 중심. 날짜를 축으로 깔면 <빈 날>이 곧 답이 된다 —
          "며칠부터 안 나왔지"는 어느 목록에도 줄이 생기지 않는 질문이라 표로는 못 답했다. -->
     <div class="card">
-      <h3>주기 달력 <span class="meta">(한 줄 = 4일 주기 · 문서 1편 → 그 문서로 초·중·고급 문제)</span></h3>
+      <h3>주기 달력 <span class="q-tip" tabindex="0" title="한 줄 = 4일 주기 · 문서 1편 → 그 문서로 초·중·고급 문제" aria-label="한 줄 = 4일 주기 · 문서 1편 → 그 문서로 초·중·고급 문제">?</span></h3>
       <div id="bCal" class="meta">불러오는 중…</div>
     </div>
 
@@ -55,14 +55,14 @@ try {
          뒤는 문제의 질(검수). 앞은 기계 상태라 여기 두고, 뒤는 2026-10-15에 AI 품질 화면으로 옮겼다
          (현황 화면의 모델별 승인율과 같은 것을 두 화면이 보여 주고 있었다). -->
     <div class="card">
-      <h3>최근 30일 생산량 <span class="meta">(난이도별 · 예약 실행 결과 파일 기준 · 승인됐는지는 <a href="/admin/quality.html">AI 품질</a>)</span></h3>
+      <h3>최근 30일 생산량 <span class="q-tip" tabindex="0" title="난이도별 · 예약 실행 결과 파일 기준 · 승인됐는지는 AI 품질" aria-label="난이도별 · 예약 실행 결과 파일 기준 · 승인됐는지는 AI 품질">?</span></h3>
       <div id="bYield" class="meta">불러오는 중…</div>
     </div>
 
     <!-- 주 1회 코드 문제 배치(2026-10-15). 위 달력·생산량은 4일 주기 일일 배치만 센다 —
          주기와 결과 파일이 달라 한 표에 섞지 않고 따로 둔다. -->
     <div class="card">
-      <h3>주간 코드 문제 <span class="meta">(매주 일요일 · 실행 검증을 통과한 문제만 들어온다)</span></h3>
+      <h3>주간 코드 문제 <span class="q-tip" tabindex="0" title="매주 일요일 · 실행 검증을 통과한 문제만 들어온다" aria-label="매주 일요일 · 실행 검증을 통과한 문제만 들어온다">?</span></h3>
       <div id="bCode" class="meta">불러오는 중…</div>
     </div>
 
@@ -77,18 +77,18 @@ try {
 
     <!-- "고쳐라"가 아니라 "그날은 안 나온다는 것을 알고 있으라"는 목록이다(DTO 주석). -->
     <details class="card fold-panel">
-      <summary>막힌 주기 <span class="meta">(결과 파일이 이미 있어 그날 예약 실행이 건너뛰어요)</span></summary>
+      <summary>막힌 주기 <span class="q-tip" tabindex="0" title="결과 파일이 이미 있어 그날 예약 실행이 건너뛰어요" aria-label="결과 파일이 이미 있어 그날 예약 실행이 건너뛰어요">?</span></summary>
       <div id="bBlocked" class="meta"></div>
     </details>
 
     <details class="card fold-panel">
-      <summary>오늘의 주기와 설정 <span class="meta">(달력이 요약한 것의 원본 값)</span></summary>
+      <summary>오늘의 주기와 설정 <span class="q-tip" tabindex="0" title="달력이 요약한 것의 원본 값" aria-label="달력이 요약한 것의 원본 값">?</span></summary>
       <div id="bState" class="meta"></div>
       <div id="bPlan" class="meta" style="margin-top:14px"></div>
     </details>
 
     <details class="card fold-panel">
-      <summary>최근 들여오기 <span class="meta">(최신 15건)</span></summary>
+      <summary>최근 들여오기 <span class="q-tip" tabindex="0" title="최신 15건" aria-label="최신 15건">?</span></summary>
       <div id="bImports" class="meta"></div>
     </details>
 
