@@ -30,14 +30,6 @@ try {
 
   <div id="adminUi" hidden>
 
-    <!-- ═══ 오늘 남은 일 ═══
-         검수가 콘솔의 첫 화면이 되면서(2026-09-06) 이 자리가 "들어오자마자 보이는 곳"이 됐다.
-         그전 첫 화면(현황)에는 출제 분포·승인율 같은 <추세>가 있었는데, 그것은 매일 볼
-         숫자가 아니다. 매일 보는 것은 "남은 게 몇 건인가" 넷뿐이라 그것만 남긴다.
-
-         기둥 배지와 같은 숫자다. 배지는 <있다/없다>를 곁눈으로 알리는 점이고, 여기는
-         일을 시작하기 전에 오늘 분량을 가늠하는 자리라 값을 크게 적는다. -->
-    <div class="stat-row" id="reviewSummary"></div>
 
     <!-- 승인·거절 실패 메시지 자리. 예전에는 생성 폼의 gMessage를 같이 썼는데, 생성이
          다른 화면으로 떠나면서(2026-08-29) 그 요소가 없어졌다 — 이름도 하는 일에 맞춘다. -->
@@ -217,7 +209,6 @@ let docDraftPage = 0;
 let batchEnabled = null;
 
 document.addEventListener("admin:counts", e => {
-  renderReviewSummary(e.detail);
   renderTabCounts(e.detail);
   // 빈 검수함 안내가 먼저 그려졌으면 스위치 상태에 맞춰 다시 그린다
   if (batchEnabled !== e.detail.batchEnabled) {
@@ -310,36 +301,6 @@ function initReviewControls() {
     search: "gdQ", selects: ["gdStatusFilter"], reset: "gdResetBtn",
     onChange: () => { docDraftPage = 0; loadDocDrafts(); },
   });
-}
-
-/**
- * 오늘 남은 일 넷 — refreshAdminBadges가 센 값을 그대로 받아 그린다.
- *
- * <p>직접 세지 않는다. 같은 주소를 두 번 부르지 않으려는 것도 있지만, 더 큰 이유는
- * 배지와 <같은 숫자여야> 하기 때문이다(admin-shell.js의 dispatch 주석 참고).
- *
- * <p>0은 회색으로 눕힌다. 검수함을 비우는 것이 이 화면의 목적이라 0은 성과인데,
- * 굵은 검정 0은 "값이 없다"로 읽혀 성과처럼 보이지 않는다. 대기가 남은 칸만 색을 쓴다.
- */
-function renderReviewSummary(c) {
-  const cells = [
-    // 앞의 둘은 <이 화면 안>의 일이라 갈 곳이 없다(바로 아래 목록이 그것이다).
-    { label: "문제 초안 대기", value: c.problems,  due: c.problems > 0 },
-    { label: "문서 초안 대기", value: c.documents, due: c.documents > 0 },
-    // 뒤의 둘은 다른 화면에서 처리한다 — 숫자를 보고 "그래서 어디로 가지"가 되지 않게
-    // 그 자리를 눌러 바로 가게 한다(2026-09-08).
-    { label: "제보 대기",      value: c.reports,   due: c.reports > 0,  href: "/admin/reports.html" },
-    // 주제 대기열만 뜻이 반대다 — 0이 "할 일 없음"이 아니라 <생성이 멈춘다>는 경고다.
-    // 그래서 0일 때 색을 켠다. 기둥의 "주제 대기열" 배지가 0에서 주황이 되는 것과 같은 규칙.
-    { label: "주제 대기열",    value: c.topics,    due: c.topics === 0, href: "/admin/topics.html" },
-  ];
-  document.getElementById("reviewSummary").innerHTML = cells.map(x => {
-    const inner = `<div class="label">${x.label}</div>
-      <div class="num ${x.due ? "due" : "none"}">${x.value}</div>`;
-    return x.href
-      ? `<a class="stat stat-link" href="${x.href}">${inner}</a>`
-      : `<div class="stat">${inner}</div>`;
-  }).join("");
 }
 
 /**
