@@ -4546,3 +4546,8 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   cursor: help;
 }
 .q-tip:hover, .q-tip:focus-visible { color: var(--primary); border-color: var(--primary); outline: none; }
+
+/* 배치 현황 「더 보기」 안의 절 */
+.more-section + .more-section { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--border); }
+.more-section > h4 { margin: 0 0 var(--sp-2); }
+.btn-outline.danger-text { color: var(--danger-solid); border-color: var(--danger-solid); }
