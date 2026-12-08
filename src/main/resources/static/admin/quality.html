@@ -31,7 +31,7 @@ try {
 
     <!-- 아래 넷은 GET /api/admin/quality 하나로 그린다. 전부 문제 초안 기준이다(문서는 표본이 작다). -->
     <div class="card">
-      <h3>주별 승인율 <span class="q-tip" tabindex="0" title="최근 12주 · 만든 주 기준 · 막대 하나가 한 주" aria-label="최근 12주 · 만든 주 기준 · 막대 하나가 한 주">?</span></h3>
+      <h3>주별 승인율 <span class="q-tip" tabindex="0" title="최근 12주 · 만든 주 기준 · 막대 하나가 한 주 · 막대 위 숫자는 검수한 건수, 5건 미만은 옅게" aria-label="최근 12주 · 만든 주 기준 · 막대 하나가 한 주 · 막대 위 숫자는 검수한 건수, 5건 미만은 옅게">?</span></h3>
       <div id="qWeekly" class="meta">불러오는 중…</div>
     </div>
 
@@ -47,7 +47,7 @@ try {
 
     <div class="card">
       <div class="usage-top" style="margin-bottom:6px">
-        <h3>어디가 약한가 <span class="q-tip" tabindex="0" title="승인율 낮은 순" aria-label="승인율 낮은 순">?</span></h3>
+        <h3>어디가 약한가 <span class="q-tip" tabindex="0" title="승인율 낮은 순 · 이름 옆 숫자는 검수한 건수, 5건 미만은 옅게" aria-label="승인율 낮은 순 · 이름 옆 숫자는 검수한 건수, 5건 미만은 옅게">?</span></h3>
         <div class="seg" id="qAxis" role="group" aria-label="나눠 볼 기준">
           <button type="button" data-axis="byDomain" aria-pressed="true">분야</button>
           <button type="button" data-axis="byDifficulty">난이도</button>
@@ -144,21 +144,10 @@ function renderWeekly(weeks) {
       ${path ? `<path class="bar${n < SMALL_SAMPLE ? " faint" : ""}" d="${path}"></path>` : ""}${label}${xl}</g>`;
   }).join("");
 
-  // 모델이 바뀐 주 — 직전에 초안이 있던 주와 모델 묶음이 다르면 적는다
-  const changes = [];
-  let prev = null;
-  weeks.forEach(w => {
-    if (!w.models.length) return;
-    const key = w.models.join(",");
-    if (prev !== null && key !== prev) changes.push(`${md(w.weekStart)} 주부터 ${w.models.map(escapeHtml).join(" · ")}`);
-    prev = key;
-  });
-
+  // 그 주의 모델은 막대에 올리면 보인다(아래 bindTip)
   box.innerHTML = `
     <svg class="bar-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img"
-         aria-label="최근 12주 주별 승인율">${grid}${cols}</svg>
-    <div class="meta" style="margin-top:6px">막대 위 숫자는 그 주에 검수한 건수예요. ${SMALL_SAMPLE}건 미만은 옅게 그려요.
-      ${changes.length ? `<br>모델 변경: ${changes.join(" / ")}` : ""}</div>`;
+         aria-label="최근 12주 주별 승인율">${grid}${cols}</svg>`;
 
   bindTip(box.querySelectorAll(".col"), g => {
     const w = weeks[Number(g.dataset.i)], c = w.counts;
@@ -203,7 +192,7 @@ function renderAiReview(q) {
     DEFECT: ["결함 의심", "정답 의심·근거 없음처럼 틀렸을 수 있는 것"],
   };
   const row = (label, hint, c) => `
-    <tr><td>${label}${hint ? `<div class="meta">${hint}</div>` : ""}</td>
+    <tr><td${hint ? ` title="${hint}"` : ""}>${label}</td>
       <td>${c.pending + c.approved + c.rejected}</td><td>${c.approved}</td><td>${c.rejected}</td>
       <td class="${c.pending === 0 ? "zero" : ""}">${c.pending}</td>
       <td class="${reviewedOf(c) && reviewedOf(c) < SMALL_SAMPLE ? "meta" : ""}">${rateText(c)}</td></tr>`;
@@ -229,7 +218,7 @@ function renderAiReview(q) {
     <h4 style="margin:16px 0 6px">지적 종류별 <span class="q-tip" tabindex="0" title="한 초안에 지적이 여럿이면 종류마다 센다 · 의견은 뺌" aria-label="한 초안에 지적이 여럿이면 종류마다 센다 · 의견은 뺌">?</span></h4>
     <div class="table-wrap"><table class="grid">${head("지적")}
       ${q.findingTypes.map(f => row(
-        `${escapeHtml(f.label)} <span class="badge ${f.grade === "DEFECT" ? "orange" : "gray"}">${f.grade === "DEFECT" ? "결함" : "다듬기"}</span>`,
+        `${escapeHtml(f.label)} <span class="meta">${f.grade === "DEFECT" ? "결함" : "다듬기"}</span>`,
         "", f.counts)).join("")}</table></div>` : ""}`;
 }
 
@@ -252,7 +241,7 @@ function renderAxis(rows, axis) {
         <div class="hbar-track"><div class="hbar-fill${small ? " faint" : ""}" style="width:${c.approvalRate ?? 0}%"></div></div>
         <div class="hbar-value${small ? " meta" : ""}">${c.approvalRate === null ? "—" : c.approvalRate + "%"}</div>
       </div>`;
-  }).join("") + `<div class="meta" style="margin-top:8px">이름 옆 숫자는 검수한 건수예요. ${SMALL_SAMPLE}건 미만은 옅게 그려요.</div>`;
+  }).join("");
   bindTip(box.querySelectorAll(".hbar-row"), el => {
     const r = sorted[Number(el.dataset.i)], c = r.counts;
     return `<b>${escapeHtml(label(r.key))}</b><br>승인 ${c.approved} · 거절 ${c.rejected} · 대기 ${c.pending}`;
