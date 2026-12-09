@@ -375,7 +375,7 @@ async function loadNoticeStrip() {
     if (!rows.length) return;
     box.innerHTML = `<h2><a href="/notices.html">공지사항</a></h2>` + rows.map(n =>
       `<a class="notice-strip-row" href="/notice.html?id=${n.id}">
-        <span class="list-row-title">${escapeHtml(n.title)}</span><span class="meta">${shortDay(n.createdAt)}</span></a>`).join("");
+        <span class="list-row-title">${noticeBadges(n)}${escapeHtml(n.title)}</span><span class="meta">${shortDay(n.createdAt)}</span></a>`).join("");
     box.hidden = false;
   } catch (e) { /* 감춘 채로 둔다 */ }
 }

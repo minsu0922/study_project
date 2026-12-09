@@ -410,7 +410,7 @@ const NOTICE_HIDE_KEY = "csquiz_notice_hidden";
   // 본문은 3줄까지 보인다(.notice-dialog-text). 잘린 것만 아래에서 「자세히」를 붙인다
   document.getElementById("noticePopupBody").innerHTML = popups.map(n => `<section>
       <h2><a href="/notice.html?id=${n.id}">${escapeHtml(n.title)}</a></h2>
-      <div class="post-body notice-dialog-text">${escapeHtml(n.content)}</div>
+      <div class="post-body notice-dialog-text">${linkifyText(n.content)}</div>
       <a class="notice-dialog-more" href="/notice.html?id=${n.id}" hidden>자세히</a></section>`).join("");
   document.getElementById("noticeClose").addEventListener("click", () => dlg.close());
   // 바깥(어두운 판)을 눌러도 닫는다. 판을 누르면 대화상자 자신이 눌린 것으로 오므로 상자 테두리 밖인지 본다

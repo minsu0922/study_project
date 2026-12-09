@@ -4558,7 +4558,14 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   color: var(--text); text-decoration: none; }
 .notice-strip-row .list-row-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (hover: hover) { .notice-strip-row:hover .list-row-title { color: var(--primary); } }
-.notice-nav { margin-top: var(--sp-4); }
+.notice-nav { margin-top: var(--sp-5); }
+.notice-back { margin-top: var(--sp-4); }
+/* 본문 속 주소 링크(linkifyText). 카드 안 링크를 글자색으로 두는 규칙(.card a)을 이겨야 링크로 보인다 */
+.post-body a:not(.btn):not(.btn-outline) { color: var(--primary-dark); text-decoration: underline;
+  text-underline-offset: 2px; overflow-wrap: anywhere; }
+/* 관리 폼의 「상단 고정」「공개」 두 스위치를 한 줄에 둔다 */
+.notice-flags { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+.notice-flags label { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-size: var(--fs-2); }
 /* 팝업 기간 두 칸을 ~로 잇는다. 좁으면 아래로 내려간다 */
 .notice-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .notice-period input { flex: 1 1 200px; max-width: 16rem; }

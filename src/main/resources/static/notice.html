@@ -19,8 +19,12 @@ try {
 <main class="container">
   <p class="meta"><a href="/notices.html">공지사항</a></p>
   <div id="message" role="alert"></div>
-  <article class="card post" id="notice" hidden></article>
-  <nav class="notice-nav" id="noticeNav" aria-label="앞뒤 공지"></nav>
+  <!-- 앞뒤 공지와 「목록으로」는 본문 카드 안 아래에 둔다. 카드 밖에 따로 떠 있으면 다른 글 목록처럼 보인다 -->
+  <article class="card post" id="notice" hidden>
+    <div id="noticeBody"></div>
+    <nav class="notice-nav" id="noticeNav" aria-label="앞뒤 공지"></nav>
+    <div class="notice-back"><a class="btn btn-outline" href="/notices.html">목록으로</a></div>
+  </article>
 </main>
 
 <script src="/js/api.js"></script>
@@ -36,10 +40,12 @@ renderShell({ active: "community", title: "공지" });
     if (!/^\d+$/.test(id || "")) throw Object.assign(new Error("공지를 찾을 수 없어요."), { code: "NOTICE_001" });
     const n = await api("/api/notices/" + id);
     document.title = n.title + " — csquiz";
-    // 본문은 글자 그대로 넣는다(.post-body가 줄바꿈을 살린다). HTML로 그리지 않는다
-    box.innerHTML = `<h1>${escapeHtml(n.title)}</h1>
-      <p class="meta">${formatDate(n.createdAt)} · 조회 ${n.viewCount}</p>
-      <div class="post-body">${escapeHtml(n.content)}</div>`;
+    // 본문은 글자 그대로 넣고 http(s) 주소만 링크로 바꾼다(.post-body가 줄바꿈을 살린다)
+    // 저장할 때 1분 넘게 지나 고친 것만 「고침」으로 본다. 처음 저장은 만든 시각과 거의 같다
+    const edited = new Date(n.updatedAt) - new Date(n.createdAt) > 60 * 1000;
+    document.getElementById("noticeBody").innerHTML = `<h1>${escapeHtml(n.title)}</h1>
+      <p class="meta">${formatDate(n.createdAt)}${edited ? ` · 고침 ${formatDate(n.updatedAt)}` : ""} · 조회 ${n.viewCount}</p>
+      <div class="post-body">${linkifyText(n.content)}</div>`;
     box.hidden = false;
     const link = (l, label) => l
       ? `<a class="list-row" href="/notice.html?id=${l.id}"><span class="meta">${label}</span>

@@ -57,7 +57,7 @@ async function load() {
     clearLoading(list);
     if (data.content.length) {
       list.innerHTML = data.content.map(n => `<a class="list-row" href="/notice.html?id=${n.id}">
-        <span class="list-row-title">${escapeHtml(n.title)}</span>
+        <span class="list-row-title">${noticeBadges(n)}${escapeHtml(n.title)}</span>
         <span class="meta">${shortDay(n.createdAt)} · 조회 ${n.viewCount}</span></a>`).join("");
     } else {
       showEmpty(list, state.q ? "제목에 그 말이 든 공지가 없어요." : "아직 공지가 없어요.");

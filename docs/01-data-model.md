@@ -323,7 +323,9 @@
 | title | VARCHAR(200) | |
 | content | TEXT | 글자 그대로 보여 준다(HTML로 그리지 않는다) |
 | view_count | INT | 방문자가 읽을 때 DB에서 1 더한다 |
-| popup_start / popup_end | DATETIME(6) | 둘 다 있고 지금이 그 사이면 첫 화면 팝업. 둘 다 NULL이면 팝업 없음 |
+| popup_start / popup_end | DATETIME(6) | 둘 다 있고 지금이 그 사이면 첫 화면 팝업. 둘 다 NULL이면 팝업 없음. 시각은 `notice.time-zone`(기본 Asia/Seoul) 기준이다 |
+| pinned | BOOLEAN | 목록 맨 위에 고정(V62) |
+| published | BOOLEAN | false면 관리 화면에만 보인다(V62). 기존 공지는 true로 채웠다 |
 | created_at / updated_at | DATETIME(6) | |
 
 - 글쓴이 컬럼이 없다. 누가 썼는지는 관리자 처리 기록(`admin_audit_log`)에 남는다.

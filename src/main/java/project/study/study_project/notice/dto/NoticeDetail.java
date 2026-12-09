@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 public record NoticeDetail(Long id, String title, String content, int viewCount,
                            LocalDateTime createdAt, LocalDateTime updatedAt,
                            LocalDateTime popupStart, LocalDateTime popupEnd,
+                           boolean pinned, boolean published,
                            Link previous, Link next) {
 
     public record Link(Long id, String title) {
@@ -19,6 +20,6 @@ public record NoticeDetail(Long id, String title, String content, int viewCount,
     public static NoticeDetail of(Notice n, Notice previous, Notice next) {
         return new NoticeDetail(n.getId(), n.getTitle(), n.getContent(), n.getViewCount(),
                 n.getCreatedAt(), n.getUpdatedAt(), n.getPopupStart(), n.getPopupEnd(),
-                Link.of(previous), Link.of(next));
+                n.isPinned(), n.isPublished(), Link.of(previous), Link.of(next));
     }
 }
