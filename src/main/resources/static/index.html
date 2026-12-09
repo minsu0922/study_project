@@ -121,8 +121,9 @@ try {
 
 <!-- 공지 팝업. 관리자가 팝업 기간을 정한 공지가 지금 기간 안이면 뜬다 -->
 <dialog class="notice-dialog" id="noticePopup" aria-label="공지" tabindex="-1">
-  <span class="notice-dialog-label">공지</span>
-  <div id="noticePopupBody"></div>
+  <span class="notice-dialog-label" id="noticePopupLabel">공지</span>
+  <!-- 공지 목록만 스크롤한다. 버튼 줄까지 같이 밀리면 본문이 길 때 「닫기」가 화면 밖으로 나간다 -->
+  <div class="notice-dialog-list" id="noticePopupBody"></div>
   <div class="notice-dialog-actions">
     <button type="button" id="noticeHideToday" class="btn-outline">오늘 하루 안 보기</button>
     <button type="button" id="noticeClose" class="btn">닫기</button>
@@ -405,9 +406,12 @@ const NOTICE_HIDE_KEY = "csquiz_notice_hidden";
   if (!popups.length) return;
 
   const dlg = document.getElementById("noticePopup");
+  document.getElementById("noticePopupLabel").textContent = popups.length > 1 ? `공지 ${popups.length}` : "공지";
+  // 본문은 3줄까지 보인다(.notice-dialog-text). 잘린 것만 아래에서 「자세히」를 붙인다
   document.getElementById("noticePopupBody").innerHTML = popups.map(n => `<section>
       <h2><a href="/notice.html?id=${n.id}">${escapeHtml(n.title)}</a></h2>
-      <div class="post-body">${escapeHtml(n.content)}</div></section>`).join("");
+      <div class="post-body notice-dialog-text">${escapeHtml(n.content)}</div>
+      <a class="notice-dialog-more" href="/notice.html?id=${n.id}" hidden>자세히</a></section>`).join("");
   document.getElementById("noticeClose").addEventListener("click", () => dlg.close());
   // 바깥(어두운 판)을 눌러도 닫는다. 판을 누르면 대화상자 자신이 눌린 것으로 오므로 상자 테두리 밖인지 본다
   dlg.addEventListener("click", e => {
@@ -421,6 +425,10 @@ const NOTICE_HIDE_KEY = "csquiz_notice_hidden";
     dlg.close();
   });
   dlg.showModal();
+  // 잘렸는지는 화면에 그린 뒤에야 잴 수 있다
+  dlg.querySelectorAll(".notice-dialog-text").forEach(t => {
+    t.nextElementSibling.hidden = t.scrollHeight <= t.clientHeight + 1;
+  });
   // 열릴 때 커서를 상자 자체에 둔다. 그냥 두면 첫 링크(제목)에, autofocus면 닫기에 테두리가 생긴다
   dlg.focus();
 })();
