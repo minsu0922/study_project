@@ -588,15 +588,17 @@ dev-notes `notice-board` 모듈을 REST로 옮겼다(#83). 본문은 글자 그�
 
 | 메서드 | 경로 | 비고 |
 |---|---|---|
-| GET | `/api/notices?q=&page=` | 공개. 제목 검색, 최신순 10건씩. `PageResponse<{id, title, viewCount, createdAt, popupStart, popupEnd}>` |
-| GET | `/api/notices/recent` | 공개. 최근 3건(커뮤니티 띠) |
-| GET | `/api/notices/popups` | 공개. 지금이 팝업 기간 안인 공지(첫 화면 팝업) |
-| GET | `/api/notices/{id}` | 공개. 조회수를 1 올린다. `previous`·`next`(`{id, title}`, 없으면 null)가 붙는다 |
-| GET | `/api/admin/notices?q=&page=` · `/{id}` | 관리 목록·수정용 조회(조회수를 올리지 않는다) 🛡️ |
-| POST·PUT | `/api/admin/notices` · `/{id}` | 바디 `{title, content, popupStart, popupEnd}`. 팝업 기간은 둘 다 채우거나 둘 다 비운다 🛡️ |
+| GET | `/api/notices?q=&page=` | 공개. 공개한 공지만, 고정한 공지 먼저, 그 안에서 최신순 10건씩. `PageResponse<{id, title, viewCount, createdAt, popupStart, popupEnd, pinned, published}>` |
+| GET | `/api/notices/recent` | 공개. 고정 먼저 3건(커뮤니티 띠) |
+| GET | `/api/notices/popups` | 공개. 공개했고 지금이 팝업 기간 안인 공지(첫 화면 팝업) |
+| GET | `/api/notices/{id}` | 공개. 조회수를 1 올린다. 비공개 공지는 404다. `previous`·`next`(`{id, title}`, 공개 공지만, 없으면 null)가 붙는다 |
+| GET | `/api/admin/notices?q=&page=` · `/{id}` | 관리 목록·수정용 조회. 비공개 공지도 주고 조회수를 올리지 않는다 🛡️ |
+| POST·PUT | `/api/admin/notices` · `/{id}` | 바디 `{title, content, popupStart, popupEnd, pinned, published}`. 팝업 기간은 둘 다 채우거나 둘 다 비운다. `published`를 빼면 공개다 🛡️ |
 | DELETE | `/api/admin/notices/{id}` | 🛡️ |
 
 - 없는 공지는 `NOTICE_001`(404), 팝업 기간이 반쪽이거나 끝이 시작보다 앞이면 `NOTICE_002`(400)다.
+- 본문은 화면이 글자 그대로 그리고 http(s) 주소만 링크로 바꾼다(`api.js` `linkifyText`).
+- 조회수는 같은 사람이 다시 열어도 오른다. 중복을 거르지 않는다.
 
 ---
 
