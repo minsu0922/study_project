@@ -119,6 +119,16 @@ try {
   </section>
 </main>
 
+<!-- 공지 팝업. 관리자가 팝업 기간을 정한 공지가 지금 기간 안이면 뜬다 -->
+<dialog class="notice-dialog" id="noticePopup" aria-labelledby="noticePopupTitle">
+  <h2 id="noticePopupTitle">공지</h2>
+  <div id="noticePopupBody"></div>
+  <div class="row-actions">
+    <button type="button" id="noticeHideToday" class="btn-outline">오늘 하루 안 보기</button>
+    <button type="button" id="noticeClose">닫기</button>
+  </div>
+</dialog>
+
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
 <script src="/js/buu.js"></script>
@@ -378,6 +388,35 @@ async function loadRide(currentReq) {
 
 /* shortDay는 api.js로 옮겼다(2026-09-08) — 문서 목록도 같은 형식을 쓰게 되면서
    두 화면이 각자 한 벌씩 갖고 있을 이유가 없어졌다. */
+
+/* 공지 팝업(GET /api/notices/popups). 「오늘 하루 안 보기」는 그날 본 공지 id만 감춘다.
+   날짜만 적으면 같은 날 새로 올린 공지까지 안 뜬다. */
+const NOTICE_HIDE_KEY = "csquiz_notice_hidden";
+(async () => {
+  const today = new Date().toLocaleDateString("sv");   // YYYY-MM-DD(내 시간대)
+  let hidden = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(NOTICE_HIDE_KEY) || "null");
+    if (saved && saved.date === today) hidden = saved.ids;
+  } catch (e) { /* 깨진 값은 무시한다 */ }
+  let popups;
+  try { popups = (await api("/api/notices/popups")).filter(n => !hidden.includes(n.id)); }
+  catch (e) { return; }   // 곁들이는 정보라 실패해도 알리지 않는다
+  if (!popups.length) return;
+
+  const dlg = document.getElementById("noticePopup");
+  document.getElementById("noticePopupBody").innerHTML = popups.map(n => `<section>
+      <h3><a href="/notice.html?id=${n.id}">${escapeHtml(n.title)}</a></h3>
+      <div class="post-body">${escapeHtml(n.content)}</div></section>`).join("");
+  document.getElementById("noticeClose").addEventListener("click", () => dlg.close());
+  document.getElementById("noticeHideToday").addEventListener("click", () => {
+    try {
+      localStorage.setItem(NOTICE_HIDE_KEY, JSON.stringify({ date: today, ids: hidden.concat(popups.map(n => n.id)) }));
+    } catch (e) { /* 저장이 막혀도 닫기는 한다 */ }
+    dlg.close();
+  });
+  dlg.showModal();
+})();
 </script>
 </body>
 </html>

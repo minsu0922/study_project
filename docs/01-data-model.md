@@ -316,6 +316,19 @@
 - `updated_at`이 없다. 한 번 만들어지고 한 번 처리되면 끝이라 "마지막으로 바뀐 시각"이
   곧 `resolved_at`이다 — 같은 뜻의 컬럼을 둘 두지 않는다.
 
+### notice — 공지사항 (`V61__create_notice.sql`)
+
+| 컬럼 | 타입 | 비고 |
+|---|---|---|
+| title | VARCHAR(200) | |
+| content | TEXT | 글자 그대로 보여 준다(HTML로 그리지 않는다) |
+| view_count | INT | 방문자가 읽을 때 DB에서 1 더한다 |
+| popup_start / popup_end | DATETIME(6) | 둘 다 있고 지금이 그 사이면 첫 화면 팝업. 둘 다 NULL이면 팝업 없음 |
+| created_at / updated_at | DATETIME(6) | |
+
+- 글쓴이 컬럼이 없다. 누가 썼는지는 관리자 처리 기록(`admin_audit_log`)에 남는다.
+- **`(popup_end, popup_start)` 인덱스** — 첫 화면이 열릴 때마다 지금 팝업을 찾는다.
+
 ### domain_stats — 통계 뷰 (`R__domain_stats_view.sql`)
 
 도메인별 정답률. **테이블이 아니라 뷰**라 PK가 없고 수정도 안 된다.

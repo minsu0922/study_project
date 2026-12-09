@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공지 — csquiz</title>
+<script>
+/* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다(이유는 review.html의 같은 자리 주석). */
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="shell"></div>
+
+<main class="container">
+  <p class="meta"><a href="/notices.html">공지사항</a></p>
+  <div id="message" role="alert"></div>
+  <article class="card post" id="notice" hidden></article>
+  <nav class="notice-nav" id="noticeNav" aria-label="앞뒤 공지"></nav>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script>
+/* 공지 한 건 — GET /api/notices/{id} (공개). 열 때마다 조회수가 1 오른다. */
+renderShell({ active: "community", title: "공지" });
+
+(async () => {
+  const id = new URLSearchParams(location.search).get("id");
+  const box = document.getElementById("notice");
+  try {
+    if (!/^\d+$/.test(id || "")) throw Object.assign(new Error("공지를 찾을 수 없어요."), { code: "NOTICE_001" });
+    const n = await api("/api/notices/" + id);
+    document.title = n.title + " — csquiz";
+    // 본문은 글자 그대로 넣는다(.post-body가 줄바꿈을 살린다). HTML로 그리지 않는다
+    box.innerHTML = `<h1>${escapeHtml(n.title)}</h1>
+      <p class="meta">${formatDate(n.createdAt)} · 조회 ${n.viewCount}</p>
+      <div class="post-body">${escapeHtml(n.content)}</div>`;
+    box.hidden = false;
+    const link = (l, label) => l
+      ? `<a class="list-row" href="/notice.html?id=${l.id}"><span class="meta">${label}</span>
+           <span class="list-row-title">${escapeHtml(l.title)}</span></a>` : "";
+    document.getElementById("noticeNav").innerHTML = link(n.next, "다음 글") + link(n.previous, "이전 글");
+  } catch (e) {
+    showErrorAlert(document.getElementById("message"), e);
+  }
+})();
+</script>
+</body>
+</html>

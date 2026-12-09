@@ -99,6 +99,7 @@ eyJhbGciOiJIUzI1NiJ9 . eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIi...} . 3f8a...(서명)
 |---|---|
 | `/api/auth/**` (signup·login·refresh·logout) | 🔓 누구나 |
 | `GET /api/documents/**`, `GET /api/quiz` | 🔓 누구나 (읽기 공개) |
+| `GET /api/notices`, `GET /api/notices/**` | 🔓 누구나 (공지 읽기) |
 | `/swagger-ui/**`, `/v3/api-docs/**` | 🔓 누구나 (API 문서) |
 | `POST /api/quiz/submit` | 🔒 로그인 필요 |
 | `GET /api/me/**` | 🔒 로그인 필요 |

@@ -132,6 +132,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/learning-paths", "/api/learning-paths/**").permitAll()
                         // 공개: 백엔드 기술 노선도. 비로그인이면 진도가 0이다(userId가 null이면 진도 쿼리를 건너뛴다).
                         .requestMatchers(HttpMethod.GET, "/api/map").permitAll()
+                        // 공개: 공지사항. 쓰기는 /api/admin/notices 아래다.
+                        .requestMatchers(HttpMethod.GET, "/api/notices", "/api/notices/**").permitAll()
                         // 공개: 기록을 남기지 않는 채점(2026-09-08). 원칙이 "채점만 로그인"에서
                         // <기록만 로그인>으로 좁아진 자리다 — 왜 좁혔는지는 QuizService.check에 적었다.
                         // 한 줄로: 첫 화면이 "가입 없이 풀어보기"라고 약속해 놓고 서버가 그것을

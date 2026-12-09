@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공지사항 — csquiz</title>
+<script>
+/* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다(이유는 review.html의 같은 자리 주석). */
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="shell"></div>
+
+<main class="container">
+  <p class="meta"><a href="/community.html">커뮤니티</a></p>
+  <h1>공지사항</h1>
+
+  <form class="filters" id="filterForm" role="search">
+    <div class="field field-search">
+      <label for="q">검색 <span class="meta">(제목)</span></label>
+      <input type="search" id="q" maxlength="50" enterkeyhint="search">
+    </div>
+  </form>
+
+  <div id="message" role="alert"></div>
+  <div id="list"></div>
+  <div class="pager" id="pager" hidden></div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script>
+/* 공지 목록 — GET /api/notices?q=&page= (공개). 조건은 주소(?q=&page=)에 남긴다. */
+renderShell({ active: "community", title: "공지사항" });
+
+const state = { q: "", page: 0 };
+const qInput = document.getElementById("q");
+
+function readStateFromUrl() {
+  const p = new URLSearchParams(location.search);
+  state.q = (p.get("q") || "").trim();
+  state.page = Math.max(Number(p.get("page")) || 0, 0);
+  qInput.value = state.q;
+}
+
+async function load() {
+  const list = document.getElementById("list");
+  document.getElementById("message").innerHTML = "";
+  showLoading(list);
+  try {
+    const data = await api("/api/notices?" + new URLSearchParams({ q: state.q, page: state.page }));
+    clearLoading(list);
+    if (data.content.length) {
+      list.innerHTML = data.content.map(n => `<a class="list-row" href="/notice.html?id=${n.id}">
+        <span class="list-row-title">${escapeHtml(n.title)}</span>
+        <span class="meta">${shortDay(n.createdAt)} · 조회 ${n.viewCount}</span></a>`).join("");
+    } else {
+      showEmpty(list, state.q ? "제목에 그 말이 든 공지가 없어요." : "아직 공지가 없어요.");
+    }
+    pager.update({ page: state.page, hasNext: data.hasNext });
+  } catch (e) {
+    clearLoading(list);
+    showErrorAlert(document.getElementById("message"), e);
+  }
+}
+
+function apply(changes, { replace = false } = {}) {
+  Object.assign(state, changes);
+  const p = new URLSearchParams();
+  if (state.q) p.set("q", state.q);
+  if (state.page > 0) p.set("page", state.page);
+  history[replace ? "replaceState" : "pushState"](null, "", p.toString() ? "?" + p : location.pathname);
+  load();
+}
+
+document.getElementById("filterForm").addEventListener("submit", e => e.preventDefault());
+wireSearchInput("q", q => apply({ q, page: 0 }, { replace: true }));
+const pager = mountPager(document.getElementById("pager"), p => apply({ page: p }));
+window.addEventListener("popstate", () => { readStateFromUrl(); load(); });
+
+readStateFromUrl();
+load();
+</script>
+</body>
+</html>
