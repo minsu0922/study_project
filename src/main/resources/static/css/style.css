@@ -4566,6 +4566,11 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
   padding: var(--sp-4) var(--sp-5); }
 .notice-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
-.notice-dialog h2 { margin-top: 0; }
+.notice-dialog-label { display: inline-block; font-size: var(--fs-1); font-weight: 700; color: var(--primary-dark);
+  background: var(--primary-soft); border-radius: 999px; padding: 2px 10px; }
+.notice-dialog h2 { font-size: var(--fs-5); margin: var(--sp-2) 0 0; line-height: 1.4; }
+.notice-dialog h2 a { color: var(--text); text-decoration: none; }
+.notice-dialog h2 a:hover { color: var(--primary); }
 .notice-dialog section + section { border-top: 1px solid var(--border); margin-top: var(--sp-3); }
-.notice-dialog .row-actions { text-align: right; margin-top: var(--sp-4); }
+.notice-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-2); margin-top: var(--sp-4); }
+.notice-dialog:focus { outline: none; }
