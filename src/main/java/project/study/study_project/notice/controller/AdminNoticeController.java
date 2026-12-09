@@ -29,7 +29,7 @@ public class AdminNoticeController {
     @GetMapping
     public ApiResponse<PageResponse<NoticeSummary>> list(@RequestParam(required = false) String q,
                                                          @RequestParam(defaultValue = "0") int page) {
-        return ApiResponse.ok(noticeService.search(q, page));
+        return ApiResponse.ok(noticeService.searchAll(q, page));
     }
 
     @GetMapping("/{id}")

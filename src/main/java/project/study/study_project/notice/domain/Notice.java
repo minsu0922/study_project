@@ -44,6 +44,14 @@ public class Notice {
     @Column(name = "popup_end")
     private LocalDateTime popupEnd;
 
+    /** 목록 맨 위에 둔다. */
+    @Column(nullable = false)
+    private boolean pinned;
+
+    /** false면 관리 화면에만 보인다(다 쓰기 전에 감춰 두는 용도). */
+    @Column(nullable = false)
+    private boolean published;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -52,15 +60,19 @@ public class Notice {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    public Notice(String title, String content, LocalDateTime popupStart, LocalDateTime popupEnd) {
-        update(title, content, popupStart, popupEnd);
+    public Notice(String title, String content, LocalDateTime popupStart, LocalDateTime popupEnd,
+                  boolean pinned, boolean published) {
+        update(title, content, popupStart, popupEnd, pinned, published);
     }
 
     /** 값 검사는 NoticeService가 한다. */
-    public void update(String title, String content, LocalDateTime popupStart, LocalDateTime popupEnd) {
+    public void update(String title, String content, LocalDateTime popupStart, LocalDateTime popupEnd,
+                       boolean pinned, boolean published) {
         this.title = title;
         this.content = content;
         this.popupStart = popupStart;
         this.popupEnd = popupEnd;
+        this.pinned = pinned;
+        this.published = published;
     }
 }
