@@ -23,6 +23,9 @@ try {
   <p class="meta">문제마다 토론방이 있어요. 여기에는 모든 토론방의 글이 모여요.
     글은 문제를 푼 뒤 그 문제의 토론방에서 써요.</p>
 
+  <!-- 최근 공지 셋. 공지가 없으면 통째로 감춘다 -->
+  <section class="card notice-strip" id="noticeStrip" aria-label="공지사항" hidden></section>
+
   <!-- 탭 셋. 분야와 말머리는 탭이 아니라 아래 걸러 보기로 둔다 — 분야만 11개라 탭으로 두면 줄이 넘친다.
        탭은 <무엇을 보러 왔는가>로 나눈다: 다 보기 / 방으로 들어가기 / 내 것 보기.
 
@@ -362,6 +365,20 @@ showResetWhenActive("filterResetBtn", () =>
   Object.keys(DEFAULTS).some(k => uses(k) && (k === "q" ? qInput.value.trim() : state[k]) !== DEFAULTS[k]));
 show();
 loadSideRooms();
+loadNoticeStrip();
+
+/* 최근 공지 셋(GET /api/notices/recent). 곁들이는 정보라 실패해도 알리지 않는다. */
+async function loadNoticeStrip() {
+  const box = document.getElementById("noticeStrip");
+  try {
+    const rows = await api("/api/notices/recent");
+    if (!rows.length) return;
+    box.innerHTML = `<h2><a href="/notices.html">공지사항</a></h2>` + rows.map(n =>
+      `<a class="notice-strip-row" href="/notice.html?id=${n.id}">
+        <span class="list-row-title">${escapeHtml(n.title)}</span><span class="meta">${shortDay(n.createdAt)}</span></a>`).join("");
+    box.hidden = false;
+  } catch (e) { /* 감춘 채로 둔다 */ }
+}
 // 분야 이름은 서버 값으로 다시 그린다(api.js domainsReady). 수는 목록과 따로 받는다
 (async () => {
   await domainsReady;

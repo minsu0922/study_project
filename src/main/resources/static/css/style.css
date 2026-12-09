@@ -4551,3 +4551,18 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .more-section + .more-section { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--border); }
 .more-section > h4 { margin: 0 0 var(--sp-2); }
 .btn-outline.danger-text { color: var(--danger-solid); border-color: var(--danger-solid); }
+
+/* ── 공지사항(notices.html·notice.html, 커뮤니티 띠, 첫 화면 팝업) ── */
+.notice-strip h2 { font-size: var(--fs-3); margin: 0 0 var(--sp-2); }
+.notice-strip-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0;
+  color: var(--text); text-decoration: none; }
+.notice-strip-row .list-row-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .notice-strip-row:hover .list-row-title { color: var(--primary); } }
+.notice-nav { margin-top: var(--sp-4); }
+.notice-dialog { width: min(520px, calc(100vw - 32px)); max-height: 80vh; overflow: auto;
+  background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: var(--sp-4) var(--sp-5); }
+.notice-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+.notice-dialog h2 { margin-top: 0; }
+.notice-dialog section + section { border-top: 1px solid var(--border); margin-top: var(--sp-3); }
+.notice-dialog .row-actions { text-align: right; margin-top: var(--sp-4); }

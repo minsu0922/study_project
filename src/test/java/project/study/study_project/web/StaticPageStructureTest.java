@@ -84,6 +84,8 @@ class StaticPageStructureTest {
             "map.html",
             "me.html",
             "mypage.html",
+            "notice.html",
+            "notices.html",
             "notifications.html",
             "path.html",
             "paths.html",

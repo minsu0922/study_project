@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 · 공지 — csquiz</title>
+<script>
+/* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — FOUC 방지. */
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-shell">
+<div id="shell"></div>
+
+<main class="container admin">
+  <h1>공지</h1>
+  <div id="guard"></div>
+
+  <div id="adminUi" hidden>
+    <div class="filters" style="margin-bottom:12px">
+      <div class="field field-search"><label for="q">검색 <span class="meta">(제목)</span></label>
+        <input type="search" id="q" maxlength="50"></div>
+      <div class="field"><label>&nbsp;</label><button type="button" id="newBtn">새 공지</button></div>
+    </div>
+
+    <!-- 쓰기·고치기 폼. 행을 누르거나 「새 공지」를 누르면 연다 -->
+    <form id="form" class="card" hidden>
+      <h2 id="formTitle">새 공지</h2>
+      <div class="field"><label for="fTitle">제목 (200자까지)</label>
+        <input type="text" id="fTitle" required maxlength="200"></div>
+      <div class="field"><label for="fContent">내용 <span class="meta">(글자 그대로 보여요)</span></label>
+        <textarea id="fContent" rows="10" required maxlength="20000"></textarea></div>
+      <div class="filters">
+        <div class="field"><label for="fStart">팝업 시작</label><input type="datetime-local" id="fStart"></div>
+        <div class="field"><label for="fEnd">팝업 끝</label><input type="datetime-local" id="fEnd"></div>
+      </div>
+      <p class="meta">팝업 기간을 둘 다 채우면 그동안 첫 화면에 팝업으로 떠요. 비우면 목록에만 보여요.</p>
+      <div id="formMessage" role="alert"></div>
+      <div class="row-actions">
+        <button type="submit" id="saveBtn">저장</button>
+        <button type="button" id="cancelBtn" class="btn-outline">취소</button>
+        <button type="button" id="deleteBtn" class="btn-outline danger-text" hidden>삭제</button>
+      </div>
+    </form>
+
+    <div id="message" role="alert"></div>
+    <div id="noticeList"></div>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/admin/js/admin-shell.js"></script>
+<script src="/admin/js/admin-table.js"></script>
+<script src="/admin/js/admin-common.js"></script>
+<script>
+/* 공지 관리.
+ *   GET    /api/admin/notices?q=&page=   목록
+ *   GET    /api/admin/notices/{id}       고칠 공지(조회수를 올리지 않는다)
+ *   POST   /api/admin/notices            쓰기
+ *   PUT    /api/admin/notices/{id}       고치기
+ *   DELETE /api/admin/notices/{id}       지우기(두 번 눌러 확인) */
+const form = document.getElementById("form");
+let editingId = null;
+
+if (initAdminPage("notices")) {
+  wireFilterBar({ search: "q", onChange: () => loadNotices({ page: 0 }) });
+  document.getElementById("newBtn").addEventListener("click", () => openForm(null));
+  document.getElementById("cancelBtn").addEventListener("click", () => { form.hidden = true; });
+  document.getElementById("deleteBtn").addEventListener("click", e => armedAction(e.target, removeNotice));
+  form.addEventListener("submit", e => { e.preventDefault(); save(); });
+  loadNotices();
+}
+
+function loadNotices(opts) {
+  return renderAdminTable("#noticeList", {
+    url: "/api/admin/notices",
+    filters: () => filterQuery({ q: "q" }),
+    columns: [
+      { head: "제목", cell: n => escapeHtml(n.title) },
+      { head: "팝업", width: "220px", cell: popupCell },
+      { head: "조회", width: "70px", cell: n => n.viewCount },
+      { head: "올린 날", width: "150px", cell: n => formatDate(n.createdAt) },
+    ],
+    onRowClick: n => openForm(n.id),
+    emptyText: "공지가 없어요. 「새 공지」로 첫 공지를 올려 보세요.",
+  }, opts);
+}
+
+function popupCell(n) {
+  if (!n.popupStart) return `<span class="meta">없음</span>`;
+  const now = new Date();
+  const on = new Date(n.popupStart) <= now && now <= new Date(n.popupEnd);
+  return `${on ? `<span class="badge">띄우는 중</span> ` : ""}<span class="meta">${
+    formatDate(n.popupStart)} ~ ${formatDate(n.popupEnd)}</span>`;
+}
+
+/* id가 null이면 새 공지다. datetime-local은 초 없는 "YYYY-MM-DDTHH:mm"만 받는다. */
+async function openForm(id) {
+  editingId = id;
+  document.getElementById("formMessage").innerHTML = "";
+  let n = { title: "", content: "", popupStart: null, popupEnd: null };
+  if (id) {
+    try { n = await api("/api/admin/notices/" + id); }
+    catch (e) { showError(document.getElementById("message"), e); return; }
+  }
+  document.getElementById("formTitle").textContent = id ? "공지 고치기" : "새 공지";
+  document.getElementById("fTitle").value = n.title;
+  document.getElementById("fContent").value = n.content;
+  document.getElementById("fStart").value = n.popupStart ? n.popupStart.slice(0, 16) : "";
+  document.getElementById("fEnd").value = n.popupEnd ? n.popupEnd.slice(0, 16) : "";
+  document.getElementById("deleteBtn").hidden = !id;
+  form.hidden = false;
+  document.getElementById("fTitle").focus();
+}
+
+async function save() {
+  const body = {
+    title: document.getElementById("fTitle").value,
+    content: document.getElementById("fContent").value,
+    popupStart: document.getElementById("fStart").value || null,
+    popupEnd: document.getElementById("fEnd").value || null,
+  };
+  const btn = document.getElementById("saveBtn");
+  btn.disabled = true;
+  try {
+    await api("/api/admin/notices" + (editingId ? "/" + editingId : ""),
+      { method: editingId ? "PUT" : "POST", body: JSON.stringify(body) });
+    form.hidden = true;
+    showOk(document.getElementById("message"), editingId ? "공지를 고쳤어요." : "공지를 올렸어요.");
+    loadNotices(editingId ? {} : { page: 0 });
+  } catch (e) {
+    showError(document.getElementById("formMessage"), e);   // 쓴 글은 폼에 그대로 남는다
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function removeNotice() {
+  try {
+    await api("/api/admin/notices/" + editingId, { method: "DELETE" });
+    form.hidden = true;
+    showOk(document.getElementById("message"), "공지를 지웠어요.");
+    loadNotices();
+  } catch (e) {
+    showError(document.getElementById("formMessage"), e);
+  }
+}
+</script>
+</body>
+</html>
