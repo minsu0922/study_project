@@ -693,6 +693,25 @@ function escapeHtml(s) {
     .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }
 
+/** 공지 앞 꼬리표: 고정한 공지는 「고정」, 3일 안에 올린 공지는 「새 글」. 공지 목록과 커뮤니티 띠가 쓴다. */
+function noticeBadges(n) {
+  const fresh = Date.now() - new Date(n.createdAt).getTime() < 3 * 24 * 3600 * 1000;
+  return (n.pinned ? `<span class="badge">고정</span> ` : "") + (fresh ? `<span class="badge orange">새 글</span> ` : "");
+}
+
+/**
+ * 글자 그대로 보여 줄 본문에서 http(s) 주소만 링크로 바꾼다. 나머지는 escapeHtml과 같다.
+ * 이스케이프한 뒤에 찾으므로 주소 안의 따옴표·꺾쇠는 이미 &quot;·&lt;라 속성을 깨지 못한다.
+ * 주소는 그 이스케이프 조각(&lt; 등)이나 공백에서 끊고, 문장 끝 마침표·괄호는 주소에서 뺀다.
+ */
+function linkifyText(s) {
+  return escapeHtml(s).replace(/https?:\/\/(?:(?!&(?:lt|gt|quot|#39);)\S)+/g, url => {
+    const tail = url.match(/[.,!?)\]]+$/);
+    const href = tail ? url.slice(0, -tail[0].length) : url;
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer nofollow">${href}</a>${tail ? tail[0] : ""}`;
+  });
+}
+
 /**
  * 복구 코드 상자를 채운다 — 코드 한 줄 + [복사] 버튼. 가입·재설정·마이페이지 세 곳이 함께 쓴다.
  *
