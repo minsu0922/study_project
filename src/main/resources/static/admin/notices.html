@@ -24,26 +24,30 @@ try {
     <div class="filters" style="margin-bottom:12px">
       <div class="field field-search"><label for="q">검색 <span class="meta">(제목)</span></label>
         <input type="search" id="q" maxlength="50"></div>
-      <div class="field"><label>&nbsp;</label><button type="button" id="newBtn">새 공지</button></div>
+      <div class="field field-reset"><label>&nbsp;</label><button type="button" id="newBtn">+ 새 공지</button></div>
     </div>
 
-    <!-- 쓰기·고치기 폼. 행을 누르거나 「새 공지」를 누르면 연다 -->
-    <form id="form" class="card" hidden>
-      <h2 id="formTitle">새 공지</h2>
-      <div class="field"><label for="fTitle">제목 (200자까지)</label>
+    <!-- 쓰기·고치기 폼. 행을 누르거나 「+ 새 공지」를 누르면 연다. 틀은 코스 편집 화면(paths.html)과 같다 -->
+    <form id="form" class="card form-panel" hidden>
+      <h2 style="margin:0 0 var(--sp-3)" id="formTitle">새 공지</h2>
+      <div class="field"><label for="fTitle">제목 <span class="meta">(200자까지)</span></label>
         <input type="text" id="fTitle" required maxlength="200"></div>
       <div class="field"><label for="fContent">내용 <span class="meta">(글자 그대로 보여요)</span></label>
         <textarea id="fContent" rows="10" required maxlength="20000"></textarea></div>
-      <div class="filters">
-        <div class="field"><label for="fStart">팝업 시작</label><input type="datetime-local" id="fStart"></div>
-        <div class="field"><label for="fEnd">팝업 끝</label><input type="datetime-local" id="fEnd"></div>
+      <div class="field"><label for="fStart">첫 화면 팝업 기간 <span class="meta">(선택)</span></label>
+        <div class="notice-period">
+          <input type="datetime-local" id="fStart" aria-label="팝업 시작">
+          <span class="meta" aria-hidden="true">~</span>
+          <input type="datetime-local" id="fEnd" aria-label="팝업 끝">
+          <button type="button" id="clearPeriodBtn" class="btn-outline btn-sm">기간 비우기</button>
+        </div>
+        <div class="meta" style="margin-top:var(--sp-1)">둘 다 채우면 그동안 첫 화면에 팝업으로 떠요. 비우면 목록에만 보여요.</div>
       </div>
-      <p class="meta">팝업 기간을 둘 다 채우면 그동안 첫 화면에 팝업으로 떠요. 비우면 목록에만 보여요.</p>
       <div id="formMessage" role="alert"></div>
-      <div class="row-actions">
+      <div class="form-actions">
         <button type="submit" id="saveBtn">저장</button>
         <button type="button" id="cancelBtn" class="btn-outline">취소</button>
-        <button type="button" id="deleteBtn" class="btn-outline danger-text" hidden>삭제</button>
+        <button type="button" id="deleteBtn" class="danger lp-push" hidden>공지 지우기</button>
       </div>
     </form>
 
@@ -71,6 +75,10 @@ if (initAdminPage("notices")) {
   wireFilterBar({ search: "q", onChange: () => loadNotices({ page: 0 }) });
   document.getElementById("newBtn").addEventListener("click", () => openForm(null));
   document.getElementById("cancelBtn").addEventListener("click", () => { form.hidden = true; });
+  document.getElementById("clearPeriodBtn").addEventListener("click", () => {
+    document.getElementById("fStart").value = "";
+    document.getElementById("fEnd").value = "";
+  });
   document.getElementById("deleteBtn").addEventListener("click", e => armedAction(e.target, removeNotice));
   form.addEventListener("submit", e => { e.preventDefault(); save(); });
   loadNotices();

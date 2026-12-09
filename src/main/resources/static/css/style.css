@@ -1449,7 +1449,7 @@ h1 { font-size: var(--fs-5); margin: 0 0 var(--sp-4); letter-spacing: -.02em; }
 /* ── 폼(로그인/회원가입/필터) ── */
 .field { margin-bottom: var(--sp-3); }
 .field label { display: block; font-size: var(--fs-1); color: var(--muted); margin-bottom: var(--sp-1); }
-input[type=text], input[type=search], input[type=email], input[type=password], select, textarea {
+input[type=text], input[type=search], input[type=email], input[type=password], input[type=datetime-local], select, textarea {
   width: 100%; padding: 10px 12px;
   border: 1px solid var(--control-border); border-radius: var(--radius);
   font-size: var(--fs-3); font-family: inherit;
@@ -4559,6 +4559,9 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .notice-strip-row .list-row-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (hover: hover) { .notice-strip-row:hover .list-row-title { color: var(--primary); } }
 .notice-nav { margin-top: var(--sp-4); }
+/* 팝업 기간 두 칸을 ~로 잇는다. 좁으면 아래로 내려간다 */
+.notice-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.notice-period input { flex: 1 1 200px; max-width: 16rem; }
 .notice-dialog { width: min(520px, calc(100vw - 32px)); max-height: 80vh; overflow: auto;
   background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
   padding: var(--sp-4) var(--sp-5); }
