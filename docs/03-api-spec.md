@@ -582,6 +582,24 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 
 ---
 
+## 공지사항 API
+
+dev-notes `notice-board` 모듈을 REST로 옮겼다(#83). 본문은 글자 그대로 보여 준다.
+
+| 메서드 | 경로 | 비고 |
+|---|---|---|
+| GET | `/api/notices?q=&page=` | 공개. 제목 검색, 최신순 10건씩. `PageResponse<{id, title, viewCount, createdAt, popupStart, popupEnd}>` |
+| GET | `/api/notices/recent` | 공개. 최근 3건(커뮤니티 띠) |
+| GET | `/api/notices/popups` | 공개. 지금이 팝업 기간 안인 공지(첫 화면 팝업) |
+| GET | `/api/notices/{id}` | 공개. 조회수를 1 올린다. `previous`·`next`(`{id, title}`, 없으면 null)가 붙는다 |
+| GET | `/api/admin/notices?q=&page=` · `/{id}` | 관리 목록·수정용 조회(조회수를 올리지 않는다) 🛡️ |
+| POST·PUT | `/api/admin/notices` · `/{id}` | 바디 `{title, content, popupStart, popupEnd}`. 팝업 기간은 둘 다 채우거나 둘 다 비운다 🛡️ |
+| DELETE | `/api/admin/notices/{id}` | 🛡️ |
+
+- 없는 공지는 `NOTICE_001`(404), 팝업 기간이 반쪽이거나 끝이 시작보다 앞이면 `NOTICE_002`(400)다.
+
+---
+
 ## 토론방 API
 
 문제마다 토론방이 하나다. 방은 미리 만들어 두지 않고 첫 글이 쓰일 때 생긴다.
