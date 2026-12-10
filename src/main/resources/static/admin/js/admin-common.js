@@ -222,6 +222,11 @@ function showError(el, e) {
   showErrorAlert(el, e);
 }
 
+/** 신고 처리 상태의 배지 색. 댓글 신고와 문제 신고가 같이 쓴다 */
+function reportStatusClass(s) {
+  return s === "PENDING" ? "orange" : s === "ACCEPTED" ? "green" : "gray";
+}
+
 function showOk(el, text) {
   el.innerHTML = `<div class="alert info">${escapeHtml(text)}</div>`;
   setTimeout(() => { el.innerHTML = ""; }, 2500);

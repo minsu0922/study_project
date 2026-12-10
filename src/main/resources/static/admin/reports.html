@@ -219,7 +219,7 @@ function card(r) {
   return `
     <div class="card ${done ? "draft-done" : ""}" id="report-${r.id}">
       <div style="margin-bottom:6px">
-        <span class="badge ${statusClass(r.status)}">${statusLabel(r.status)}</span>
+        <span class="badge ${reportStatusClass(r.status)}">${statusLabel(r.status)}</span>
         <span class="badge">${escapeHtml(r.reasonLabel)}</span>
         <span class="meta">${formatDate(r.createdAt)}</span>
       </div>
@@ -259,9 +259,6 @@ function card(r) {
 
 function statusLabel(s) {
   return s === "PENDING" ? "대기" : s === "ACCEPTED" ? "인정" : "기각";
-}
-function statusClass(s) {
-  return s === "PENDING" ? "orange" : s === "ACCEPTED" ? "green" : "gray";
 }
 
 /**

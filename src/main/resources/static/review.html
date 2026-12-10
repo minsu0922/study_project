@@ -289,7 +289,7 @@ function rowHtml(r, w) {
     <details class="list-row wa-item${ready ? " ready" : ""}">
       <summary>
         <!-- 제목이 있으면 제목. 옛 문제는 제목이 없어 지문으로 대신한다(docs/18) -->
-        <span class="list-row-title wa-title">${stationTag(r)}${escapeHtml(r.title || r.question)}</span>
+        <span class="list-row-title wa-title">${stationTag(r, stationById, stationBySlug)}${escapeHtml(r.title || r.question)}</span>
         <span class="meta"><span class="list-row-domain">${escapeHtml(r.domainLabel)}</span>${
           w ? difficultyBadge(w.difficulty) : ""}${stageBadge}<span class="rv-when">${text}</span></span>
       </summary>
@@ -381,11 +381,6 @@ function renderLadder() {
 }
 
 /** 줄의 역 이름표. 역이 없는 문제는 붙이지 않는다 */
-function stationTag(r) {
-  const at = (r.topicId && stationById.get(r.topicId)) || (r.documentSlug && stationBySlug.get(r.documentSlug));
-  return at ? `<span class="pl-tag" style="--c:var(--line-${at.line.colorNo})">${escapeHtml(at.topic.shortName)}</span>` : "";
-}
-
 /** 이 문제의 복습 단계. 졸업하면 마지막 점이다 */
 function stageDots(r) {
   const at = r.status === "GRADUATED" ? LADDER.length : r.stage;

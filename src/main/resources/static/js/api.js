@@ -843,6 +843,38 @@ async function drawProblemFigures(root) {
   }
 }
 
+/**
+ * 문서 본문의 손그림(/images/docs/*.svg) 줄을 SVG로 펼친다. 문서 화면과 관리 콘솔 문서 검수가 같이 쓴다.
+ * DOMPurify는 두 화면이 미리 읽어 둔다. 그림의 id는 상자로 옮긴다. 검수의 「본문 자리로」가 그 id를 가리킨다.
+ */
+async function renderFigures(root) {
+  if (!window.DOMPurify) return;
+  for (const img of [...root.querySelectorAll('img[src^="/images/docs/"][src$=".svg"]')]) {
+    try {
+      const res = await fetch(img.getAttribute("src"));
+      if (!res.ok) continue;
+      const box = document.createElement("div");
+      box.className = "doc-diagram doc-figure";
+      box.innerHTML = DOMPurify.sanitize(await res.text(), { USE_PROFILES: { svg: true } });
+      const svg = box.querySelector("svg");
+      if (!svg) continue;
+      if (img.alt) svg.setAttribute("aria-label", img.alt);
+      if (img.id) box.id = img.id;
+      const p = img.parentElement;
+      const alone = p && p.tagName === "P" && p.childElementCount === 1 && p.textContent.trim() === "";
+      (alone ? p : img).replaceWith(box);
+    } catch (e) {
+      // 그림 하나 때문에 글을 막지 않는다
+    }
+  }
+}
+
+/** 문제 줄 앞의 노선 색 역 이름표. 문제 목록과 복습 목록이 같이 쓴다. 역을 못 찾으면 빈 글자 */
+function stationTag(p, stationById, stationBySlug) {
+  const at = (p.topicId && stationById.get(p.topicId)) || (p.documentSlug && stationBySlug.get(p.documentSlug));
+  return at ? `<span class="pl-tag" style="--c:var(--line-${at.line.colorNo})">${escapeHtml(at.topic.shortName)}</span>` : "";
+}
+
 // document.html·admin-common.js와 같은 판이어야 한다. 버전을 올리면 세 곳의 해시를 함께 바꾼다
 const PROBLEM_MERMAID_SRC = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js";
 const PROBLEM_MERMAID_INTEGRITY = "sha384-rbtjAdnIQE/aQJGEgXrVUlMibdfTSa4PQju4HDhN3sR2PmaKFzhEafuePsl9H/9I";

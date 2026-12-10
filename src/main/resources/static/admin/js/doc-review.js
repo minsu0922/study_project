@@ -287,26 +287,6 @@ function syncAnchors(items) {
   }
 }
 
-/** 그림 줄의 SVG를 문서 화면처럼 펼친다. 우리 저장소 파일이지만 주소는 본문이 고르므로 거른다 */
-async function renderFigures(root) {
-  for (const img of [...root.querySelectorAll('img[src^="/images/docs/"][src$=".svg"]')]) {
-    try {
-      const res = await fetch(img.getAttribute("src"));
-      if (!res.ok) continue;
-      const box = document.createElement("div");
-      box.className = "doc-diagram doc-figure";
-      box.innerHTML = DOMPurify.sanitize(await res.text(), { USE_PROFILES: { svg: true } });
-      if (!box.querySelector("svg")) continue;
-      box.id = img.id;   // 손그림 탭의 「본문 자리로」가 이 번호를 가리킨다
-      const p = img.parentElement;
-      const alone = p && p.tagName === "P" && p.childElementCount === 1 && p.textContent.trim() === "";
-      (alone ? p : img).replaceWith(box);
-    } catch (e) {
-      // 그림 하나 때문에 검수를 막지 않는다
-    }
-  }
-}
-
 async function renderMermaid(root) {
   const blocks = [...root.querySelectorAll("pre > code.language-mermaid")];
   if (blocks.length === 0) return;
