@@ -481,7 +481,8 @@ async function loadFooterStats() {
       s = await api("/api/stats");
       sessionStorage.setItem(KEY, JSON.stringify(s));
     }
-    el.textContent = `문제 ${s.problemCount}개 · 분야 ${s.domainCount}개 · 개념 문서 ${s.documentCount}편`;
+    // 분야 수는 뺀다. 등록부 행 수라 역이 없는 분야까지 세어, 첫 화면의 노선 수와 어긋난다
+    el.textContent = `문제 ${s.problemCount}개 · 개념 문서 ${s.documentCount}편`;
   } catch (e) { /* 숫자는 없어도 된다 */ }
 }
 

@@ -3536,7 +3536,7 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .pl-empty { padding: 40px 14px; text-align: center; color: var(--text-2); font-size: var(--fs-3); }
 
 /* 비로그인 문제 목록(problems.html anon) — 나와의 관계를 말하는 칸을 감춘다. 다 "안 푼 문제"·"—"라 정보가 없다 */
-.pl-anon .pl-stats, .pl-anon #chips, .pl-anon .pl-state, .pl-anon .pl-when, .pl-anon .pl-unit { display: none; }
+.pl-anon .pl-stats, .pl-anon #chips, .pl-anon .pl-state, .pl-anon .pl-when { display: none; }
 .pl-empty .act { margin-top: 12px; }
 
 
@@ -4569,13 +4569,15 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 /* 팝업 기간 두 칸을 ~로 잇는다. 좁으면 아래로 내려간다 */
 .notice-period { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .notice-period input { flex: 1 1 200px; max-width: 16rem; }
-.notice-dialog { width: min(520px, calc(100vw - 32px)); max-height: 80vh;
+/* 화면을 가리지 않게 모달 없이 오른쪽 아래에 띄운다. 폰에서는 아래 탭바(64px) 위로 올린다 */
+.notice-dialog { position: fixed; inset: auto 16px 16px auto; margin: 0; z-index: 60;
+  width: min(380px, calc(100vw - 32px)); max-height: 60vh;
   background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: var(--sp-4) var(--sp-5); }
+  box-shadow: var(--overlay-shadow); padding: var(--sp-4) var(--sp-5); }
+@media (max-width: 767px) { .notice-dialog { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); } }
 /* 열렸을 때만 세로 flex로 둔다. display를 늘 주면 닫힌 dialog도 화면에 남는다 */
 .notice-dialog[open] { display: flex; flex-direction: column; }
 .notice-dialog-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-.notice-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
 .notice-dialog-label { align-self: flex-start; font-size: var(--fs-1); font-weight: 700; color: var(--primary-dark);
   background: var(--primary-soft); border-radius: 999px; padding: 2px 10px; }
 .notice-dialog h2 { font-size: var(--fs-5); margin: var(--sp-2) 0 0; line-height: 1.4; }

@@ -281,10 +281,9 @@ function renderDomains() {
 
 /** 노선 목록 — 색 띠와 이름, 로그인하면 그 노선 역들에서 맞힌 수. 노선도를 못 받았으면 위의 분야 목록이 대신한다 */
 function renderLines() {
-  document.getElementById("lineUnit").textContent = anon ? "역 수" : "맞힌 수";
+  document.getElementById("lineUnit").textContent = anon ? "문제 수" : "맞힌 수";
   document.getElementById("domains").innerHTML = mapLines.map(d => {
-    const open = d.topics.filter(t => t.problemTotal > 0);
-    const n = anon ? open.length : open.reduce((sum, t) => sum + t.solved, 0);
+    const n = d.topics.reduce((sum, t) => sum + (anon ? t.problemTotal : t.solved), 0);
     return `<button class="pl-domain pl-line" data-line="${escapeHtml(d.code)}" aria-pressed="${selectedLine === d.code}" style="--c:var(--line-${d.colorNo})">
       <span class="row"><i class="pl-swatch" aria-hidden="true"></i><span class="name">${escapeHtml(d.label)}</span><span class="n">${n}</span></span></button>`;
   }).join("");
