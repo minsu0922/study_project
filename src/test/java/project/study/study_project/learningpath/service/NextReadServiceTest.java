@@ -37,6 +37,7 @@ class NextReadServiceTest {
 
     record Doc(Long getId, DomainCode getDomain, String getSlug, String getTitle, Integer getSeq)
             implements DocumentRow {
+        public Integer getStationOrder() { return null; }
     }
 
     record Tagged(String getSlug, String getName) implements SlugTag {

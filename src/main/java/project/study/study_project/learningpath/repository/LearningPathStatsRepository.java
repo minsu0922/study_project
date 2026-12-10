@@ -17,17 +17,20 @@ import java.util.List;
 public interface LearningPathStatsRepository extends Repository<Problem, Long> {
 
     /**
-     * 분야별 코스의 재료 — 공개 문서 전부와 사람이 정한 순번(V44, 없으면 null).
-     * 먼저 만든 문서가 앞이다(순번 없는 문서의 주제 순서 기준)
+     * 분야별 코스의 재료 — 공개 문서 전부와 사람이 정한 순번(V44, 없으면 null), 노선도의 역 순서(없으면 null).
+     * 먼저 만든 문서가 앞이다(역이 없는 문서끼리의 순서 기준)
      */
-    @Query("select d.id as id, d.domain as domain, d.slug as slug, d.title as title, o.seq as seq "
+    @Query("select d.id as id, d.domain as domain, d.slug as slug, d.title as title, o.seq as seq, t.sortOrder as stationOrder "
             + "from Document d left join DomainCourseOrder o on o.documentId = d.id "
+            + "left join TopicQueueItem t on t.id = d.topicId "
             + "where d.hidden = false order by d.id asc")
     List<DocumentRow> findPublicDocuments();
 
     /** 관리 콘솔의 문서 고르기 — 내린 문서도 보인다(고른 뒤 내린 문서를 단계 목록에서 알아봐야 한다) */
-    @Query("select d.id as id, d.domain as domain, d.slug as slug, d.title as title, d.hidden as hidden, o.seq as seq "
+    @Query("select d.id as id, d.domain as domain, d.slug as slug, d.title as title, d.hidden as hidden, o.seq as seq, "
+            + "t.sortOrder as stationOrder "
             + "from Document d left join DomainCourseOrder o on o.documentId = d.id "
+            + "left join TopicQueueItem t on t.id = d.topicId "
             + "order by d.domain asc, d.id asc")
     List<AdminDocumentRow> findAllDocumentsForAdmin();
 
@@ -141,6 +144,9 @@ public interface LearningPathStatsRepository extends Repository<Problem, Long> {
 
         /** 분야별 코스에서 사람이 정한 자리(V44). 정하지 않았으면 null */
         Integer getSeq();
+
+        /** 노선도에서 이 문서 역의 순서(topic_queue.sort_order). 역에 붙지 않은 문서면 null */
+        Integer getStationOrder();
     }
 
     interface KeyCount {
