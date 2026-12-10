@@ -71,17 +71,36 @@ class CourseCatalogTest {
         assertThat(NextReadService.topicOf("tcp-concept")).isEqualTo("tcp");
     }
 
+    @Test
+    @DisplayName("주제끼리는 노선도의 역 순서를 따르고, 역이 없는 주제는 뒤에 먼저 만든 순으로 붙는다")
+    void ordersTopicsByStationOrder() {
+        List<DocumentRow> docs = List.of(
+                row(1, "dns", "DNS", null, 200),
+                row(2, "orphan", "역 없음", null, null),
+                row(3, "udp", "UDP", null, 170),
+                row(4, "dns-advanced", "DNS", null, null),   // 역 연결이 빠진 편도 같은 주제 자리에 선다
+                row(5, "packet", "패킷", null, 130));
+
+        assertThat(CourseCatalog.orderedForDomain(docs)).extracting(DocumentRow::getSlug)
+                .containsExactly("packet", "udp", "dns", "dns-advanced", "orphan");
+    }
+
     private static DocumentRow row(long id, String slug, String title) {
         return row(id, slug, title, null);
     }
 
     private static DocumentRow row(long id, String slug, String title, Integer seq) {
+        return row(id, slug, title, seq, null);
+    }
+
+    private static DocumentRow row(long id, String slug, String title, Integer seq, Integer stationOrder) {
         return new DocumentRow() {
             public Long getId() { return id; }
             public DomainCode getDomain() { return NETWORK; }
             public String getSlug() { return slug; }
             public String getTitle() { return title; }
             public Integer getSeq() { return seq; }
+            public Integer getStationOrder() { return stationOrder; }
         };
     }
 }

@@ -111,7 +111,7 @@ public class CourseCatalog {
 
     /**
      * 분야별 코스 — 사람이 순번을 정한 문서(V44)가 순번대로 앞에 선다. 나머지는 기본 규칙으로 뒤에 붙는다.
-     * 기본 규칙: 주제마다 개념편·입문편·심화편 순, 주제끼리는 먼저 만든 문서가 앞(행은 id 오름차순으로 온다).
+     * 기본 규칙: 주제마다 개념편·입문편·심화편 순, 주제끼리는 노선도의 역 순서. 역이 없는 주제는 뒤에, 먼저 만든 문서가 앞.
      */
     static Course domainCourse(DomainCode domain, String name, List<DocumentRow> docs, Set<String> publicSlugs) {
         List<Course.Step> steps = new ArrayList<>();
@@ -133,8 +133,13 @@ public class CourseCatalog {
             String base = DocumentEditions.baseSlugOf(d.getSlug());
             byTopic.computeIfAbsent(base == null ? d.getSlug() : base, k -> new ArrayList<>()).add(d);
         }
+        // 안정 정렬이라 역 순서가 같거나 없는 주제끼리는 먼저 만든 순서가 남는다
+        List<List<T>> topics = byTopic.values().stream()
+                .sorted(Comparator.comparing((List<T> t) -> stationOrderOf(t) == null)
+                        .thenComparing(t -> stationOrderOf(t) == null ? 0 : stationOrderOf(t)))
+                .toList();
         List<T> byDefault = new ArrayList<>();
-        for (List<T> topic : byTopic.values()) {
+        for (List<T> topic : topics) {
             topic.stream()
                     .sorted(Comparator.comparingInt((T d) -> editionRank(d.getSlug())))
                     .forEach(byDefault::add);
@@ -144,6 +149,11 @@ public class CourseCatalog {
                 .sorted(Comparator.comparing((T d) -> d.getSeq() == null)
                         .thenComparing(d -> d.getSeq() == null ? 0 : d.getSeq()))
                 .toList();
+    }
+
+    /** 주제의 역 순서 — 편마다 역 연결이 빠졌을 수 있어 붙은 편 하나에서 읽는다 */
+    private static <T extends DocumentRow> Integer stationOrderOf(List<T> topic) {
+        return topic.stream().map(DocumentRow::getStationOrder).filter(java.util.Objects::nonNull).findFirst().orElse(null);
     }
 
     /** 한 주제 안 읽는 순서 — 개념편, 입문편, 심화편 */
