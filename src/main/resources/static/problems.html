@@ -342,11 +342,6 @@ async function solveStation(btn, line, t) {
 }
 
 /** 줄의 역 이름표. 역이 없는 문제(주제 없는 코드 문제 등)는 붙이지 않는다 */
-function stationTag(p) {
-  const at = (p.topicId && stationById.get(p.topicId)) || (p.documentSlug && stationBySlug.get(p.documentSlug));
-  return at ? `<span class="pl-tag" style="--c:var(--line-${at.line.colorNo})">${escapeHtml(at.topic.shortName)}</span>` : "";
-}
-
 function initFilters() {
   document.getElementById("levels").innerHTML = LEVELS.map(([v, l]) =>
     `<button class="pl-level" data-lv="${v}" aria-pressed="false">${l}</button>`).join("");
@@ -520,7 +515,7 @@ function renderList(rows, data) {
     return `
     <a class="pl-row" href="/quiz.html?problemId=${p.id}" data-lv="${p.difficulty}">
       <span class="pl-state">${stateIcon(p.state)}</span>
-      <span class="pl-title">${stationTag(p)}${p.title
+      <span class="pl-title">${stationTag(p, stationById, stationBySlug)}${p.title
         ? escapeHtml(p.title)
         : `<span style="color:var(--muted)">(제목 없음 — 관리 화면에서 채울 수 있어요)</span>`}<span
           class="pl-comments" data-comments-of="${p.id}"></span></span>

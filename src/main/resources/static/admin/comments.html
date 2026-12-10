@@ -94,7 +94,7 @@ function card(r) {
   return `
     <div class="card ${done ? "draft-done" : ""}" id="creport-${r.id}">
       <div style="margin-bottom:6px">
-        <span class="badge ${statusClass(r.status)}">${statusLabel(r.status)}</span>
+        <span class="badge ${reportStatusClass(r.status)}">${statusLabel(r.status)}</span>
         <span class="badge gray">${isPost ? "글" : "댓글"}</span>
         <span class="badge">${escapeHtml(r.reasonLabel)}</span>
         <span class="badge gray">상태: ${commentStatusLabel(r.targetStatus)}</span>
@@ -161,7 +161,6 @@ function suspendLink(r) {
 }
 
 function statusLabel(s) { return s === "PENDING" ? "대기" : s === "ACCEPTED" ? "가림" : "기각"; }
-function statusClass(s) { return s === "PENDING" ? "orange" : s === "ACCEPTED" ? "green" : "gray"; }
 function commentStatusLabel(s) { return s === "VISIBLE" ? "보임" : s === "HIDDEN" ? "가려짐" : "삭제됨"; }
 
 /* 가리기와 복구는 목록을 다시 읽는다. 같은 대상의 다른 신고 카드도 함께 바뀌기 때문이다.

@@ -2420,7 +2420,7 @@ body.admin-shell .shell-link.active {
    넓은 그림은 상자 안에서만 옆으로 굴린다. 표와 같은 처리다(본문 전체가 옆으로 밀리지 않게). */
 .doc-body .doc-diagram { margin: 16px 0; padding: 12px; border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; text-align: center; }
 .doc-body .doc-diagram svg { max-width: 100%; height: auto; }
-/* 손으로 그린 그림(static/images/docs/*.svg) — document.html의 renderFigures가 본문 안에 펼친다.
+/* 손으로 그린 그림(static/images/docs/*.svg) — api.js의 renderFigures가 본문 안에 펼친다.
    그림 속 모양은 class만 달고 색은 여기서 입혀, 어두운 화면에서도 사이트 색을 따른다.
    좁은 화면에서 글자가 너무 작아지지 않게 폭을 지키고 상자 안에서 옆으로 굴린다. */
 .doc-body .doc-figure svg { min-width: 600px; }

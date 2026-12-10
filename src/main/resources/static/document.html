@@ -230,28 +230,6 @@ function splitConceptHeadings(root) {
   });
 }
 
-async function renderFigures(root) {
-  if (!window.DOMPurify) return;
-  const imgs = [...root.querySelectorAll('img[src^="/images/docs/"][src$=".svg"]')];
-  for (const img of imgs) {
-    try {
-      const res = await fetch(img.getAttribute("src"));
-      if (!res.ok) continue;
-      const box = document.createElement("div");
-      box.className = "doc-diagram doc-figure";
-      box.innerHTML = DOMPurify.sanitize(await res.text(), { USE_PROFILES: { svg: true } });
-      const svg = box.querySelector("svg");
-      if (!svg) continue;
-      if (img.alt) svg.setAttribute("aria-label", img.alt);
-      const p = img.parentElement;
-      const alone = p && p.tagName === "P" && p.childElementCount === 1 && p.textContent.trim() === "";
-      (alone ? p : img).replaceWith(box);
-    } catch (e) {
-      // 그림 하나 때문에 글을 막지 않는다
-    }
-  }
-}
-
 /* 다음에 읽을 글 — 서버가 코스 다음 단계를 먼저, 모자라면 태그가 겹치는 글로 두 편을 고른다
  * (NextReadService). 같은 주제의 다른 편은 위 「이어서 읽기」가 맡으므로 여기 오지 않는다.
  * 본문과 따로 부르는 이유: 추천이 실패해도 글은 읽혀야 한다. 실패하면 칸을 숨긴 채 둔다. */
