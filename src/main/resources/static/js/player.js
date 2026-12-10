@@ -636,9 +636,16 @@ function startPlayer(mountEl, problems, opts = {}) {
    *
    * 새 탭(target=_blank)으로 여는 이유: 퀴즈는 여러 문제를 이어서 푸는 흐름이라, 같은 탭에서
    * 문서로 이동하면 풀던 세트가 통째로 날아간다(점수·진행 상태가 화면 메모리에만 있다). */
+  /* 안내가 다른 편의 절을 가리키면 그 편을 연다. 개념편 문제는 입문편 절을 가리킬 수 있다(docs/15 출제) */
+  function rereadSlug(slug, reread) {
+    const m = /^(개념편|입문편|심화편) /.exec(reread || "");
+    if (!m) return slug;
+    return slug.replace(/-(advanced|concept)$/, "") + { 개념편: "-concept", 입문편: "", 심화편: "-advanced" }[m[1]];
+  }
+
   function docLink(r, reread) {
     if (!r.documentSlug) return "";
-    const href = `/document.html?slug=${encodeURIComponent(r.documentSlug)}`;
+    const href = `/document.html?slug=${encodeURIComponent(rereadSlug(r.documentSlug, reread))}`;
     // 해설 끝의 "(…절을 다시 읽어 보라)"를 링크 곁으로 옮겼다. 본문에 두면 바로 아래 링크와 같은 말을 두 번 한다
     const where = reread ? ` <span class="fb-doc-where">${escapeHtml(reread)}</span>` : "";
     return `<a class="fb-doc" href="${href}" target="_blank" rel="noopener">${icon("book")} 개념 문서 읽기${where}</a>`;
