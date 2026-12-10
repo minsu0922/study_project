@@ -413,13 +413,18 @@ const NOTICE_HIDE_KEY = "csquiz_notice_hidden";
       <div class="post-body notice-dialog-text">${linkifyText(n.content)}</div>
       <a class="notice-dialog-more" href="/notice.html?id=${n.id}" hidden>자세히</a></section>`).join("");
   document.getElementById("noticeClose").addEventListener("click", () => dlg.close());
+  // 바깥(어두운 판)을 눌러도 닫는다. 판을 누르면 대화상자 자신이 눌린 것으로 오므로 상자 테두리 밖인지 본다
+  dlg.addEventListener("click", e => {
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
   document.getElementById("noticeHideToday").addEventListener("click", () => {
     try {
       localStorage.setItem(NOTICE_HIDE_KEY, JSON.stringify({ date: today, ids: hidden.concat(popups.map(n => n.id)) }));
     } catch (e) { /* 저장이 막혀도 닫기는 한다 */ }
     dlg.close();
   });
-  dlg.show();
+  dlg.showModal();
   // 잘렸는지는 화면에 그린 뒤에야 잴 수 있다
   dlg.querySelectorAll(".notice-dialog-text").forEach(t => {
     t.nextElementSibling.hidden = t.scrollHeight <= t.clientHeight + 1;
