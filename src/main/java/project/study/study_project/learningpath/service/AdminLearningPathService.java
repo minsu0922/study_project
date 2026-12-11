@@ -118,6 +118,7 @@ public class AdminLearningPathService {
         List<Document> docs = documentsInOrder(req.documentIds());
         LearningPath path = LearningPath.create(req.title().strip(), req.description().strip(), req.sortOrder());
         path.addSteps(docs);
+        path.setAllEditions(req.allEditions());
         applyPublished(path, req.published(), docs);
         return toItem(pathRepository.save(path), true);
     }
@@ -131,6 +132,7 @@ public class AdminLearningPathService {
         // 지운 단계를 먼저 DB에 반영해야 같은 문서를 다시 넣을 때 (path_id, document_id) UNIQUE에 안 걸린다
         em.flush();
         path.addSteps(docs);
+        path.setAllEditions(req.allEditions());
         applyPublished(path, req.published(), docs);
         return toItem(path, true);
     }
@@ -188,6 +190,6 @@ public class AdminLearningPathService {
             }).toList();
         }
         return new AdminLearningPathItem(p.getId(), p.getTitle(), p.getDescription(), p.getSortOrder(),
-                p.isPublished(), steps.size(), visible, p.getUpdatedAt(), stepItems);
+                p.isPublished(), p.isAllEditions(), steps.size(), visible, p.getUpdatedAt(), stepItems);
     }
 }

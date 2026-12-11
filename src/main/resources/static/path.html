@@ -143,9 +143,15 @@ function renderHead(s, steps, groups) {
    단계마다 채우면 28단계 코스에서 다음 할 일이 묻힌다 */
 function renderSteps(d, groups) {
   const next = d.summary.nextSeq;
-  document.getElementById("steps").innerHTML = groups.map((g, i) =>
-    g.some(s => s.seq === next) ? nextStepHtml(g, i + 1, g.find(s => s.seq === next)) : stepRowHtml(g, i + 1)).join("");
+  document.getElementById("steps").innerHTML = groups.map((g, i) => {
+    if (g.some(s => s.seq === next)) return nextStepHtml(g, i + 1, g.find(s => s.seq === next), true);
+    return opened.has(g[0].seq) ? nextStepHtml(g, i + 1, solveTargetOf(g), false) : stepRowHtml(g, i + 1);
+  }).join("");
 }
+/** 눌러서 카드로 펼친 줄(첫 단계 번호). 플레이어에서 돌아와 다시 그려도 펼친 채 둔다 */
+const opened = new Set();
+/** 여러 편이면 아직 다 못 맞힌 첫 편, 없으면 문제가 있는 첫 편 */
+const solveTargetOf = g => g.find(s => s.total > 0 && !s.done) || g.find(s => s.total > 0) || g[0];
 
 const stepDocUrl = s => `/document.html?slug=${encodeURIComponent(s.documentSlug)}&course=${encodeURIComponent(key)}&step=${s.seq}`;
 const sumOf = (g, f) => g.reduce((n, s) => n + s[f], 0);
@@ -180,25 +186,29 @@ function editionChips(g) {
   }).join("")}</span>`;
 }
 
-function nextStepHtml(g, no, s) {
+function nextStepHtml(g, no, s, isNext) {
   const total = sumOf(g, "total"), solved = sumOf(g, "solved");
   const pct = total > 0 ? Math.round(solved / total * 100) : 0;
-  // 단추는 다음 추천 편 하나만 가리킨다. 다른 편은 칩으로 간다
   const ed = g.length > 1 || s.edition ? ` · ${escapeHtml(editionNameOf(s))}` : "";
+  // 다음 추천 카드는 한 편만 크게, 펼친 카드는 편마다 풀기 단추를 둔다
+  const solveBtns = isNext
+    ? `<button type="button" class="btn" data-solve="${s.seq}">문제 풀기${ed} ${s.total}</button>`
+    : g.filter(x => x.total > 0).map(x => `<button type="button" class="btn${x === s ? "" : " btn-outline"}" data-solve="${x.seq}">문제 풀기${
+        g.length > 1 || x.edition ? ` · ${escapeHtml(editionNameOf(x))}` : ""} ${x.total}</button>`).join("");
   return `
-    <li class="lp-step next doc-group" aria-current="step">
+    <li class="lp-step next doc-group"${isNext ? ` aria-current="step"` : ` data-toggle="${g[0].seq}"`}>
       <span class="lp-seq" aria-hidden="true">${no}</span>
       <div class="lp-body">
         <div class="lp-step-title">
-          <b>${escapeHtml(titleOf(g))}</b>${editionChips(g)}
-          <span class="badge orange">다음 추천</span>
+          ${isNext ? `<b>${escapeHtml(titleOf(g))}</b>` : `<b><button type="button" data-toggle-btn aria-expanded="true">${escapeHtml(titleOf(g))}</button></b>`}${editionChips(g)}
+          ${isNext ? `<span class="badge orange">다음 추천</span>` : ""}
         </div>
         <div class="meta">문제 ${total}개${isLoggedIn() ? ` · 맞힘 ${solved} · 푼 문제 ${sumOf(g, "attempted")}` : ""}</div>
         ${isLoggedIn() ? `<div class="bar" role="progressbar" aria-label="${no}단계 진도" aria-valuemin="0"
              aria-valuemax="${total}" aria-valuenow="${solved}"><i style="width:${pct}%"></i></div>` : ""}
         <div class="lp-actions">
           ${s.documentSlug ? `<a class="btn btn-outline" href="${stepDocUrl(s)}">${icon("book")} 문서 읽기${ed}</a>` : ""}
-          <button type="button" class="btn" data-solve="${s.seq}">문제 풀기${ed} ${s.total}</button>
+          ${solveBtns}
           ${extraSolveButtons(g, "btn btn-outline")}
         </div>
       </div>
@@ -213,9 +223,9 @@ function stepRowHtml(g, no) {
   const target = g.find(s => s.total > 0 && !s.done) || g.find(s => s.total > 0);
   const label = s => `${no}단계 ${titleOf(g)}${s.edition ? ` ${s.edition}` : ""}`;
   return `
-    <li class="lp-step row doc-group${done ? " done" : ""}">
+    <li class="lp-step row doc-group${done ? " done" : ""}" data-toggle="${g[0].seq}">
       <span class="lp-seq" aria-hidden="true">${done ? icon("checkCircle") : no}</span>
-      <div class="lp-step-title"><b>${escapeHtml(titleOf(g))}</b>${editionChips(g)}</div>
+      <div class="lp-step-title"><b><button type="button" data-toggle-btn aria-expanded="false">${escapeHtml(titleOf(g))}</button></b>${editionChips(g)}</div>
       <span class="lp-count">${count}${done ? `<span class="visually-hidden"> 다 맞힘</span>` : ""}</span>
       <span class="lp-links">
         ${g.length === 1 && g[0].documentSlug ? `<a href="${stepDocUrl(g[0])}" aria-label="${escapeHtml(label(g[0]))} 문서 읽기">문서</a>` : ""}
@@ -227,7 +237,14 @@ function stepRowHtml(g, no) {
 
 overviewEl.addEventListener("click", e => {
   const btn = e.target.closest("[data-solve]");
-  if (btn) solveStep(Number(btn.dataset.solve), btn, btn.dataset.slug);
+  if (btn) return solveStep(Number(btn.dataset.solve), btn, btn.dataset.slug);
+  // 줄 안의 링크·단추는 제 일을 한다. 제목 단추와 빈 자리만 펼치고 접는다
+  const row = e.target.closest("[data-toggle]");
+  if (!row || (e.target.closest("a, button") && !e.target.closest("[data-toggle-btn]"))) return;
+  const seq = Number(row.dataset.toggle);
+  opened.has(seq) ? opened.delete(seq) : opened.add(seq);
+  renderSteps(detail, groupSteps(detail.steps));
+  overviewEl.querySelector(`[data-toggle="${seq}"] [data-toggle-btn]`)?.focus();
 });
 
 async function solveStep(seq, btn, slug) {

@@ -48,6 +48,10 @@ public class LearningPath {
     @Column(nullable = false)
     private boolean published;
 
+    /** 켜면 단계 문서마다 같은 주제의 다른 편도 사용자 코스 단계가 된다(CourseCatalog) */
+    @Column(name = "all_editions", nullable = false)
+    private boolean allEditions;
+
     /** 단계는 코스와 생사를 같이한다. 순서 바꾸기는 {@link #replaceSteps}로 통째로 다시 쓴다 */
     @OneToMany(mappedBy = "path", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("seq asc")
@@ -76,6 +80,10 @@ public class LearningPath {
         this.title = title;
         this.description = description;
         this.sortOrder = sortOrder;
+    }
+
+    public void setAllEditions(boolean allEditions) {
+        this.allEditions = allEditions;
     }
 
     public void publish() {

@@ -90,6 +90,29 @@ class LearningPathApiIntegrationTest {
     }
 
     @Test
+    @DisplayName("다른 편도 담는 추천 코스는 같은 주제의 공개 편을 개념편·입문편·심화편 순 단계로 넣고 진도에 센다")
+    void allEditionsCourseAddsOtherEditionsAsSteps() throws Exception {
+        Document d = doc();
+        String advanced = d.getSlug() + "-advanced", concept = d.getSlug() + "-concept";
+        documentRepository.save(Document.create(TestDomains.NETWORK, "심화", advanced, "본문", null, Set.of()));
+        documentRepository.save(Document.create(TestDomains.NETWORK, "개념", concept, "본문", null, Set.of()));
+        problem(d.getSlug(), Difficulty.BEGINNER);
+        Problem adv = problem(advanced, Difficulty.ADVANCED);
+        LearningPath p = published(d);
+        p.setAllEditions(true);
+        String key = "custom:" + p.getId();
+        User me = fixtures.user(Role.USER);
+        quizService.submit(me.getId(), new QuizSubmitRequest(adv.getId(), "O"));
+
+        mockMvc.perform(get("/api/learning-paths/" + key).header(HttpHeaders.AUTHORIZATION, fixtures.bearer(me)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.steps[*].documentSlug").value(org.hamcrest.Matchers.contains(concept, d.getSlug(), advanced)))
+                .andExpect(jsonPath("$.data.steps[2].title").value("심화"))
+                .andExpect(jsonPath("$.data.summary.total").value(2))
+                .andExpect(jsonPath("$.data.summary.solved").value(1));
+    }
+
+    @Test
     @DisplayName("단계 문제는 코스에 없는 같은 주제의 공개 편을 골라 받는다. 다른 주제 문서는 404다")
     void stepProblemsOfOtherEdition() throws Exception {
         Document d = doc(), stranger = doc();
