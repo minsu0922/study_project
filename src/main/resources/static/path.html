@@ -194,10 +194,8 @@ function nextStepHtml(g, no, s, isNext, toggled) {
   const total = sumOf(g, "total"), solved = sumOf(g, "solved");
   const pct = total > 0 ? Math.round(solved / total * 100) : 0;
   const ed = g.length > 1 || s.edition ? ` · ${escapeHtml(editionNameOf(s))}` : "";
-  // 다음 추천 카드는 한 편만 크게, 펼친 카드는 편마다 풀기 단추를 둔다
-  const solveBtns = !toggled
-    ? `<button type="button" class="btn" data-solve="${s.seq}">문제 풀기${ed} ${s.total}</button>`
-    : g.filter(x => x.total > 0).map(x => `<button type="button" class="btn${x === s ? "" : " btn-outline"}" data-solve="${x.seq}">문제 풀기${
+  // 편마다 풀기 단추를 두고, 다음에 풀 편(s)만 채운다
+  const solveBtns = g.filter(x => x.total > 0 || x === s).map(x => `<button type="button" class="btn${x === s ? "" : " btn-outline"}" data-solve="${x.seq}">문제 풀기${
         g.length > 1 || x.edition ? ` · ${escapeHtml(editionNameOf(x))}` : ""} ${x.total}</button>`).join("");
   return `
     <li class="lp-step next doc-group"${isNext ? ` aria-current="step"` : ""}${toggled ? ` data-toggle="${g[0].seq}"` : ""}>
