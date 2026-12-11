@@ -49,10 +49,11 @@ public class CourseCatalog {
     public List<Course> all() {
         List<DocumentRow> docs = statsRepository.findPublicDocuments();
         Set<String> publicSlugs = docs.stream().map(DocumentRow::getSlug).collect(Collectors.toSet());
+        Map<String, String> publicTitles = titlesOf(docs);
 
         List<Course> courses = new ArrayList<>();
         for (LearningPath p : pathRepository.findPublished()) {
-            customCourse(p, publicSlugs).ifPresent(courses::add);
+            customCourse(p, publicTitles).ifPresent(courses::add);
         }
         Map<DomainCode, List<DocumentRow>> byDomain = docs.stream()
                 .collect(Collectors.groupingBy(DocumentRow::getDomain, LinkedHashMap::new, Collectors.toList()));
@@ -73,7 +74,7 @@ public class CourseCatalog {
         return switch (key.kind()) {
             case CUSTOM -> pathRepository.findById(key.customId())
                     .filter(p -> includeUnpublished || p.isPublished())
-                    .flatMap(p -> customCourse(p, publicSlugs()));
+                    .flatMap(p -> customCourse(p, titlesOf(statsRepository.findPublicDocuments())));
             case DOMAIN -> {
                 DomainCode code = DomainCode.of(key.value());
                 if (!domainCatalog.exists(code)) yield Optional.empty();
@@ -93,17 +94,31 @@ public class CourseCatalog {
         return find(key, false);
     }
 
-    private Set<String> publicSlugs() {
-        return statsRepository.findPublicDocuments().stream().map(DocumentRow::getSlug).collect(Collectors.toSet());
+    private static Map<String, String> titlesOf(List<DocumentRow> docs) {
+        return docs.stream().collect(Collectors.toMap(DocumentRow::getSlug, DocumentRow::getTitle, (a, b) -> a));
     }
 
-    /** 관리자 코스 — 정한 순서대로. 숨긴 문서의 단계는 건너뛰고 번호를 다시 매긴다 */
-    private Optional<Course> customCourse(LearningPath p, Set<String> publicSlugs) {
+    /**
+     * 관리자 코스 — 정한 순서대로. 숨긴 문서의 단계는 건너뛰고 번호를 다시 매긴다.
+     * 다른 편도 담는 코스는 단계 문서 자리에 그 주제의 공개된 편을 개념편·입문편·심화편 순으로 넣는다.
+     */
+    private Optional<Course> customCourse(LearningPath p, Map<String, String> publicTitles) {
+        Set<String> publicSlugs = publicTitles.keySet();
         List<Course.Step> steps = new ArrayList<>();
+        Set<String> added = new java.util.HashSet<>();
         for (LearningPathStep s : p.getSteps()) {
             var d = s.getDocument();
             if (d.isHidden()) continue;
-            steps.add(Course.Step.document(steps.size() + 1, d.getTitle(), editionOf(d.getSlug(), publicSlugs), d.getSlug()));
+            List<String> slugs = new ArrayList<>(List.of(d.getSlug()));
+            if (p.isAllEditions()) {
+                DocumentEditions.otherEditionsOf(d.getSlug()).stream().filter(publicSlugs::contains).forEach(slugs::add);
+                slugs.sort(Comparator.comparingInt(CourseCatalog::editionRank));
+            }
+            for (String slug : slugs) {
+                if (!added.add(slug)) continue;
+                String title = slug.equals(d.getSlug()) ? d.getTitle() : publicTitles.get(slug);
+                steps.add(Course.Step.document(steps.size() + 1, title, editionOf(slug, publicSlugs), slug));
+            }
         }
         return steps.isEmpty() ? Optional.empty()
                 : Optional.of(new Course(PathKey.custom(p.getId()), p.getTitle(), p.getDescription(), steps));

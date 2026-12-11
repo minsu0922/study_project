@@ -14,6 +14,7 @@ public record AdminLearningPathItem(
         String description,
         int sortOrder,
         boolean published,
+        boolean allEditions,
         int stepCount,
         int visibleStepCount,
         LocalDateTime updatedAt,
