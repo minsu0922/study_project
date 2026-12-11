@@ -41,11 +41,15 @@ public class LearningPathController {
         return ApiResponse.ok(service.detail(userId, key));
     }
 
-    /** 단계 문제 세트 — 플레이어가 그대로 받는 모양이다. 로그인했으면 이 코스를 "시작한" 것으로 적는다 */
+    /**
+     * 단계 문제 세트 — 플레이어가 그대로 받는 모양이다. 로그인했으면 이 코스를 "시작한" 것으로 적는다.
+     * {@code slug}를 주면 그 단계 주제의 다른 편(코스에 없는 개념편·심화편) 문제를 준다.
+     */
     @GetMapping("/api/learning-paths/{key}/steps/{seq}/problems")
     public ApiResponse<QuizResponse> stepProblems(@AuthenticationPrincipal Long userId,
-                                                  @PathVariable String key, @PathVariable int seq) {
-        return ApiResponse.ok(service.stepProblems(userId, key, seq));
+                                                  @PathVariable String key, @PathVariable int seq,
+                                                  @RequestParam(required = false) String slug) {
+        return ApiResponse.ok(service.stepProblems(userId, key, seq, slug));
     }
 
     /** 홈의 "이어서 하기". 시작한 코스가 없으면 data가 null이다 */

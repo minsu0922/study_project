@@ -150,11 +150,19 @@ function renderSteps(d, groups) {
 const stepDocUrl = s => `/document.html?slug=${encodeURIComponent(s.documentSlug)}&course=${encodeURIComponent(key)}&step=${s.seq}`;
 const sumOf = (g, f) => g.reduce((n, s) => n + s[f], 0);
 
+/** 코스에 없는 같은 주제의 편(추천 코스는 입문편만 담기도 한다). 진도에는 안 들어간다 */
+function extraEditions(g) {
+  const inCourse = new Set(g.map(s => s.documentSlug));
+  return [...new Set(g.flatMap(s => s.otherEditions || []))].filter(slug => !inCourse.has(slug));
+}
+/** 코스 밖 편의 풀기 단추. 문제는 그 주제 단계(g[0])를 거쳐 받는다 */
+const extraSolveButtons = (g, cls = "") => extraEditions(g).map(slug =>
+  `<button type="button"${cls ? ` class="${cls}"` : ""} data-solve="${g[0].seq}" data-slug="${escapeHtml(slug)}">${escapeHtml(editionOfSlug(slug) || "입문편")} 풀기</button>`).join("");
+
 /** 편 칩 — 문서 목록(documents.html)과 같은 생김새. 누르면 그 편 문서로, 맞힌 수는 로그인했을 때만 */
 function editionChips(g) {
-  // 코스에 없는 편(추천 코스는 입문편만 담기도 한다)도 칩으로 잇는다. 그 칩은 진도 없이 문서로만 간다
-  const inCourse = new Set(g.map(s => s.documentSlug));
-  const extra = [...new Set(g.flatMap(s => s.otherEditions || []))].filter(slug => !inCourse.has(slug));
+  // 코스 밖 편 칩은 진도 없이 문서로만 간다
+  const extra = extraEditions(g);
   if (g.length < 2 && !g[0].edition && !extra.length) return "";
   const rank = slug => ({ "개념편": 0, "심화편": 2 })[editionOfSlug(slug)] ?? 1;
   const items = [...g, ...extra.map(slug => ({ slug }))]
@@ -191,6 +199,7 @@ function nextStepHtml(g, no, s) {
         <div class="lp-actions">
           ${s.documentSlug ? `<a class="btn btn-outline" href="${stepDocUrl(s)}">${icon("book")} 문서 읽기${ed}</a>` : ""}
           <button type="button" class="btn" data-solve="${s.seq}">문제 풀기${ed} ${s.total}</button>
+          ${extraSolveButtons(g, "btn btn-outline")}
         </div>
       </div>
     </li>`;
@@ -211,19 +220,21 @@ function stepRowHtml(g, no) {
       <span class="lp-links">
         ${g.length === 1 && g[0].documentSlug ? `<a href="${stepDocUrl(g[0])}" aria-label="${escapeHtml(label(g[0]))} 문서 읽기">문서</a>` : ""}
         ${target ? `<button type="button" data-solve="${target.seq}" aria-label="${escapeHtml(label(target))} 문제 풀기">풀기</button>` : ""}
+        ${extraSolveButtons(g)}
       </span>
     </li>`;
 }
 
 overviewEl.addEventListener("click", e => {
   const btn = e.target.closest("[data-solve]");
-  if (btn) solveStep(Number(btn.dataset.solve), btn);
+  if (btn) solveStep(Number(btn.dataset.solve), btn, btn.dataset.slug);
 });
 
-async function solveStep(seq, btn) {
+async function solveStep(seq, btn, slug) {
   if (btn) btn.disabled = true;
   try {
-    const data = await api(`/api/learning-paths/${encodeURIComponent(key)}/steps/${seq}/problems`);
+    const q = slug ? `?slug=${encodeURIComponent(slug)}` : "";
+    const data = await api(`/api/learning-paths/${encodeURIComponent(key)}/steps/${seq}/problems${q}`);
     if (data.problems.length === 0) {
       showErrorAlert(document.getElementById("message"), "이 단계에 풀 문제가 없어요");
       return;

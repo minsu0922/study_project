@@ -92,12 +92,19 @@ public class LearningPathService {
      * 로그인 상태로 받으면 그 코스를 "시작한" 것으로 적는다 — 따로 [시작] 단추를 누르지 않아도 된다.
      */
     @Transactional
-    public QuizResponse stepProblems(Long userId, String rawKey, int seq) {
+    public QuizResponse stepProblems(Long userId, String rawKey, int seq, String otherEdition) {
         Course course = courseOf(rawKey);
         Course.Step step = course.steps().stream().filter(s -> s.seq() == seq).findFirst()
                 .orElseThrow(() -> new BusinessException(ErrorCode.PATH_001, "없는 단계예요."));
+        // 아무 문서나 받는 길이 되지 않게 그 단계 주제의 공개된 다른 편만 받는다
+        if (otherEdition != null && (!step.isDocument()
+                || !DocumentEditions.otherEditionsOf(step.documentSlug()).contains(otherEdition)
+                || statsRepository.findPublicDocuments().stream().noneMatch(d -> d.getSlug().equals(otherEdition)))) {
+            throw new BusinessException(ErrorCode.PATH_001, "이 단계에 없는 편이에요.");
+        }
 
-        List<Problem> problems = step.isDocument()
+        List<Problem> problems = otherEdition != null ? statsRepository.findStepProblemsBySlug(otherEdition)
+                : step.isDocument()
                 ? statsRepository.findStepProblemsBySlug(step.documentSlug())
                 : step.topicId() != null ? statsRepository.findStepCodeProblems(CourseCatalog.CODE_LANGUAGE, step.topicId())
                 : statsRepository.findStepCodeProblemsWithoutTopic(CourseCatalog.CODE_LANGUAGE);

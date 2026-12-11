@@ -90,6 +90,25 @@ class LearningPathApiIntegrationTest {
     }
 
     @Test
+    @DisplayName("단계 문제는 코스에 없는 같은 주제의 공개 편을 골라 받는다. 다른 주제 문서는 404다")
+    void stepProblemsOfOtherEdition() throws Exception {
+        Document d = doc(), stranger = doc();
+        String advanced = d.getSlug() + "-advanced";
+        documentRepository.save(Document.create(TestDomains.NETWORK, "심화", advanced, "본문", null, Set.of()));
+        Problem adv = problem(advanced, Difficulty.ADVANCED);
+        problem(d.getSlug(), Difficulty.BEGINNER);
+        problem(stranger.getSlug(), Difficulty.BEGINNER);
+        String key = "custom:" + published(d).getId();
+
+        mockMvc.perform(get("/api/learning-paths/" + key + "/steps/1/problems?slug=" + advanced))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.problems.length()").value(1))
+                .andExpect(jsonPath("$.data.problems[0].id").value(adv.getId()));
+        mockMvc.perform(get("/api/learning-paths/" + key + "/steps/1/problems?slug=" + stranger.getSlug()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     @DisplayName("목록의 분야별 코스에는 노선 색이 있고, 추천 코스에는 없다")
     void listCarriesLineColorOfDomainCourses() throws Exception {
         Document d = doc();
