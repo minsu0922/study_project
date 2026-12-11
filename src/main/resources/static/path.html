@@ -144,11 +144,14 @@ function renderHead(s, steps, groups) {
 function renderSteps(d, groups) {
   const next = d.summary.nextSeq;
   document.getElementById("steps").innerHTML = groups.map((g, i) => {
-    if (g.some(s => s.seq === next)) return nextStepHtml(g, i + 1, g.find(s => s.seq === next), true);
-    return opened === g[0].seq ? nextStepHtml(g, i + 1, solveTargetOf(g), false) : stepRowHtml(g, i + 1);
+    const nextStep = g.find(s => s.seq === next);
+    // 카드는 한 장만: 누른 줄이 있으면 그 줄, 없으면 다음 추천
+    if (opened === g[0].seq) return nextStepHtml(g, i + 1, nextStep || solveTargetOf(g), !!nextStep, true);
+    if (nextStep && opened === null) return nextStepHtml(g, i + 1, nextStep, true, false);
+    return stepRowHtml(g, i + 1);
   }).join("");
 }
-/** 눌러서 카드로 펼친 줄(첫 단계 번호). 한 번에 하나만 펼친다. 플레이어에서 돌아와 다시 그려도 펼친 채 둔다 */
+/** 눌러서 카드로 펼친 줄(첫 단계 번호). 펼친 동안 다음 추천 카드는 줄로 접힌다. 플레이어에서 돌아와 다시 그려도 펼친 채 둔다 */
 let opened = null;
 /** 여러 편이면 아직 다 못 맞힌 첫 편, 없으면 문제가 있는 첫 편 */
 const solveTargetOf = g => g.find(s => s.total > 0 && !s.done) || g.find(s => s.total > 0) || g[0];
@@ -186,21 +189,22 @@ function editionChips(g) {
   }).join("")}</span>`;
 }
 
-function nextStepHtml(g, no, s, isNext) {
+/** @param toggled 줄을 눌러 펼친 카드. 다시 누르면 접히고, 편마다 풀기 단추를 둔다 */
+function nextStepHtml(g, no, s, isNext, toggled) {
   const total = sumOf(g, "total"), solved = sumOf(g, "solved");
   const pct = total > 0 ? Math.round(solved / total * 100) : 0;
   const ed = g.length > 1 || s.edition ? ` · ${escapeHtml(editionNameOf(s))}` : "";
   // 다음 추천 카드는 한 편만 크게, 펼친 카드는 편마다 풀기 단추를 둔다
-  const solveBtns = isNext
+  const solveBtns = !toggled
     ? `<button type="button" class="btn" data-solve="${s.seq}">문제 풀기${ed} ${s.total}</button>`
     : g.filter(x => x.total > 0).map(x => `<button type="button" class="btn${x === s ? "" : " btn-outline"}" data-solve="${x.seq}">문제 풀기${
         g.length > 1 || x.edition ? ` · ${escapeHtml(editionNameOf(x))}` : ""} ${x.total}</button>`).join("");
   return `
-    <li class="lp-step next doc-group"${isNext ? ` aria-current="step"` : ` data-toggle="${g[0].seq}"`}>
+    <li class="lp-step next doc-group"${isNext ? ` aria-current="step"` : ""}${toggled ? ` data-toggle="${g[0].seq}"` : ""}>
       <span class="lp-seq" aria-hidden="true">${no}</span>
       <div class="lp-body">
         <div class="lp-step-title">
-          ${isNext ? `<b>${escapeHtml(titleOf(g))}</b>` : `<b><button type="button" data-toggle-btn aria-expanded="true">${escapeHtml(titleOf(g))}</button></b>`}${editionChips(g)}
+          ${toggled ? `<b><button type="button" data-toggle-btn aria-expanded="true">${escapeHtml(titleOf(g))}</button></b>` : `<b>${escapeHtml(titleOf(g))}</b>`}${editionChips(g)}
           ${isNext ? `<span class="badge orange">다음 추천</span>` : ""}
         </div>
         <div class="meta">문제 ${total}개${isLoggedIn() ? ` · 맞힘 ${solved} · 푼 문제 ${sumOf(g, "attempted")}` : ""}</div>
