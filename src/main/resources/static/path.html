@@ -145,11 +145,11 @@ function renderSteps(d, groups) {
   const next = d.summary.nextSeq;
   document.getElementById("steps").innerHTML = groups.map((g, i) => {
     if (g.some(s => s.seq === next)) return nextStepHtml(g, i + 1, g.find(s => s.seq === next), true);
-    return opened.has(g[0].seq) ? nextStepHtml(g, i + 1, solveTargetOf(g), false) : stepRowHtml(g, i + 1);
+    return opened === g[0].seq ? nextStepHtml(g, i + 1, solveTargetOf(g), false) : stepRowHtml(g, i + 1);
   }).join("");
 }
-/** 눌러서 카드로 펼친 줄(첫 단계 번호). 플레이어에서 돌아와 다시 그려도 펼친 채 둔다 */
-const opened = new Set();
+/** 눌러서 카드로 펼친 줄(첫 단계 번호). 한 번에 하나만 펼친다. 플레이어에서 돌아와 다시 그려도 펼친 채 둔다 */
+let opened = null;
 /** 여러 편이면 아직 다 못 맞힌 첫 편, 없으면 문제가 있는 첫 편 */
 const solveTargetOf = g => g.find(s => s.total > 0 && !s.done) || g.find(s => s.total > 0) || g[0];
 
@@ -242,7 +242,7 @@ overviewEl.addEventListener("click", e => {
   const row = e.target.closest("[data-toggle]");
   if (!row || (e.target.closest("a, button") && !e.target.closest("[data-toggle-btn]"))) return;
   const seq = Number(row.dataset.toggle);
-  opened.has(seq) ? opened.delete(seq) : opened.add(seq);
+  opened = opened === seq ? null : seq;
   renderSteps(detail, groupSteps(detail.steps));
   overviewEl.querySelector(`[data-toggle="${seq}"] [data-toggle-btn]`)?.focus();
 });
