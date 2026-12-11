@@ -3393,6 +3393,11 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .lp-step.row:has(+ .lp-step.row) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .lp-step.row + .lp-step.row { border-top-left-radius: 0; border-top-right-radius: 0; }
 .lp-step.row b { font-weight: 600; }
+/* 줄을 누르면 카드로 펼친다(path.html) */
+.lp-step[data-toggle] { cursor: pointer; }
+.lp-step [data-toggle-btn] { all: unset; cursor: pointer; }
+.lp-step [data-toggle-btn]:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (hover: hover) { .lp-step.row[data-toggle]:hover { background: var(--fill); } }
 .lp-count { min-width: 64px; color: var(--text-2); font-size: var(--fs-2); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lp-links { display: flex; justify-content: flex-end; min-width: 108px; }
 .lp-links a, .lp-links button {
