@@ -60,15 +60,14 @@ function legacyRefreshBody() {
  * 서버(SecurityConfig의 hasRole)가 서명된 토큰의 role로 다시 검사하므로 API는 뚫리지 않는다.
  * "화면은 속일 수 있어도 서버는 못 속인다"가 권한 설계의 기본 전제다.
  */
-function getRole() {
-  const token = getToken();
-  if (!token) return null;
+function getRole() { return tokenPayload().role || null; }
+/** 토큰이 없거나 형식이 깨졌으면 빈 객체(비로그인 취급) */
+function tokenPayload() {
   try {
     // base64url → base64 변환(-→+, _→/) 후 디코딩
-    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
-    return payload.role || null;
+    return JSON.parse(atob(getToken().split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
   } catch (e) {
-    return null; // 형식이 깨진 토큰은 비로그인 취급
+    return {};
   }
 }
 function isAdmin() { return getRole() === "ADMIN"; }
@@ -88,6 +87,9 @@ async function api(path, options = {}) {
   const headers = Object.assign({}, options.headers);
   // FormData(파일 올리기)는 비워 둔다 — boundary가 든 Content-Type을 브라우저가 직접 정해야 한다.
   if (options.body && !(options.body instanceof FormData)) headers["Content-Type"] = "application/json";
+  // 공개 API(노선도·코스)는 만료된 토큰에도 401 대신 진도 0을 준다. 그래서 보내기 전에 새로 받는다.
+  // 재발급이 실패해도 그대로 보낸다. 로그아웃은 아래 401 처리가 맡는다.
+  if (!path.startsWith("/api/auth/") && tokenPayload().exp * 1000 <= Date.now()) await tryRefresh();
   const token = getToken();
   if (token) headers["Authorization"] = "Bearer " + token;
 
