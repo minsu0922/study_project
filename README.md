@@ -74,11 +74,11 @@ docker compose up -d        # MySQL 8 + Redis 7 컨테이너 기동
 권장 흐름: **첫 화면이 시키는 것부터 → 개념이 헷갈리면 문서 → 틀린 건 복습으로 자동 관리**
 
 메뉴는 노선도·문제·코스·복습·개념 문서·커뮤니티 여섯입니다. 복습은 로그인해야 보입니다.
-내 기록·마이페이지·화면 설정은 계정 메뉴에, 관리 콘솔은 관리자에게만 따로 뜹니다([docs/20](docs/20-ui-redesign.md)).
+내 기록·마이페이지·화면 설정은 계정 메뉴에, 관리 콘솔은 관리자에게만 따로 뜹니다([docs/20](docs/screens/20-ui-redesign.md)).
 
 | 메뉴 | 주소 | 하는 일 |
 |---|---|---|
-| 노선도 | `/` | **첫 화면.** 분야가 노선, 주제가 역인 노선도. 위에 「오늘의 열차」(오늘의 퀴즈·복습). 문제를 풀어 역에 불을 켭니다([docs/33](docs/33-subway-map.md)) |
+| 노선도 | `/` | **첫 화면.** 분야가 노선, 주제가 역인 노선도. 위에 「오늘의 열차」(오늘의 퀴즈·복습). 문제를 풀어 역에 불을 켭니다([docs/33](docs/screens/33-subway-map.md)) |
 | 문제 | `/problems.html` | 분야·난이도·상태로 걸러 **다음에 풀 문제 하나**를 고릅니다. "무작위로 10문제"(`/quiz.html`)도 이 안에서 시작 |
 | 코스 | `/paths.html` | 추천·분야별·자바 코드 코스. 문서 한 편이 한 단계 |
 | 복습 | `/review.html` | **오늘의 복습**(때가 된 문제만)과 오답을 한 화면에서. 메뉴 배지로 오늘 할 일 개수 표시 |
@@ -111,14 +111,14 @@ docker compose up -d        # MySQL 8 + Redis 7 컨테이너 기동
 
 - 예약은 매일 06:17(KST) `.github/workflows/llm-daily.yml` → 결과물은 `generated/YYYY-MM-DD.json`
 - 앱 안 `@Scheduled`는 버렸습니다 — 개인 PC에서 도는 앱이라 그 시각에 PC가 꺼져 있으면
-  그날 배치가 통째로 사라졌습니다(실제로 겪음 — [docs/14](docs/14-problem-generation-and-batch.md)).
+  그날 배치가 통째로 사라졌습니다(실제로 겪음 — [docs/14](docs/ai-content/14-problem-generation-and-batch.md)).
 - 손으로 한 편 뽑아 보기: `./gradlew generateDrafts -PdraftArgs="--domain=NETWORK --count=1"`
 - 프롬프트를 고친 뒤 나아졌는지 재기: `./gradlew evalPrompt -PevalArgs="--label=after"`
 - **둘 다 실제 API를 부릅니다(요금 발생).** `build`/`check`에 엮여 있지 않은 이유입니다.
 - API 키는 저장소에 두지 않습니다. `<GRADLE_USER_HOME>\gradle.properties`의 `anthropicApiKey=`
   또는 `ANTHROPIC_API_KEY` 환경변수로만 넣습니다. 없으면 앱은 정상적으로 뜨고 생성만 503이 됩니다.
 
-운영 방법 한 편으로 정리: [docs/16-llm-pipeline-operations](docs/16-llm-pipeline-operations.md)
+운영 방법 한 편으로 정리: [docs/16](docs/ai-content/16-llm-pipeline-operations.md)
 
 ## 4. API로 쓰기
 
@@ -126,7 +126,7 @@ docker compose up -d        # MySQL 8 + Redis 7 컨테이너 기동
 - 인증: `POST /api/auth/login`(아이디·비밀번호) → 받은 accessToken을 `Authorization: Bearer <토큰>` 헤더로
 - 모든 응답은 공통 봉투 `{ success, data, error }`, 목록은 페이징(`page`/`size`)
 - 요청 제한(rate limit): 인증 API 분당 5회(IP당), 일반 API 분당 60회(사용자당) — 초과 시 `429` + `Retry-After`
-- 엔드포인트는 48개(사용자 15 · 관리자 33). 상세는 [docs/03-api-spec](docs/03-api-spec.md)
+- 엔드포인트는 48개(사용자 15 · 관리자 33). 상세는 [docs/03](docs/common/03-api-spec.md)
 
 ## 5. 프로젝트 구조 · 부가 자료
 
@@ -146,5 +146,5 @@ src/test/java/              # 단위 + 통합 테스트
 - 설계 문서는 [docs/README](docs/README.md)에서 시작하세요 — 문서마다 "왜 그렇게 정했는지"가 함께 있습니다.
 - 학습 로드맵: ① 인덱스+QueryDSL ✅ → ② Redis 캐싱+refresh 토큰 ✅ → ③ 요청 제한 ✅ →
   ④ 복습 추천(망각곡선) ✅ → ⑤ CI/CD ✅ → ⑥ 오늘의 퀴즈 ✅ → ⑦ LLM 생성 파이프라인 ✅
-- 그 뒤로는 화면 쪽을 손봤습니다: 문제 목록 화면([docs/18](docs/18-problem-list-ui.md)),
-  디자인 토큰·메뉴 개편([docs/20](docs/20-ui-redesign.md)).
+- 그 뒤로는 화면 쪽을 손봤습니다: 문제 목록 화면([docs/18](docs/screens/18-problem-list-ui.md)),
+  디자인 토큰·메뉴 개편([docs/20](docs/screens/20-ui-redesign.md)).

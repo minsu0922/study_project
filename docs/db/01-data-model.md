@@ -195,7 +195,7 @@
 
 ### ReviewItem — 복습 사다리 (V4, 로드맵 4)
 
-틀린 문제를 **언제 다시 낼지**를 들고 있는 표. 설계는 [10-spaced-repetition](10-spaced-repetition.md).
+틀린 문제를 **언제 다시 낼지**를 들고 있는 표. 설계는 [10-spaced-repetition](../learning/10-spaced-repetition.md).
 
 | 컬럼 | 타입 | 비고 |
 |---|---|---|
@@ -219,7 +219,7 @@
 
 ### DailyQuiz / DailyQuizItem — 오늘의 퀴즈 (V5, 로드맵 6)
 
-하루치 10문제 세트. 배합 규칙은 [12-daily-quiz](12-daily-quiz.md).
+하루치 10문제 세트. 배합 규칙은 [12-daily-quiz](../learning/12-daily-quiz.md).
 
 **DailyQuiz**
 
@@ -250,7 +250,7 @@
 
 ### AI 생성 초안 (V6~V8)
 
-[13](13-llm-problem-generation.md)·[15](15-llm-concept-documents.md) 참고.
+[13](../ai-content/13-llm-problem-generation.md)·[15](../ai-content/15-llm-concept-documents.md) 참고.
 
 **GeneratedProblemDraft (V6)** / **GeneratedDocumentDraft (V8)** — 구조가 거의 같다.
 

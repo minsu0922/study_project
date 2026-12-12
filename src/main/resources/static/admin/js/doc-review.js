@@ -1,5 +1,5 @@
 /* 나란히 검수 — 초안 하나를 넓게 열어 렌더링한 본문 옆에 사실 검수·독자 점검 지적을 둔다
- * (docs/15-llm-concept-documents.md 9절).
+ * (docs/ai-content/15-llm-concept-documents.md 9절).
  *   GET  /api/admin/llm-documents/{id}
  *   POST /api/admin/llm-documents/{id}/fact-findings/{i}/resolve   {"text"} 고침 · {"note"} 헛경보
  *   POST /api/admin/llm-documents/{id}/fact-findings/{i}/accept    바로잡은 문장으로 바꾸기

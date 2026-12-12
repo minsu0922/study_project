@@ -9,7 +9,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 윤문 전후에 내용이 그대로인지 코드로 대조한다(설계 docs/15-llm-concept-documents.md 8절).
+ * 윤문 전후에 내용이 그대로인지 코드로 대조한다(설계 docs/ai-content/15-llm-concept-documents.md 8절).
  *
  * <p>윤문은 문장만 고치는 단계라, 여기 항목이 달라진 본문 덩어리는 원고로 둔다({@link PolishMerge}).
  * 사실 검수는 "틀린 말"만 잡고 "빠진 말"은 못 잡아서 이 대조가 따로 있다.

@@ -3,7 +3,7 @@
 > 이 문서는 "로그인/인증을 실제로 어떻게 만들지"를 못 박아 두는 곳이다.
 > 데이터 모델(01)이나 API 스펙(03)만 봐서는 "토큰 안에 뭐가 들었는지",
 > "어떤 주소는 로그인 없이 되고 어떤 주소는 막히는지"를 알 수 없어서 따로 정리한다.
-> 결정 배경은 [ADR-0001](adr/0001-access-token-only-for-mvp.md)(access 토큰만 쓰는 이유) 참고.
+> 결정 배경은 [ADR-0001](../adr/0001-access-token-only-for-mvp.md)(access 토큰만 쓰는 이유) 참고.
 
 ---
 
@@ -43,7 +43,7 @@ eyJhbGciOiJIUzI1NiJ9 . eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIi...} . 3f8a...(서명)
 | `sub` (subject) | 사용자 id (예 `"1"`) | 누구인지 식별. **이메일이 아니라 id를 쓴다** — 이메일은 바뀔 수 있지만 id(PK)는 안 바뀌고, 매 요청마다 DB를 다시 조회하지 않아도 되기 때문. |
 | `role` | `"USER"` / `"ADMIN"` | 권한 판단용. 이것도 토큰에 있으면 관리자 API 접근을 DB 조회 없이 막을 수 있다. |
 | `iat` (issued at) | 발급 시각 | 표준 클레임. |
-| `exp` (expiration) | 만료 시각 = 발급 + 3600초 | 1시간 뒤 자동 만료. ([ADR-0001](adr/0001-access-token-only-for-mvp.md)) |
+| `exp` (expiration) | 만료 시각 = 발급 + 3600초 | 1시간 뒤 자동 만료. ([ADR-0001](../adr/0001-access-token-only-for-mvp.md)) |
 
 - 이메일은 토큰에 넣지 않는다. 화면에 이메일이 필요하면 id로 조회한다.
 
@@ -87,7 +87,7 @@ eyJhbGciOiJIUzI1NiJ9 . eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIi...} . 3f8a...(서명)
 
 - **8자 이상, 영문·숫자를 모두 포함.**
 - 정규식: `^(?=.*[A-Za-z])(?=.*\d).{8,}$`
-- 검증 위치: 요청 DTO(`SignupRequest`)에 `@Pattern`으로. 실패하면 전역 예외처리가 `VALIDATION_ERROR`(400)로 변환(→ [04-response-format](04-response-format.md)).
+- 검증 위치: 요청 DTO(`SignupRequest`)에 `@Pattern`으로. 실패하면 전역 예외처리가 `VALIDATION_ERROR`(400)로 변환(→ [04-response-format](../common/04-response-format.md)).
 
 ---
 
@@ -228,7 +228,7 @@ refresh를 지우는 것까지다. **access 토큰은 서버가 취소할 수 �
 
 ## 인증/인가 실패도 같은 응답 봉투로
 
-Spring Security가 막는 경우에도 응답 모양이 다른 API와 똑같아야 한다(→ [04-response-format](04-response-format.md)의 envelope).
+Spring Security가 막는 경우에도 응답 모양이 다른 API와 똑같아야 한다(→ [04-response-format](../common/04-response-format.md)의 envelope).
 
 | 상황 | 처리기 | 결과 |
 |---|---|---|

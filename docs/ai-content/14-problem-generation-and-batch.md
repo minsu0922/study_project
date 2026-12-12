@@ -1,6 +1,6 @@
 # 14. LLM 문제 생성과 일일 배치
 
-> 결정 배경: [ADR-0006](adr/0006-llm-problem-generation.md)(개정) · 관련: [12-daily-quiz](12-daily-quiz.md)(문제 풀 소비처) · [11-flyway-migrations](11-flyway-migrations.md)(V7)
+> 결정 배경: [ADR-0006](../adr/0006-llm-problem-generation.md)(개정) · 관련: [12-daily-quiz](../learning/12-daily-quiz.md)(문제 풀 소비처) · [11-flyway-migrations](../db/11-flyway-migrations.md)(V7)
 >
 > 2026-12-07에 13번 문서(생성 규격·초안 격리·검수)와 23번 문서(Batch API)를 이 문서로 합쳤다.
 >

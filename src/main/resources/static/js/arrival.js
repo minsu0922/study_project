@@ -1,6 +1,6 @@
 /* 역에 불이 켜진 소식 — 채점 응답의 arrival(서버 StationArrival)을 그린다.
  * 푸는 동안에는 한 줄만, 다 푼 뒤에는 결과 화면 맨 위에 도착 화면을 둔다(player.js).
- * 설계: docs/33-subway-map.md 4절 */
+ * 설계: docs/screens/33-subway-map.md 4절 */
 
 /** 채점 칸에 넣는 한 줄. 풀던 문제를 끊지 않는다 */
 function arrivalNote(a) {

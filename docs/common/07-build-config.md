@@ -25,14 +25,14 @@
 | Gradle | wrapper 사용 | `./gradlew`로 실행 → 팀원마다 Gradle 버전이 달라도 동일하게 빌드. |
 | MySQL | 8.0 | InnoDB, `utf8mb4_0900_ai_ci`. |
 | Spring Data JPA | (Boot BOM) | ORM. QueryDSL은 로드맵1에서 추가. |
-| Spring Security | (Boot BOM) | 인증/인가 → [06-security-jwt](06-security-jwt.md). |
+| Spring Security | (Boot BOM) | 인증/인가 → [06-security-jwt](../login-security/06-security-jwt.md). |
 | Flyway | (Boot BOM) | `flyway-core` + `flyway-mysql`(MySQL 8은 이 모듈 필요). |
 | jjwt | **0.12.6** | JWT 라이브러리. Boot BOM이 관리 안 하므로 **버전 명시 필수**. api/impl/jackson 3개로 분리. |
 | springdoc-openapi | **2.7.0** | Swagger UI. Boot 3.x는 2.x 계열. |
 | Lombok | (Boot BOM) | 보일러플레이트 축소. |
 | Redis | 7.x | refresh 토큰 저장 + 캐시 + 요청 제한 카운터 (로드맵 2·3). |
-| QueryDSL | 5.x | 동적 쿼리·fetch join (로드맵 1) → [08](08-performance-experiments.md). |
-| Anthropic Java SDK | — | Claude 호출. 구조화 출력(스키마 강제) 사용 → [13](13-llm-problem-generation.md). |
+| QueryDSL | 5.x | 동적 쿼리·fetch join (로드맵 1) → [08](../db/08-performance-experiments.md). |
+| Anthropic Java SDK | — | Claude 호출. 구조화 출력(스키마 강제) 사용 → [13](../ai-content/13-llm-problem-generation.md). |
 | snakeyaml | (Boot BOM) | **Spring 없이** `application.yml`을 읽는 데 쓴다(배치 CLI). |
 | Actuator | (Boot BOM) | 상태 점검 창구. `health`·`info`만 열고 상세는 ADMIN만 (2026-09-02) → 아래 `management` 절. |
 
@@ -62,20 +62,20 @@ DB 접속·JPA·Flyway·JWT·로깅을 담는다. 값마다 "왜 이 값인지"�
 | `flyway.enabled` | true | 스키마 마이그레이션 활성화. |
 | `flyway.baseline-on-migrate` | true | 이미 존재하는 DB에도 안전하게 첫 적용. |
 | `springdoc.swagger-ui.path` | `/swagger-ui.html` | Swagger 문서 주소. |
-| `jwt.secret` | 환경변수 우선, 기본은 로컬용 긴 문자열 | HS256용 비밀키. **256비트(32바이트) 이상 필수**. 운영에서는 반드시 환경변수로 교체 → [06](06-security-jwt.md). |
-| `jwt.access-token-validity-seconds` | `3600` | access 토큰 1시간 만료 → [ADR-0001](adr/0001-access-token-only-for-mvp.md). |
-| `jwt.refresh-token-validity-seconds` | `1209600` | 14일. Redis TTL로 자동 청소 → [06](06-security-jwt.md). |
+| `jwt.secret` | 환경변수 우선, 기본은 로컬용 긴 문자열 | HS256용 비밀키. **256비트(32바이트) 이상 필수**. 운영에서는 반드시 환경변수로 교체 → [06](../login-security/06-security-jwt.md). |
+| `jwt.access-token-validity-seconds` | `3600` | access 토큰 1시간 만료 → [ADR-0001](../adr/0001-access-token-only-for-mvp.md). |
+| `jwt.refresh-token-validity-seconds` | `1209600` | 14일. Redis TTL로 자동 청소 → [06](../login-security/06-security-jwt.md). |
 | `spring.data.redis.host/port` | `${REDIS_HOST:127.0.0.1}` / `6379` | **WSL의 Redis가 Windows에서 안 잡히는 일이 있어** 환경변수로 뺐다. |
 | `spring.data.redis.timeout` / `connect-timeout` | `2000ms` | 기본 60초를 그대로 두면 Redis가 어중간하게 죽었을 때 요청이 **분 단위로 매달린다**(실측). 캐시는 "빨리 실패"가 원칙 — 2초 안에 포기하고 DB로 간다. |
-| `ratelimit.enabled` | `true` | 요청 제한 on/off. **테스트는 이 값을 false로 끈다**(연속 호출이 429에 걸리므로) → [09](09-rate-limiting.md). |
+| `ratelimit.enabled` | `true` | 요청 제한 on/off. **테스트는 이 값을 false로 끈다**(연속 호출이 429에 걸리므로) → [09](../login-security/09-rate-limiting.md). |
 | `ratelimit.*` | auth 5/분, api 60/분 | 경로별 정책. |
 | `admin.email` / `admin.password` | 환경변수 우선 | 첫 기동 시 관리자 계정 자동 생성(`AdminAccountInitializer`). 이미 있으면 아무것도 안 한다(멱등). |
 | `llm.generation.model` | `claude-opus-5` | **배치 CLI도 이 값을 읽는다** — 설정의 단일 출처. |
-| `llm.generation.batch-enabled` | `true` | 생성 중단 스위치 → [16 §5](16-llm-pipeline-operations.md). |
+| `llm.generation.batch-enabled` | `true` | 생성 중단 스위치 → [16 §5](../ai-content/16-llm-pipeline-operations.md). |
 | `llm.generation.batch-type` | `auto` | `auto`\|`problem`\|`document` — 한쪽만 돌리기. |
 | `llm.generation.batch-count` | `5` | 폴백 회당 문제 수. 아래 난이도별 값이 없을 때만 쓴다. |
-| `llm.generation.batch-count-by-difficulty` | 초7·중5·고3 | 난이도별 회당 문제 수. 초급을 가장 많이, 고급을 가장 적게 쌓는다 → [16 §3](16-llm-pipeline-operations.md). |
-| `llm.generation.batch-domains` | 8개 | **원본이 아니라 폴백**이다 — 원본은 `domain_setting` 테이블([21](21-domain-settings.md)). 새 설정 행의 초기값, 그리고 파일·DB가 둘 다 없을 때 배치가 쓰는 값으로만 쓰인다. |
+| `llm.generation.batch-count-by-difficulty` | 초7·중5·고3 | 난이도별 회당 문제 수. 초급을 가장 많이, 고급을 가장 적게 쌓는다 → [16 §3](../ai-content/16-llm-pipeline-operations.md). |
+| `llm.generation.batch-domains` | 8개 | **원본이 아니라 폴백**이다 — 원본은 `domain_setting` 테이블([21](../ai-content/21-domain-settings.md)). 새 설정 행의 초기값, 그리고 파일·DB가 둘 다 없을 때 배치가 쓰는 값으로만 쓰인다. |
 | `llm.import.enabled` / `dir` | `true` / `generated` | 기동 시 생성 파일 들여오기. **`dir`는 GitHub Actions가 커밋하는 위치와 반드시 같아야 한다.** |
 | `management.endpoints.web.exposure.include` | `health,info` | **적은 것만 열린다.** 기본 묶음에는 `env`(환경변수 전체)·`beans`처럼 설정과 비밀이 그대로 비치는 자리가 있어, 노출 목록을 유일한 관문으로 둔다. |
 | `management.endpoint.health.show-details` / `roles` | `when-authorized` / `ADMIN` | 비로그인에게는 `{"status":"UP"}` 한 줄만. 어느 부품이 죽었는지는 정보이자 공격 단서다(DB가 내려간 순간을 밖에서 알 수 있다). |

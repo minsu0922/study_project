@@ -24,40 +24,57 @@ SR 한 건은 이렇게 처리한다.
 
 SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 만든다(기본 `build/sr-report/`).
 
+## 폴더와 번호
+
+번호 문서는 기능별 폴더에 둔다. 새 문서를 쓸 때 아래 표에서 폴더를 고른다.
+
+| 폴더 | 두는 문서 |
+|---|---|
+| `common/` | API 명세, 응답 형식, 패키지, 빌드처럼 전체에 걸친 약속 |
+| `db/` | 테이블, 스키마 변경, 쿼리 성능 |
+| `login-security/` | 로그인, 권한, 요청 제한 |
+| `learning/` | 학습자가 쓰는 기능: 복습, 오늘의 퀴즈, 코스, 토론 |
+| `screens/` | 화면 구성, 메뉴, 디자인 |
+| `ai-content/` | 문서와 문제를 만들고 검수하고 공개하는 흐름 |
+
+- 번호는 폴더와 상관없이 하나로 이어 쓴다. 다음 번호는 34다.
+- 한 번 쓴 번호는 바꾸지 않는다. 코드 주석이 `docs/14`처럼 번호로 문서를 가리킨다.
+- 두 폴더에 걸치면 그 문서를 고칠 일이 더 자주 생기는 쪽에 둔다.
+
 ## 이 폴더의 문서들
 
 | 문서 | 한 줄 요약 |
 |---|---|
-| [01-data-model](01-data-model.md) | DB에 어떤 표(테이블)를 두고, 어떻게 연결하고, 채점은 어떤 규칙으로 하나 |
-| [02-domain-enums](02-domain-enums.md) | 난이도(3)·문제유형(4) 같은 "정해진 보기" 값들, 그리고 이제는 enum이 아니라 등록부인 분야 |
-| [03-api-spec](03-api-spec.md) | 전체 API 48개(사용자 15·관리자 33)의 요청/응답을 예시까지 상세히 |
-| [04-response-format](04-response-format.md) | 성공/실패 응답을 항상 같은 모양으로 — 공통 응답 봉투 + 에러 코드 |
-| [05-package-structure](05-package-structure.md) | 코드를 어떤 폴더 구조로 나눌지 |
-| [06-security-jwt](06-security-jwt.md) | 로그인/인증을 실제로 어떻게 구현하나 (JWT·비밀번호·보호 경로) |
-| [07-build-config](07-build-config.md) | 어떤 버전으로 깔고 어떤 설정값으로 돌리나 (재현용) |
-| [08-performance-experiments](08-performance-experiments.md) | 인덱스·QueryDSL 실측 — 50만 건에서 1.8초 → 16ms (로드맵 1) |
-| [09-rate-limiting](09-rate-limiting.md) | 요청 제한 — 토큰 버킷·429/Retry-After·fail-open (로드맵 3) |
-| [10-spaced-repetition](10-spaced-repetition.md) | 복습 추천 — 망각곡선·간격 사다리·ReviewItem (로드맵 4) |
-| [11-flyway-migrations](11-flyway-migrations.md) | Flyway로 DB 스키마 형상 관리 — V__/R__ 구분·멱등성 학습 노트 |
-| [12-daily-quiz](12-daily-quiz.md) | 오늘의 퀴즈 — 데일리 세트 배합·지연 생성·스트릭 (로드맵 6) |
-| [13-llm-problem-generation](13-llm-problem-generation.md) | 안내만 남음. 내용은 14로 옮겼다 |
-| [14-problem-generation-and-batch](14-problem-generation-and-batch.md) | LLM 문제 생성과 일일 배치 — 생성 규격·초안 격리, GitHub Actions로 옮긴 이유, Batch API |
-| [15-llm-concept-documents](15-llm-concept-documents.md) | 개념 문서 생성·검수 — 개념편·입문편·심화편 절 구조, 윤문, 독자 점검, 그 문서로 출제 |
-| [16-llm-pipeline-operations](16-llm-pipeline-operations.md) | **LLM 파이프라인 운영 매뉴얼** — 설정·실행·정지·점검·복구 |
-| [17-prompt-quality-and-eval](17-prompt-quality-and-eval.md) | **프롬프트 품질 개선과 평가 하네스** — 난이도 재정의, 검증기, `evalPrompt` |
-| [18-problem-list-ui](18-problem-list-ui.md) | 문제 목록 화면 — 제목 컬럼, 개인화 목록 API, 스펙과 갈린 결정 넷 |
-| [20-ui-redesign](20-ui-redesign.md) | 화면 전면 개편 — 토큰 통합, 사이드바 셸, 다크 모드, 대비 규칙 |
-| [21-domain-settings](21-domain-settings.md) | 분야 설정 관리창 — 순환·이름·힌트를 코드에서 DB로, 클라우드 배치까지 파일로 나르기 |
-| [22-ai-quality-check](22-ai-quality-check.md) | AI 검수 — 문서 사실 검수, 문제 풀이·편집 두 호출, 해설 기준표 |
-| [24-java-code-problems](24-java-code-problems.md) | 자바 코드 문제 — 다섯 유형, 실행으로 정답 확인, 키 없는 실행 단계, 규칙·AI 검수 |
-| [25-admin-menu-reorg](25-admin-menu-reorg.md) | 관리 메뉴 개편 — 한 메뉴에 한 기능, 여섯 묶음 열다섯 화면, 배지 요청을 하나로 |
-| [26-learning-paths](26-learning-paths.md) | 학습 로드맵 — 추천·분야별·자바 코드 코스, 문서 한 편이 한 단계, 진도는 제출 기록에서 |
-| [27-topic-order-and-brief](27-topic-order-and-brief.md) | 주제 로드맵과 작성 지시 — 분야별 주제 순서, 「글의 주제」 쓰는 법 |
-| [28-content-flow](28-content-flow.md) | **콘텐츠 흐름도 (인수인계용)** — 문서·문제가 배치에서 검수를 거쳐 학습자에게 닿는 길, 판단 없이 사실만 |
-| [29-push-generated-files](29-push-generated-files.md) | 앱이 고친 파일을 배치로 보내기 — 관리 콘솔 버튼으로 현황 파일·원문 문서만 커밋·push, 사용자 작업을 건드리지 않는 점검 넷 |
-| [30-problem-discussion](30-problem-discussion.md) | 문제별 토론 — 푼 사람만 쓰고 누구나 읽는 토론방, 관리자 가림, 처음 설계와 바뀐 구조 |
-| [32-problem-type-mix](32-problem-type-mix.md) | 문제 세트에 유형 섞기 — 초급 4·1·1·1, 중급 4·1, 재료 없는 유형은 객관식으로 |
-| [33-subway-map](33-subway-map.md) | 기술 노선도와 지하철 콘셉트 — 문서와 주제 잇기, 이어지는 주제, 불 켜기·레벨, 새 역, 자바 코드 노선 |
+| [01-data-model](db/01-data-model.md) | DB에 어떤 표(테이블)를 두고, 어떻게 연결하고, 채점은 어떤 규칙으로 하나 |
+| [02-domain-enums](db/02-domain-enums.md) | 난이도(3)·문제유형(4) 같은 "정해진 보기" 값들, 그리고 이제는 enum이 아니라 등록부인 분야 |
+| [03-api-spec](common/03-api-spec.md) | 전체 API 48개(사용자 15·관리자 33)의 요청/응답을 예시까지 상세히 |
+| [04-response-format](common/04-response-format.md) | 성공/실패 응답을 항상 같은 모양으로 — 공통 응답 봉투 + 에러 코드 |
+| [05-package-structure](common/05-package-structure.md) | 코드를 어떤 폴더 구조로 나눌지 |
+| [06-security-jwt](login-security/06-security-jwt.md) | 로그인/인증을 실제로 어떻게 구현하나 (JWT·비밀번호·보호 경로) |
+| [07-build-config](common/07-build-config.md) | 어떤 버전으로 깔고 어떤 설정값으로 돌리나 (재현용) |
+| [08-performance-experiments](db/08-performance-experiments.md) | 인덱스·QueryDSL 실측 — 50만 건에서 1.8초 → 16ms (로드맵 1) |
+| [09-rate-limiting](login-security/09-rate-limiting.md) | 요청 제한 — 토큰 버킷·429/Retry-After·fail-open (로드맵 3) |
+| [10-spaced-repetition](learning/10-spaced-repetition.md) | 복습 추천 — 망각곡선·간격 사다리·ReviewItem (로드맵 4) |
+| [11-flyway-migrations](db/11-flyway-migrations.md) | Flyway로 DB 스키마 형상 관리 — V__/R__ 구분·멱등성 학습 노트 |
+| [12-daily-quiz](learning/12-daily-quiz.md) | 오늘의 퀴즈 — 데일리 세트 배합·지연 생성·스트릭 (로드맵 6) |
+| [13-llm-problem-generation](ai-content/13-llm-problem-generation.md) | 안내만 남음. 내용은 14로 옮겼다 |
+| [14-problem-generation-and-batch](ai-content/14-problem-generation-and-batch.md) | LLM 문제 생성과 일일 배치 — 생성 규격·초안 격리, GitHub Actions로 옮긴 이유, Batch API |
+| [15-llm-concept-documents](ai-content/15-llm-concept-documents.md) | 개념 문서 생성·검수 — 개념편·입문편·심화편 절 구조, 윤문, 독자 점검, 그 문서로 출제 |
+| [16-llm-pipeline-operations](ai-content/16-llm-pipeline-operations.md) | **LLM 파이프라인 운영 매뉴얼** — 설정·실행·정지·점검·복구 |
+| [17-prompt-quality-and-eval](ai-content/17-prompt-quality-and-eval.md) | **프롬프트 품질 개선과 평가 하네스** — 난이도 재정의, 검증기, `evalPrompt` |
+| [18-problem-list-ui](screens/18-problem-list-ui.md) | 문제 목록 화면 — 제목 컬럼, 개인화 목록 API, 스펙과 갈린 결정 넷 |
+| [20-ui-redesign](screens/20-ui-redesign.md) | 화면 전면 개편 — 토큰 통합, 사이드바 셸, 다크 모드, 대비 규칙 |
+| [21-domain-settings](ai-content/21-domain-settings.md) | 분야 설정 관리창 — 순환·이름·힌트를 코드에서 DB로, 클라우드 배치까지 파일로 나르기 |
+| [22-ai-quality-check](ai-content/22-ai-quality-check.md) | AI 검수 — 문서 사실 검수, 문제 풀이·편집 두 호출, 해설 기준표 |
+| [24-java-code-problems](ai-content/24-java-code-problems.md) | 자바 코드 문제 — 다섯 유형, 실행으로 정답 확인, 키 없는 실행 단계, 규칙·AI 검수 |
+| [25-admin-menu-reorg](screens/25-admin-menu-reorg.md) | 관리 메뉴 개편 — 한 메뉴에 한 기능, 여섯 묶음 열다섯 화면, 배지 요청을 하나로 |
+| [26-learning-paths](learning/26-learning-paths.md) | 학습 로드맵 — 추천·분야별·자바 코드 코스, 문서 한 편이 한 단계, 진도는 제출 기록에서 |
+| [27-topic-order-and-brief](ai-content/27-topic-order-and-brief.md) | 주제 로드맵과 작성 지시 — 분야별 주제 순서, 「글의 주제」 쓰는 법 |
+| [28-content-flow](ai-content/28-content-flow.md) | **콘텐츠 흐름도 (인수인계용)** — 문서·문제가 배치에서 검수를 거쳐 학습자에게 닿는 길, 판단 없이 사실만 |
+| [29-push-generated-files](ai-content/29-push-generated-files.md) | 앱이 고친 파일을 배치로 보내기 — 관리 콘솔 버튼으로 현황 파일·원문 문서만 커밋·push, 사용자 작업을 건드리지 않는 점검 넷 |
+| [30-problem-discussion](learning/30-problem-discussion.md) | 문제별 토론 — 푼 사람만 쓰고 누구나 읽는 토론방, 관리자 가림, 처음 설계와 바뀐 구조 |
+| [32-problem-type-mix](ai-content/32-problem-type-mix.md) | 문제 세트에 유형 섞기 — 초급 4·1·1·1, 중급 4·1, 재료 없는 유형은 객관식으로 |
+| [33-subway-map](screens/33-subway-map.md) | 기술 노선도와 지하철 콘셉트 — 문서와 주제 잇기, 이어지는 주제, 불 켜기·레벨, 새 역, 자바 코드 노선 |
 | [GLOSSARY](GLOSSARY.md) | **용어집** — 이 저장소에서 쓰는 말과 쓰지 않는 말 (빠진 값 채우기·들여오기·현황 파일…) |
 | [adr/](adr/README.md) | 기술 결정 기록 (Architecture Decision Records) |
 
@@ -78,7 +95,7 @@ Java 21 · Spring Boot 3.4.1 · MySQL 8(InnoDB) · Spring Data JPA + QueryDSL ·
 Spring Security + JWT · Redis 7 · Flyway · springdoc-openapi · Docker Compose ·
 JUnit5 + AssertJ + Mockito · GitHub Actions(CI/CD + 일일 생성 배치) · Anthropic Java SDK
 
-> 정확한 버전과 설정값은 [07-build-config](07-build-config.md)에 정리돼 있다.
+> 정확한 버전과 설정값은 [07-build-config](common/07-build-config.md)에 정리돼 있다.
 
 ## MVP에서 만들 것 (여기까지만)
 
@@ -97,32 +114,32 @@ MVP가 돌아간 다음, 아래를 하나씩 붙이면서 그때마다 "왜 지�
 
 | | 항목 | 배운 것 / 실측 | 문서 |
 |---|---|---|---|
-| 1 | 인덱스 + QueryDSL | **1.8초 → 16ms**, N+1 10방 → 2방 | [08](08-performance-experiments.md) |
-| 2 | Redis 캐싱 + refresh 토큰 | 회전(GETDEL), fail-open | [06](06-security-jwt.md) |
-| 3 | 요청 제한 | 토큰 버킷을 Lua로 직접 구현 | [09](09-rate-limiting.md) · [ADR-0003](adr/0003-token-bucket-rate-limiting.md) |
-| 4 | 복습 추천(망각곡선) | 간격 사다리, 파생값은 저장 안 함 | [10](10-spaced-repetition.md) · [ADR-0004](adr/0004-review-item-interval-ladder.md) |
+| 1 | 인덱스 + QueryDSL | **1.8초 → 16ms**, N+1 10방 → 2방 | [08](db/08-performance-experiments.md) |
+| 2 | Redis 캐싱 + refresh 토큰 | 회전(GETDEL), fail-open | [06](login-security/06-security-jwt.md) |
+| 3 | 요청 제한 | 토큰 버킷을 Lua로 직접 구현 | [09](login-security/09-rate-limiting.md) · [ADR-0003](adr/0003-token-bucket-rate-limiting.md) |
+| 4 | 복습 추천(망각곡선) | 간격 사다리, 파생값은 저장 안 함 | [10](learning/10-spaced-repetition.md) · [ADR-0004](adr/0004-review-item-interval-ladder.md) |
 | 5 | CI/CD | GitHub Actions → 빌드·테스트·GHCR push | [PROJECT_SUMMARY](PROJECT_SUMMARY.md) |
-| 6 | 오늘의 퀴즈 | 세트 배합, 지연 생성 (스트릭은 2026-08-29에 제거) | [12](12-daily-quiz.md) · [ADR-0005](adr/0005-daily-quiz-set.md) |
-| 7 | LLM 문제 생성 | 초안 격리, 구조화 출력, 이중 검증 | [14](14-problem-generation-and-batch.md) · [ADR-0006](adr/0006-llm-problem-generation.md) |
-| 7+ | **일일 배치 → GitHub Actions** | `@Scheduled`가 한 번도 안 돈 것을 실측으로 발견 | [14](14-problem-generation-and-batch.md) |
-| 7++ | **개념 문서 생성 + 문서 기반 출제** | 4일 주기, 자동 검증, 단일 경로 원칙 | [15](15-llm-concept-documents.md) · [16](16-llm-pipeline-operations.md) |
-| 7+++ | **프롬프트 품질 · 평가 하네스** | 규칙 충돌 해소, 검증기 10종, 회귀 측정 | [17](17-prompt-quality-and-eval.md) |
-| 8 | **문제 목록 화면** | 1인 서비스에서 성립하지 않는 지표를 걷어냈다 | [18](18-problem-list-ui.md) |
-| 8+ | **화면 개편** | 토큰 통합, 사이드바 셸, 다크 모드 | [20](20-ui-redesign.md) |
+| 6 | 오늘의 퀴즈 | 세트 배합, 지연 생성 (스트릭은 2026-08-29에 제거) | [12](learning/12-daily-quiz.md) · [ADR-0005](adr/0005-daily-quiz-set.md) |
+| 7 | LLM 문제 생성 | 초안 격리, 구조화 출력, 이중 검증 | [14](ai-content/14-problem-generation-and-batch.md) · [ADR-0006](adr/0006-llm-problem-generation.md) |
+| 7+ | **일일 배치 → GitHub Actions** | `@Scheduled`가 한 번도 안 돈 것을 실측으로 발견 | [14](ai-content/14-problem-generation-and-batch.md) |
+| 7++ | **개념 문서 생성 + 문서 기반 출제** | 4일 주기, 자동 검증, 단일 경로 원칙 | [15](ai-content/15-llm-concept-documents.md) · [16](ai-content/16-llm-pipeline-operations.md) |
+| 7+++ | **프롬프트 품질 · 평가 하네스** | 규칙 충돌 해소, 검증기 10종, 회귀 측정 | [17](ai-content/17-prompt-quality-and-eval.md) |
+| 8 | **문제 목록 화면** | 1인 서비스에서 성립하지 않는 지표를 걷어냈다 | [18](screens/18-problem-list-ui.md) |
+| 8+ | **화면 개편** | 토큰 통합, 사이드바 셸, 다크 모드 | [20](screens/20-ui-redesign.md) |
 
 ### 지금 돌아가는 것
 
 01:17(KST)에 GitHub Actions가 개념 문서 또는 문제를 만들어 저장소에 커밋하고,
 로컬 앱을 켜면 검수 대기함으로 들여온다. 승인해야만 사용자에게 나간다.
-운영 방법은 [16-llm-pipeline-operations](16-llm-pipeline-operations.md).
+운영 방법은 [16-llm-pipeline-operations](ai-content/16-llm-pipeline-operations.md).
 
-**단, 지금 예약 배치는 꺼 두었다**(`llm.batch-enabled: false`). 켜고 끈 경위는 [14](14-problem-generation-and-batch.md)에 있다.
+**단, 지금 예약 배치는 꺼 두었다**(`llm.batch-enabled: false`). 켜고 끈 경위는 [14](ai-content/14-problem-generation-and-batch.md)에 있다.
 꺼 둔 채 한 편씩 뽑는 것은 워크플로 수동 실행의 `force=true`로 한다.
 
 ## 어디를 먼저 읽나
 
 - **처음 보는 사람**: 루트 [README](../README.md) → [PROJECT_SUMMARY](PROJECT_SUMMARY.md)
-- **코드를 고치러 온 사람**: [05-package-structure](05-package-structure.md) →
-  [04-response-format](04-response-format.md) → [03-api-spec](03-api-spec.md)
-- **AI 파이프라인을 돌리러 온 사람**: [16-llm-pipeline-operations](16-llm-pipeline-operations.md) 한 편이면 된다
+- **코드를 고치러 온 사람**: [05-package-structure](common/05-package-structure.md) →
+  [04-response-format](common/04-response-format.md) → [03-api-spec](common/03-api-spec.md)
+- **AI 파이프라인을 돌리러 온 사람**: [16-llm-pipeline-operations](ai-content/16-llm-pipeline-operations.md) 한 편이면 된다
 - **"왜 이렇게 만들었나"가 궁금한 사람**: [adr/](adr/README.md)와 각 문서의 "결정" 절

@@ -22,7 +22,7 @@ public enum DocumentEdition {
     /**
      * 개념편(2026-12-03) — 서버를 모르는 사람이 비유와 그림으로 "무엇이고 왜 있는지"만 잡는 짧은 글.
      * 선택이다. 있으면 입문편이 이 글을 받아 정의와 필요성을 다시 쓰지 않는다
-     * (docs/15-llm-concept-documents.md 4절).
+     * (docs/ai-content/15-llm-concept-documents.md 4절).
      */
     CONCEPT("개념편"),
 

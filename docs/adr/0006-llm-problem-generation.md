@@ -2,7 +2,7 @@
 
 - 상태: 채택됨 — **2026-08-11 일부 개정**(배치 실행 주체 변경, 아래 "개정" 절 참고)
 - 날짜: 2026-07-18
-- 관련 로드맵: B안 (LLM 문제 생성) — [13-llm-problem-generation](../13-llm-problem-generation.md) · [14-problem-generation-and-batch](../14-problem-generation-and-batch.md)
+- 관련 로드맵: B안 (LLM 문제 생성) — [13-llm-problem-generation](../ai-content/13-llm-problem-generation.md) · [14-problem-generation-and-batch](../ai-content/14-problem-generation-and-batch.md)
 
 ## 맥락 (Context)
 
@@ -77,7 +77,7 @@
 **무엇이 바뀌었나**: 일일 배치를 앱 내부 `@Scheduled`에서 GitHub Actions로 옮겼다.
 Actions가 매일 문제를 만들어 `generated/YYYY-MM-DD.json`으로 저장소에 커밋하고,
 앱은 기동할 때 그 파일을 검수 대기 초안으로 들여온다(V7 `imported_draft_file`).
-상세 설계는 [14-problem-generation-and-batch](../14-problem-generation-and-batch.md).
+상세 설계는 [14-problem-generation-and-batch](../ai-content/14-problem-generation-and-batch.md).
 
 **왜 바꿨나**: 배치를 켠 다음 날 확인해 보니 초안이 0건이었다. 원인은 명확했다 —
 이 앱은 개인 PC에서 도는 앱이고, 06시에 PC나 앱이 꺼져 있으면 앱 안의 알람은 울리지 않는다.

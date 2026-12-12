@@ -53,7 +53,7 @@ AI 검수는 규칙 검증기를 **대신하지 않는다.** 규칙이 못 보�
 | 뜻을 문자열로 흉내 내는 규칙 (정의 없는 용어, 정답 누설, 난이도, 중복) | 규칙 + 사람 | **AI로 옮김** (3.4) | 규칙이 대리 지표라 말만 바꾸면 빠져나간다 |
 | 최종 승인 | 사람 | 사람 유지 | AI 검수도 틀린다 |
 
-AI 검수 결과는 **경고**다. 차단하지 않는다. [DraftCheck](../src/main/java/project/study/study_project/llm/support/DraftCheck.java)의 기준 그대로다.
+AI 검수 결과는 **경고**다. 차단하지 않는다. [DraftCheck](../../src/main/java/project/study/study_project/llm/support/DraftCheck.java)의 기준 그대로다.
 사람이 보고 판단해 고칠 수 있는 것은 경고다.
 
 ---
@@ -147,7 +147,7 @@ Opus는 CS 지식이 있어서 문서가 없어도 초급 문제를 정당하게
 ## 4. 검수 AI를 믿어도 되는지 재기
 
 AI 검수를 켜기 전에 **오류를 일부러 심은 표본**으로 적발률을 잰다.
-[검증 문턱을 초안 128개로 실측해 잡은 것](IMPROVEMENTS.md)과 같은 방식이다.
+[검증 문턱을 초안 128개로 실측해 잡은 것](../IMPROVEMENTS.md)과 같은 방식이다.
 
 | 지표 | 뜻 | 왜 둘 다 보나 |
 |---|---|---|

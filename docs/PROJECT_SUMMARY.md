@@ -224,19 +224,19 @@ ADR(Architecture Decision Record)로 남겼고, 핵심 주장(인덱스 효과 �
 | 주제 | 문서 |
 |---|---|
 | 전체 개요 | `docs/README.md` |
-| DB 설계 | `docs/01-data-model.md` |
-| API 명세 | `docs/03-api-spec.md` |
-| 인증/JWT | `docs/06-security-jwt.md` |
-| 빌드/설정 | `docs/07-build-config.md` |
-| 성능 실측 | `docs/08-performance-experiments.md` |
-| 요청 제한 | `docs/09-rate-limiting.md`, `docs/adr/0003-*.md` |
-| 복습 추천 | `docs/10-spaced-repetition.md`, `docs/adr/0004-*.md` |
-| Flyway | `docs/11-flyway-migrations.md` |
-| 오늘의 퀴즈 | `docs/12-daily-quiz.md`, `docs/adr/0005-*.md` |
-| LLM 문제 생성 | `docs/14-problem-generation-and-batch.md`, `docs/adr/0006-*.md` |
-| 생성 배치 자동화 | `docs/14-problem-generation-and-batch.md` |
-| 개념 문서 생성·검수 | `docs/15-llm-concept-documents.md` |
-| **파이프라인 운영·코드 지도** | `docs/16-llm-pipeline-operations.md` |
-| **프롬프트 품질·평가 하네스** | `docs/17-prompt-quality-and-eval.md` |
+| DB 설계 | `docs/db/01-data-model.md` |
+| API 명세 | `docs/common/03-api-spec.md` |
+| 인증/JWT | `docs/login-security/06-security-jwt.md` |
+| 빌드/설정 | `docs/common/07-build-config.md` |
+| 성능 실측 | `docs/db/08-performance-experiments.md` |
+| 요청 제한 | `docs/login-security/09-rate-limiting.md`, `docs/adr/0003-*.md` |
+| 복습 추천 | `docs/learning/10-spaced-repetition.md`, `docs/adr/0004-*.md` |
+| Flyway | `docs/db/11-flyway-migrations.md` |
+| 오늘의 퀴즈 | `docs/learning/12-daily-quiz.md`, `docs/adr/0005-*.md` |
+| LLM 문제 생성 | `docs/ai-content/14-problem-generation-and-batch.md`, `docs/adr/0006-*.md` |
+| 생성 배치 자동화 | `docs/ai-content/14-problem-generation-and-batch.md` |
+| 개념 문서 생성·검수 | `docs/ai-content/15-llm-concept-documents.md` |
+| **파이프라인 운영·코드 지도** | `docs/ai-content/16-llm-pipeline-operations.md` |
+| **프롬프트 품질·평가 하네스** | `docs/ai-content/17-prompt-quality-and-eval.md` |
 | 면접 대본 | `docs/INTERVIEW_SCRIPT.md` |
 | 전체 ADR | `docs/adr/README.md` |

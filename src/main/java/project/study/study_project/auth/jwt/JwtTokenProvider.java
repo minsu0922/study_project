@@ -19,7 +19,7 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * JWT 발급·검증 담당 — 설계 계약은 docs/06-security-jwt.
+ * JWT 발급·검증 담당 — 설계 계약은 docs/login-security/06-security-jwt.
  *
  * <p>토큰에 담는 정보(claims):
  * <ul>

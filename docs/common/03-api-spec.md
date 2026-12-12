@@ -31,7 +31,7 @@
 API는 **앱과 서버가 주고받는 창구 목록**이다. 🪟
 "어떤 주소로, 어떤 방식(GET/POST)으로 요청하면, 무엇을 돌려주는지"를 미리 약속해 둔 것.
 아래 표의 🔒(자물쇠)가 붙은 창구는 **로그인(토큰)이 있어야** 이용할 수 있고, 나머지는 누구나 쓸 수 있다.
-로그인이 실제로 어떻게 동작하는지는 [06-security-jwt](06-security-jwt.md)에 있다.
+로그인이 실제로 어떻게 동작하는지는 [06-security-jwt](../login-security/06-security-jwt.md)에 있다.
 
 사용자가 쓰는 창구는 이 15개다. 나머지 33개는 **관리자 전용**이라 평소엔 안 보인다.
 
@@ -47,12 +47,12 @@ API는 **앱과 서버가 주고받는 창구 목록**이다. 🪟
 | GET | `/api/quiz` | ✕ | 필터로 문제 N개 |
 | GET | `/api/quiz/{problemId}` | ✕ | 문제 단건(목록에서 고른 한 문제를 푼다) |
 | POST | `/api/quiz/submit` | ✓ | 답안 제출 → 채점 + 해설 |
-| GET | `/api/problems` | ✓ | 문제 목록 화면 — 개인화·필터·페이징 ([18](18-problem-list-ui.md)) |
-| GET | `/api/me/study-summary` | ✓ | 통계 카드 4칸 + 분야별 진척 ([18](18-problem-list-ui.md)) |
+| GET | `/api/problems` | ✓ | 문제 목록 화면 — 개인화·필터·페이징 ([18](../screens/18-problem-list-ui.md)) |
+| GET | `/api/me/study-summary` | ✓ | 통계 카드 4칸 + 분야별 진척 ([18](../screens/18-problem-list-ui.md)) |
 | GET | `/api/me/wrong-answers` | ✓ | 오답노트 |
-| GET | `/api/me/reviews/today` | ✓ | 오늘의 복습 (로드맵 4 — [10](10-spaced-repetition.md)) |
+| GET | `/api/me/reviews/today` | ✓ | 오늘의 복습 (로드맵 4 — [10](../learning/10-spaced-repetition.md)) |
 | GET | `/api/me/reviews` | ✓ | 내 복습 현황 전체 (로드맵 4) |
-| GET | `/api/me/daily-quiz` | ✓ | 오늘의 퀴즈 세트 (로드맵 6 — [12](12-daily-quiz.md)) |
+| GET | `/api/me/daily-quiz` | ✓ | 오늘의 퀴즈 세트 (로드맵 6 — [12](../learning/12-daily-quiz.md)) |
 
 ---
 
@@ -124,7 +124,7 @@ API는 **앱과 서버가 주고받는 창구 목록**이다. 🪟
 - **refresh 토큰은 본문에 없다**(2026-10-09). `Set-Cookie: refresh_token=...; Path=/api/auth; HttpOnly; SameSite=Strict`로
   나간다. 화면 코드가 읽을 수 없어 스크립트가 주입돼도 14일짜리 토큰은 빼 가지 못한다.
 - **Redis가 죽어 있으면 그 쿠키가 나가지 않는다**(fail-open). 로그인 자체는 성공시킨다 —
-  자동 재로그인이 안 되는 불편과 아예 못 쓰는 장애는 무게가 다르다. 자세히는 [06](06-security-jwt.md).
+  자동 재로그인이 안 되는 불편과 아예 못 쓰는 장애는 무게가 다르다. 자세히는 [06](../login-security/06-security-jwt.md).
 
 **에러**: `AUTH_002` 인증 실패(401)
 
@@ -289,7 +289,7 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 ---
 
 ## GET /api/problems  🔒
-문제 목록 화면(`problems.html`)의 한 판. 설계 배경은 [18-problem-list-ui](18-problem-list-ui.md).
+문제 목록 화면(`problems.html`)의 한 판. 설계 배경은 [18-problem-list-ui](../screens/18-problem-list-ui.md).
 
 **왜 로그인을 요구하나**: 이 목록의 모든 줄이 "나와의 관계"(맞혔나·언제 풀었나·복습할 때인가)를
 달고 있다. 그걸 뺀 목록은 그냥 카탈로그이고, 그건 이미 `GET /api/quiz`가 한다.
@@ -388,7 +388,7 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 }
 ```
 - `arrival`: 이 정답으로 노선도의 역에 불이 켜졌을 때만 온다. 아니면 `null`이다. 편 하나의 문제를 다 맞히면 `HALF`,
-  공개된 편을 다 마치면 `FULL`. 설계는 [33-subway-map](33-subway-map.md) 4절
+  공개된 편을 다 마치면 `FULL`. 설계는 [33-subway-map](../screens/33-subway-map.md) 4절
 - `correctAnswer`: 객관식=정답 Choice text, OX=`O`/`X`, 단답형=대표 정답(첫 `|` 토큰),
   짝짓기=`"왼쪽 → 오른쪽"` 쌍을 **줄바꿈**으로 이은 것, 순서 배열=항목 글을 `" → "`로 이은 것.
   저장값(`"3|2|1|4"`, 토큰)을 그대로 내보내면 학습자가 읽을 수 없어 서버가 글자로 되돌린다.
@@ -439,7 +439,7 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 
 ## GET /api/me/reviews/today  🔒
 오늘 복습할 문제 목록 — 간격 사다리에서 복습 예정 시각이 지난 문제만, 오래 밀린 순.
-설계·상태 전이 규칙은 [10-spaced-repetition](10-spaced-repetition.md)(로드맵 4, ADR-0004).
+설계·상태 전이 규칙은 [10-spaced-repetition](../learning/10-spaced-repetition.md)(로드맵 4, ADR-0004).
 
 **Query params**: `page`(기본 0), `size`(기본 20, 최대 50)
 
@@ -486,7 +486,7 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 ---
 
 ## GET /api/me/daily-quiz  🔒
-오늘의 퀴즈 세트. 배합 규칙과 지연 생성은 [12-daily-quiz](12-daily-quiz.md).
+오늘의 퀴즈 세트. 배합 규칙과 지연 생성은 [12-daily-quiz](../learning/12-daily-quiz.md).
 
 **Response 200**
 ```json
@@ -554,7 +554,7 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 
 ## 학습 로드맵 API
 
-설계는 [26-learning-paths](26-learning-paths.md). 코스는 세 종류이고 키 하나로 가리킨다.
+설계는 [26-learning-paths](../learning/26-learning-paths.md). 코스는 세 종류이고 키 하나로 가리킨다.
 
 | 키 | 코스 | 저장 |
 |---|---|---|
@@ -641,7 +641,7 @@ dev-notes `notice-board` 모듈을 REST로 옮겼다(#83). 본문은 글자 그�
   `editedAfterReport`가 true가 되고, `reportedTitle`·`reportedBody`(신고 당시)와 `postTitle`·`targetBody`(지금)가 갈린다.
 - 신고는 문제를 풀지 않은 사람도 한다. 한 사람이 같은 글·댓글을 한 번만 신고한다(`DISCUSSION_007`).
   신고가 쌓여도 저절로 가려지지 않고 관리자만 가린다.
-- 글쓰기와 댓글 쓰기는 한 사용자당 합쳐서 분당 5건이다([09](09-rate-limiting.md)).
+- 글쓰기와 댓글 쓰기는 한 사용자당 합쳐서 분당 5건이다([09](../login-security/09-rate-limiting.md)).
 
 ---
 
@@ -709,7 +709,7 @@ dev-notes `notice-board` 모듈을 REST로 옮겼다(#83). 본문은 글자 그�
   "데이터 없음"은 정반대 신호라 뭉개면 안 된다.
 - `domainStats`는 DB 뷰(`domain_stats`)를 그대로 읽는다. 집계를 뷰가 갖고 있어야
   앱·DB 콘솔 어디서 봐도 같은 값이 나온다.
-- `llmReview`는 모델별 승인율 — 모델·프롬프트를 바꾸기 전에 기준값을 남기는 용도([14](14-problem-generation-and-batch.md)).
+- `llmReview`는 모델별 승인율 — 모델·프롬프트를 바꾸기 전에 기준값을 남기는 용도([14](../ai-content/14-problem-generation-and-batch.md)).
 
 ---
 

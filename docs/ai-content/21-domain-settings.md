@@ -1,6 +1,6 @@
 # 21. 분야 설정 관리창
 
-> 관련: [02-domain-enums](02-domain-enums.md)(분야 등록부·`DomainCode`) ·
+> 관련: [02-domain-enums](../db/02-domain-enums.md)(분야 등록부·`DomainCode`) ·
 > [13-llm-problem-generation](13-llm-problem-generation.md)(힌트가 프롬프트에 실리는 자리) ·
 > [14-problem-generation-and-batch](14-problem-generation-and-batch.md)(날짜 순환·과거 사고) ·
 > [16-llm-pipeline-operations](16-llm-pipeline-operations.md)(설정 표·운영 절차)
@@ -73,7 +73,7 @@ GitHub Actions 러너에서 돌고, 그 러너에는 우리 MySQL이 없다([14]
 
 **2026-09-21까지**는 `domain_setting.domain` 컬럼이 `Domain` enum을
 `@Enumerated(EnumType.STRING)`으로 저장했다(순서가 바뀌면 데이터가 깨지는 `ORDINAL`은
-이 프로젝트 전체에서 금지, [02](02-domain-enums.md)). 그런데 **enum에 없는 이름을 가진
+이 프로젝트 전체에서 금지, [02](../db/02-domain-enums.md)). 그런데 **enum에 없는 이름을 가진
 행이 테이블에 단 하나만 있어도, 이 테이블에 대한 모든 일반 JPA 조회가 예외를 던졌다** —
 `EnumType.STRING` 변환이 내부적으로 `Enum.valueOf`를 쓰기 때문에, `findAll()`이든
 `findAllByOrderBySortOrderAsc()`든 그 행을 만나는 순간 `IllegalArgumentException`으로
@@ -135,14 +135,14 @@ ALTER TABLE topic_queue              ADD CONSTRAINT fk_topic_domain FOREIGN KEY 
 문제·문서·생성 문제 초안·생성 문서 초안·주제 대기열, 이 다섯 표가 `domain_setting.domain`을
 가리킨다. `ON DELETE`·`ON UPDATE` 둘 다 기본값(RESTRICT)이다 — 코드는 바꾸지 않으므로
 (아래 "추가·삭제") 연쇄 수정이 필요 없고, 내용이 있는 분야를 지우려는 시도는 애플리케이션이
-막지 않아도 **DB가 최종적으로 거부한다.** [02-domain-enums](02-domain-enums.md)가 적어 둔
+막지 않아도 **DB가 최종적으로 거부한다.** [02-domain-enums](../db/02-domain-enums.md)가 적어 둔
 "엉뚱한 값은 타입이, 없는 값은 외래키가" 원칙이 실제로 이 다섯 표에서 동작하는 자리다.
 
 V20이 외래키를 걸기 **전에** 먼저 하는 일이 하나 있다 — 다섯 내용 표에 나오는 코드 중
 `domain_setting`에 없는 것을 꺼진 행으로 채운다(이름 = 코드 문자열 그대로). V19만 적용되고
 앱이 한 번도 안 뜬 DB는 `domain_setting`이 비어 있는데, 그 상태에서 내용 표에 행이
 있으면 외래키 추가 자체가 실패하기 때문이다. 콘텐츠를 새로 심는 것이 아니라 이미 있는
-데이터가 스스로 일관되게 만드는 것이라 "Flyway엔 스키마만"([11-flyway-migrations](11-flyway-migrations.md))의
+데이터가 스스로 일관되게 만드는 것이라 "Flyway엔 스키마만"([11-flyway-migrations](../db/11-flyway-migrations.md))의
 취지와 어긋나지 않는다. 2026-09-22 실측으로 로컬 DB에는 채울 행이 0건이었다.
 
 ### 빈 표만 시드한다 — `syncWithEnum`이 `seedIfEmpty`가 된 이유
@@ -192,7 +192,7 @@ V20이 외래키를 걸기 **전에** 먼저 하는 일이 하나 있다 — 다
   있는데, 여러 명이 쓰게 되면 그때 409로 바꾸는 처리기를 붙이기로 하고 지금은 받아들인다.
 
 **따라서 분야를 늘리거나 줄이는 데는 마이그레이션이 필요 없다.** 화면에서 추가·삭제
-버튼을 누르는 것으로 끝난다([02-domain-enums](02-domain-enums.md) 참고).
+버튼을 누르는 것으로 끝난다([02-domain-enums](../db/02-domain-enums.md) 참고).
 
 ## 읽는 쪽 — 값이 도착하는 세 자리
 
