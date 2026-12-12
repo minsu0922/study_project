@@ -20,8 +20,10 @@ import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
 import project.study.study_project.global.response.ApiResponse;
 import project.study.study_project.user.domain.SocialProvider;
+import project.study.study_project.user.dto.LoginMethodsResponse;
 import project.study.study_project.user.dto.NicknameRequest;
 import project.study.study_project.user.service.AccountService;
+import project.study.study_project.user.service.SocialAccountService;
 import project.study.study_project.user.support.SocialConfirmation;
 
 import java.util.List;
@@ -34,6 +36,7 @@ public class SocialController {
     private final SocialClients clients;
     private final AuthService authService;
     private final AccountService accountService;
+    private final SocialAccountService socialAccountService;
     private final AdminGateCookie adminGateCookie;
     private final RefreshTokenCookie refreshTokenCookie;
 
@@ -79,26 +82,34 @@ public class SocialController {
     @PostMapping("/api/me/social/{provider}/link")
     public ApiResponse<SocialStart> link(@AuthenticationPrincipal Long userId, @PathVariable String provider,
                                          @RequestBody LinkRequest body, HttpServletRequest request) {
-        String providerId = requireAvailable(provider);
-        accountService.verifyOwner(userId, body.currentPassword(), SocialConfirmation.isFresh(request, userId));
-        return ApiResponse.ok(new SocialStart(
-                SocialIntent.prepare(request, SocialIntent.Kind.LINK, userId, providerId)));
+        SocialProvider target = requireAvailable(provider);
+        LoginMethodsResponse me = socialAccountService.methods(userId, SocialConfirmation.isFresh(request, userId));
+        if (!me.hasPassword() && !me.confirmed()) {
+            // 비밀번호가 없으면 이미 연결한 제공자로 먼저 확인하고, 돌아오는 길에 이어서 연결한다
+            SocialProvider known = me.linked().stream().filter(clients.providers()::contains).findFirst()
+                    .orElseThrow(() -> new BusinessException(ErrorCode.SOCIAL_005));
+            return start(request, new SocialIntent(SocialIntent.Kind.CONFIRM, userId, target), known);
+        }
+        accountService.verifyOwner(userId, body.currentPassword(), me.confirmed());
+        return start(request, new SocialIntent(SocialIntent.Kind.LINK, userId, null), target);
     }
 
     /** 비밀번호가 없는 회원의 본인 확인 시작. */
     @PostMapping("/api/me/social/{provider}/confirm")
     public ApiResponse<SocialStart> confirm(@AuthenticationPrincipal Long userId, @PathVariable String provider,
                                             HttpServletRequest request) {
-        String providerId = requireAvailable(provider);
-        return ApiResponse.ok(new SocialStart(
-                SocialIntent.prepare(request, SocialIntent.Kind.CONFIRM, userId, providerId)));
+        return start(request, new SocialIntent(SocialIntent.Kind.CONFIRM, userId, null), requireAvailable(provider));
     }
 
-    private String requireAvailable(String providerId) {
+    private static ApiResponse<SocialStart> start(HttpServletRequest request, SocialIntent intent, SocialProvider via) {
+        return ApiResponse.ok(new SocialStart(intent.prepare(request, via)));
+    }
+
+    private SocialProvider requireAvailable(String providerId) {
         SocialProvider provider = SocialProvider.from(providerId);
         if (!clients.providers().contains(provider)) {
             throw new BusinessException(ErrorCode.SOCIAL_005);
         }
-        return provider.id();
+        return provider;
     }
 }

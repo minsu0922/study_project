@@ -7,7 +7,7 @@ import java.util.Locale;
 
 /** 소셜 로그인을 맡기는 곳(docs/34). DB에는 이름을 그대로, 주소에는 소문자로 쓴다. */
 public enum SocialProvider {
-    GOOGLE;
+    GOOGLE, KAKAO;
 
     /** 주소와 Spring Security 등록 이름({@code /oauth2/authorization/google}). */
     public String id() {

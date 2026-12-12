@@ -13,7 +13,7 @@ public interface SocialAccountRepository extends JpaRepository<SocialAccount, Lo
 
     Optional<SocialAccount> findByProviderAndProviderUserId(SocialProvider provider, String providerUserId);
 
-    List<SocialAccount> findByUserId(Long userId);
+    List<SocialAccount> findByUserIdOrderById(Long userId);
 
     /** 연결을 끊을 때 쓴다. 두 제공자를 동시에 끊어 로그인 방법이 하나도 안 남는 일을 막으려고 잠근다. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)

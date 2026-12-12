@@ -19,6 +19,7 @@ import org.springframework.security.oauth2.client.web.OAuth2AuthorizedClientRepo
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.endpoint.OAuth2AuthorizationRequest;
 import org.springframework.stereotype.Component;
+import org.springframework.web.util.UriUtils;
 import project.study.study_project.auth.cookie.RefreshTokenCookie;
 import project.study.study_project.auth.dto.LoginResponse;
 import project.study.study_project.auth.gate.AdminGateCookie;
@@ -29,13 +30,14 @@ import project.study.study_project.user.service.SocialAccountService;
 import project.study.study_project.user.support.SocialConfirmation;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
 /**
- * 구글에 다녀오는 길(docs/34). 위조 방지 값과 서명 확인은 Spring Security가 하고,
+ * 구글·카카오에 다녀오는 길(docs/34). 위조 방지 값과 서명 확인은 Spring Security가 하고,
  * 여기서는 돌아온 사람을 어디로 보낼지만 정한다.
  *
- * <p>결과는 화면 주소의 {@code ?social=}로 알린다. 토큰은 주소에 싣지 않는다 — 브라우저 기록과 서버 로그에 남는다.
+ * <p>결과는 화면 주소의 {@code ?social=}로, 어느 제공자였는지는 {@code &by=}로 알린다. 토큰은 주소에 싣지 않는다 — 브라우저 기록과 서버 로그에 남는다.
  */
 @Slf4j
 @Component
@@ -74,7 +76,7 @@ public class SocialLoginFlow {
         response.sendRedirect(switch (intent.kind()) {
             case LOGIN -> login(request, response, provider, providerUserId);
             case LINK -> link(intent.userId(), provider, providerUserId);
-            case CONFIRM -> confirm(request, intent.userId(), provider, providerUserId);
+            case CONFIRM -> confirm(request, intent, provider, providerUserId);
         });
     }
 
@@ -88,28 +90,46 @@ public class SocialLoginFlow {
         LoginResponse tokens = authService.loginAs(userId.get());
         // 화면은 refresh 쿠키로 access 토큰을 받아 간다. Redis가 죽어 쿠키를 못 주면 로그인을 끝낼 길이 없다.
         if (tokens.refreshToken() == null) {
-            return "/login.html?social=unavailable";
+            return loginPage("unavailable", provider.id());
         }
         adminGateCookie.issue(request, response, tokens.accessToken());
         refreshTokenCookie.issue(request, response, tokens.refreshToken());
-        return "/login.html?social=done";
+        return loginPage("done", provider.id());
     }
 
     private String link(Long userId, SocialProvider provider, String providerUserId) {
         try {
             socialAccountService.link(userId, provider, providerUserId);
-            return "/mypage.html?social=linked#account";
+            return myPage("linked", provider.id(), "account");
         } catch (BusinessException e) {
-            return "/mypage.html?social=taken#account";
+            return myPage("taken", provider.id(), "account");
         }
     }
 
-    private String confirm(HttpServletRequest request, Long userId, SocialProvider provider, String providerUserId) {
-        if (!socialAccountService.findUserId(provider, providerUserId).filter(userId::equals).isPresent()) {
-            return "/mypage.html?social=mismatch#leave";
+    private String confirm(HttpServletRequest request, SocialIntent intent, SocialProvider provider,
+                           String providerUserId) {
+        Long userId = intent.userId();
+        if (socialAccountService.findUserId(provider, providerUserId).filter(userId::equals).isEmpty()) {
+            return myPage("mismatch", provider.id(), panelOf(intent));
         }
         SocialConfirmation.mark(request, userId);
-        return "/mypage.html?social=confirmed#leave";
+        if (intent.thenLink() != null) {
+            return new SocialIntent(SocialIntent.Kind.LINK, userId, null).prepare(request, intent.thenLink());
+        }
+        return myPage("confirmed", provider.id(), panelOf(intent));
+    }
+
+    private static String loginPage(String result, String providerId) {
+        return "/login.html?social=" + result + "&by=" + providerId;
+    }
+
+    private static String myPage(String result, String providerId, String panel) {
+        return "/mypage.html?social=" + result + "&by=" + providerId + "#" + panel;
+    }
+
+    /** 마이페이지에서 안내를 띄울 자리. 탈퇴하려던 사람만 탈퇴 칸으로 돌아간다. */
+    private static String panelOf(SocialIntent intent) {
+        return intent.kind() == SocialIntent.Kind.CONFIRM && intent.thenLink() == null ? "leave" : "account";
     }
 
     private void onFailure(HttpServletRequest request, HttpServletResponse response, AuthenticationException e)
@@ -120,11 +140,12 @@ public class SocialLoginFlow {
             log.warn("소셜 로그인 실패: {}", e.getMessage());
         }
         String result = cancelled ? "cancelled" : "failed";
-        response.sendRedirect(switch (intentOf(request).kind()) {
-            case LOGIN -> "/login.html?social=" + result;
-            case LINK -> "/mypage.html?social=" + result + "#account";
-            case CONFIRM -> "/mypage.html?social=" + result + "#leave";
-        });
+        // 돌아오는 주소의 끝이 제공자다(/login/oauth2/code/google). 모르는 이름은 화면이 거른다.
+        String uri = request.getRequestURI();
+        String providerId = UriUtils.encode(uri.substring(uri.lastIndexOf('/') + 1), StandardCharsets.UTF_8);
+        SocialIntent intent = intentOf(request);
+        response.sendRedirect(intent.kind() == SocialIntent.Kind.LOGIN
+                ? loginPage(result, providerId) : myPage(result, providerId, panelOf(intent)));
     }
 
     private static SocialIntent intentOf(HttpServletRequest request) {

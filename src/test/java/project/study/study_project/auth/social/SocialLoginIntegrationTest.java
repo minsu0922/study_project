@@ -12,6 +12,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpSession;
+import org.springframework.test.context.event.ApplicationEvents;
+import org.springframework.test.context.event.RecordApplicationEvents;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.ResultActions;
@@ -28,10 +30,13 @@ import project.study.study_project.user.domain.SocialProvider;
 import project.study.study_project.user.domain.User;
 import project.study.study_project.user.repository.SocialAccountRepository;
 import project.study.study_project.user.repository.UserRepository;
+import project.study.study_project.user.service.SocialDisconnected;
 
+import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Map;
 import java.util.UUID;
@@ -48,25 +53,29 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /** 소셜 로그인(docs/34) — 가짜 제공자에 실제로 다녀오며 가입·로그인·연결·탈퇴를 확인한다. */
 @SpringBootTest(properties = "ratelimit.enabled=false")
 @AutoConfigureMockMvc
+@RecordApplicationEvents
 @Transactional
 class SocialLoginIntegrationTest {
 
     @TestConfiguration
-    static class FakeProviderConfig {
+    static class PracticeProviderConfig {
 
-        @Bean(destroyMethod = "stop")
-        FakeProvider fakeProvider() {
-            return new FakeProvider();
+        @Bean
+        PracticeProvider practiceProvider() throws Exception {
+            return new PracticeProvider();
         }
 
         @Bean
         @Primary
-        SocialClients fakeClients(FakeProvider provider) {
-            return provider.clients();
+        SocialClients practiceClients(PracticeProvider practice) {
+            return new SocialClients(Arrays.stream(SocialProvider.values())
+                    .map(p -> practice.imitate(SocialClients.template(p).clientId("none").build())).toList());
         }
     }
 
     @Autowired MockMvc mockMvc;
+    @Autowired PracticeProvider practice;
+    @Autowired ApplicationEvents events;
     @Autowired ObjectMapper objectMapper;
     @Autowired TestFixtures fixtures;
     @Autowired UserRepository userRepository;
@@ -110,7 +119,7 @@ class SocialLoginIntegrationTest {
                 .andExpect(jsonPath("$.error.code").value("SOCIAL_001"));
 
         visit("/oauth2/authorization/google", sub)
-                .andExpect(redirectedUrl("/login.html?social=done"))
+                .andExpect(redirectedUrl("/login.html?social=done&by=google"))
                 .andExpect(cookie().exists(RefreshTokenCookie.NAME));
     }
 
@@ -119,7 +128,7 @@ class SocialLoginIntegrationTest {
     void nothingStaysInSession() throws Exception {
         linked(fixtures.user(Role.USER));
 
-        visit("/oauth2/authorization/google", sub).andExpect(redirectedUrl("/login.html?social=done"));
+        visit("/oauth2/authorization/google", sub).andExpect(redirectedUrl("/login.html?social=done&by=google"));
 
         assertThat(Collections.list(session.getAttributeNames())).isEmpty();
         mockMvc.perform(get("/api/me/social").session(session)).andExpect(status().isUnauthorized());
@@ -150,12 +159,12 @@ class SocialLoginIntegrationTest {
         String state = start("/oauth2/authorization/google").getFirst("state");
         mockMvc.perform(get("/login/oauth2/code/google").session(session)
                         .param("state", state).param("error", "access_denied"))
-                .andExpect(redirectedUrl("/login.html?social=cancelled"));
+                .andExpect(redirectedUrl("/login.html?social=cancelled&by=google"));
 
         String nonce = start("/oauth2/authorization/google").getFirst("nonce");
         mockMvc.perform(get("/login/oauth2/code/google").session(session)
-                        .param("state", "forged").param("code", FakeProvider.codeFor(sub, nonce)))
-                .andExpect(redirectedUrl("/login.html?social=failed"));
+                        .param("state", "forged").param("code", practice.issueCode(sub, nonce)))
+                .andExpect(redirectedUrl("/login.html?social=failed&by=google"));
         assertThat(socialAccountRepository.findByProviderAndProviderUserId(SocialProvider.GOOGLE, sub)).isEmpty();
     }
 
@@ -168,7 +177,7 @@ class SocialLoginIntegrationTest {
         startLink(user, null).andExpect(status().isUnauthorized());
 
         visit(urlOf(startLink(user, TestFixtures.PASSWORD)), sub)
-                .andExpect(redirectedUrl("/mypage.html?social=linked#account"));
+                .andExpect(redirectedUrl("/mypage.html?social=linked&by=google#account"));
         assertThat(linkedUserId()).isEqualTo(user.getId());
         mockMvc.perform(as(user, get("/api/me/social")))
                 .andExpect(jsonPath("$.data.username").value(user.getUsername()))
@@ -183,7 +192,7 @@ class SocialLoginIntegrationTest {
         linked(owner);
 
         visit(urlOf(startLink(fixtures.user(Role.USER), TestFixtures.PASSWORD)), sub)
-                .andExpect(redirectedUrl("/mypage.html?social=taken#account"));
+                .andExpect(redirectedUrl("/mypage.html?social=taken&by=google#account"));
         assertThat(linkedUserId()).isEqualTo(owner.getId());
     }
 
@@ -203,7 +212,9 @@ class SocialLoginIntegrationTest {
         User withPassword = fixtures.user(Role.USER);
         linked(withPassword);
         mockMvc.perform(as(withPassword, delete("/api/me/social/google"))).andExpect(status().isOk());
-        assertThat(socialAccountRepository.findByUserId(withPassword.getId())).isEmpty();
+        assertThat(socialAccountRepository.findByUserIdOrderById(withPassword.getId())).isEmpty();
+        assertThat(events.stream(SocialDisconnected.class))
+                .containsExactly(new SocialDisconnected(SocialProvider.GOOGLE, sub));
 
         User socialOnly = socialOnly();
         mockMvc.perform(as(socialOnly, delete("/api/me/social/google"))).andExpect(status().isConflict())
@@ -216,12 +227,14 @@ class SocialLoginIntegrationTest {
         User user = socialOnly();
         withdraw(user).andExpect(status().isBadRequest()).andExpect(jsonPath("$.error.code").value("SOCIAL_004"));
 
-        visit(urlOf(startConfirm(user)), "somebody-else").andExpect(redirectedUrl("/mypage.html?social=mismatch#leave"));
+        visit(urlOf(startConfirm(user)), "somebody-else").andExpect(redirectedUrl("/mypage.html?social=mismatch&by=google#leave"));
         withdraw(user).andExpect(status().isBadRequest());
 
-        visit(urlOf(startConfirm(user)), sub).andExpect(redirectedUrl("/mypage.html?social=confirmed#leave"));
+        visit(urlOf(startConfirm(user)), sub).andExpect(redirectedUrl("/mypage.html?social=confirmed&by=google#leave"));
         mockMvc.perform(as(user, get("/api/me/social"))).andExpect(jsonPath("$.data.confirmed").value(true));
         withdraw(user).andExpect(status().isOk());
+        assertThat(events.stream(SocialDisconnected.class))
+                .containsExactly(new SocialDisconnected(SocialProvider.GOOGLE, sub));
 
         entityManager.flush();
         entityManager.clear();
@@ -234,9 +247,46 @@ class SocialLoginIntegrationTest {
     void confirmationDoesNotReplacePassword() throws Exception {
         User user = fixtures.user(Role.USER);
         linked(user);
-        visit(urlOf(startConfirm(user)), sub).andExpect(redirectedUrl("/mypage.html?social=confirmed#leave"));
+        visit(urlOf(startConfirm(user)), sub).andExpect(redirectedUrl("/mypage.html?social=confirmed&by=google#leave"));
 
         withdraw(user).andExpect(status().isUnauthorized()).andExpect(jsonPath("$.error.code").value("AUTH_002"));
+    }
+
+    @Test
+    @DisplayName("카카오로도 가입하고 로그인한다. 번호가 같아도 구글 회원과 섞이지 않는다")
+    void kakaoSignsUpSeparately() throws Exception {
+        linked(fixtures.user(Role.USER));   // 같은 번호의 구글 회원
+
+        visit("/oauth2/authorization/kakao", sub).andExpect(redirectedUrl("/social-signup.html"));
+        signup(nickname()).andExpect(status().isCreated());
+
+        visit("/oauth2/authorization/kakao", sub).andExpect(redirectedUrl("/login.html?social=done&by=kakao"));
+        assertThat(socialAccountRepository.findByProviderAndProviderUserId(SocialProvider.KAKAO, sub).orElseThrow()
+                .getUserId()).isNotEqualTo(linkedUserId());
+    }
+
+    @Test
+    @DisplayName("구글로만 가입한 회원은 구글로 확인한 뒤 이어서 카카오를 연결하고, 그러면 구글을 끊을 수 있다")
+    void socialOnlyLinksSecondProvider() throws Exception {
+        User user = socialOnly();
+
+        String next = visit(urlOf(startLink(user, "kakao", null)), sub).andReturn().getResponse().getRedirectedUrl();
+        assertThat(next).startsWith("/oauth2/authorization/kakao");
+        visit(next, "kakao-" + sub).andExpect(redirectedUrl("/mypage.html?social=linked&by=kakao#account"));
+
+        mockMvc.perform(as(user, delete("/api/me/social/google"))).andExpect(status().isOk());
+        mockMvc.perform(as(user, get("/api/me/social"))).andExpect(jsonPath("$.data.linked.length()").value(1))
+                .andExpect(jsonPath("$.data.linked[0]").value("KAKAO"));
+    }
+
+    @Test
+    @DisplayName("확인한 사람이 그 회원이 아니면 다른 제공자로 이어 연결하지 않는다")
+    void strangerCannotChainLink() throws Exception {
+        User user = socialOnly();
+
+        visit(urlOf(startLink(user, "kakao", null)), "somebody-else")
+                .andExpect(redirectedUrl("/mypage.html?social=mismatch&by=google#account"));
+        assertThat(socialAccountRepository.findByUserIdOrderById(user.getId())).hasSize(1);
     }
 
     /* ── 다녀오기 ── */
@@ -255,9 +305,9 @@ class SocialLoginIntegrationTest {
     /** 떠났다가 그 사람으로 로그인하고 돌아온다. */
     private ResultActions visit(String url, String providerUserId) throws Exception {
         MultiValueMap<String, String> params = start(url);
-        return mockMvc.perform(get("/login/oauth2/code/google").session(session)
+        return mockMvc.perform(get(URI.create(params.getFirst("redirect_uri")).getPath()).session(session)
                 .param("state", params.getFirst("state"))
-                .param("code", FakeProvider.codeFor(providerUserId, params.getFirst("nonce"))));
+                .param("code", practice.issueCode(providerUserId, params.getFirst("nonce"))));
     }
 
     private ResultActions signup(String nickname) throws Exception {
@@ -267,7 +317,11 @@ class SocialLoginIntegrationTest {
     }
 
     private ResultActions startLink(User user, String password) throws Exception {
-        return mockMvc.perform(as(user, post("/api/me/social/google/link"))
+        return startLink(user, "google", password);
+    }
+
+    private ResultActions startLink(User user, String provider, String password) throws Exception {
+        return mockMvc.perform(as(user, post("/api/me/social/" + provider + "/link"))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(Collections.singletonMap("currentPassword", password))));
     }

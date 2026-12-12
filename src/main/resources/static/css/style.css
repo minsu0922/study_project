@@ -1572,11 +1572,12 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
 }
 
 /* ── 소셜 로그인 (js/social.js) ──
-   버튼 색은 구글이 정한 값이라 테마 변수를 쓰지 않는다. 다크에서도 흰 바탕 그대로다. */
+   버튼 색은 구글과 카카오가 정한 값이라 테마 변수를 쓰지 않는다. 다크에서도 흰 바탕 그대로다. */
 .social-buttons { display: flex; flex-direction: column; gap: 10px; }
-.social-btn { width: 100%; min-height: 48px; gap: 10px; border: 1px solid #747775; border-radius: 8px; background: #fff; color: #1f1f1f; }
+.social-btn { width: 100%; min-height: 48px; gap: 10px; border: 1px solid #747775; border-radius: 12px; background: #fff; color: #1f1f1f; }
+.social-kakao { border-color: #fee500; background: #fee500; color: rgba(0, 0, 0, .85); }
 .social-btn svg { flex: none; }
-@media (hover: hover) { .social-btn:hover { background: #f2f2f2; } }
+@media (hover: hover) { .social-btn:hover { background: #f2f2f2; } .social-kakao:hover { background: #f5dc00; } }
 .social-box > .meta { margin: 10px 0 0; }
 .social-or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted); font-size: var(--fs-2); }
 .social-or::before, .social-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
