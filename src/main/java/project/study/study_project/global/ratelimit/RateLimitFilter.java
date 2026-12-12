@@ -52,6 +52,14 @@ public class RateLimitFilter extends OncePerRequestFilter {
      */
     private static final Set<String> WRITE_PATHS = Set.of("/api/me/comments", "/api/me/posts", "/api/me/inquiries");
 
+    /**
+     * 로그인한 사람에게 지금 비밀번호를 다시 묻는 요청(비밀번호 변경, 복구 코드 발급, 탈퇴).
+     * 빼앗은 토큰으로 비밀번호를 맞혀 볼 수 있는 자리라 로그인과 같은 한도를 건다.
+     * 셋이 한 통을 나눠 쓴다. 통을 따로 두면 번갈아 물어 한도의 세 배를 시도한다.
+     */
+    private static final Set<String> PASSWORD_CHECKS =
+            Set.of("PATCH /api/me/password", "POST /api/me/recovery-code", "DELETE /api/me");
+
     private final TokenBucketRateLimiter rateLimiter;
     private final RateLimitProperties properties;
     private final ObjectMapper objectMapper;
@@ -90,8 +98,12 @@ public class RateLimitFilter extends OncePerRequestFilter {
         } else {
             boolean isCommentWrite = "POST".equals(request.getMethod())
                     && WRITE_PATHS.contains(request.getRequestURI());
-            policy = isCommentWrite ? properties.getCommentPolicy() : properties.getApiPolicy();
             Long userId = authenticatedUserId();
+            // 로그인하지 않은 요청은 뒤에서 401로 끝나 비밀번호를 대조하지 않는다. 같은 IP의 로그인 한도를 쓰지 않게 뺀다.
+            boolean isPasswordCheck = userId != null
+                    && PASSWORD_CHECKS.contains(request.getMethod() + " " + request.getRequestURI());
+            policy = isPasswordCheck ? properties.getAuthPolicy()
+                    : isCommentWrite ? properties.getCommentPolicy() : properties.getApiPolicy();
             // 로그인 사용자는 id로(NAT 뒤 다수 사용자의 공정성 + IP를 바꿔도 한도 회피 불가),
             // 비로그인은 IP로 센다.
             bucketKey = (userId != null) ? "user:" + userId : "ip:" + clientIp(request);

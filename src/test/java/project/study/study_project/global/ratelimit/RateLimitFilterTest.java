@@ -74,6 +74,36 @@ class RateLimitFilterTest {
     }
 
     @Test
+    @DisplayName("지금 비밀번호를 묻는 요청 셋은 auth 정책 + 사용자 id로 세고, 같은 주소의 조회는 api 정책이다")
+    void passwordChecksUseAuthPolicy() throws Exception {
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(
+                        42L, null, List.of(new SimpleGrantedAuthority("ROLE_USER"))));
+
+        doFilter(new MockHttpServletRequest("PATCH", "/api/me/password"));
+        doFilter(new MockHttpServletRequest("POST", "/api/me/recovery-code"));
+        doFilter(new MockHttpServletRequest("DELETE", "/api/me"));
+        doFilter(new MockHttpServletRequest("GET", "/api/me/recovery-code"));
+
+        ArgumentCaptor<RateLimitPolicy> policy = ArgumentCaptor.forClass(RateLimitPolicy.class);
+        verify(limiter, times(4)).tryConsume(eq("user:42"), policy.capture());
+        assertThat(policy.getAllValues()).extracting(RateLimitPolicy::name)
+                .containsExactly("auth", "auth", "auth", "api");
+    }
+
+    @Test
+    @DisplayName("로그인하지 않고 보낸 비밀번호 변경은 그 IP의 로그인 한도를 쓰지 않는다")
+    void anonymousPasswordCheckDoesNotSpendAuthBucket() throws Exception {
+        MockHttpServletRequest request = new MockHttpServletRequest("PATCH", "/api/me/password");
+        request.setRemoteAddr("10.0.0.9");
+        doFilter(request);
+
+        ArgumentCaptor<RateLimitPolicy> policy = ArgumentCaptor.forClass(RateLimitPolicy.class);
+        verify(limiter).tryConsume(eq("ip:10.0.0.9"), policy.capture());
+        assertThat(policy.getValue().name()).isEqualTo("api");
+    }
+
+    @Test
     @DisplayName("댓글 수정·삭제와 읽기는 일반 api 정책이다 — 도배는 쓰기에서만 난다")
     void commentEditAndReadUseApiPolicy() throws Exception {
         SecurityContextHolder.getContext().setAuthentication(
