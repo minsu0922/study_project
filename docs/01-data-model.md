@@ -195,7 +195,7 @@
 
 ### ReviewItem — 복습 사다리 (V4, 로드맵 4)
 
-틀린 문제를 **언제 다시 낼지**를 들고 있는 표. 설계는 [10-review-recommendation](10-review-recommendation.md).
+틀린 문제를 **언제 다시 낼지**를 들고 있는 표. 설계는 [10-spaced-repetition](10-spaced-repetition.md).
 
 | 컬럼 | 타입 | 비고 |
 |---|---|---|

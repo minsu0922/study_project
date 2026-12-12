@@ -230,11 +230,11 @@ ADR(Architecture Decision Record)로 남겼고, 핵심 주장(인덱스 효과 �
 | 빌드/설정 | `docs/07-build-config.md` |
 | 성능 실측 | `docs/08-performance-experiments.md` |
 | 요청 제한 | `docs/09-rate-limiting.md`, `docs/adr/0003-*.md` |
-| 복습 추천 | `docs/10-review-recommendation.md`, `docs/adr/0004-*.md` |
+| 복습 추천 | `docs/10-spaced-repetition.md`, `docs/adr/0004-*.md` |
 | Flyway | `docs/11-flyway-migrations.md` |
 | 오늘의 퀴즈 | `docs/12-daily-quiz.md`, `docs/adr/0005-*.md` |
-| LLM 문제 생성 | `docs/14-llm-batch-automation.md`, `docs/adr/0006-*.md` |
-| 생성 배치 자동화 | `docs/14-llm-batch-automation.md` |
+| LLM 문제 생성 | `docs/14-problem-generation-and-batch.md`, `docs/adr/0006-*.md` |
+| 생성 배치 자동화 | `docs/14-problem-generation-and-batch.md` |
 | 개념 문서 생성·검수 | `docs/15-llm-concept-documents.md` |
 | **파이프라인 운영·코드 지도** | `docs/16-llm-pipeline-operations.md` |
 | **프롬프트 품질·평가 하네스** | `docs/17-prompt-quality-and-eval.md` |

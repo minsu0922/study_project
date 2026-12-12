@@ -50,7 +50,7 @@ API는 **앱과 서버가 주고받는 창구 목록**이다. 🪟
 | GET | `/api/problems` | ✓ | 문제 목록 화면 — 개인화·필터·페이징 ([18](18-problem-list-ui.md)) |
 | GET | `/api/me/study-summary` | ✓ | 통계 카드 4칸 + 분야별 진척 ([18](18-problem-list-ui.md)) |
 | GET | `/api/me/wrong-answers` | ✓ | 오답노트 |
-| GET | `/api/me/reviews/today` | ✓ | 오늘의 복습 (로드맵 4 — [10](10-review-recommendation.md)) |
+| GET | `/api/me/reviews/today` | ✓ | 오늘의 복습 (로드맵 4 — [10](10-spaced-repetition.md)) |
 | GET | `/api/me/reviews` | ✓ | 내 복습 현황 전체 (로드맵 4) |
 | GET | `/api/me/daily-quiz` | ✓ | 오늘의 퀴즈 세트 (로드맵 6 — [12](12-daily-quiz.md)) |
 
@@ -439,7 +439,7 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 
 ## GET /api/me/reviews/today  🔒
 오늘 복습할 문제 목록 — 간격 사다리에서 복습 예정 시각이 지난 문제만, 오래 밀린 순.
-설계·상태 전이 규칙은 [10-review-recommendation](10-review-recommendation.md)(로드맵 4, ADR-0004).
+설계·상태 전이 규칙은 [10-spaced-repetition](10-spaced-repetition.md)(로드맵 4, ADR-0004).
 
 **Query params**: `page`(기본 0), `size`(기본 20, 최대 50)
 
@@ -709,7 +709,7 @@ dev-notes `notice-board` 모듈을 REST로 옮겼다(#83). 본문은 글자 그�
   "데이터 없음"은 정반대 신호라 뭉개면 안 된다.
 - `domainStats`는 DB 뷰(`domain_stats`)를 그대로 읽는다. 집계를 뷰가 갖고 있어야
   앱·DB 콘솔 어디서 봐도 같은 값이 나온다.
-- `llmReview`는 모델별 승인율 — 모델·프롬프트를 바꾸기 전에 기준값을 남기는 용도([14](14-llm-batch-automation.md)).
+- `llmReview`는 모델별 승인율 — 모델·프롬프트를 바꾸기 전에 기준값을 남기는 용도([14](14-problem-generation-and-batch.md)).
 
 ---
 

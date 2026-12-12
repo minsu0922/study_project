@@ -1,7 +1,7 @@
 # 16. LLM 파이프라인 운영 매뉴얼
 
 > **이 문서는 "어떻게 쓰나"만 다룬다.** 설정을 바꾸거나, 배치가 돌았는지 확인하거나, 빠진 날을 채울 때 여기부터 본다.
-> 전체 흐름과 코드 위치는 [28 콘텐츠 흐름도](28-content-flow.md), 설계 이유는 [14](14-llm-batch-automation.md)·[15](15-llm-concept-documents.md)에 있다.
+> 전체 흐름과 코드 위치는 [28 콘텐츠 흐름도](28-content-flow.md), 설계 이유는 [14](14-problem-generation-and-batch.md)·[15](15-llm-concept-documents.md)에 있다.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## 2. 4일 주기 — 오늘 무엇이 나오는가
 
-날짜별로 무엇을 만드는지는 [28](28-content-flow.md) 3장, 규칙을 정한 이유는 [14](14-llm-batch-automation.md)의 "지금 규칙"과 "주기의 시작을 옮기는 앵커"에 있다.
+날짜별로 무엇을 만드는지는 [28](28-content-flow.md) 3장, 규칙을 정한 이유는 [14](14-problem-generation-and-batch.md)의 "지금 규칙"과 "주기의 시작을 옮기는 앵커"에 있다.
 주기의 0일차는 `llm.generation.cycle-anchor`(지금 `2026-09-03`)부터 센다.
 
 ### 직접 세어 보려면
@@ -63,7 +63,7 @@ llm:
     enabled: true             # ④ 기동 시 들여오기 여부
     dir: generated            # Actions가 커밋하는 위치와 반드시 같아야 한다
   publish:
-    enabled: true             # 관리 콘솔의 "배치로 보내기"([29](29-generated-publish.md))
+    enabled: true             # 관리 콘솔의 "배치로 보내기"([29](29-push-generated-files.md))
 ```
 
 ### ② `batch-type` — 한쪽만 돌리고 싶을 때
@@ -125,7 +125,7 @@ llm:
 아무것도 안 해도 된다. 매일 **01:17 KST**(cron `17 16 * * *`, UTC)에 자동으로 돈다.
 
 > 예약 실행은 실제로 2시간 40분까지 밀렸다. Batch API 대기로 문서일 실행도 1~2시간 걸린다.
-> 그래도 새벽 6시 전에 끝나도록 01:17을 골랐다(`llm-daily.yml` 주석, [14](14-llm-batch-automation.md) "운영 메모").
+> 그래도 새벽 6시 전에 끝나도록 01:17을 골랐다(`llm-daily.yml` 주석, [14](14-problem-generation-and-batch.md) "운영 메모").
 
 ### 수동 실행 (GitHub 화면)
 
@@ -176,7 +176,7 @@ git pull                 # 배치가 커밋한 generated/*.json 내려받기
 
 1. 관리 콘솔 상단 띠에 "보낼 변경 N" 칩이 뜬다.
 2. 칩을 누르면 배치 현황 화면의 "배치로 보낼 변경" 칸으로 간다.
-3. "배치로 보내기"를 누르면 앱이 그 파일만 커밋·push한다. 막히면 화면에 이유가 뜬다([29](29-generated-publish.md) 5장).
+3. "배치로 보내기"를 누르면 앱이 그 파일만 커밋·push한다. 막히면 화면에 이유가 뜬다([29](29-push-generated-files.md) 5장).
 
 보내기를 쓸 수 없을 때(main이 아닌 브랜치 등)는 손으로 올린다.
 

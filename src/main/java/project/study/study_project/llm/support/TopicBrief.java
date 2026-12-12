@@ -13,7 +13,7 @@ import java.util.List;
  * 두 곳에 질문이 있으면 어긋날 때 모델이 어느 쪽을 따를지 모른다. 글의 주제를 저장하면
  * 그 주제의 이 줄은 지운다. 아직 안 옮긴 메모를 위해 읽기만은 남겨 둔다.
  *
- * <p>칸 정의와 이유는 docs/27-topic-roadmap.md에 있다.
+ * <p>칸 정의와 이유는 docs/27-topic-order-and-brief.md에 있다.
  */
 public record TopicBrief(String concepts, String questions, String outOfScope, String facts,
                          String diagram, List<String> laterTopics,

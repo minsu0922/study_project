@@ -37,24 +37,24 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | [07-build-config](07-build-config.md) | 어떤 버전으로 깔고 어떤 설정값으로 돌리나 (재현용) |
 | [08-performance-experiments](08-performance-experiments.md) | 인덱스·QueryDSL 실측 — 50만 건에서 1.8초 → 16ms (로드맵 1) |
 | [09-rate-limiting](09-rate-limiting.md) | 요청 제한 — 토큰 버킷·429/Retry-After·fail-open (로드맵 3) |
-| [10-review-recommendation](10-review-recommendation.md) | 복습 추천 — 망각곡선·간격 사다리·ReviewItem (로드맵 4) |
+| [10-spaced-repetition](10-spaced-repetition.md) | 복습 추천 — 망각곡선·간격 사다리·ReviewItem (로드맵 4) |
 | [11-flyway-migrations](11-flyway-migrations.md) | Flyway로 DB 스키마 형상 관리 — V__/R__ 구분·멱등성 학습 노트 |
 | [12-daily-quiz](12-daily-quiz.md) | 오늘의 퀴즈 — 데일리 세트 배합·지연 생성·스트릭 (로드맵 6) |
 | [13-llm-problem-generation](13-llm-problem-generation.md) | 안내만 남음. 내용은 14로 옮겼다 |
-| [14-llm-batch-automation](14-llm-batch-automation.md) | LLM 문제 생성과 일일 배치 — 생성 규격·초안 격리, GitHub Actions로 옮긴 이유, Batch API |
+| [14-problem-generation-and-batch](14-problem-generation-and-batch.md) | LLM 문제 생성과 일일 배치 — 생성 규격·초안 격리, GitHub Actions로 옮긴 이유, Batch API |
 | [15-llm-concept-documents](15-llm-concept-documents.md) | 개념 문서 생성·검수 — 개념편·입문편·심화편 절 구조, 윤문, 독자 점검, 그 문서로 출제 |
 | [16-llm-pipeline-operations](16-llm-pipeline-operations.md) | **LLM 파이프라인 운영 매뉴얼** — 설정·실행·정지·점검·복구 |
 | [17-prompt-quality-and-eval](17-prompt-quality-and-eval.md) | **프롬프트 품질 개선과 평가 하네스** — 난이도 재정의, 검증기, `evalPrompt` |
 | [18-problem-list-ui](18-problem-list-ui.md) | 문제 목록 화면 — 제목 컬럼, 개인화 목록 API, 스펙과 갈린 결정 넷 |
 | [20-ui-redesign](20-ui-redesign.md) | 화면 전면 개편 — 토큰 통합, 사이드바 셸, 다크 모드, 대비 규칙 |
 | [21-domain-settings](21-domain-settings.md) | 분야 설정 관리창 — 순환·이름·힌트를 코드에서 DB로, 클라우드 배치까지 파일로 나르기 |
-| [22-ai-review](22-ai-review.md) | AI 검수 — 문서 사실 검수, 문제 풀이·편집 두 호출, 해설 기준표 |
+| [22-ai-quality-check](22-ai-quality-check.md) | AI 검수 — 문서 사실 검수, 문제 풀이·편집 두 호출, 해설 기준표 |
 | [24-java-code-problems](24-java-code-problems.md) | 자바 코드 문제 — 다섯 유형, 실행으로 정답 확인, 키 없는 실행 단계, 규칙·AI 검수 |
 | [25-admin-menu-reorg](25-admin-menu-reorg.md) | 관리 메뉴 개편 — 한 메뉴에 한 기능, 여섯 묶음 열다섯 화면, 배지 요청을 하나로 |
 | [26-learning-paths](26-learning-paths.md) | 학습 로드맵 — 추천·분야별·자바 코드 코스, 문서 한 편이 한 단계, 진도는 제출 기록에서 |
-| [27-topic-roadmap](27-topic-roadmap.md) | 주제 로드맵과 작성 지시 — 분야별 주제 순서, 「글의 주제」 쓰는 법 |
+| [27-topic-order-and-brief](27-topic-order-and-brief.md) | 주제 로드맵과 작성 지시 — 분야별 주제 순서, 「글의 주제」 쓰는 법 |
 | [28-content-flow](28-content-flow.md) | **콘텐츠 흐름도 (인수인계용)** — 문서·문제가 배치에서 검수를 거쳐 학습자에게 닿는 길, 판단 없이 사실만 |
-| [29-generated-publish](29-generated-publish.md) | 앱이 고친 파일을 배치로 보내기 — 관리 콘솔 버튼으로 현황 파일·원문 문서만 커밋·push, 사용자 작업을 건드리지 않는 점검 넷 |
+| [29-push-generated-files](29-push-generated-files.md) | 앱이 고친 파일을 배치로 보내기 — 관리 콘솔 버튼으로 현황 파일·원문 문서만 커밋·push, 사용자 작업을 건드리지 않는 점검 넷 |
 | [30-problem-discussion](30-problem-discussion.md) | 문제별 토론 — 푼 사람만 쓰고 누구나 읽는 토론방, 관리자 가림, 처음 설계와 바뀐 구조 |
 | [32-problem-type-mix](32-problem-type-mix.md) | 문제 세트에 유형 섞기 — 초급 4·1·1·1, 중급 4·1, 재료 없는 유형은 객관식으로 |
 | [33-subway-map](33-subway-map.md) | 기술 노선도와 지하철 콘셉트 — 문서와 주제 잇기, 이어지는 주제, 불 켜기·레벨, 새 역, 자바 코드 노선 |
@@ -100,11 +100,11 @@ MVP가 돌아간 다음, 아래를 하나씩 붙이면서 그때마다 "왜 지�
 | 1 | 인덱스 + QueryDSL | **1.8초 → 16ms**, N+1 10방 → 2방 | [08](08-performance-experiments.md) |
 | 2 | Redis 캐싱 + refresh 토큰 | 회전(GETDEL), fail-open | [06](06-security-jwt.md) |
 | 3 | 요청 제한 | 토큰 버킷을 Lua로 직접 구현 | [09](09-rate-limiting.md) · [ADR-0003](adr/0003-token-bucket-rate-limiting.md) |
-| 4 | 복습 추천(망각곡선) | 간격 사다리, 파생값은 저장 안 함 | [10](10-review-recommendation.md) · [ADR-0004](adr/0004-review-item-interval-ladder.md) |
+| 4 | 복습 추천(망각곡선) | 간격 사다리, 파생값은 저장 안 함 | [10](10-spaced-repetition.md) · [ADR-0004](adr/0004-review-item-interval-ladder.md) |
 | 5 | CI/CD | GitHub Actions → 빌드·테스트·GHCR push | [PROJECT_SUMMARY](PROJECT_SUMMARY.md) |
 | 6 | 오늘의 퀴즈 | 세트 배합, 지연 생성 (스트릭은 2026-08-29에 제거) | [12](12-daily-quiz.md) · [ADR-0005](adr/0005-daily-quiz-set.md) |
-| 7 | LLM 문제 생성 | 초안 격리, 구조화 출력, 이중 검증 | [14](14-llm-batch-automation.md) · [ADR-0006](adr/0006-llm-problem-generation.md) |
-| 7+ | **일일 배치 → GitHub Actions** | `@Scheduled`가 한 번도 안 돈 것을 실측으로 발견 | [14](14-llm-batch-automation.md) |
+| 7 | LLM 문제 생성 | 초안 격리, 구조화 출력, 이중 검증 | [14](14-problem-generation-and-batch.md) · [ADR-0006](adr/0006-llm-problem-generation.md) |
+| 7+ | **일일 배치 → GitHub Actions** | `@Scheduled`가 한 번도 안 돈 것을 실측으로 발견 | [14](14-problem-generation-and-batch.md) |
 | 7++ | **개념 문서 생성 + 문서 기반 출제** | 4일 주기, 자동 검증, 단일 경로 원칙 | [15](15-llm-concept-documents.md) · [16](16-llm-pipeline-operations.md) |
 | 7+++ | **프롬프트 품질 · 평가 하네스** | 규칙 충돌 해소, 검증기 10종, 회귀 측정 | [17](17-prompt-quality-and-eval.md) |
 | 8 | **문제 목록 화면** | 1인 서비스에서 성립하지 않는 지표를 걷어냈다 | [18](18-problem-list-ui.md) |
@@ -116,7 +116,7 @@ MVP가 돌아간 다음, 아래를 하나씩 붙이면서 그때마다 "왜 지�
 로컬 앱을 켜면 검수 대기함으로 들여온다. 승인해야만 사용자에게 나간다.
 운영 방법은 [16-llm-pipeline-operations](16-llm-pipeline-operations.md).
 
-**단, 지금 예약 배치는 꺼 두었다**(`llm.batch-enabled: false`). 켜고 끈 경위는 [14](14-llm-batch-automation.md)에 있다.
+**단, 지금 예약 배치는 꺼 두었다**(`llm.batch-enabled: false`). 켜고 끈 경위는 [14](14-problem-generation-and-batch.md)에 있다.
 꺼 둔 채 한 편씩 뽑는 것은 워크플로 수동 실행의 `force=true`로 한다.
 
 ## 어디를 먼저 읽나

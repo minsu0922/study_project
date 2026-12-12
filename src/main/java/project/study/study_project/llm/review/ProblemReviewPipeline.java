@@ -32,7 +32,7 @@ import java.util.Optional;
 import java.util.function.Function;
 
 /**
- * 객관식 문제 검수 — 설계는 docs/22-ai-review.md 11절.
+ * 객관식 문제 검수 — 설계는 docs/22-ai-quality-check.md 11절.
  * 풀이(정답을 가리고 풂) → 편집(해설·오답 설명 고침) → 고친 글 넣기 → 문서 사실 지적 연결 순서다.
  */
 @Slf4j

@@ -11,7 +11,7 @@
 | 4 | 개념편 | 대기열의 개념편 「글의 주제」 칸 | 적용됨. 네트워크 12편 공개 |
 
 > 관련: [13-llm-problem-generation](13-llm-problem-generation.md)(문제 생성·검수 본체) ·
-> [14-llm-batch-automation](14-llm-batch-automation.md)(배치 구조) ·
+> [14-problem-generation-and-batch](14-problem-generation-and-batch.md)(배치 구조) ·
 > [16-llm-pipeline-operations](16-llm-pipeline-operations.md)(사용법·점검) ·
 > [11-flyway-migrations](11-flyway-migrations.md)(V8, V9)
 >
@@ -282,7 +282,7 @@ LLM이 쓴 문서는 3,000자가 넘고 문장이 매끄러워서 검수자가 �
 
 ### 분량은 검사하지 않는다
 
-분량 규칙은 2026-11-13에 규칙 검사기에서 뺐다([22-ai-review](22-ai-review.md) 10절). 지금은 분량으로 경고하지도 막지도 않는다.
+분량 규칙은 2026-11-13에 규칙 검사기에서 뺐다([22-ai-quality-check](22-ai-quality-check.md) 10절). 지금은 분량으로 경고하지도 막지도 않는다.
 
 ### 짝짓기 재료 경고 (2026-09-01)
 
@@ -297,7 +297,7 @@ LLM이 쓴 문서는 3,000자가 넘고 문장이 매끄러워서 검수자가 �
 
 세는 일은 `TypeMaterialRule`에 맡긴다(생성 쪽과 같은 클래스). 여기서 따로 세면 "검증은
 통과했는데 생성에서 막히는" 어긋남이 난다. 규칙이 둘로 갈렸다는 뜻이다.
-차단 기준과 실측은 [14-llm-batch-automation의 재료 검사](14-llm-batch-automation.md#재료-검사--난이도-하나-유형-하나) 참고.
+차단 기준과 실측은 [14-problem-generation-and-batch의 재료 검사](14-problem-generation-and-batch.md#재료-검사--난이도-하나-유형-하나) 참고.
 
 ## 7. 검증에 걸린 문서도 일단 들여온다
 

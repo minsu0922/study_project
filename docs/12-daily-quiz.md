@@ -1,7 +1,7 @@
 # 12. 오늘의 퀴즈 (데일리 세트) — 로드맵 6
 
 > 결정 기록: [ADR-0005](adr/0005-daily-quiz-set.md) (세트 저장 + 지연 생성)
-> 선행 문서: [10-review-recommendation](10-review-recommendation.md) — 복습 사다리가 세트의 재료가 된다.
+> 선행 문서: [10-spaced-repetition](10-spaced-repetition.md) — 복습 사다리가 세트의 재료가 된다.
 
 ## 쉽게 말하면
 
