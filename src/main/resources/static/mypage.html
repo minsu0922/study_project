@@ -118,13 +118,16 @@ try {
       </div>
 
       <div class="mp-row">
-        <b>회원 탈퇴</b><span class="mp-val">기록과 글이 모두 지워져요</span>
+        <b>회원 탈퇴</b><span class="mp-val">학습 기록은 지워지고, 쓴 글은 이름 없이 남아요</span>
         <button class="btn btn-outline btn-sm mp-danger" data-open="leave" aria-expanded="false" aria-controls="byePanel">탈퇴하기</button>
       </div>
       <div class="mp-panel" id="byePanel" data-panel="leave" hidden>
         <p class="meta">
           계정과 <b>내 학습 기록이 전부 사라져요</b> — 풀이 기록, 복습 일정, 오답노트,
-          오늘의 퀴즈, 보낸 제보까지. <b>되돌릴 수 없고</b> 되살려 줄 방법도 없어요.
+          오늘의 퀴즈, 보낸 제보와 문의까지. <b>되돌릴 수 없고</b> 되살려 줄 방법도 없어요.
+        </p>
+        <p class="meta">
+          토론에 쓴 글과 댓글은 <b>"탈퇴한 사용자"</b>의 것으로 남아요. 지우고 싶은 글은 탈퇴하기 전에 지워 주세요.
         </p>
         <div id="byeMessage" role="alert" aria-live="assertive"></div>
         <form id="byeForm">

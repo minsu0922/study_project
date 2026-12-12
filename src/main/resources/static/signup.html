@@ -138,7 +138,14 @@ try {
       이메일을 받지 않아 <b>이 코드가 유일한 방법</b>이고, 이 화면을 떠나면 다시 볼 수 없어요.
       잃어버렸다면 로그인한 동안 마이페이지에서 새로 받을 수 있어요.</p>
     <div class="recovery-code" id="recoveryCode"></div>
-    <a class="btn" href="/" style="margin-top:12px; display:inline-block">적어 뒀어요 — 시작하기</a>
+    <!-- 체크는 required에 맡긴다. 체크하지 않고 누르면 브라우저가 그 칸을 가리키며 이유를 말해 준다 —
+         버튼을 눌리지 않게 두면 왜 안 되는지 알 수 없다. -->
+    <form id="recoveryForm" style="margin-top:12px">
+      <label class="pw-reveal">
+        <input type="checkbox" id="recoverySaved" required> 복구 코드를 적어 뒀어요
+      </label>
+      <button type="submit">시작하기</button>
+    </form>
   </div>
 </main>
 
@@ -185,7 +192,7 @@ function checkPasswordMatch() {
 const PW_RULES = {
   length: v => v.length >= 8,
   letter: v => /[A-Za-z]/.test(v),
-  digit: v => /d/.test(v),
+  digit: v => /\d/.test(v),
 };
 let pwLeft = false;   // 비밀번호 칸을 한 번이라도 떠났는가
 
@@ -290,6 +297,11 @@ function wireAvailability(id) {
   input.addEventListener("blur", () => { clearTimeout(timer); check(true); });
 }
 ["username", "nickname"].forEach(wireAvailability);
+
+document.getElementById("recoveryForm").addEventListener("submit", e => {
+  e.preventDefault();
+  location.href = "/";
+});
 
 document.getElementById("signupForm").addEventListener("submit", async e => {
   e.preventDefault();
