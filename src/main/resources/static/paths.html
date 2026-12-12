@@ -74,7 +74,7 @@ function nowHtml(c) {
     <div class="lp-now-main">
       <span class="meta">공부하던 코스</span>
       <b><a href="${pathUrl(c)}">${escapeHtml(c.title)}</a></b>
-      <span class="meta">다음은 ${c.nextSeq}단계, ${escapeHtml(c.nextStepTitle)}</span>
+      <span class="meta">다음은 ${c.nextStepNo}단계, ${escapeHtml(c.nextStepTitle)}</span>
       ${barHtml(c)}
     </div>
     <a class="btn" href="${pathUrl(c)}">코스 열기</a>

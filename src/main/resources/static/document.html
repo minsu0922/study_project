@@ -84,19 +84,40 @@ const courseHref = extra => `/path.html?key=${encodeURIComponent(COURSE.key)}${e
 if (COURSE) {
   const back = document.getElementById("courseBack");
   back.href = courseHref("");
-  back.textContent = `← 코스로 돌아가기 · ${COURSE.step}단계`;
+  back.textContent = "← 코스로 돌아가기";
   back.hidden = false;
-  // 코스 이름은 덤이다. 못 받아도 위 문구로 길은 남는다
-  api(`/api/learning-paths/${encodeURIComponent(COURSE.key)}`)
-    .then(c => { back.textContent = `← ${c.summary.title} · ${COURSE.step}단계로 돌아가기`; })
-    .catch(() => {});
+  // 코스 이름과 단계 번호는 덤이다. 못 받아도 위 문구로 길은 남는다
+  COURSE.detail = api(`/api/learning-paths/${encodeURIComponent(COURSE.key)}`).catch(() => null);
+  COURSE.detail.then(c => {
+    if (c) back.textContent = `← ${c.summary.title}${stepLabel(c) && ` · ${stepLabel(c)}`}로 돌아가기`;
+  });
+}
+/** 같은 코스의 글로 가는 링크에 코스를 이어 붙인다. 안 그러면 다음 글부터 코스로 돌아갈 길이 사라진다 */
+async function keepCourse() {
+  const steps = COURSE ? (await COURSE.detail)?.steps || [] : [];
+  document.querySelectorAll("#edition a, #nextEdition[href], #nextReads a").forEach(a => {
+    const url = new URL(a.href);
+    const s = steps.find(s => s.documentSlug === url.searchParams.get("slug"));
+    if (!s) return;
+    url.searchParams.set("course", COURSE.key);
+    url.searchParams.set("step", s.seq);
+    a.href = url.pathname + url.search;
+  });
+}
+/** "6단계". 주소의 step은 편마다 하나인 순번이라 그대로 적으면 코스 화면의 번호와 어긋난다 */
+function stepLabel(course) {
+  const s = course?.steps.find(s => s.seq === COURSE.step);
+  return s ? `${s.stepNo}단계` : "";
 }
 
 /** 코스에서 온 사람의 다음 행동은 이 단계 문제다. path.html이 ?solve=N을 받아 바로 플레이어를 연다 */
-function renderCourseNext() {
+async function renderCourseNext() {
+  const course = await COURSE.detail;
+  const step = course?.steps.find(s => s.seq === COURSE.step);
+  const where = step ? `${step.stepNo}단계${step.edition ? ` ${step.edition}` : ""} ` : "";
   const el = document.getElementById("practice");
   el.innerHTML = `<div class="lp-actions">
-    <a class="btn" href="${courseHref(`&solve=${COURSE.step}`)}">다 읽었어요 · ${COURSE.step}단계 문제 풀기 →</a>
+    <a class="btn" href="${courseHref(`&solve=${COURSE.step}`)}">다 읽었어요 · ${escapeHtml(where)}문제 풀기 →</a>
     <a class="btn btn-outline" href="${courseHref("")}">코스로 돌아가기</a></div>`;
   el.hidden = false;
 }
@@ -236,7 +257,8 @@ function splitConceptHeadings(root) {
 async function renderNextReads(slug) {
   let items;
   try {
-    items = await api("/api/documents/" + encodeURIComponent(slug) + "/next-reads");
+    const q = COURSE ? "?course=" + encodeURIComponent(COURSE.key) : "";
+    items = await api("/api/documents/" + encodeURIComponent(slug) + "/next-reads" + q);
   } catch (e) {
     return;
   }
@@ -249,6 +271,7 @@ async function renderNextReads(slug) {
       (it.summary ? `<span class="hint">${escapeHtml(it.summary)}</span>` : "") +
       `</a>`).join("") + `</div>`;
   el.hidden = false;
+  keepCourse();
 }
 
 /* 이어지는 주제 — 관리자가 승인한 주제 쌍(노선도 「이어지는 주제」와 같은 데이터, GET /api/map).
@@ -299,6 +322,7 @@ async function loadDoc() {
     document.title = d.title + (d.edition ? " · " + d.edition : "") + " — csquiz";
     document.getElementById("title").textContent = d.title;
     renderEdition(d);
+    keepCourse();
     /* 태그 배지는 <링크>다 — 2026-09-08.
      *
      * 지금까지 배지는 누를 수 없는 글씨였다. 서버는 태그 필터를 처음부터 받고 있었는데

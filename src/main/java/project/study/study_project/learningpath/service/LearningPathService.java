@@ -80,7 +80,7 @@ public class LearningPathService {
             CourseProgress.StepProgress p = progress.steps().get(s.seq() - 1);
             List<String> others = DocumentEditions.otherEditionsOf(s.documentSlug()).stream()
                     .filter(publicSlugs::contains).toList();
-            return new LearningPathDetail.StepItem(s.seq(), s.title(), s.edition(), s.documentSlug(),
+            return new LearningPathDetail.StepItem(s.seq(), course.stageNoOf(s.seq()), s.title(), s.edition(), s.documentSlug(),
                     s.topicId(), p.total(), p.attempted(), p.solved(), p.done(), others);
         }).toList();
         return new LearningPathDetail(summaryOf(course, progress, started, null), steps);
@@ -213,7 +213,8 @@ public class LearningPathService {
                                                  Integer lineColor) {
         String nextTitle = p.nextSeq() == null ? null : c.steps().get(p.nextSeq() - 1).title();
         return new LearningPathSummary(c.key().toString(), c.key().kind().name(), c.title(), c.description(),
-                c.steps().size(), p.total(), p.attempted(), p.solved(), p.nextSeq(), nextTitle,
+                c.stageCount(), p.total(), p.attempted(), p.solved(), p.nextSeq(),
+                p.nextSeq() == null ? null : c.stageNoOf(p.nextSeq()), nextTitle,
                 started != null, started == null ? null : started.getLastStudiedAt(), lineColor);
     }
 }
