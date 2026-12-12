@@ -378,7 +378,7 @@ async function loadRide(currentReq) {
   if (!current) return;
   // nextSeq가 없으면 모든 단계를 풀었다
   const parts = current.nextSeq
-    ? [`${current.stepCount}단계 중 ${current.nextSeq}단계`, `다음은 ${current.nextStepTitle}`]
+    ? [`${current.stepCount}단계 중 ${current.nextStepNo}단계`, `다음은 ${current.nextStepTitle}`]
     : [`${current.stepCount}단계`, "모든 단계를 풀었어요"];
   const el = document.getElementById("rideLine");
   el.href = `/path.html?key=${encodeURIComponent(current.key)}`;

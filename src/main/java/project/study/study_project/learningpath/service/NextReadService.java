@@ -30,7 +30,7 @@ import java.util.stream.Stream;
  *
  * <p>고르는 순서는 둘이다.
  * <ol>
- *   <li>이 문서가 든 코스에서 뒤에 오는 단계. 관리자 코스가 분야 코스보다 먼저다(CourseCatalog 순서).
+ *   <li>이 문서가 든 코스에서 뒤에 오는 단계. 코스에서 열었으면 그 코스가 먼저고, 아니면 CourseCatalog 순서다.
  *   <li>그래도 모자라면 태그가 겹치는 글. 드문 태그일수록 무겁게 센다.
  * </ol>
  * 태그만 쓰지 않는 이유: 태그가 굵다(2026-11 기준 78편에 21개, network 하나가 36편).
@@ -38,6 +38,7 @@ import java.util.stream.Stream;
  *
  * <p>주제 단위로 고른다. 입문편·심화편은 한 주제이므로 같은 주제의 다른 편은 고르지 않는다 —
  * 그 편은 화면의 「이어서 읽기」 카드가 이미 가리킨다. 심화편을 읽고 있으면 다음 주제도 심화편으로 잇는다.
+ * 코스에서 열었을 때만 그 코스가 정한 첫 편(대개 개념편)으로 잇는다.
  */
 @Service
 @RequiredArgsConstructor
@@ -52,8 +53,9 @@ public class NextReadService {
     private final CourseCatalog courseCatalog;
     private final LearningPathStatsRepository statsRepository;
 
+    /** @param courseKey 글을 연 코스의 키. 코스 밖에서 열었거나 없는 코스면 무시한다 */
     @Transactional(readOnly = true)
-    public List<NextReadItem> nextReads(String slug) {
+    public List<NextReadItem> nextReads(String slug, String courseKey) {
         List<DocumentRow> docs = statsRepository.findPublicDocuments();
         Map<String, DocumentRow> bySlug = docs.stream()
                 .collect(Collectors.toMap(DocumentRow::getSlug, d -> d, (a, b) -> a, LinkedHashMap::new));
@@ -63,14 +65,23 @@ public class NextReadService {
         String myTopic = topicOf(slug);
 
         Map<String, String> picks = new LinkedHashMap<>(); // 주제 → 이유
-        pickFromCourses(myTopic, picks);
+        Map<String, String> inCourse = new HashMap<>(); // 주제 → 연 코스가 정한 첫 편
+        List<Course> courses = new ArrayList<>(courseCatalog.all());
+        courses.sort(Comparator.comparing(c -> !c.key().toString().equals(courseKey))); // 안정 정렬이라 나머지 순서는 그대로다
+        for (Course course : courses) {
+            pickFromCourse(course, myTopic, picks);
+            if (course.key().toString().equals(courseKey)) {
+                course.steps().stream().filter(s -> s.isDocument() && picks.containsKey(topicOf(s.documentSlug())))
+                        .forEach(s -> inCourse.putIfAbsent(topicOf(s.documentSlug()), s.documentSlug()));
+            }
+        }
         if (picks.size() < LIMIT) {
             pickByTags(slug, myTopic, bySlug, picks);
         }
 
         Map<String, String> chosen = new LinkedHashMap<>(); // 보여 줄 slug → 이유
         picks.forEach((topic, reason) -> {
-            String shown = editionToShow(topic, slug, bySlug.keySet());
+            String shown = inCourse.getOrDefault(topic, editionToShow(topic, slug, bySlug.keySet()));
             if (shown != null) chosen.put(shown, reason);
         });
         if (chosen.isEmpty()) {
@@ -90,27 +101,24 @@ public class NextReadService {
         return items;
     }
 
-    /** 코스마다 이 주제 뒤에 오는 주제를 차례로 담는다. 첫 코스에서 다 못 채우면 다음 코스로 넘어간다 */
-    private void pickFromCourses(String myTopic, Map<String, String> picks) {
-        for (Course course : courseCatalog.all()) {
-            List<Course.Step> steps = course.steps().stream().filter(Course.Step::isDocument).toList();
-            int at = -1;
-            for (int i = 0; i < steps.size(); i++) {
-                if (topicOf(steps.get(i).documentSlug()).equals(myTopic)) {
-                    at = i;
-                    break;
-                }
+    /** 이 주제 뒤에 오는 주제를 차례로 담는다. 이미 다 찼거나 코스에 이 주제가 없으면 그대로 둔다 */
+    private static void pickFromCourse(Course course, String myTopic, Map<String, String> picks) {
+        List<Course.Step> steps = course.steps().stream().filter(Course.Step::isDocument).toList();
+        int at = -1;
+        for (int i = 0; i < steps.size(); i++) {
+            if (topicOf(steps.get(i).documentSlug()).equals(myTopic)) {
+                at = i;
+                break;
             }
-            if (at < 0) continue;
-            boolean first = true;
-            for (int i = at + 1; i < steps.size() && picks.size() < LIMIT; i++) {
-                Course.Step step = steps.get(i);
-                String topic = topicOf(step.documentSlug());
-                if (topic.equals(myTopic) || picks.containsKey(topic)) continue;
-                picks.put(topic, course.title() + " · " + (first ? "다음 단계" : step.seq() + "단계"));
-                first = false;
-            }
-            if (picks.size() >= LIMIT) return;
+        }
+        if (at < 0) return;
+        boolean first = true;
+        for (int i = at + 1; i < steps.size() && picks.size() < LIMIT; i++) {
+            Course.Step step = steps.get(i);
+            String topic = topicOf(step.documentSlug());
+            if (topic.equals(myTopic) || picks.containsKey(topic)) continue;
+            picks.put(topic, course.title() + " · " + (first ? "다음 단계" : course.stageNoOf(step.seq()) + "단계"));
+            first = false;
         }
     }
 

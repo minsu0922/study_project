@@ -72,11 +72,11 @@ class NextReadServiceTest {
         given(courseCatalog.all()).willReturn(List.of(
                 course("네트워크 코스", "packet", "packet-advanced", "nat", "nat-advanced", "subnet", "port")));
 
-        List<NextReadItem> items = service.nextReads("packet");
+        List<NextReadItem> items = service.nextReads("packet", null);
 
         assertThat(items).extracting(NextReadItem::slug).containsExactly("nat", "subnet");
         assertThat(items).extracting(NextReadItem::reason)
-                .containsExactly("네트워크 코스 · 다음 단계", "네트워크 코스 · 5단계");
+                .containsExactly("네트워크 코스 · 다음 단계", "네트워크 코스 · 3단계");
         assertThat(items.get(0).edition()).as("짝이 공개돼 있으면 편 이름을 붙인다").isEqualTo("입문편");
         assertThat(items.get(1).edition()).as("한 편짜리 문서에 편 이름을 달면 거짓말이 된다").isNull();
     }
@@ -87,8 +87,26 @@ class NextReadServiceTest {
         givenDocs("packet", "packet-advanced", "nat", "nat-advanced", "subnet");
         given(courseCatalog.all()).willReturn(List.of(course("네트워크 코스", "packet", "nat", "subnet")));
 
-        assertThat(service.nextReads("packet-advanced")).extracting(NextReadItem::slug)
+        assertThat(service.nextReads("packet-advanced", null)).extracting(NextReadItem::slug)
                 .containsExactly("nat-advanced", "subnet");
+    }
+
+    @Test
+    @DisplayName("코스에서 열었으면 목록에서 앞선 코스보다 그 코스의 다음 글이 먼저다")
+    void followsTheCourseItWasOpenedFrom() {
+        givenDocs("udp", "udp-concept", "udp-advanced", "login", "tcp", "tcp-concept", "tcp-advanced", "http");
+        Course beginner = new Course(PathKey.custom(1), "입문자 코스", "", course("", "udp", "login", "http").steps());
+        Course network = new Course(PathKey.custom(5), "네트워크 입문 코스", "", course("",
+                "udp-concept", "udp", "udp-advanced", "tcp-concept", "tcp", "tcp-advanced", "http").steps());
+        given(courseCatalog.all()).willReturn(List.of(beginner, network));
+
+        List<NextReadItem> items = service.nextReads("udp-advanced", "custom:5");
+
+        assertThat(items).extracting(NextReadItem::slug).as("코스 순서대로 다음 주제의 첫 편").containsExactly("tcp-concept", "http");
+        assertThat(items).extracting(NextReadItem::reason).as("단계 번호는 편이 아니라 주제로 센다")
+                .containsExactly("네트워크 입문 코스 · 다음 단계", "네트워크 입문 코스 · 3단계");
+        assertThat(service.nextReads("udp-advanced", "custom:999")).extracting(NextReadItem::slug)
+                .as("없는 코스 키는 무시하고 목록 순서를 따른다").containsExactly("login", "http");
     }
 
     @Test
@@ -102,7 +120,7 @@ class NextReadServiceTest {
                 new Tagged("d", "network"), new Tagged("d", "tcp"),
                 new Tagged("b", "http")));
 
-        List<NextReadItem> items = service.nextReads("last");
+        List<NextReadItem> items = service.nextReads("last", null);
 
         assertThat(items).extracting(NextReadItem::slug)
                 .as("tcp가 겹치는 d가 network만 겹치는 a보다 앞이다. a·b·c는 점수가 같아 먼저 만든 a")
@@ -118,7 +136,7 @@ class NextReadServiceTest {
         given(statsRepository.findPublicSlugTags()).willReturn(List.of(
                 new Tagged("x", "os"), new Tagged("a", "os")));
 
-        assertThat(service.nextReads("x")).extracting(NextReadItem::slug, NextReadItem::reason)
+        assertThat(service.nextReads("x", null)).extracting(NextReadItem::slug, NextReadItem::reason)
                 .containsExactly(
                         org.assertj.core.groups.Tuple.tuple("b", "코스 · 다음 단계"),
                         org.assertj.core.groups.Tuple.tuple("a", "#os 태그가 같은 글"));
@@ -129,7 +147,7 @@ class NextReadServiceTest {
     void hiddenDocumentIsNotFound() {
         givenDocs("a");
 
-        assertThatThrownBy(() -> service.nextReads("hidden")).isInstanceOf(BusinessException.class);
+        assertThatThrownBy(() -> service.nextReads("hidden", null)).isInstanceOf(BusinessException.class);
     }
 
     @Test
@@ -166,6 +184,6 @@ class NextReadServiceTest {
                 new Content("y", "## 핵심 요약\n\n- **와이 요약** — 결론.\n")));
         lenient().when(statsRepository.findPublicSlugTags()).thenReturn(List.of());
 
-        assertThat(service.nextReads("x")).extracting(NextReadItem::summary).containsExactly("와이 요약");
+        assertThat(service.nextReads("x", null)).extracting(NextReadItem::summary).containsExactly("와이 요약");
     }
 }

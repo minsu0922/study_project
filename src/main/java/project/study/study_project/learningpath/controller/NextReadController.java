@@ -3,6 +3,7 @@ package project.study.study_project.learningpath.controller;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import project.study.study_project.global.response.ApiResponse;
 import project.study.study_project.learningpath.dto.NextReadItem;
@@ -23,9 +24,10 @@ public class NextReadController {
 
     private final NextReadService nextReadService;
 
-    /** 예: {@code GET /api/documents/packet-switching-and-protocol-layers/next-reads} */
+    /** 예: {@code GET /api/documents/packet-switching-and-protocol-layers/next-reads?course=custom:5} */
     @GetMapping("/api/documents/{slug}/next-reads")
-    public ApiResponse<List<NextReadItem>> nextReads(@PathVariable String slug) {
-        return ApiResponse.ok(nextReadService.nextReads(slug));
+    public ApiResponse<List<NextReadItem>> nextReads(@PathVariable String slug,
+                                                     @RequestParam(required = false) String course) {
+        return ApiResponse.ok(nextReadService.nextReads(slug, course));
     }
 }
