@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 384" role="img" aria-label="두 컷 그림. 위는 이름이 그대로일 때로, 새 HTML이 seat.js를 부르자 브라우저가 저장한 옛 seat.js를 꺼내 좌석표가 빈다. 아래는 지문 이름을 쓸 때로, 새 HTML이 seat-81d0e7.js를 부르자 저장한 적이 없어 새로 받고 좌석표가 나온다">
+<defs><marker id="m-http-cache-adv-same-name" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker></defs>
+<rect x="0" y="0" width="640" height="188" rx="8" class="f-panel" fill="#f1f5f9"/>
+<text x="16" y="27" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">이름이 그대로일 때</text>
+<rect x="16" y="52" width="150" height="80" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="91.0" y="89.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">새 HTML</text>
+<text x="91.0" y="107.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">seat-board 자리</text>
+<path d="M170 92 L232 92" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-same-name)"/>
+<rect x="238" y="52" width="172" height="80" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="324.0" y="89.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">seat.js</text>
+<text x="324.0" y="107.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">옛 스크립트</text>
+<path d="M414 92 L468 92" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-same-name)"/>
+<rect x="474" y="52" width="150" height="80" rx="6" class="f-line" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="549" y="86" class="f-bad" fill="#dc2626" font-size="14.5" font-weight="700" text-anchor="middle">좌석표가 빈다</text>
+<text x="549" y="108" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">seat-map이 없다</text>
+<text x="324" y="160" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="middle">저장한 옛 파일을 꺼낸다</text>
+<rect x="0" y="196" width="640" height="188" rx="8" class="f-panel" fill="#f1f5f9"/>
+<text x="16" y="223" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">지문 이름을 쓸 때</text>
+<rect x="16" y="248" width="150" height="80" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="91.0" y="285.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">새 HTML</text>
+<text x="91.0" y="303.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">seat-board 자리</text>
+<path d="M170 288 L232 288" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-same-name)"/>
+<rect x="238" y="248" width="172" height="80" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="324.0" y="285.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">seat-81d0e7.js</text>
+<text x="324.0" y="303.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">새 스크립트</text>
+<path d="M414 288 L468 288" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-same-name)"/>
+<rect x="474" y="248" width="150" height="80" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="549" y="282" class="f-acc" fill="#4f46e5" font-size="14.5" font-weight="700" text-anchor="middle">좌석표가 나온다</text>
+<text x="549" y="304" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">seat-board를 찾았다</text>
+<text x="324" y="356" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="middle">처음 보는 이름, 새로 받는다</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-label="갈림길 그림. 파일이 필요하면 먼저 저장한 것이 있는지 본다. 없으면 새로 받는다. 있으면 no-cache인지 본다. no-cache면 이름표로 묻는다. 아니면 기간이 남았는지 본다. 남았으면 묻지 않고 쓰고, 지났으면 묻는다. 기간이 안 적혀 있으면 브라우저가 짐작한 기간으로 따진다">
+<defs><marker id="m-http-cache-adv-decision" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker></defs>
+<rect x="0" y="0" width="640" height="520" rx="8" class="f-panel" fill="#f1f5f9"/>
+<rect x="30" y="20" width="240" height="54" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="150.0" y="52.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">저장한 것이 있나?</text>
+<path d="M274 47 L382 47" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-decision)"/>
+<text x="326" y="39" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="middle">없다</text>
+<rect x="390" y="20" width="230" height="54" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="505.0" y="44.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">새로 받는다</text>
+<text x="505.0" y="62.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">파일 전체가 온다</text>
+<path d="M150 76 L150 114" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-decision)"/>
+<text x="162" y="102" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="start">있다</text>
+<rect x="30" y="120" width="240" height="54" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="150.0" y="152.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">no-cache가 적혀 있나?</text>
+<path d="M274 147 L382 147" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-decision)"/>
+<text x="326" y="139" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="middle">있다</text>
+<rect x="390" y="120" width="230" height="54" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="505.0" y="144.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">이름표로 묻는다</text>
+<text x="505.0" y="162.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">그대로면 304</text>
+<path d="M150 176 L150 214" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-decision)"/>
+<text x="162" y="202" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="start">없다</text>
+<rect x="30" y="220" width="240" height="54" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="150.0" y="252.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">기간이 적혀 있나?</text>
+<path d="M274 247 L382 247" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-decision)"/>
+<text x="326" y="239" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="middle">없다</text>
+<rect x="390" y="220" width="230" height="54" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="505.0" y="244.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">기간을 짐작한다</text>
+<text x="505.0" y="262.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">그 기간으로 아래를 따진다</text>
+<path d="M150 276 L150 314" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-decision)"/>
+<text x="162" y="302" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="start">있다</text>
+<rect x="30" y="320" width="240" height="54" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="150.0" y="352.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">기간이 남았나?</text>
+<path d="M274 347 L382 347" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-decision)"/>
+<text x="326" y="339" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="middle">지났다</text>
+<rect x="390" y="320" width="230" height="54" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="505.0" y="344.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">이름표로 묻는다</text>
+<text x="505.0" y="362.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">그대로면 304</text>
+<path d="M150 376 L150 414" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-decision)"/>
+<text x="162" y="402" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="start">남았다</text>
+<rect x="30" y="420" width="240" height="60" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="150.0" y="447.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">묻지 않고 쓴다</text>
+<text x="150.0" y="465.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">서버가 바꿔도 모른다</text>
+<text x="290" y="455" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="start">배포가 닿지 않는 사고가 나는 길</text>
+</svg>

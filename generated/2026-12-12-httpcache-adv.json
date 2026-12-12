@@ -1,0 +1,120 @@
+{
+  "note": "Claude Code가 대화 안에서 직접 쓴 글입니다(Claude API 미사용, SR #132).",
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T06:00:00Z",
+  "domain": "NETWORK",
+  "model": "claude-code/claude-opus-5-5",
+  "difficulty": "ADVANCED",
+  "type": "MULTIPLE_CHOICE",
+  "documentSlug": "http-cache-control-etag-revalidation-advanced",
+  "problems": [
+    {
+      "question": "쇼핑몰이 오전 10시에 주문 API의 칸 이름을 바꿔 배포했다. 11시까지 주문의 12%가 400으로 실패했고, 실패한 사용자는 모두 어제 사이트를 연 사람이다. 개발팀은 HTML의 응답 헤더를 no-cache로 고쳐 11시에 다시 배포했는데, 30분이 지나도 같은 사용자들의 실패가 이어진다. 아래는 두 시각의 HTML 응답 헤더다. 지금 실패를 줄이려고 가장 먼저 할 조치는?",
+      "exhibit": "어제 18:00  GET /index.html   200  Cache-Control: max-age=86400\n오늘 11:05  GET /index.html   200  Cache-Control: no-cache",
+      "answer": "",
+      "explanation": "규칙: 브라우저는 기간이 남은 파일을 묻지 않고 쓴다. 서버가 이미 내준 기간은 취소하지 못한다.\n어제 18시에 사이트를 연 사용자를 따라가 보자.\n어제 18시: HTML을 86,400초, 곧 하루 기간으로 저장했다. 오늘 18시까지 묻지 않는다.\n오늘 11시 5분: 서버는 no-cache를 적어 보내지만, 이 브라우저는 요청하지 않으니 새 헤더를 못 본다.\n저장한 옛 HTML이 옛 스크립트를 부르고, 옛 칸 이름으로 주문을 보낸다: 400이다.\n이 사용자에게 닿는 곳은 주문 요청을 받는 API뿐이다.\n그래서 API가 옛 칸 이름도 함께 받게 한다.\n(심화편의 '어떤 때 통하지 않는가' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "주문 API가 옛 칸 이름으로 온 요청도 함께 받게 한다",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "HTML에 no-store를 적어 한 번 더 배포한다",
+          "correct": false,
+          "rationale": "새 헤더는 서버에 물어보는 브라우저에만 닿는다. 이 사용자들은 묻지 않는다.",
+          "matchText": ""
+        },
+        {
+          "text": "스크립트 파일에 지문 이름을 붙여 한 번 더 배포한다",
+          "correct": false,
+          "rationale": "HTML이 매번 확인되는 상태라면 통한다. 지금은 옛 HTML이 새 이름을 모른다.",
+          "matchText": ""
+        },
+        {
+          "text": "HTML 응답에 ETag를 붙여 바뀌었는지 견주게 한다",
+          "correct": false,
+          "rationale": "기간이 지난 파일에만 도움이 된다. 기간이 남은 동안에는 이름표를 보내지 않는다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "하루를 이미 내주었고, 그동안 브라우저는 묻지 않는다.",
+      "title": "헤더를 고쳐도 줄지 않는 주문 실패",
+      "questionKind": "SITUATION",
+      "skipReason": ""
+    },
+    {
+      "question": "HTML은 no-cache이고 /js/chart.js는 max-age=604800이다. HTML과 chart.js를 함께 고쳐 배포하자, 어제 다녀간 사용자에게만 그래프가 비어 보이고 새로고침해도 그대로다. 이미 옛 파일을 저장한 사용자까지 바로 고치려 할 때, 두 대응 가운데 무엇을 왜 골라야 하는가? (가) chart.js의 max-age를 60으로 줄여 다시 배포한다. (나) 파일 이름을 chart.81d0e7.js로 바꾸고 HTML이 새 이름을 부르게 해 다시 배포한다.",
+      "exhibit": "",
+      "answer": "",
+      "explanation": "규칙: 브라우저는 파일을 주소로 찾고, 기간이 남았으면 묻지 않는다. HTML이 no-cache면 새 HTML은 바로 닿는다.\n어제 chart.js를 저장한 사용자가 다시 들어오는 모습을 따라가 보자.\n(가)로 배포: 새 HTML을 받지만 여전히 /js/chart.js를 부른다. 저장한 파일은 기간이 엿새 남아, max-age=60이라는 새 헤더를 볼 일이 없다.\n(나)로 배포: 새 HTML이 chart.81d0e7.js를 부른다. 처음 보는 이름이라 바로 새로 받는다.\nHTML도 오래 저장돼 있었다면 (나)의 새 이름도 닿지 않는다. 지금은 no-cache라 통한다.\n그래서 이 조건에서는 (나)를 고른다.\n(심화편의 '어떤 때 통하지 않는가' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "(나). HTML은 매번 확인하니 새 이름이 바로 닿고, 처음 보는 이름이라 새로 받는다",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "(나). 이름이 바뀌면 브라우저가 저장해 둔 옛 chart.js를 찾아 지운다",
+          "correct": false,
+          "rationale": "옛 파일은 지워지지 않고 남는다. 아무도 부르지 않을 뿐이다.",
+          "matchText": ""
+        },
+        {
+          "text": "(가). 줄인 기간이 이미 저장한 파일에도 적용돼 1분 뒤면 새로 받는다",
+          "correct": false,
+          "rationale": "저장한 파일의 기간은 저장할 때 정해졌다. 새로 물어야 새 기간을 받는다.",
+          "matchText": ""
+        },
+        {
+          "text": "(가). 새로고침하면 기간과 상관없이 스크립트를 물으니 1분이면 충분하다",
+          "correct": false,
+          "rationale": "크롬의 새로고침은 HTML만 다시 묻는다. 지문에서도 새로고침이 통하지 않았다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "이름을 바꿔 다시 배포하면 이미 옛 파일을 저장한 손님에게도 바로 닿는다.",
+      "title": "새로고침해도 빈 화면이 남을 때의 배포",
+      "questionKind": "COMPARISON",
+      "skipReason": ""
+    },
+    {
+      "question": "은행 창구의 공용 PC에서 여러 고객이 차례로 거래 내역을 본다. 로그아웃한 뒤 뒤로 가기를 눌러도 앞 고객의 내역이 보이면 안 된다. 거래 내역 화면의 Cache-Control을 no-cache에서 no-store로 바꿨다. 이 변경이 얻은 것과 내준 것을 가장 올바르게 설명한 것은?",
+      "exhibit": "",
+      "answer": "",
+      "explanation": "규칙: no-cache는 저장하고 쓰기 전에 묻게 한다. no-store는 저장하지 않게 한다. 뒤로 가기는 저장한 화면을 묻지 않고 보여 줄 수 있다.\n앞 고객이 로그아웃한 뒤를 따라가 보자.\nno-cache일 때: 저장한 화면이 남아 있다. 뒤로 가기를 누르면 서버에 묻지 않고 그 화면이 나온다.\nno-store일 때: 저장한 화면이 없다. 서버에 다시 부탁하고, 서버는 로그아웃한 것을 알아 로그인 화면을 보낸다.\n대신 같은 고객이 같은 내역을 다시 볼 때도 304로 끝낼 수 없다: 견줄 파일이 없어 전체를 새로 받는다.\n그래서 화면을 남기지 않는 대신, 볼 때마다 전체를 다시 받는다.\n(심화편의 '어떤 때 통하지 않는가' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "화면이 브라우저에 남지 않는 대신, 같은 내역도 볼 때마다 전체를 새로 받는다",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "화면이 브라우저에 남지 않는 대신, 볼 때마다 이름표로 묻고 304를 기다린다",
+          "correct": false,
+          "rationale": "304는 저장한 것이 있을 때 쓴다. 저장하지 않으면 견줄 이름표도 없다.",
+          "matchText": ""
+        },
+        {
+          "text": "화면을 저장할 때 암호화하는 대신, 다시 열 때 푸는 시간이 더 든다",
+          "correct": false,
+          "rationale": "no-store는 암호화하라는 값이 아니다. 저장 자체를 하지 않게 한다.",
+          "matchText": ""
+        },
+        {
+          "text": "화면을 서버에 묻지 않고 쓰는 대신, 바뀐 내역이 늦게 보일 수 있다",
+          "correct": false,
+          "rationale": "max-age를 길게 적었을 때 생기는 일이다. no-store는 매번 서버에 부탁한다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "`no-cache`는 저장하되 쓸 때마다 서버에 확인하라는 뜻이고, `no-store`는 저장하지 말라는 뜻이다.",
+      "title": "공용 PC 화면에 no-store를 적는 대가",
+      "questionKind": "CAUSE",
+      "skipReason": ""
+    }
+  ]
+}

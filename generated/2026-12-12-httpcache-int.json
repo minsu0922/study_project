@@ -1,0 +1,192 @@
+{
+  "note": "Claude Code가 대화 안에서 직접 쓴 글입니다(Claude API 미사용, SR #132).",
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T06:00:00Z",
+  "domain": "NETWORK",
+  "model": "claude-code/claude-opus-5-5",
+  "difficulty": "INTERMEDIATE",
+  "type": "MULTIPLE_CHOICE",
+  "documentSlug": "http-cache-control-etag-revalidation-advanced",
+  "problems": [
+    {
+      "question": "ETag는 응답 본문의 해시로 만들 수도 있고, 데이터의 버전 번호로 만들 수도 있다. 버전 번호로 만드는 쪽이 유리해지는 조건은?",
+      "exhibit": "",
+      "answer": "",
+      "explanation": "규칙: 본문 해시는 본문을 다 만든 뒤에야 계산한다. 버전 번호는 본문을 만들기 전에 읽어 견줄 수 있다.\n바뀌지 않은 데이터를 다시 물어 온 요청을 두 방식으로 따라가 보자.\n본문 해시: DB를 조회하고 JSON을 만들고 해시를 계산한 뒤 304를 보낸다. 보내는 양만 준다.\n버전 번호: 버전만 읽어 견주고 바로 304를 보낸다. 조회와 JSON 만들기를 건너뛴다.\n조회가 가볍다면 건너뛰어 얻는 것이 적다: 필터 하나로 끝나는 해시가 편하다.\n그래서 본문을 만드는 조회가 무거울수록 버전 번호가 유리하다.\n(심화편의 '서버가 이름표를 만들고 견주는 법' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "본문을 만드는 조회가 무거워, 304일 때 그 일을 건너뛰고 싶을 때",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "본문이 아주 작아, 304로 아끼는 전송량이 거의 없을 때",
+          "correct": false,
+          "rationale": "전송량은 두 방식이 똑같이 아낀다. 두 방식을 가르는 것은 서버가 하는 일이다.",
+          "matchText": ""
+        },
+        {
+          "text": "데이터가 요청마다 바뀌어, 304가 나갈 일이 없을 때",
+          "correct": false,
+          "rationale": "늘 바뀌면 어느 방식이든 매번 본문을 만든다. 버전을 견주는 이득이 없다.",
+          "matchText": ""
+        },
+        {
+          "text": "브라우저가 이름표를 저장하지 못해, 매번 새로 받을 때",
+          "correct": false,
+          "rationale": "이름표를 저장하지 못하면 견줄 수 없으니 두 방식 모두 쓸모가 없다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "조회가 가벼우면 필터 하나로 끝나는 해시를 쓰고, 조회가 무거우면 본문을 만들기 전에 견줄 수 있는 버전 번호를 쓴다.",
+      "title": "이름표를 무엇으로 만들지 가르는 기준",
+      "questionKind": "COMPARISON",
+      "skipReason": ""
+    },
+    {
+      "question": "정적 파일에 max-age=31536000을 적을지 no-cache를 적을지 가르는 기준으로 가장 적절한 것은?",
+      "exhibit": "",
+      "answer": "",
+      "explanation": "규칙: 브라우저는 기간이 남은 파일을 묻지 않고 쓴다. 그래서 오래 저장할 파일은 내용이 바뀔 때 이름도 바뀌어야 한다.\n두 파일을 고쳐 배포한 뒤를 따라가 보자.\napp.3f9a2c.js: 내용이 바뀌면 이름도 바뀐다. 1년을 적어도 새 이름은 처음 보는 파일이라 새로 받는다.\nindex.html: 내용이 바뀌어도 이름이 그대로다. 1년을 적으면 1년 동안 옛 HTML을 쓴다.\n그래서 이름이 내용과 함께 바뀌면 1년, 이름이 그대로면 no-cache를 적는다.\n(심화편의 '실무에서 어디에 나타나는가' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "내용이 바뀔 때 파일 이름도 함께 바뀌는가",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "파일 크기가 1MB를 넘는가",
+          "correct": false,
+          "rationale": "큰 파일이라도 이름이 그대로면, 오래 저장하는 동안 바뀐 것을 모른다.",
+          "matchText": ""
+        },
+        {
+          "text": "로그인한 사용자만 받는 파일인가",
+          "correct": false,
+          "rationale": "남기면 안 되는지 따지는 기준이다. 그런 응답에는 no-store를 적는다.",
+          "matchText": ""
+        },
+        {
+          "text": "파일을 처음 받는 데 시간이 오래 걸리는가",
+          "correct": false,
+          "rationale": "처음 받는 시간은 캐시 규칙과 상관없다. 저장하기 전이라서다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "파일 이름이 내용과 함께 바뀌는지가 갈림길이다.",
+      "title": "정적 파일에 1년과 no-cache를 나누는 기준",
+      "questionKind": "COMPARISON",
+      "skipReason": ""
+    },
+    {
+      "question": "서버가 Cache-Control을 전혀 적지 않았는데도, 오랫동안 고치지 않은 HTML을 브라우저가 며칠 동안 서버에 묻지 않고 쓰는 일이 있다. 이유는?",
+      "exhibit": "",
+      "answer": "",
+      "explanation": "규칙: 서버가 기간을 적지 않으면 브라우저는 스스로 기간을 짐작할 수 있다. 표준은 마지막으로 고친 때부터 지난 시간의 10%를 흔한 예로 든다.\n40일 전에 고친 HTML을 따라가 보자.\n서버가 Last-Modified에 40일 전 날짜를 적어 보낸다. Cache-Control은 없다.\n브라우저가 40일의 10%를 계산한다: 나흘이다.\n나흘 동안은 기간이 남았다고 보고 묻지 않는다.\n그래서 적지 않은 기간을 브라우저가 짐작한 것이 이유다.\n(심화편의 '브라우저가 저장한 파일을 쓸지 정하는 순서' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "브라우저가 마지막으로 고친 때를 보고 기간을 짐작하기 때문이다",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "Cache-Control이 없으면 no-cache로 다루기 때문이다",
+          "correct": false,
+          "rationale": "no-cache로 다룬다면 쓸 때마다 물어야 한다. 묻지 않는 일이 생기지 않는다.",
+          "matchText": ""
+        },
+        {
+          "text": "Cache-Control이 없으면 기간이 1년으로 정해지기 때문이다",
+          "correct": false,
+          "rationale": "1년은 서버가 직접 적는 값이다. 적지 않았다고 1년이 되지 않는다.",
+          "matchText": ""
+        },
+        {
+          "text": "304를 한 번 받으면 다시는 묻지 않기 때문이다",
+          "correct": false,
+          "rationale": "304를 받으면 기간을 다시 셀 뿐이다. 기간이 지나면 또 묻는다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "그러면 브라우저가 기간을 짐작한다.",
+      "title": "기간을 적지 않은 파일이 저장되는 이유",
+      "questionKind": "CAUSE",
+      "skipReason": ""
+    },
+    {
+      "question": "크롬이 저장한 파일을 다시 쓸지 정하는 동작에 관한 설명으로 옳지 않은 것은?",
+      "exhibit": "",
+      "answer": "",
+      "explanation": "규칙: 새로고침은 HTML만 다시 묻고, 강력 새로고침은 모두 새로 받는다. 뒤로 가기는 저장한 화면을 그대로 보여 준다.\n기간이 하루인 HTML과 스크립트를 저장한 브라우저를 따라가 보자.\n링크로 다시 들어온다: 둘 다 기간이 남아 묻지 않는다.\n새로고침을 누른다: HTML은 묻고, 스크립트는 저장한 것을 쓴다.\n강력 새로고침을 누른다: 둘 다 서버에서 새로 받는다.\n뒤로 가기를 누른다: no-cache 화면도 묻지 않고 보여 준다.\n그래서 새로고침이 스크립트까지 모두 새로 받는다는 설명이 틀렸다.\n(심화편의 '브라우저가 저장한 파일을 쓸지 정하는 순서' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "새로고침을 누르면 기간이 남은 스크립트도 모두 서버에서 새로 받는다",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "강력 새로고침을 누르면 저장한 파일을 무시하고 모두 새로 받는다",
+          "correct": false,
+          "rationale": "맞는 설명이다. 그래서 개발자는 이 방법으로 새 화면을 확인한다.",
+          "matchText": ""
+        },
+        {
+          "text": "링크로 다시 들어오면 기간이 남은 HTML은 묻지 않고 쓴다",
+          "correct": false,
+          "rationale": "맞는 설명이다. 그래서 HTML에 긴 기간을 적으면 옛 화면이 남는다.",
+          "matchText": ""
+        },
+        {
+          "text": "뒤로 가기를 누르면 no-cache 화면도 묻지 않고 보여 줄 수 있다",
+          "correct": false,
+          "rationale": "맞는 설명이다. 남기면 안 되는 화면에 no-store를 적는 까닭이다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "크롬은 새로고침할 때 HTML만 다시 묻고, 기간이 남은 스크립트는 저장한 것을 쓴다.",
+      "title": "새로고침과 뒤로 가기에서 묻는 범위",
+      "questionKind": "JUDGMENT",
+      "skipReason": ""
+    },
+    {
+      "question": "지문 이름을 쓰는 화면을 서버 여러 대에 배포한다. 새 HTML이 부르는 파일을 어느 서버에서도 찾을 수 있게 하는 순서로 가장 적절한 것은?",
+      "exhibit": "",
+      "answer": "",
+      "explanation": "규칙: 새 HTML이 먼저 나가면 그 안에 적힌 새 이름의 파일을 곧바로 부른다. 파일이 모든 서버에 먼저 있어야 한다.\n서버 두 대를 배포하는 모습을 따라가 보자.\n새 이름의 스크립트를 1번과 2번 서버에 모두 올린다: 아직 아무도 부르지 않는다.\n두 서버의 HTML을 바꾼다: 새 HTML이 부르는 파일이 어느 서버에나 있다.\n옛 이름의 파일은 한동안 남긴다: 옛 HTML을 가진 브라우저가 아직 부른다.\n그래서 새 파일, HTML, 옛 파일 정리 순서로 한다.\n(심화편의 '실무에서 어디에 나타나는가' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "새 이름의 파일을 모든 서버에 올린다 → HTML을 바꾼다 → 한동안 뒤에 옛 파일을 지운다",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "HTML을 바꾼다 → 새 이름의 파일을 모든 서버에 올린다 → 한동안 뒤에 옛 파일을 지운다",
+          "correct": false,
+          "rationale": "HTML이 먼저 나가면, 파일이 올라가기 전에 들어온 사용자가 404를 받는다.",
+          "matchText": ""
+        },
+        {
+          "text": "옛 파일을 지운다 → 새 이름의 파일을 모든 서버에 올린다 → HTML을 바꾼다",
+          "correct": false,
+          "rationale": "옛 HTML이 아직 나가는 동안 옛 파일이 사라져 화면이 깨진다.",
+          "matchText": ""
+        },
+        {
+          "text": "1번 서버의 파일과 HTML을 바꾼다 → 2번 서버의 파일과 HTML을 바꾼다 → 옛 파일을 지운다",
+          "correct": false,
+          "rationale": "1번 서버가 준 새 HTML이 부른 파일을 아직 안 바뀐 2번 서버에서 찾으면 404다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "새 이름의 파일을 먼저 모두 올리고 HTML을 나중에 바꾸면, 새 HTML이 부르는 파일이 어느 서버에나 있다.",
+      "title": "서버 여러 대에 새 파일을 올리는 순서",
+      "questionKind": "SEQUENCE",
+      "skipReason": ""
+    }
+  ]
+}
