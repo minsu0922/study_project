@@ -336,6 +336,7 @@ function wireSample(p, at) {
     hint.textContent = "하나 골라 제출해 보세요.";
     more.innerHTML = "";
     submitBtn.textContent = "제출";
+    submitBtn.classList.remove("btn-outline");
     submitBtn.disabled = true;
     buttons[0].focus();
   };
@@ -359,13 +360,18 @@ function wireSample(p, at) {
         hero.classList.add("is-lit");
         const total = at && at.doc.problemTotal;
         setLandBuu("happy", total > 1 ? `맞았어요! ${total}문제를 다 맞히면 이 역의 불이 반 켜져요.` : "맞았어요! 가입하면 이렇게 역에 불을 켜요.");
-        hint.textContent = "등 하나가 켜졌어요. 가입하면 기록이 남아요.";
+        hint.textContent = "등 하나가 켜졌어요.";
       } else {
         setLandBuu("oops", right ? "아쉬워요. 초록 칸이 정답이에요. 다시 탈 수 있어요." : "아쉬워요. 다시 탈 수 있어요.");
-        hint.textContent = "가입하면 틀린 문제가 복습으로 다시 나와요.";
+        hint.textContent = "해설을 읽고 다시 풀어 보세요.";
       }
-      more.innerHTML = r.explanation ? `<details><summary>해설 보기</summary><p>${escapeHtml(r.explanation)}</p></details>` : "";
+      // 풀기 전에는 막지 않고, 방금 푼 것이 남지 않는다는 사실로만 가입을 권한다(docs/06 「비로그인 이용 기준」)
+      more.innerHTML = (r.explanation ? `<details><summary>해설 보기</summary><p>${escapeHtml(r.explanation)}</p></details>` : "")
+        + `<div class="land-join"><p><b>방금 푼 기록은 남지 않았어요.</b>
+          ${r.correct ? "가입하면 맞힌 문제가 쌓여 역에 불이 켜져요." : "가입하면 틀린 문제가 하루, 사흘, 일주일 뒤에 다시 나와요."}</p>
+          <a class="btn" href="/signup.html">가입하고 기록 남기기</a></div>`;
       submitBtn.textContent = "다시 풀기";
+      submitBtn.classList.add("btn-outline");   // 노란 단추는 가입 하나만 남긴다
       submitBtn.disabled = false;
     } catch (e) {
       buttons.forEach(b => b.disabled = false);   // 다시 눌러 볼 수 있게 되돌린다
