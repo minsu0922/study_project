@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 396" role="img" aria-label="배치 그림. UDP 앞머리는 보내는 포트, 받는 포트, 길이, 체크섬 네 칸으로 8바이트다. TCP 앞머리는 포트 두 칸과 체크섬에 더해 순서 번호, 확인 응답 번호, 신호 칸, 받을 수 있는 양이 있어 최소 20바이트다. 순서 번호와 확인 응답 번호 칸이 강조되어 있다">
+<defs><marker id="m-tcpudp-header-fields" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker></defs>
+<rect x="0" y="0" width="640" height="122" rx="8" class="f-panel" fill="#f1f5f9"/>
+<text x="16" y="27" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">UDP 앞머리: 8바이트</text>
+<rect x="16" y="44" width="152" height="52" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="92.0" y="67.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">보내는 포트</text>
+<text x="92.0" y="85.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">2바이트</text>
+<rect x="168" y="44" width="152" height="52" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="244.0" y="67.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">받는 포트</text>
+<text x="244.0" y="85.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">2바이트</text>
+<rect x="320" y="44" width="152" height="52" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="396.0" y="67.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">길이</text>
+<text x="396.0" y="85.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">2바이트</text>
+<rect x="472" y="44" width="152" height="52" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="548.0" y="67.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">체크섬</text>
+<text x="548.0" y="85.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">2바이트</text>
+<rect x="0" y="134" width="640" height="262" rx="8" class="f-panel" fill="#f1f5f9"/>
+<text x="16" y="161" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">TCP 앞머리: 최소 20바이트</text>
+<rect x="16" y="178" width="304" height="44" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="168.0" y="197.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">보내는 포트</text>
+<text x="168.0" y="215.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">2바이트</text>
+<rect x="320" y="178" width="304" height="44" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="472.0" y="197.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">받는 포트</text>
+<text x="472.0" y="215.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">2바이트</text>
+<rect x="16" y="222" width="608" height="44" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="320.0" y="241.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">순서 번호</text>
+<text x="320.0" y="259.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">4바이트, 이 조각의 첫 바이트 번호</text>
+<rect x="16" y="266" width="608" height="44" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="320.0" y="285.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">확인 응답 번호</text>
+<text x="320.0" y="303.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">4바이트, 다음에 받을 바이트 번호</text>
+<rect x="16" y="310" width="152" height="44" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="92.0" y="329.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">신호 칸</text>
+<text x="92.0" y="347.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">2바이트</text>
+<rect x="168" y="310" width="152" height="44" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="244.0" y="329.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">받을 수 있는 양</text>
+<text x="244.0" y="347.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">2바이트</text>
+<rect x="320" y="310" width="152" height="44" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="396.0" y="329.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">체크섬</text>
+<text x="396.0" y="347.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">2바이트</text>
+<rect x="472" y="310" width="152" height="44" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="548.0" y="329.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">긴급 위치</text>
+<text x="548.0" y="347.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">2바이트</text>
+<text x="16" y="380" class="f-sm" fill="#556274" font-size="13" text-anchor="start">신호 칸의 2바이트에는 앞머리 길이도 함께 적힌다</text>
+</svg>
