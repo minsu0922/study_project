@@ -37,6 +37,8 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
+    // 구글·카카오 로그인(docs/34). 위조 방지 값(state·nonce) 확인과 ID 토큰 서명 검증을 맡긴다
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
     runtimeOnly 'com.mysql:mysql-connector-j'
 
     // Flyway (스키마 버전 관리) — MySQL 8은 flyway-mysql 모듈 필요, 버전은 Boot BOM 관리
@@ -209,6 +211,13 @@ tasks.named('bootRun') {
     environment 'ADMIN_PASSWORD', project.findProperty('adminPassword')
             ?: System.getenv('ADMIN_PASSWORD')
             ?: 'admin1234'
+    // 없으면 구글 버튼만 안 보인다. 키는 anthropicApiKey와 같은 파일에 둔다
+    ['GOOGLE_CLIENT_ID': 'googleClientId', 'GOOGLE_CLIENT_SECRET': 'googleClientSecret'].each { env, prop ->
+        String value = project.findProperty(prop) ?: System.getenv(env)
+        if (value) {
+            environment env, value
+        }
+    }
     // docker-compose.yml의 로컬 MySQL 비밀번호와 같은 값이다.
     environment 'DB_PASSWORD', project.findProperty('dbPassword')
             ?: System.getenv('DB_PASSWORD')

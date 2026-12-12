@@ -33,6 +33,13 @@ public enum ErrorCode {
     // 없는 아이디와 틀린 코드를 한 문구로 답한다 — 갈라 답하면 아이디가 있는지 알려 주게 된다
     AUTH_006("AUTH_006", HttpStatus.UNAUTHORIZED, "아이디 또는 복구 코드가 올바르지 않아요."),
 
+    // 소셜 로그인(docs/34)
+    SOCIAL_001("SOCIAL_001", HttpStatus.BAD_REQUEST, "본인 확인이 끝나지 않았거나 시간이 지났어요. 로그인 화면에서 다시 시작해 주세요."),
+    SOCIAL_002("SOCIAL_002", HttpStatus.CONFLICT, "다른 계정에 이미 연결됐거나, 이 계정에 같은 곳의 다른 계정이 연결돼 있어요."),
+    SOCIAL_003("SOCIAL_003", HttpStatus.CONFLICT, "로그인 방법이 이것뿐이라 연결을 끊을 수 없어요."),
+    SOCIAL_004("SOCIAL_004", HttpStatus.BAD_REQUEST, "본인 확인이 필요해요. 확인한 지 5분이 지났으면 다시 확인해 주세요."),
+    SOCIAL_005("SOCIAL_005", HttpStatus.NOT_FOUND, "지금은 쓸 수 없는 로그인 방법이에요."),
+
     // 퀴즈
     QUIZ_001("QUIZ_001", HttpStatus.NOT_FOUND, "문제를 찾을 수 없어요."),
     QUIZ_002("QUIZ_002", HttpStatus.BAD_REQUEST, "지원하지 않는 문제 타입이에요."),

@@ -362,7 +362,7 @@ class CommentIntegrationTest {
         write(fixtures.bearer(writer), problem.getId(), null, "남을 글");
         em.flush();
 
-        accountService.withdraw(writer.getId(), new WithdrawRequest(TestFixtures.PASSWORD));
+        accountService.withdraw(writer.getId(), new WithdrawRequest(TestFixtures.PASSWORD), false);
         em.clear();
 
         mockMvc.perform(get(listPath(problem)))

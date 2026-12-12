@@ -5,7 +5,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import project.study.study_project.global.response.PageResponse;
-import project.study.study_project.user.domain.User;
 import project.study.study_project.user.repository.UserRepository;
 
 import java.time.LocalDateTime;
@@ -27,7 +26,7 @@ public class AdminAuditService {
     @Transactional
     public void record(Long actorId, String method, String pattern, String path, Long createdId, int status) {
         String username = actorId == null ? UNKNOWN_ACTOR
-                : userRepository.findById(actorId).map(User::getUsername).orElse(UNKNOWN_ACTOR);
+                : userRepository.findById(actorId).map(u -> u.getUsername() != null ? u.getUsername() : u.getNickname()).orElse(UNKNOWN_ACTOR);
         auditLogRepository.save(AdminAuditLog.of(actorId, username, method, pattern, path, createdId,
                 status, LocalDateTime.now()));
     }

@@ -48,7 +48,8 @@ public class User {
      * 비밀번호 찾기도 없다) 로그인할 때마다 주소를 치게 하는 것은 <b>쓰지 않을 정보를
      * 매번 입력하게 하는 것</b>이었다.
      */
-    @Column(nullable = false, unique = true, length = 30)
+    // 소셜로 가입한 회원은 null이다(V65)
+    @Column(unique = true, length = 30)
     private String username;
 
     /**
@@ -70,7 +71,8 @@ public class User {
     @Column(unique = true, length = 255)
     private String email;
 
-    @Column(name = "password_hash", nullable = false, length = 255)
+    /** 소셜로 가입한 회원은 {@code null}이다(V65). */
+    @Column(name = "password_hash", length = 255)
     private String passwordHash;
 
     /** 복구 코드의 해시(V32). 아직 발급받지 않은 옛 계정은 {@code null}이다. */
@@ -119,6 +121,10 @@ public class User {
      */
     public void changePassword(String passwordHash) {
         this.passwordHash = passwordHash;
+    }
+
+    public boolean hasPassword() {
+        return passwordHash != null;
     }
 
     /** 복구 코드 교체 — 비밀번호와 같이 <b>이미 해시된 값</b>만 받는다. */

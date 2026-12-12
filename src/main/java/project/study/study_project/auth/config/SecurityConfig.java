@@ -20,6 +20,7 @@ import project.study.study_project.auth.gate.AdminGateFilter;
 import project.study.study_project.auth.jwt.JwtAuthenticationFilter;
 import project.study.study_project.auth.jwt.JwtTokenProvider;
 import project.study.study_project.auth.service.RefreshTokenStore;
+import project.study.study_project.auth.social.SocialLoginFlow;
 import project.study.study_project.global.ratelimit.RateLimitFilter;
 import project.study.study_project.global.ratelimit.RateLimitProperties;
 import project.study.study_project.global.ratelimit.TokenBucketRateLimiter;
@@ -29,7 +30,8 @@ import project.study.study_project.global.ratelimit.TokenBucketRateLimiter;
  *
  * <p>핵심 결정:
  * <ul>
- *   <li><b>Stateless</b>: 서버가 세션을 만들지 않는다. 매 요청의 JWT만으로 인증을 판단한다.
+ *   <li><b>Stateless</b>: 로그인 상태를 세션에 두지 않는다. 매 요청의 JWT만으로 인증을 판단한다.
+ *       세션은 소셜 로그인이 제공자에 다녀오는 동안(길어야 10분)만 쓴다(docs/34).
  *   <li><b>CSRF 비활성화</b>: CSRF는 브라우저가 쿠키를 자동 전송해서 생기는 공격이다. API는
  *       Authorization 헤더의 토큰만 본다. 쿠키를 자격으로 받는 곳은 재발급·로그아웃뿐이고
  *       그 쿠키는 SameSite=Strict라 다른 사이트의 요청에 실리지 않는다(RefreshTokenCookie).
@@ -74,13 +76,14 @@ public class SecurityConfig {
             "frame-ancestors 'none'");
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    // SocialLoginFlow를 필드로 두면 여기서 만드는 PasswordEncoder와 서로 기다린다(순환 참조)
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, SocialLoginFlow socialLoginFlow) throws Exception {
         http
                 // REST + 토큰 기반이라 불필요한 기본 기능들을 끈다.
                 .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
-                // 세션을 아예 만들지 않는다(토큰만으로 판단).
+                // 로그인 상태를 세션에 두지 않는다(토큰만으로 판단).
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .headers(headers -> headers.contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY)))
                 // 경로별 접근 권한 (docs/06 표와 일치)
@@ -101,10 +104,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST,
                                 "/api/auth/signup", "/api/auth/login",
                                 "/api/auth/refresh", "/api/auth/logout",
-                                "/api/auth/password-reset").permitAll()
+                                "/api/auth/password-reset", "/api/auth/social/signup").permitAll()
                         // 공개: 가입 화면이 아이디·닉네임을 쓸 수 있는지 묻는다. 아직 계정이 없는 사람이
                         // 부르는 주소라 인증을 요구할 수 없다.
-                        .requestMatchers(HttpMethod.GET, "/api/auth/availability").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/auth/availability", "/api/auth/social").permitAll()
                         // 공개: 문서/퀴즈 읽기
                         // /api/quiz/** 로 넓힌 것은 2026-08-29 — 문제 목록에서 한 건을 골라
                         // 들어오는 GET /api/quiz/{id}가 생겼다(docs/18). 이 클래스가 세운 원칙
@@ -187,6 +190,8 @@ public class SecurityConfig {
                 // "인증 해석 → 출입 판정" 순서가 읽기 자연스러워 뒤에 둔다. 이 필터는
                 // /admin/** 에만 반응하고(shouldNotFilter) 나머지 요청은 그냥 통과시킨다.
                 .addFilterAfter(new AdminGateFilter(adminGateCookie), JwtAuthenticationFilter.class);
+
+        socialLoginFlow.configure(http);
 
         return http.build();
     }

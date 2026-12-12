@@ -44,7 +44,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private static final Set<String> AUTH_PATHS =
             Set.of("/api/auth/login", "/api/auth/signup", "/api/auth/refresh",
                     // 복구 코드 대입도 로그인 대입과 같은 공격이라 같은 정책(IP당 분당 5회)을 건다
-                    "/api/auth/password-reset");
+                    "/api/auth/password-reset", "/api/auth/social/signup");
 
     /**
      * 글·댓글·답글·문의 작성 경로. 수정·삭제는 넣지 않는다 — 도배는 새 글을 쓰는 데서만 난다.
@@ -53,12 +53,13 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private static final Set<String> WRITE_PATHS = Set.of("/api/me/comments", "/api/me/posts", "/api/me/inquiries");
 
     /**
-     * 로그인한 사람에게 지금 비밀번호를 다시 묻는 요청(비밀번호 변경, 복구 코드 발급, 탈퇴).
+     * 로그인한 사람에게 지금 비밀번호를 다시 묻는 요청(비밀번호 변경, 복구 코드 발급, 탈퇴, 소셜 연결).
      * 빼앗은 토큰으로 비밀번호를 맞혀 볼 수 있는 자리라 로그인과 같은 한도를 건다.
-     * 셋이 한 통을 나눠 쓴다. 통을 따로 두면 번갈아 물어 한도의 세 배를 시도한다.
+     * 모두 한 통을 나눠 쓴다. 통을 따로 두면 번갈아 물어 한도를 몇 배로 늘린다.
      */
     private static final Set<String> PASSWORD_CHECKS =
-            Set.of("PATCH /api/me/password", "POST /api/me/recovery-code", "DELETE /api/me");
+            Set.of("PATCH /api/me/password", "POST /api/me/recovery-code", "DELETE /api/me",
+                    "POST /api/me/social/google/link");
 
     private final TokenBucketRateLimiter rateLimiter;
     private final RateLimitProperties properties;
