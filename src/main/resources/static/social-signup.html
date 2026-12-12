@@ -25,7 +25,7 @@ try {
 
   <!-- 주소를 직접 쳤거나 10분이 지나 확인 기록이 없는 사람 -->
   <div class="card" id="expired" hidden>
-    Google 확인이 끝나지 않았거나 시간이 지났어요. 로그인 화면에서 다시 시작해 주세요.
+    본인 확인이 끝나지 않았거나 시간이 지났어요. 로그인 화면에서 다시 시작해 주세요.
     <div class="row-actions" style="margin-top:12px"><a class="btn" href="/login.html">로그인 화면으로</a></div>
   </div>
 
@@ -46,7 +46,7 @@ try {
   <div class="warn-note meta" id="haveAccount" hidden>
     <b>csquiz 계정이 이미 있나요?</b><br>
     여기서 시작하면 계정이 하나 더 생겨요. 쓰던 계정으로 <a href="/login.html">로그인</a>한 뒤
-    마이페이지에서 Google을 연결해 주세요.
+    마이페이지에서 <span id="linkTarget"></span> 연결해 주세요.
   </div>
 </main>
 
@@ -66,8 +66,8 @@ const show = (id, on) => { document.getElementById(id).hidden = !on; };
   try {
     const { pending } = await api("/api/auth/social");
     if (!pending) return show("expired", true);
-    document.getElementById("confirmed").innerHTML =
-      `${SOCIAL_LOGO[pending]}<span>${SOCIAL_LABEL[pending]} 계정을 확인했어요.</span>`;
+    document.getElementById("confirmed").innerHTML = socialButtonInner(pending, `${SOCIAL[pending].name} 계정을 확인했어요.`);
+    document.getElementById("linkTarget").textContent = SOCIAL[pending].object;
     form.hidden = false;
     show("haveAccount", true);
     wireAvailability("nickname");
