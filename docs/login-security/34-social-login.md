@@ -1,6 +1,6 @@
 # 34. 소셜 로그인: 구글과 카카오
 
-> 2026-12-12 설계. 아직 구현하지 않았다. 구글을 먼저 붙이고 카카오는 같은 구조에 더한다.
+> 2026-12-12 설계, 같은 날 구글을 구현했다(SR #154). 카카오는 같은 구조에 더한다. 실제 구글 키로는 아직 확인하지 않았다.
 
 구글과 카카오는 본인 확인만 맡는다. 확인이 끝나면 지금 쓰는 access·refresh 토큰([06](06-security-jwt.md))을 똑같이 내준다.
 그래서 로그인한 뒤의 권한 검사와 토큰 재발급은 바꾸지 않는다.
@@ -57,19 +57,20 @@ ALTER TABLE `user` MODIFY COLUMN password_hash VARCHAR(255) NULL;
 
 - access 토큰은 주소에 싣지 않는다. 주소는 브라우저 기록과 서버 로그에 남는다.
 - 연결과 본인 확인은 먼저 토큰이 있는 API를 불러 세션에 회원 번호를 적고 출발한다. 주소만으로 시작되면 남이 보낸 링크를 눌렀다가 엉뚱한 계정끼리 이어진다.
+- 연결은 지금 비밀번호를 먼저 묻는다. 잠깐 비운 자리에서 남이 자기 구글 계정을 붙이면, 비밀번호를 바꿔도 계속 들어온다.
 - 하려는 일은 구글로 보내는 요청 하나에 묶는다. 연결하다 만 기록이 다음 로그인에 섞이지 않는다.
 
 ## API
 
 | 메서드 | 경로 | 하는 일 |
 |---|---|---|
-| GET | `/api/auth/social/providers` | 지금 쓸 수 있는 제공자. 화면은 여기 있는 버튼만 그린다 |
+| GET | `/api/auth/social` | `providers`는 지금 쓸 수 있는 제공자(화면은 여기 있는 버튼만 그린다), `pending`은 닉네임만 남은 제공자 |
 | GET | `/oauth2/authorization/google` | 구글로 보낸다 |
 | GET | `/login/oauth2/code/google` | 구글이 돌려보내는 주소 |
 | POST | `/api/auth/social/signup` | 닉네임을 받아 가입을 끝낸다. 요청 제한은 `auth`([09](09-rate-limiting.md)) |
-| GET | `/api/me/social` | 내 로그인 방법: 비밀번호가 있는지, 연결한 제공자 |
-| POST | `/api/me/social/{provider}/link` | 연결을 시작한다 |
-| POST | `/api/me/social/{provider}/confirm` | 탈퇴하기 전 본인 확인을 시작한다 |
+| GET | `/api/me/social` | 내 로그인 방법: 아이디, 비밀번호가 있는지, 연결한 제공자, 본인 확인을 마쳤는지 |
+| POST | `/api/me/social/{provider}/link` | 연결을 시작한다. 바디 `{currentPassword}`, 응답 `{url}`로 화면이 이동한다 |
+| POST | `/api/me/social/{provider}/confirm` | 탈퇴하기 전 본인 확인을 시작한다. 응답 `{url}` |
 | DELETE | `/api/me/social/{provider}` | 연결을 끊는다. 남는 로그인 방법이 없으면 거절한다 |
 | DELETE | `/api/me` | 지금 API. 비밀번호가 없는 회원은 비밀번호 대신 5분 안의 본인 확인을 본다 |
 
@@ -80,13 +81,13 @@ ALTER TABLE `user` MODIFY COLUMN password_hash VARCHAR(255) NULL;
 - 로그인·회원가입: 소셜 버튼을 더한다.
 - 닉네임 정하기: 새 화면이다. 이미 계정이 있는 사람에게 연결하는 길을 알려 준다. 모르고 시작하면 계정이 둘이 된다.
 - 마이페이지 계정: 제공자마다 줄을 하나 둔다. 비밀번호가 없는 회원에게는 비밀번호와 복구 코드 줄을 감춘다.
-- 관리 콘솔 사용자: 아이디 자리에 가입한 제공자를 적는다.
+- 관리 콘솔 사용자: 아이디 자리에 「소셜 가입」이라고 적는다.
 
 ## 설정
 
 | 값 | 로컬 | 운영 |
 |---|---|---|
-| 구글 클라이언트 ID·비밀 | `<GRADLE_USER_HOME>\gradle.properties` | 환경변수 |
+| 구글 클라이언트 ID·비밀 | `<GRADLE_USER_HOME>\gradle.properties`의 `googleClientId`·`googleClientSecret` | 환경변수 `GOOGLE_CLIENT_ID`·`GOOGLE_CLIENT_SECRET` |
 | 돌아오는 주소 | `http://localhost:8080/login/oauth2/code/google`, 확인용 8081 | `https://<도메인>/login/oauth2/code/google` |
 
 키가 없으면 소셜 로그인만 꺼지고 앱은 뜬다. 테스트와 CI도 키 없이 돈다.
@@ -96,12 +97,11 @@ ALTER TABLE `user` MODIFY COLUMN password_hash VARCHAR(255) NULL;
 
 - Redis가 죽으면 소셜 로그인은 안 된다. access 토큰을 refresh 쿠키로 받아 오기 때문이다. 아이디 로그인은 그대로 된다.
 - 탈퇴하기 전 본인 확인은 비밀번호보다 약하다. 브라우저에 구글이 로그인돼 있으면 계정을 고르기만 해도 통과한다.
-- 구글 계정 하나만 연결한 회원이 그 계정을 잃으면 되찾을 길이 없다. 마이페이지가 다른 제공자도 연결하라고 권한다.
+- 구글 계정 하나만 연결한 회원이 그 계정을 잃으면 되찾을 길이 없다. 카카오를 붙이면 마이페이지가 다른 제공자도 연결하라고 권한다.
 - 탈퇴해도 구글 계정의 「연결된 앱」 목록에는 csquiz가 남는다. 카카오는 연결 해제 API가 있어 카카오를 붙일 때 함께 정한다.
 
-## 만드는 순서
+## 코드와 시험
 
-1. DB와 회원: V65, `social_account`, 아이디가 비어 있을 때의 관리 화면
-2. 로그인과 가입: 구글에 다녀오기, 닉네임 화면
-3. 마이페이지: 연결, 끊기, 본인 확인 뒤 탈퇴
-4. 실제 구글 키로 확인
+- 구글에 다녀오는 길은 `auth/social/SocialLoginFlow`, 회원과 소셜 계정을 잇는 일은 `user/service/SocialAccountService`가 맡는다.
+- 시험은 `FakeProvider`(구글 흉내를 내는 서버)에 실제로 다녀온다. state·nonce·서명 확인까지 함께 돈다.
+- 남은 것: 실제 구글 키로 확인, 카카오.

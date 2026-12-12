@@ -22,13 +22,14 @@ project.study.study_project
 │   ├── service/         AuthService, RefreshTokenStore
 │   ├── jwt/             JwtTokenProvider, JwtAuthenticationFilter
 │   ├── cookie/          RefreshTokenCookie
+│   ├── social/          SocialLoginFlow(구글에 다녀오는 길), SocialController, SocialClients
 │   ├── config/          SecurityConfig
 │   └── dto/             SignupRequest, LoginRequest, LoginResponse, RefreshRequest, ...
 │
 ├── user/
-│   ├── domain/          User, Role(enum)
-│   ├── repository/      UserRepository
-│   ├── service/         AccountService, AccountDataCleaner(탈퇴 때 기록을 지우는 쪽이 구현), PasswordChanged(이벤트)
+│   ├── domain/          User, Role(enum), SocialAccount, SocialProvider(enum)
+│   ├── repository/      UserRepository, SocialAccountRepository
+│   ├── service/         AccountService, SocialAccountService, AccountDataCleaner(탈퇴 때 기록을 지우는 쪽이 구현), PasswordChanged(이벤트)
 │   └── config/          AdminAccountInitializer
 │
 ├── domainsetting/       분야 등록부 — 여러 기능이 읽는다

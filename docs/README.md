@@ -75,7 +75,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | [30-problem-discussion](learning/30-problem-discussion.md) | 문제별 토론 — 푼 사람만 쓰고 누구나 읽는 토론방, 관리자 가림, 처음 설계와 바뀐 구조 |
 | [32-problem-type-mix](ai-content/32-problem-type-mix.md) | 문제 세트에 유형 섞기 — 초급 4·1·1·1, 중급 4·1, 재료 없는 유형은 객관식으로 |
 | [33-subway-map](screens/33-subway-map.md) | 기술 노선도와 지하철 콘셉트 — 문서와 주제 잇기, 이어지는 주제, 불 켜기·레벨, 새 역, 자바 코드 노선 |
-| [34-social-login](login-security/34-social-login.md) | 소셜 로그인 — 구글·카카오는 본인 확인만, 소셜 계정 표, 마이페이지에서 연결 (설계만) |
+| [34-social-login](login-security/34-social-login.md) | 소셜 로그인 — 구글·카카오는 본인 확인만, 소셜 계정 표, 마이페이지에서 연결 (구글 구현, 카카오 예정) |
 | [GLOSSARY](GLOSSARY.md) | **용어집** — 이 저장소에서 쓰는 말과 쓰지 않는 말 (빠진 값 채우기·들여오기·현황 파일…) |
 | [adr/](adr/README.md) | 기술 결정 기록 (Architecture Decision Records) |
 

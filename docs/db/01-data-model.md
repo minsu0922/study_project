@@ -341,6 +341,19 @@
 | answer | VARCHAR(1000) | 운영자의 답. 문의 하나에 하나다 |
 | created_at / answered_at | DATETIME(6) | `answered_at`이 NULL이면 아직 답하지 않았다 |
 
+### social_account — 연결한 소셜 계정 (`V65__social_account.sql`)
+
+| 컬럼 | 타입 | 비고 |
+|---|---|---|
+| user_id | BIGINT | FK → user, CASCADE |
+| provider | VARCHAR(20) | enum `SocialProvider` |
+| provider_user_id | VARCHAR(255) ascii_bin | 제공자의 고유 번호. 대소문자를 구분해 비교한다 |
+| created_at | DATETIME(6) | |
+
+- `uk_social_provider_user (provider, provider_user_id)`: 소셜 계정 하나는 회원 한 명에게만 붙는다.
+- `uk_social_user_provider (user_id, provider)`: 한 회원은 제공자마다 계정을 하나만 연결한다.
+- V65부터 `user.username`과 `user.password_hash`는 NULL을 받는다. 소셜로 가입한 회원이 그렇다([34](../login-security/34-social-login.md)).
+
 ### domain_stats — 통계 뷰 (`R__domain_stats_view.sql`)
 
 도메인별 정답률. **테이블이 아니라 뷰**라 PK가 없고 수정도 안 된다.
