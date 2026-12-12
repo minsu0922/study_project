@@ -211,8 +211,10 @@ tasks.named('bootRun') {
     environment 'ADMIN_PASSWORD', project.findProperty('adminPassword')
             ?: System.getenv('ADMIN_PASSWORD')
             ?: 'admin1234'
-    // 없으면 구글 버튼만 안 보인다. 키는 anthropicApiKey와 같은 파일에 둔다
-    ['GOOGLE_CLIENT_ID': 'googleClientId', 'GOOGLE_CLIENT_SECRET': 'googleClientSecret'].each { env, prop ->
+    // 없으면 연습용 확인 화면이 대신 뜬다(docs/34). 키는 anthropicApiKey와 같은 파일에 둔다
+    ['GOOGLE_CLIENT_ID': 'googleClientId', 'GOOGLE_CLIENT_SECRET': 'googleClientSecret',
+     'KAKAO_CLIENT_ID': 'kakaoClientId', 'KAKAO_CLIENT_SECRET': 'kakaoClientSecret',
+     'KAKAO_ADMIN_KEY': 'kakaoAdminKey'].each { env, prop ->
         String value = project.findProperty(prop) ?: System.getenv(env)
         if (value) {
             environment env, value

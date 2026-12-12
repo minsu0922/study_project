@@ -17,6 +17,7 @@ import project.study.study_project.user.dto.ChangePasswordRequest;
 import project.study.study_project.user.dto.SuspensionResponse;
 import project.study.study_project.user.support.SuspensionGuard;
 import project.study.study_project.user.dto.WithdrawRequest;
+import project.study.study_project.user.repository.SocialAccountRepository;
 import project.study.study_project.user.repository.UserRepository;
 
 import java.util.List;
@@ -47,6 +48,7 @@ import java.util.List;
 public class AccountService {
 
     private final UserRepository userRepository;
+    private final SocialAccountRepository socialAccountRepository;
     private final PasswordEncoder passwordEncoder;
     private final ApplicationEventPublisher eventPublisher;
 
@@ -229,6 +231,8 @@ public class AccountService {
     /** 지우는 순서가 곧 제약 조건이다. 이유는 {@link #withdraw} 주석에 있다. */
     private void deleteAccount(User user) {
         Long userId = user.getId();
+        socialAccountRepository.findByUserIdOrderById(userId).forEach(account -> eventPublisher.publishEvent(
+                new SocialDisconnected(account.getProvider(), account.getProviderUserId())));
         dataCleaners.forEach(cleaner -> cleaner.deleteFor(userId));
         userRepository.delete(user);
         userRepository.flush();

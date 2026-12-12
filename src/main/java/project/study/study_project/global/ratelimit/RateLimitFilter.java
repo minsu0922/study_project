@@ -59,7 +59,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
      */
     private static final Set<String> PASSWORD_CHECKS =
             Set.of("PATCH /api/me/password", "POST /api/me/recovery-code", "DELETE /api/me",
-                    "POST /api/me/social/google/link");
+                    "POST /api/me/social/google/link", "POST /api/me/social/kakao/link");
 
     private final TokenBucketRateLimiter rateLimiter;
     private final RateLimitProperties properties;

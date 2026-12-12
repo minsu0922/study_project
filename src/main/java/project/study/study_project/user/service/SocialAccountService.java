@@ -2,6 +2,7 @@ package project.study.study_project.user.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +27,7 @@ public class SocialAccountService {
 
     private final SocialAccountRepository socialAccountRepository;
     private final UserRepository userRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
     @Transactional(readOnly = true)
     public Optional<Long> findUserId(SocialProvider provider, String providerUserId) {
@@ -36,7 +38,7 @@ public class SocialAccountService {
     @Transactional(readOnly = true)
     public LoginMethodsResponse methods(Long userId, boolean confirmed) {
         User user = userRepository.getAuthenticated(userId);
-        List<SocialProvider> linked = socialAccountRepository.findByUserId(userId).stream()
+        List<SocialProvider> linked = socialAccountRepository.findByUserIdOrderById(userId).stream()
                 .map(SocialAccount::getProvider).toList();
         return new LoginMethodsResponse(user.getUsername(), user.hasPassword(), linked, confirmed);
     }
@@ -74,6 +76,7 @@ public class SocialAccountService {
                 throw new BusinessException(ErrorCode.SOCIAL_003);
             }
             socialAccountRepository.delete(account);
+            eventPublisher.publishEvent(new SocialDisconnected(provider, account.getProviderUserId()));
             log.info("소셜 계정 연결 끊기: userId={} provider={}", userId, provider);
         });
     }
