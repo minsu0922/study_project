@@ -4285,7 +4285,17 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .land-buu > div { width: 250px; flex: none; }
 /* 부우 테두리가 어두운 바탕에 묻혀 흰 윤곽을 두른다 */
 .land-buu .buu { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
-.land-buu p { flex: 1; max-width: 250px; margin: 0 0 40px; padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: #fff; color: #1b1a3a; }
+.land-buu .land-bubble { flex: 1; min-width: 0; width: auto; max-width: 320px; margin-bottom: 40px; padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: #fff; color: #1b1a3a; }
+.land-buu p { margin: 0; word-break: keep-all; }
+/* 부우의 소개를 넘기는 줄. 말풍선이 두 테마 모두 흰색이라 색을 박는다 */
+.land-tour { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.land-tour[hidden] { display: none; }
+.land-tour span { display: flex; gap: 6px; margin-right: auto; }
+.land-tour i { width: 8px; height: 8px; border-radius: 50%; background: #c5c6d6; }
+.land-tour i.on { background: #3a3695; }
+.land-tour button { flex: none; padding: 0 18px; border-radius: 999px; white-space: nowrap; }
+.land-tour [data-tour-skip] { padding: 0 10px; background: none; color: #45445f; }
+.land-tour [data-tour-skip]:hover { background: none; text-decoration: underline; }
 .land-quiz { flex: 1 1 400px; min-width: 0; margin-bottom: 34px; overflow: hidden; border: 4px solid var(--c); border-radius: 20px; background: var(--card); color: var(--text); }
 .land-quiz-head { display: flex; justify-content: space-between; gap: 10px; padding: 5px 18px; background: var(--c); color: var(--line-plate); font-size: var(--fs-2); font-weight: 700; }
 .land-quiz-body { padding: 20px 22px 22px; }
@@ -4369,8 +4379,12 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   .land-cta { flex-direction: column; gap: 8px; }
   .land-cta .btn { justify-content: center; width: 100%; }
   .land-buu { gap: 6px; margin-top: 14px; }
-  .land-buu > div { width: 150px; }
-  .land-buu p { margin-bottom: 26px; font-size: var(--fs-2); }
+  .land-buu > div { width: 112px; }
+  .land-buu .land-bubble { margin-bottom: 20px; padding: 12px; font-size: var(--fs-2); }
+  /* 말 길이가 달라도 아래 맛보기 문제가 오르내리지 않게 소개하는 동안 높이를 잡아 둔다 */
+  .land-buu p:has(+ .land-tour:not([hidden])) { min-height: 6.8em; }
+  .land-tour { gap: 0; }
+  .land-tour button { padding: 0 14px; }
   .land-quiz { margin-bottom: 22px; border-radius: 18px; }
   .land-quiz-body { padding: 14px 16px 16px; }
   .land-quiz h2 { font-size: 1.0625rem; }
