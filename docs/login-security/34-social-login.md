@@ -1,0 +1,107 @@
+# 34. 소셜 로그인: 구글과 카카오
+
+> 2026-12-12 설계. 아직 구현하지 않았다. 구글을 먼저 붙이고 카카오는 같은 구조에 더한다.
+
+구글과 카카오는 본인 확인만 맡는다. 확인이 끝나면 지금 쓰는 access·refresh 토큰([06](06-security-jwt.md))을 똑같이 내준다.
+그래서 로그인한 뒤의 권한 검사와 토큰 재발급은 바꾸지 않는다.
+
+## 결정
+
+| 정한 것 | 이유 | 버린 안 |
+|---|---|---|
+| 소셜 계정은 `social_account` 표에 따로 둔다 | 한 회원이 구글과 카카오를 함께 연결한다 | `user`에 칸 추가: 로그인 방법이 늘 때마다 칸이 는다 |
+| 회원은 제공자가 주는 고유 번호로 찾는다 | 이메일은 바뀌고, 카카오는 주지 않을 때가 있다 | 이메일로 찾기 |
+| 이메일이 같아도 자동으로 잇지 않는다. 로그인한 사람이 마이페이지에서 연결한다 | 남의 이메일로 만든 소셜 계정이 그 회원의 계정에 들어올 수 있다 | 자동 연결 |
+| 고유 번호 말고는 받지 않는다(구글 scope는 `openid` 하나) | 이메일·이름·사진을 쓸 곳이 없다. 받으면 지켜야 할 개인정보만 는다 | 프로필까지 받기 |
+| `spring-boot-starter-oauth2-client`를 쓴다 | 위조 방지 값(state) 확인과 구글 서명 검증을 검증된 코드에 맡긴다 | 직접 구현 |
+| 구글을 오가는 동안의 상태는 서버 세션에 둔다 | 길어야 10분이고 서버가 한 대다. 로그인 상태는 지금처럼 토큰만 본다 | 서명한 쿠키, Redis |
+
+세션은 앱을 다시 띄우면 사라진다. 그때 구글 화면에 가 있던 사람은 버튼을 다시 누르면 된다.
+서버를 두 대 이상으로 늘리면 세션을 Redis로 옮긴다.
+
+## 데이터
+
+V65에서 바꾼다.
+
+```sql
+CREATE TABLE social_account (
+    id               BIGINT       NOT NULL AUTO_INCREMENT,
+    user_id          BIGINT       NOT NULL,
+    provider         VARCHAR(20)  NOT NULL,
+    provider_user_id VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    created_at       DATETIME(6)  NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_social_provider_user UNIQUE (provider, provider_user_id),
+    CONSTRAINT uk_social_user_provider UNIQUE (user_id, provider),
+    CONSTRAINT fk_social_user FOREIGN KEY (user_id) REFERENCES `user` (id) ON DELETE CASCADE
+);
+ALTER TABLE `user` MODIFY COLUMN username VARCHAR(30) NULL;
+ALTER TABLE `user` MODIFY COLUMN password_hash VARCHAR(255) NULL;
+```
+
+- `provider_user_id`는 대소문자를 구분해 비교한다. DB 기본 설정은 구분하지 않아서 그대로 두면 다른 사람을 같은 사람으로 볼 수 있다.
+- 소셜로 가입한 회원은 아이디·비밀번호·복구 코드가 모두 비어 있다.
+- 탈퇴하면 `social_account` 행도 함께 지워진다.
+
+## 흐름
+
+구글로 보내기 전에 무엇을 하려는지(로그인, 연결, 본인 확인)를 정한다. 돌아오면 그에 맞게 처리한다.
+
+| 하려는 일 | 돌아왔을 때 |
+|---|---|
+| 로그인, 연결된 회원이 있음 | refresh 쿠키를 주고 로그인 화면으로 보낸다. 화면이 재발급을 불러 access 토큰을 받고 원래 보던 화면으로 간다 |
+| 로그인, 처음 온 사람 | 고유 번호를 세션에 두고 닉네임 화면으로 보낸다. 닉네임을 정하면 회원과 소셜 계정을 함께 만든다 |
+| 연결 | 그 회원에 소셜 계정을 더한다. 다른 회원에 이미 연결된 계정이면 거절한다 |
+| 본인 확인(탈퇴) | 그 회원에 연결된 계정이 맞으면 5분 동안 탈퇴를 허락한다 |
+| 취소하거나 실패 | 출발한 화면으로 돌려보내고 이유를 보여 준다 |
+
+- access 토큰은 주소에 싣지 않는다. 주소는 브라우저 기록과 서버 로그에 남는다.
+- 연결과 본인 확인은 먼저 토큰이 있는 API를 불러 세션에 회원 번호를 적고 출발한다. 주소만으로 시작되면 남이 보낸 링크를 눌렀다가 엉뚱한 계정끼리 이어진다.
+- 하려는 일은 구글로 보내는 요청 하나에 묶는다. 연결하다 만 기록이 다음 로그인에 섞이지 않는다.
+
+## API
+
+| 메서드 | 경로 | 하는 일 |
+|---|---|---|
+| GET | `/api/auth/social/providers` | 지금 쓸 수 있는 제공자. 화면은 여기 있는 버튼만 그린다 |
+| GET | `/oauth2/authorization/google` | 구글로 보낸다 |
+| GET | `/login/oauth2/code/google` | 구글이 돌려보내는 주소 |
+| POST | `/api/auth/social/signup` | 닉네임을 받아 가입을 끝낸다. 요청 제한은 `auth`([09](09-rate-limiting.md)) |
+| GET | `/api/me/social` | 내 로그인 방법: 비밀번호가 있는지, 연결한 제공자 |
+| POST | `/api/me/social/{provider}/link` | 연결을 시작한다 |
+| POST | `/api/me/social/{provider}/confirm` | 탈퇴하기 전 본인 확인을 시작한다 |
+| DELETE | `/api/me/social/{provider}` | 연결을 끊는다. 남는 로그인 방법이 없으면 거절한다 |
+| DELETE | `/api/me` | 지금 API. 비밀번호가 없는 회원은 비밀번호 대신 5분 안의 본인 확인을 본다 |
+
+## 화면
+
+시안: <https://claude.ai/artifact/4Ycf4hxiwBFhd9tRq4BfUg>
+
+- 로그인·회원가입: 소셜 버튼을 더한다.
+- 닉네임 정하기: 새 화면이다. 이미 계정이 있는 사람에게 연결하는 길을 알려 준다. 모르고 시작하면 계정이 둘이 된다.
+- 마이페이지 계정: 제공자마다 줄을 하나 둔다. 비밀번호가 없는 회원에게는 비밀번호와 복구 코드 줄을 감춘다.
+- 관리 콘솔 사용자: 아이디 자리에 가입한 제공자를 적는다.
+
+## 설정
+
+| 값 | 로컬 | 운영 |
+|---|---|---|
+| 구글 클라이언트 ID·비밀 | `<GRADLE_USER_HOME>\gradle.properties` | 환경변수 |
+| 돌아오는 주소 | `http://localhost:8080/login/oauth2/code/google`, 확인용 8081 | `https://<도메인>/login/oauth2/code/google` |
+
+키가 없으면 소셜 로그인만 꺼지고 앱은 뜬다. 테스트와 CI도 키 없이 돈다.
+운영에는 도메인과 HTTPS가 있어야 한다. 구글은 localhost 말고는 `http`와 IP 주소를 받지 않는다.
+
+## 남는 한계
+
+- Redis가 죽으면 소셜 로그인은 안 된다. access 토큰을 refresh 쿠키로 받아 오기 때문이다. 아이디 로그인은 그대로 된다.
+- 탈퇴하기 전 본인 확인은 비밀번호보다 약하다. 브라우저에 구글이 로그인돼 있으면 계정을 고르기만 해도 통과한다.
+- 구글 계정 하나만 연결한 회원이 그 계정을 잃으면 되찾을 길이 없다. 마이페이지가 다른 제공자도 연결하라고 권한다.
+- 탈퇴해도 구글 계정의 「연결된 앱」 목록에는 csquiz가 남는다. 카카오는 연결 해제 API가 있어 카카오를 붙일 때 함께 정한다.
+
+## 만드는 순서
+
+1. DB와 회원: V65, `social_account`, 아이디가 비어 있을 때의 관리 화면
+2. 로그인과 가입: 구글에 다녀오기, 닉네임 화면
+3. 마이페이지: 연결, 끊기, 본인 확인 뒤 탈퇴
+4. 실제 구글 키로 확인
