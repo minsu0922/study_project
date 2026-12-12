@@ -16,7 +16,7 @@
 | 정책 | 대상 | 키 | 한도 | 이유 |
 |---|---|---|---|---|
 | `auth` | POST /api/auth/login·signup·refresh | IP | 분당 5회 (버스트 5) | 자격 증명을 "맞혀 볼 수 있는" 공격 표면. 사람 손 속도면 충분 |
-| `auth` | PATCH /api/me/password · POST /api/me/recovery-code · DELETE /api/me · POST /api/me/social/google/link | 사용자 id | 넷을 합쳐 분당 5회 | 지금 비밀번호를 다시 묻는 요청. 빼앗은 토큰으로 비밀번호를 맞혀 보지 못하게 한다 |
+| `auth` | PATCH /api/me/password · POST /api/me/recovery-code · DELETE /api/me · POST /api/me/social/{google,kakao}/link | 사용자 id | 넷을 합쳐 분당 5회 | 지금 비밀번호를 다시 묻는 요청. 빼앗은 토큰으로 비밀번호를 맞혀 보지 못하게 한다 |
 | `api` | 그 외 /api/** 전부 | 사용자 id (비로그인은 IP) | 분당 60회 (버스트 60) | 정상 사용은 안 막고 폭주만 거르는 널널한 상한 |
 
 - **정적 파일(HTML/CSS/JS)·Swagger는 제외** — 여기서 걸리면 "페이지 자체가 안 열리는" 과잉 차단.

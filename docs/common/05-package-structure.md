@@ -22,7 +22,8 @@ project.study.study_project
 │   ├── service/         AuthService, RefreshTokenStore
 │   ├── jwt/             JwtTokenProvider, JwtAuthenticationFilter
 │   ├── cookie/          RefreshTokenCookie
-│   ├── social/          SocialLoginFlow(구글에 다녀오는 길), SocialController, SocialClients
+│   ├── social/          SocialLoginFlow(구글·카카오에 다녀오는 길), SocialController, SocialClients, KakaoUnlinker,
+│   │                    PracticeProvider(로컬·테스트용 확인 화면)
 │   ├── config/          SecurityConfig
 │   └── dto/             SignupRequest, LoginRequest, LoginResponse, RefreshRequest, ...
 │

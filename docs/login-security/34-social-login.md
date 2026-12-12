@@ -1,6 +1,6 @@
 # 34. 소셜 로그인: 구글과 카카오
 
-> 2026-12-12 설계, 같은 날 구글을 구현했다(SR #154). 카카오는 같은 구조에 더한다. 실제 구글 키로는 아직 확인하지 않았다.
+> 2026-12-12 설계, 같은 날 구글(SR #154)과 카카오(SR #156)를 구현했다. 진짜 키로는 아직 확인하지 않았다.
 
 구글과 카카오는 본인 확인만 맡는다. 확인이 끝나면 지금 쓰는 access·refresh 토큰([06](06-security-jwt.md))을 똑같이 내준다.
 그래서 로그인한 뒤의 권한 검사와 토큰 재발급은 바꾸지 않는다.
@@ -53,6 +53,7 @@ ALTER TABLE `user` MODIFY COLUMN password_hash VARCHAR(255) NULL;
 | 로그인, 처음 온 사람 | 고유 번호를 세션에 두고 닉네임 화면으로 보낸다. 닉네임을 정하면 회원과 소셜 계정을 함께 만든다 |
 | 연결 | 그 회원에 소셜 계정을 더한다. 다른 회원에 이미 연결된 계정이면 거절한다 |
 | 본인 확인(탈퇴) | 그 회원에 연결된 계정이 맞으면 5분 동안 탈퇴를 허락한다 |
+| 비밀번호가 없는 회원의 연결 | 이미 연결한 제공자로 먼저 확인하고, 돌아오는 길에 새 제공자로 이어서 간다 |
 | 취소하거나 실패 | 출발한 화면으로 돌려보내고 이유를 보여 준다 |
 
 - access 토큰은 주소에 싣지 않는다. 주소는 브라우저 기록과 서버 로그에 남는다.
@@ -65,20 +66,20 @@ ALTER TABLE `user` MODIFY COLUMN password_hash VARCHAR(255) NULL;
 | 메서드 | 경로 | 하는 일 |
 |---|---|---|
 | GET | `/api/auth/social` | `providers`는 지금 쓸 수 있는 제공자(화면은 여기 있는 버튼만 그린다), `pending`은 닉네임만 남은 제공자 |
-| GET | `/oauth2/authorization/google` | 구글로 보낸다 |
-| GET | `/login/oauth2/code/google` | 구글이 돌려보내는 주소 |
+| GET | `/oauth2/authorization/{provider}` | 구글(`google`)이나 카카오(`kakao`)로 보낸다 |
+| GET | `/login/oauth2/code/{provider}` | 제공자가 돌려보내는 주소 |
 | POST | `/api/auth/social/signup` | 닉네임을 받아 가입을 끝낸다. 요청 제한은 `auth`([09](09-rate-limiting.md)) |
 | GET | `/api/me/social` | 내 로그인 방법: 아이디, 비밀번호가 있는지, 연결한 제공자, 본인 확인을 마쳤는지 |
 | POST | `/api/me/social/{provider}/link` | 연결을 시작한다. 바디 `{currentPassword}`, 응답 `{url}`로 화면이 이동한다 |
 | POST | `/api/me/social/{provider}/confirm` | 탈퇴하기 전 본인 확인을 시작한다. 응답 `{url}` |
-| DELETE | `/api/me/social/{provider}` | 연결을 끊는다. 남는 로그인 방법이 없으면 거절한다 |
+| DELETE | `/api/me/social/{provider}` | 연결을 끊는다. 남는 로그인 방법이 없으면 거절한다. 카카오면 카카오 쪽 연결도 해제한다 |
 | DELETE | `/api/me` | 지금 API. 비밀번호가 없는 회원은 비밀번호 대신 5분 안의 본인 확인을 본다 |
 
 ## 화면
 
 시안: <https://claude.ai/artifact/4Ycf4hxiwBFhd9tRq4BfUg>
 
-- 로그인·회원가입: 소셜 버튼을 더한다.
+- 로그인·회원가입: 소셜 버튼을 더한다. 카카오 버튼은 글자를 「카카오 로그인」으로만 쓴다. 카카오 디자인 가이드가 정한 글자라 시안의 「카카오로 계속하기」와 다르다.
 - 닉네임 정하기: 새 화면이다. 이미 계정이 있는 사람에게 연결하는 길을 알려 준다. 모르고 시작하면 계정이 둘이 된다.
 - 마이페이지 계정: 제공자마다 줄을 하나 둔다. 비밀번호가 없는 회원에게는 비밀번호와 복구 코드 줄을 감춘다.
 - 관리 콘솔 사용자: 아이디 자리에 「소셜 가입」이라고 적는다.
@@ -88,20 +89,38 @@ ALTER TABLE `user` MODIFY COLUMN password_hash VARCHAR(255) NULL;
 | 값 | 로컬 | 운영 |
 |---|---|---|
 | 구글 클라이언트 ID·비밀 | `<GRADLE_USER_HOME>\gradle.properties`의 `googleClientId`·`googleClientSecret` | 환경변수 `GOOGLE_CLIENT_ID`·`GOOGLE_CLIENT_SECRET` |
-| 돌아오는 주소 | `http://localhost:8080/login/oauth2/code/google`, 확인용 8081 | `https://<도메인>/login/oauth2/code/google` |
+| 카카오 REST API 키·클라이언트 시크릿 | 같은 파일의 `kakaoClientId`·`kakaoClientSecret` | `KAKAO_CLIENT_ID`·`KAKAO_CLIENT_SECRET` |
+| 카카오 어드민 키 | 같은 파일의 `kakaoAdminKey` | `KAKAO_ADMIN_KEY` |
+| 돌아오는 주소 | `http://localhost:8080/login/oauth2/code/google`, 확인용 8081. 카카오는 끝이 `kakao` | `https://<도메인>/login/oauth2/code/google` |
 
-키가 없으면 소셜 로그인만 꺼지고 앱은 뜬다. 테스트와 CI도 키 없이 돈다.
+카카오 콘솔에서는 「카카오 로그인」과 「OpenID Connect」를 둘 다 켠다. OpenID Connect가 꺼져 있으면 고유 번호가 담긴 ID 토큰이 오지 않아 로그인이 실패한다.
+
+키가 없는 제공자는 운영에서 버튼이 안 보이고 앱은 그대로 뜬다. 테스트와 CI도 키 없이 돈다.
+
+### 로컬에서 해 보기
+
+`bootRun`으로 띄우면 키가 없는 제공자는 연습용 확인 화면(`PracticeProvider`)으로 간다. 연습 계정 둘과 취소가 있어 가입부터 탈퇴까지 해 본다.
+키를 넣은 제공자는 진짜로 간다. 연습용 화면은 `dev` 프로필에서만 뜨므로 운영에는 없다.
+연습 계정은 진짜 계정과 번호가 달라서, 키를 넣은 뒤에는 그 회원으로 다시 들어갈 수 없다.
+
+## 카카오 연결 해제
+
+카카오는 서비스가 [탈퇴 과정에 연결 해제를 반드시 넣으라고](https://developers.kakao.com/docs/ko/kakaologin/prerequisite) 정했다. 그래서 탈퇴·강제 탈퇴·연결 끊기가 DB에 확정된 뒤 `KakaoUnlinker`가 카카오에 알린다.
+사용자 토큰을 저장하지 않으므로 어드민 키와 회원번호로 부른다. 카카오가 실패해도 탈퇴는 그대로 끝나고 로그에 회원번호가 남는다. 그때는 손으로 해제한다.
+
 운영에는 도메인과 HTTPS가 있어야 한다. 구글은 localhost 말고는 `http`와 IP 주소를 받지 않는다.
 
 ## 남는 한계
 
 - Redis가 죽으면 소셜 로그인은 안 된다. access 토큰을 refresh 쿠키로 받아 오기 때문이다. 아이디 로그인은 그대로 된다.
 - 탈퇴하기 전 본인 확인은 비밀번호보다 약하다. 브라우저에 구글이 로그인돼 있으면 계정을 고르기만 해도 통과한다.
-- 구글 계정 하나만 연결한 회원이 그 계정을 잃으면 되찾을 길이 없다. 카카오를 붙이면 마이페이지가 다른 제공자도 연결하라고 권한다.
-- 탈퇴해도 구글 계정의 「연결된 앱」 목록에는 csquiz가 남는다. 카카오는 연결 해제 API가 있어 카카오를 붙일 때 함께 정한다.
+- 구글 계정 하나만 연결한 회원이 그 계정을 잃으면 되찾을 길이 없다. 마이페이지가 다른 제공자도 연결하라고 권한다.
+- 탈퇴해도 구글 계정의 「연결된 앱」 목록에는 csquiz가 남는다. 구글은 사용자 토큰이 있어야 끊을 수 있는데 토큰을 저장하지 않는다.
+- 카카오 연결 해제가 실패하면 다시 시도하지 않는다.
+- 이용자가 카카오 쪽에서 연결을 끊은 일은 csquiz가 모른다. 다시 로그인하면 같은 회원으로 들어온다.
 
 ## 코드와 시험
 
-- 구글에 다녀오는 길은 `auth/social/SocialLoginFlow`, 회원과 소셜 계정을 잇는 일은 `user/service/SocialAccountService`가 맡는다.
-- 시험은 `FakeProvider`(구글 흉내를 내는 서버)에 실제로 다녀온다. state·nonce·서명 확인까지 함께 돈다.
-- 남은 것: 실제 구글 키로 확인, 카카오.
+- 구글·카카오에 다녀오는 길은 `auth/social/SocialLoginFlow`, 회원과 소셜 계정을 잇는 일은 `user/service/SocialAccountService`가 맡는다.
+- 시험은 연습용 서버(`PracticeProvider`)에 실제로 다녀온다. state·nonce·서명 확인까지 함께 돈다.
+- 남은 것: 진짜 구글·카카오 키로 확인.
