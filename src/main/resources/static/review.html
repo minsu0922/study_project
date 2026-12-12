@@ -113,8 +113,7 @@ const PAGE_SIZE = 10;
 
 if (!isLoggedIn()) {
   document.getElementById("message").innerHTML =
-    `<div class="alert info">복습은 <b>내 계정의 기록</b>이라 로그인이 필요해요.
-     <a href="/login.html">로그인하기</a></div>
+    `${loginNotice("복습은 <b>내 계정의 기록</b>이라 로그인이 필요해요.")}
      <p class="meta">계정이 없어도 <a href="/quiz.html">자유 퀴즈</a>는 바로 풀 수 있어요 —
        가입한 뒤부터 틀린 문제가 이 사다리에 올라가요.</p>`;
 } else {

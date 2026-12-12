@@ -56,8 +56,7 @@ renderMySide("history");
 
 if (!isLoggedIn()) {
   document.getElementById("message").innerHTML =
-    `<div class="alert info">풀이 이력은 <b>내 계정의 기록</b>이라 로그인이 필요해요.
-     <a href="/login.html">로그인하기</a></div>`;
+    loginNotice("풀이 이력은 <b>내 계정의 기록</b>이라 로그인이 필요해요.");
 } else {
   init();
 }
