@@ -11,6 +11,8 @@ const HM_MOOD = { FULL: "happy", HALF: "point", NONE: "hello", EMPTY: "focus", B
 const HM_FRESH_DAYS = 7;
 /** 닫은 새 역 띠. 이 기기에서만 기억한다 — 다른 기기에서 한 번 더 보여도 해가 없다 */
 const HM_SEEN_KEY = "csquiz_seen_stations";
+/** 눌러 본 새 역. 띠를 닫은 것과 나눠 적는다 — 합치면 띠만 닫아도 안 눌러 본 역의 표시까지 사라진다 */
+const HM_VISITED_KEY = "csquiz_visited_stations";
 
 let hmLines = [];
 let hmMe = null;
@@ -22,7 +24,8 @@ const hmLook = t => t.code ? (t.problemTotal === 0 ? "BUILD" : t.light === "FULL
   : t.documents.length === 0 ? "BUILD" : t.light !== "NONE" ? t.light : t.problemTotal === 0 ? "EMPTY" : "NONE";
 const hmOpen = d => d.topics.filter(t => t.light === "FULL" || t.problemTotal > 0);
 const hmLit = d => d.topics.filter(t => t.light === "FULL").length;
-const hmFresh = t => !!t.openedAt && Date.now() - Date.parse(t.openedAt) < HM_FRESH_DAYS * 864e5;
+const hmVisited = new Set(readIds(HM_VISITED_KEY));
+const hmFresh = t => !!t.openedAt && !hmVisited.has(t.id) && Date.now() - Date.parse(t.openedAt) < HM_FRESH_DAYS * 864e5;
 const hmNew = `<em class="hm-new">새 역</em>`;
 /** 노선에서 처음 고를 역 — 아직 안 켜진 첫 역, 다 켰으면 첫 역 */
 const hmFirst = d => hmOpen(d).find(t => t.light !== "FULL") || d.topics[0];
@@ -44,17 +47,24 @@ function startHomeMap(map, me, currentKey) {
   wireHomeMap();
 }
 
-function seenStations() {
-  try { return JSON.parse(localStorage.getItem(HM_SEEN_KEY)) || []; } catch (e) { return []; }
+function readIds(key) {
+  try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; }
 }
 
-function markSeen(ids) {
-  try { localStorage.setItem(HM_SEEN_KEY, JSON.stringify([...new Set([...seenStations(), ...ids])].slice(-50))); } catch (e) { /* 못 적으면 다음에 한 번 더 보인다 */ }
+function addIds(key, ids) {
+  try { localStorage.setItem(key, JSON.stringify([...new Set([...readIds(key), ...ids])].slice(-50))); } catch (e) { /* 못 적으면 다음에 한 번 더 보인다 */ }
+}
+
+/** 새 역을 눌러 봤다고 적는다. 이때부터 hmFresh가 거짓이다 */
+function visit(t) {
+  if (!hmFresh(t)) return;
+  hmVisited.add(t.id);
+  addIds(HM_VISITED_KEY, [t.id]);
 }
 
 /** 최근에 열린 역 가운데 가장 새것 하나를 노선도 위에 띄운다. 닫으면 지금 띠에 든 역은 다시 안 띄운다 */
 function renderBanner() {
-  const box = document.getElementById("hmNewBox"), seen = seenStations();
+  const box = document.getElementById("hmNewBox"), seen = readIds(HM_SEEN_KEY);
   const fresh = hmLines.flatMap(d => d.topics.filter(t => hmFresh(t) && !seen.includes(t.id)).map(t => ({ d, t })))
     .sort((a, b) => Date.parse(b.t.openedAt) - Date.parse(a.t.openedAt));
   if (!fresh.length) { box.innerHTML = ""; return; }
@@ -67,14 +77,15 @@ function renderBanner() {
     <button type="button" class="hm-newbar-x" data-new-close aria-label="새 역 소식 닫기">✕</button>
   </section>`;
   box.querySelector("[data-new-go]").addEventListener("click", () => {
-    markSeen(fresh.map(f => f.t.id));
+    addIds(HM_SEEN_KEY, fresh.map(f => f.t.id));
+    visit(t);
     choose(d, t);
     renderBanner();
     renderHomeMap();
     document.querySelector(`#hmMap [data-topic="${t.id}"]`).focus();
   });
   box.querySelector("[data-new-close]").addEventListener("click", () => {
-    markSeen(fresh.map(f => f.t.id));
+    addIds(HM_SEEN_KEY, fresh.map(f => f.t.id));
     renderBanner();
     document.getElementById("hmTabs").querySelector("button").focus();
   });
@@ -85,6 +96,7 @@ function pickFromHash() {
   const line = m && hmLines.find(d => d.code === m[1]);
   const topic = line && line.topics.find(t => t.id === Number(m[2]));
   if (!topic) return false;
+  visit(topic);   // 「역이 열렸어요」 알림은 이 주소로 들어온다
   hmLine = line;
   hmTopic = topic;
   return true;
@@ -235,6 +247,7 @@ function wireHomeMap() {
     } else if (stop) {
       const id = Number(stop.dataset.topic), fromSide = stop.closest("#hmSide");
       choose(hmLine, hmLine.topics.find(t => t.id === id));
+      visit(hmTopic);
       // 다시 그리지 않고 표시만 옮겨야 열차가 미끄러져 간다
       moveTrain();
       renderStation();
@@ -269,10 +282,17 @@ async function toggleWatch(btn) {
   }
 }
 
-/** 고른 역 표시를 옮긴다. 고른 역은 역 이름이 어두운 띠로 바뀐다(aria-pressed) */
+/** 고른 역 표시를 옮기고, 그 역의 「새 역」을 뗀다. 고른 역은 역 이름이 어두운 띠로 바뀐다(aria-pressed) */
 function moveTrain() {
   const box = document.getElementById("hmMap");
   box.querySelectorAll(".hm-stop").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.topic) === hmTopic.id)));
+  const stop = box.querySelector(`[data-topic="${hmTopic.id}"]`), mark = stop.querySelector(".hm-new");
+  if (!mark) return;
+  mark.remove();
+  stop.classList.remove("is-fresh");
+  stop.setAttribute("aria-label", `${hmTopic.shortName}, ${HM_STATE[hmLook(hmTopic)]}`);
+  const tabMark = document.querySelector('#hmTabs [aria-pressed="true"] .hm-new');
+  if (tabMark && !hmLine.topics.some(hmFresh)) tabMark.remove();
 }
 
 /** 그 편의 문제는 분야 코스의 단계로 푼다. 코드 역은 자바 코드 코스의 단계 하나다. 단계 번호는 코스에 물어야 안다 */
