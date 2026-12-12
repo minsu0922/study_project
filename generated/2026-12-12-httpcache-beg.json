@@ -1,0 +1,156 @@
+{
+  "note": "Claude Code가 대화 안에서 직접 쓴 글입니다(Claude API 미사용, SR #132).",
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T06:00:00Z",
+  "domain": "NETWORK",
+  "model": "claude-code/claude-opus-5-5",
+  "difficulty": "BEGINNER",
+  "type": "MULTIPLE_CHOICE",
+  "documentSlug": "http-cache-control-etag-revalidation",
+  "problems": [
+    {
+      "question": "아래는 저장한 파일의 기간이 지난 뒤 브라우저가 보낸 요청이다. 빈칸에 들어갈 헤더 이름은?",
+      "exhibit": "GET /js/app.js HTTP/1.1\nHost: ticket.example.com\n________: \"v3\"",
+      "answer": "",
+      "explanation": "규칙: 기간이 지나면 브라우저는 저장해 둔 ETag 값을 If-None-Match 헤더에 실어 바뀌었는지 묻는다.\n이름표 \"v3\"이 오가는 길을 따라가 보자.\n처음 받을 때: 서버가 응답에 ETag: \"v3\"을 적어 보냈다.\n기간이 지난 뒤: 브라우저가 If-None-Match: \"v3\"으로 그 값을 돌려보낸다.\n서버의 이름표도 \"v3\"이면 304, 다르면 200과 새 파일을 보낸다.\n그래서 빈칸에는 If-None-Match가 들어간다.\n(입문편의 '저장한 파일을 다시 쓰는 세 경우' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "If-None-Match",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "ETag",
+          "correct": false,
+          "rationale": "ETag는 서버가 응답에 적는 헤더다. 브라우저는 그 값을 다른 이름의 헤더에 실어 보낸다.",
+          "matchText": ""
+        },
+        {
+          "text": "Set-Cookie",
+          "correct": false,
+          "rationale": "서버가 응답으로 쿠키를 맡길 때 쓰는 헤더다. 브라우저가 파일을 물을 때는 쓰지 않는다.",
+          "matchText": ""
+        },
+        {
+          "text": "Content-Length",
+          "correct": false,
+          "rationale": "본문이 몇 바이트인지 적는 헤더다. 이름표를 싣지 않는다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "저장해 둔 ETag 값을 그대로 싣는다.",
+      "title": "바뀌었는지 물을 때 싣는 헤더",
+      "questionKind": "JUDGMENT",
+      "skipReason": ""
+    },
+    {
+      "question": "응답에 Cache-Control: no-cache가 적혀 있을 때 브라우저가 하는 일로 옳은 것은?",
+      "exhibit": "",
+      "answer": "",
+      "explanation": "규칙: no-cache는 저장은 하되, 다시 쓰기 전마다 서버에 바뀌었는지 물으라는 값이다.\nno-cache가 적힌 HTML을 두 번 여는 모습을 따라가 보자.\n처음 연다: 브라우저가 HTML을 받아 저장한다.\n1분 뒤 다시 연다: 저장한 지 얼마 안 됐어도 이름표를 보내 묻는다.\n서버가 304로 답한다: 저장한 HTML을 쓴다.\n그래서 저장해 두고, 쓸 때마다 서버에 확인한다.\n(입문편의 'Cache-Control에 적는 값' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "저장해 두고, 다시 쓰기 전마다 서버에 바뀌었는지 묻는다",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "저장하지 않고, 필요할 때마다 파일 전체를 새로 받는다",
+          "correct": false,
+          "rationale": "저장하지 말라는 값은 no-store다. 이름이 비슷해 자주 헷갈린다.",
+          "matchText": ""
+        },
+        {
+          "text": "저장해 두고, 브라우저를 닫을 때까지 묻지 않고 쓴다",
+          "correct": false,
+          "rationale": "no-cache는 쓸 때마다 묻게 한다. 묻지 않고 쓰는 기간은 max-age로 정한다.",
+          "matchText": ""
+        },
+        {
+          "text": "저장해 두고, 서버가 바뀌었다고 알려 오면 새로 받는다",
+          "correct": false,
+          "rationale": "서버는 먼저 알릴 수 없다. 브라우저가 물어야 답한다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "저장은 하되, 다시 쓰기 전마다 서버에 바뀌었는지 물으라는 값이다.",
+      "title": "no-cache의 뜻",
+      "questionKind": "JUDGMENT",
+      "skipReason": ""
+    },
+    {
+      "question": "app.3f9a2c.js처럼 파일 내용으로 계산한 값을 이름에 넣는 까닭으로 옳은 것은?",
+      "exhibit": "",
+      "answer": "",
+      "explanation": "규칙: 브라우저는 저장한 파일을 주소로 찾는다. 주소가 다르면 저장한 적 없는 파일로 보고 새로 받는다.\n스크립트를 고쳐 배포하는 모습을 따라가 보자.\n배포 전: 브라우저에 app.3f9a2c.js가 1년 기간으로 저장돼 있다.\n배포 뒤: 내용이 바뀌어 이름이 app.81d0e7.js가 됐고, 새 HTML이 이 이름을 부른다.\n브라우저에는 처음 보는 이름이다: 옛 파일의 기간이 남았어도 새로 받는다.\n그래서 파일을 오래 저장하면서도 바뀌면 바로 새로 받는다.\n(입문편의 '배포 뒤 옛 화면이 보이는 이유' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "오래 저장해 두면서도, 내용이 바뀌면 바로 새로 받게 하려고",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "파일을 열어 본 사람이 코드를 읽지 못하게 하려고",
+          "correct": false,
+          "rationale": "이름에 값을 넣어도 파일 내용은 그대로 보인다. 내용을 숨기지 않는다.",
+          "matchText": ""
+        },
+        {
+          "text": "파일 크기를 줄여 처음 받는 시간을 짧게 하려고",
+          "correct": false,
+          "rationale": "이름만 바뀔 뿐 파일 크기는 그대로다. 처음 받는 시간도 줄지 않는다.",
+          "matchText": ""
+        },
+        {
+          "text": "브라우저가 파일을 저장하지 않고 매번 받게 하려고",
+          "correct": false,
+          "rationale": "반대다. 이름이 바뀌니 마음 놓고 1년씩 저장하게 한다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "그래서 내용이 바뀔 때마다 이름도 바꾸면, 기간이 1년이어도 새 파일을 바로 받는다.",
+      "title": "내용이 바뀌면 이름도 바뀌는 파일",
+      "questionKind": "JUDGMENT",
+      "skipReason": ""
+    },
+    {
+      "question": "계좌 잔액처럼 브라우저에 남기면 안 되는 화면에 적을 Cache-Control 값은?",
+      "exhibit": "",
+      "answer": "",
+      "explanation": "규칙: 저장하지 말라는 값은 no-store다. no-cache와 max-age는 모두 저장한다.\n잔액 화면에 값을 하나씩 적어 보자.\nmax-age=60: 저장하고 1분 동안 묻지 않고 쓴다. 화면이 남는다.\nno-cache: 저장하고 쓸 때마다 묻는다. 역시 화면이 남는다.\nno-store: 저장하지 않는다. 볼 때마다 서버에서 새로 받는다.\n그래서 no-store를 적는다.\n(입문편의 'Cache-Control에 적는 값' 절을 다시 읽어 보라)",
+      "choices": [
+        {
+          "text": "no-store",
+          "correct": true,
+          "rationale": "",
+          "matchText": ""
+        },
+        {
+          "text": "no-cache",
+          "correct": false,
+          "rationale": "이름과 달리 화면을 저장한다. 다시 쓰기 전에 서버에 물을 뿐이다.",
+          "matchText": ""
+        },
+        {
+          "text": "max-age=60",
+          "correct": false,
+          "rationale": "1분이라도 화면을 저장한다. 그동안은 서버에 묻지도 않고 쓴다.",
+          "matchText": ""
+        },
+        {
+          "text": "max-age=31536000",
+          "correct": false,
+          "rationale": "1년 동안 저장하는 값이다. 이름이 바뀌는 파일에 쓴다.",
+          "matchText": ""
+        }
+      ],
+      "sourceQuote": "아예 저장하지 말라는 값이다.",
+      "title": "저장해 두면 안 되는 화면에 적는 값",
+      "questionKind": "JUDGMENT",
+      "skipReason": ""
+    }
+  ]
+}

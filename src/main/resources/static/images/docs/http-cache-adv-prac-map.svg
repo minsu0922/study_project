@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="실무 지도. 빌드와 배포 칸에는 ② 지문 이름을 누가 붙일지와 ⑤ 파일을 올리는 순서가 있다. 서버 칸에는 ① 정적 파일 규칙 나누기, ③ 조회 API 응답에 캐시를 줄지, ④ 이름표의 재료가 있다. 오른쪽에는 저장한 파일을 든 브라우저가 있다">
+<defs><marker id="m-http-cache-adv-prac-map" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker></defs>
+<rect x="0" y="0" width="640" height="380" rx="8" class="f-panel" fill="#f1f5f9"/>
+<rect x="16" y="20" width="190" height="340" rx="10" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="111" y="48" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">빌드와 배포</text>
+<rect x="30" y="70" width="162" height="66" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="111.0" y="100.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">② 지문 이름</text>
+<text x="111.0" y="118.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">누가 붙일까</text>
+<rect x="30" y="170" width="162" height="66" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="111.0" y="200.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">⑤ 올리는 순서</text>
+<text x="111.0" y="218.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">파일 먼저, HTML 나중</text>
+<rect x="246" y="20" width="210" height="340" rx="10" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="351" y="48" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">서버</text>
+<rect x="260" y="70" width="182" height="66" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="351.0" y="100.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">① 정적 파일 규칙</text>
+<text x="351.0" y="118.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">이름이 바뀌나</text>
+<rect x="260" y="170" width="182" height="66" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="351.0" y="200.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">③ 조회 API 응답</text>
+<text x="351.0" y="218.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">늦은 값도 괜찮나</text>
+<rect x="260" y="270" width="182" height="66" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="351.0" y="300.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">④ 이름표의 재료</text>
+<text x="351.0" y="318.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">해시냐 버전이냐</text>
+<path d="M208 190 L240 190" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-prac-map)"/>
+<rect x="500" y="130" width="124" height="90" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="562.0" y="172.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">브라우저</text>
+<text x="562.0" y="190.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">저장한 파일</text>
+<path d="M458 160 L494 160" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-prac-map)"/>
+<path d="M496 192 L462 192" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-adv-prac-map)"/>
+</svg>

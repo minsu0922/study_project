@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="사다리 그림. 10시에는 브라우저가 app.js를 부탁하고 서버가 200과 파일 300KB, max-age=3600, 이름표 v3을 보낸다. 10시 20분에는 저장한 파일을 써서 오가는 것이 없다. 11시 30분에는 브라우저가 이름표 v3을 보내 묻고, 서버가 본문 없이 304로 답한다">
+<defs><marker id="m-http-cache-three-cases" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker></defs>
+<rect x="0" y="0" width="640" height="560" rx="8" class="f-panel" fill="#f1f5f9"/>
+<rect x="100" y="12" width="180" height="40" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="190.0" y="37.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">브라우저</text>
+<rect x="410" y="12" width="180" height="40" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="500.0" y="37.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">예매 사이트 서버</text>
+<line x1="190" y1="52" x2="190" y2="506" class="f-line" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="500" y1="52" x2="500" y2="506" class="f-line" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="16" y="92" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">10:00</text>
+<text x="16" y="112" class="f-sm" fill="#556274" font-size="13" text-anchor="start">처음</text>
+<path d="M190 88 L494 88" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-three-cases)"/>
+<text x="345" y="80" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">app.js 주세요</text>
+<path d="M500 134 L212 134" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="8"/><path d="M214 123 L196 134 L214 145 Z" class="f-dot" fill="#4f46e5"/>
+<text x="345" y="120" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">200, 파일 300KB</text>
+<text x="345" y="160" class="f-t" fill="#0f172a" font-size="13.5" text-anchor="middle">max-age=3600, 이름표 &quot;v3&quot;</text>
+<rect x="110" y="176" width="160" height="40" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="190.0" y="193.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">저장한다</text>
+<text x="190.0" y="211.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">기간과 이름표도 함께</text>
+<line x1="16" y1="236" x2="624" y2="236" class="f-line" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="16" y="272" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">10:20</text>
+<text x="16" y="292" class="f-sm" fill="#556274" font-size="13" text-anchor="start">20분 뒤</text>
+<rect x="110" y="262" width="160" height="46" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="190.0" y="282.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">저장한 파일을 쓴다</text>
+<text x="190.0" y="300.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">기간이 남았다</text>
+<text x="385" y="290" class="f-sm" fill="#556274" font-size="14" text-anchor="middle">오가는 것이 없다</text>
+<line x1="16" y1="334" x2="624" y2="334" class="f-line" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="16" y="372" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">11:30</text>
+<text x="16" y="392" class="f-sm" fill="#556274" font-size="13" text-anchor="start">1시간 30분 뒤</text>
+<path d="M190 376 L494 376" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-three-cases)"/>
+<text x="345" y="366" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">&quot;v3&quot; 그대로인가요?</text>
+<path d="M500 424 L196 424" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-http-cache-three-cases)"/>
+<text x="345" y="414" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">304, 본문 없음</text>
+<rect x="110" y="446" width="160" height="46" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="190.0" y="466.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">저장한 파일을 쓴다</text>
+<text x="190.0" y="484.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">다시 한 시간을 센다</text>
+<text x="16" y="536" class="f-sm" fill="#556274" font-size="13" text-anchor="start">굵은 화살표는 파일이, 가는 화살표는 헤더만 오간 것이다</text>
+</svg>

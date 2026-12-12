@@ -253,5 +253,11 @@
     "topic" : "CSRF — 로그인한 채 다른 사이트를 열었더니 내 계정으로 요청이 나가는 이유",
     "lastUsedAt" : "2026-08-25",
     "usedCount" : 1
+  }, {
+    "id" : 1149,
+    "domain" : "NETWORK",
+    "topic" : "HTTP 캐시 — 배포했는데 사용자 화면에 옛 스크립트가 남는 이유와, 바뀐 파일만 새로 받게 하는 법",
+    "lastUsedAt" : "2026-12-12",
+    "usedCount" : 1
   } ]
 }
