@@ -1958,10 +1958,12 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
 .exp-label { display: block; font-size: var(--fs-1); font-weight: 700; color: var(--primary-dark); margin-bottom: 2px; }
 .feedback .explain p.exp-conclusion { margin-top: 10px; font-weight: 700; color: var(--text); }
 
-/* 글 자료 — 코드가 아니라 본문 글꼴로, 줄 번호 없이 */
+/* 글 자료 — 코드가 아니라 본문 글꼴로, 줄 번호 없이.
+   pre-wrap이 없으면 HTTP 메시지의 빈 줄과 표·설정 파일의 빈칸이 사라진다 */
 .q-exhibit {
   margin: 12px 0 16px; padding: 12px 14px; background: var(--fill); color: var(--text);
   border: 1px solid var(--border); border-radius: 10px; line-height: 1.6;
+  white-space: pre-wrap; overflow-wrap: anywhere;
 }
 @media (hover: hover) { .feedback .fb-tools a.room-link:hover { color: var(--text-2); } }
 .fb-tools .report { margin: 0 0 0 auto; }
