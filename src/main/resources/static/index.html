@@ -218,13 +218,29 @@ async function loadLanding() {
   (map ? map.domains : []).forEach(line => line.topics.forEach(topic =>
     topic.documents.forEach(doc => where.set(doc.slug, { line, topic, doc }))));
   try {
-    const p = await pickSample(where);
+    const p = await pickConceptSample(where) || await pickSample(where);
     if (p) renderSample(p, where.get(p.documentSlug));
   } catch (e) { /* 문제를 못 가져오면 그 카드만 없다 */ }
 }
 
 /**
- * 초급 객관식을 먼저 청하고, 없으면 조건을 푼다(새 DB). 고급의 긴 지문이나 짝짓기·순서 유형이 첫인상이 되지 않게 한다.
+ * 맛보기는 개념편 문제에서 먼저 고른다. 처음 온 사람이 용어를 몰라도 풀어 볼 만한 것이 개념편뿐이다.
+ * 역을 먼저 뽑고 그 역의 문제에서 고른다. 코드가 붙은 문제는 pickSample과 같은 이유로 뺀다. 없으면 null.
+ */
+async function pickConceptSample(where) {
+  const shuffle = xs => xs.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const [at] = shuffle([...where.values()].filter(x => x.doc.edition === "CONCEPT" && x.doc.problemTotal));
+  if (!at) return null;
+  const { content } = await api(`/api/problems?size=20&documentSlug=${encodeURIComponent(at.doc.slug)}`);
+  for (const { id } of shuffle(content.filter(x => x.type === "MULTIPLE_CHOICE"))) {
+    const [p] = (await api(`/api/quiz/${id}`)).problems;
+    if (!p.code && !p.codeChoices) return p;
+  }
+  return null;
+}
+
+/**
+ * 개념편 문제가 없을 때 쓴다. 초급 객관식을 먼저 청하고, 없으면 조건을 푼다(새 DB). 고급의 긴 지문이나 짝짓기·순서 유형이 첫인상이 되지 않게 한다.
  * 코드가 붙은 문제는 뺀다. 견본 카드에는 코드 칸이 없다. 서버에 그 조건이 없어 여럿을 받아 고르고, 역이 있는 문제를 먼저 쓴다.
  */
 async function pickSample(where) {
