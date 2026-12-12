@@ -2,7 +2,7 @@
 
 > 관련: [02-domain-enums](02-domain-enums.md)(분야 등록부·`DomainCode`) ·
 > [13-llm-problem-generation](13-llm-problem-generation.md)(힌트가 프롬프트에 실리는 자리) ·
-> [14-llm-batch-automation](14-llm-batch-automation.md)(날짜 순환·과거 사고) ·
+> [14-problem-generation-and-batch](14-problem-generation-and-batch.md)(날짜 순환·과거 사고) ·
 > [16-llm-pipeline-operations](16-llm-pipeline-operations.md)(설정 표·운영 절차)
 >
 > 이 문서는 **지금 무엇이 있는가**와 그 구조를 고른 이유를 함께 남긴다.
@@ -28,7 +28,7 @@
 ```
 
 로컬에서 도는 앱은 DB를 그대로 읽으면 된다. 문제는 배치다 — 일일 생성 배치는
-GitHub Actions 러너에서 돌고, 그 러너에는 우리 MySQL이 없다([14](14-llm-batch-automation.md)).
+GitHub Actions 러너에서 돌고, 그 러너에는 우리 MySQL이 없다([14](14-problem-generation-and-batch.md)).
 그래서 DB 값을 파일 하나(`generated/_domain-settings.json`)로 내보내고, 그 파일을
 **저장소에 커밋**해야 배치가 읽을 수 있다. 주제 대기열(`_topics.json`)이 이미 같은 다리를
 쓰고 있어 같은 구조를 그대로 가져왔다 — 다만 분야 설정은 배치가 값을 되쓰지 않는
@@ -59,7 +59,7 @@ GitHub Actions 러너에서 돌고, 그 러너에는 우리 MySQL이 없다([14]
 정했다. 4는 8의 절반이라, 문서가 걸리는 날은 언제나 `mod 8`이 0 또는 4인 날뿐이었다 —
 결과적으로 후보 8개 중 **NETWORK와 SYSTEM_DESIGN 두 개만** 영원히 반복되고, 나머지
 여섯 분야는 개념 문서를 한 번도 못 받았다(`DraftGeneratorCli.documentDomain` 주석,
-[14 §처음 규칙](14-llm-batch-automation.md#처음-규칙--24칸-순환-지금은-폴백)). 문제일에는
+[14 §처음 규칙](14-problem-generation-and-batch.md#처음-규칙--24칸-순환-지금은-폴백)). 문제일에는
 근거 문서 쪽으로 분야를 맞추는 장치까지 있어서 문제까지 그 두 분야에 갇혔고, 매일
 "분야를 맞췄습니다" 로그가 정상 동작처럼 보여 발견이 더 늦어졌다.
 

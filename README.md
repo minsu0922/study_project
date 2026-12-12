@@ -111,7 +111,7 @@ docker compose up -d        # MySQL 8 + Redis 7 컨테이너 기동
 
 - 예약은 매일 06:17(KST) `.github/workflows/llm-daily.yml` → 결과물은 `generated/YYYY-MM-DD.json`
 - 앱 안 `@Scheduled`는 버렸습니다 — 개인 PC에서 도는 앱이라 그 시각에 PC가 꺼져 있으면
-  그날 배치가 통째로 사라졌습니다(실제로 겪음 — [docs/14](docs/14-llm-batch-automation.md)).
+  그날 배치가 통째로 사라졌습니다(실제로 겪음 — [docs/14](docs/14-problem-generation-and-batch.md)).
 - 손으로 한 편 뽑아 보기: `./gradlew generateDrafts -PdraftArgs="--domain=NETWORK --count=1"`
 - 프롬프트를 고친 뒤 나아졌는지 재기: `./gradlew evalPrompt -PevalArgs="--label=after"`
 - **둘 다 실제 API를 부릅니다(요금 발생).** `build`/`check`에 엮여 있지 않은 이유입니다.

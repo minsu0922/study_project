@@ -1,7 +1,7 @@
 package project.study.study_project.review.domain;
 
 /**
- * 복습 항목의 저장 상태 — 문서 10-review-recommendation 기준.
+ * 복습 항목의 저장 상태 — 문서 10-spaced-repetition 기준.
  *
  * <p><b>왜 2가지뿐인가</b>: ADR-0002에 예시로 적었던 "미복습(due — 복습일이 지났는데 아직 안 품)"은
  * {@code next_review_at <= 지금}이라는 시간 비교로 <b>파생되는 값</b>이라 상태로 저장하지 않는다.
