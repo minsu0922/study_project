@@ -82,10 +82,9 @@ try {
  * [요청]
  * study-summary가 통계와 분야별을 함께 준다. 불 켠 역 수만 /api/me/stations에서 따로 받는다. */
 if (!isLoggedIn()) {
-  // 남의 기록을 볼 화면이 아니다. 비로그인으로 오면 로그인부터.
-  // href가 아니라 replace다. 이 화면이 방문 기록에 남으면 로그인 화면에서 뒤로 가기를
-  // 눌렀을 때 여기로 돌아와 다시 로그인으로 튕긴다.
-  location.replace("/login.html");
+  renderShell({ active: "me", title: "내 기록" });
+  renderMySide("me");
+  document.querySelector(".my-body").innerHTML = `<h1>내 기록</h1>${loginNotice("내 기록은 <b>내가 푼 문제</b>로 만드는 화면이라 로그인이 필요해요.")}`;
 } else {
   renderShell({ active: "me", title: "내 기록" });
   renderMySide("me");

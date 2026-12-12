@@ -628,6 +628,17 @@ function fillSelect(selectEl, pairs, allLabel) {
  * 전제 조건: 파일 상단 주석 참고)
  */
 /**
+ * 로그인이 필요한 화면에 비로그인으로 들어왔을 때의 안내. 말없이 로그인 화면으로 보내지 않고
+ * 왜 필요한지 먼저 말한다(docs/06 「비로그인 이용 기준」).
+ *
+ * @param why 이유 한 문장(HTML). 우리가 쓴 글자만 넣는다
+ */
+function loginNotice(why) {
+  return `<div class="alert info">${why}
+    <a href="/login.html">로그인하기</a> · <a href="/signup.html">가입하기</a></div>`;
+}
+
+/**
  * 오류 알림 한 장을 칸에 그린다. 글자는 모두 이스케이프한다 — 링크 같은 마크업을 넣어야 하는
  * 알림은 이 함수를 쓰지 않고 그 화면에서 직접 조립한다.
  *

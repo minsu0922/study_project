@@ -91,6 +91,21 @@ eyJhbGciOiJIUzI1NiJ9 . eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIi...} . 3f8a...(서명)
 
 ---
 
+## 비로그인 이용 기준
+
+**읽고 풀어 보는 것은 누구나, 나에게 남거나 남에게 보이는 것은 로그인.** 새 화면이나 API를 만들 때 이 줄로 가른다.
+
+| 구분 | 메뉴 | 할 수 있는 일 |
+|---|---|---|
+| 누구나 | 소개, 문제, 코스(모든 노선), 개념 문서, 커뮤니티 | 글 읽기, 문제 풀고 정답과 해설 보기, 토론 읽기 |
+| 로그인: 나에게 남는 것 | 노선도 홈, 복습, 내 기록, 마이페이지, 화면 설정 | 역에 불 켜기, 오늘의 퀴즈, 복습, 북마크, 코스 진도, 새 역 알림 |
+| 로그인: 남에게 보이는 것 | 커뮤니티 안의 쓰기 | 글·댓글·좋아요·신고, 문제 오류 제보 |
+
+- 비로그인이 푸는 문제 수는 제한하지 않는다. 요청 제한([09](09-rate-limiting.md))만 똑같이 받는다.
+- 가입은 풀기 전에 막아서 권하지 않는다. 채점한 뒤 방금 푼 기록이 남지 않았다고 알릴 때만 권한다.
+- 로그인이 필요한 메뉴는 비로그인에게 숨긴다(`shell.js` `MENUS`의 `need`). 주소로 들어오면 로그인 화면으로 넘기지 않고 이유를 알려 준다(`api.js` `loginNotice`).
+- 화면 설정은 브라우저에만 저장하지만 「나」 메뉴에 속해서 로그인 쪽에 둔다.
+
 ## 어떤 주소가 열려 있고, 어떤 주소가 막혀 있나
 
 `SecurityConfig`에서 아래 규칙으로 설정한다.
@@ -98,7 +113,9 @@ eyJhbGciOiJIUzI1NiJ9 . eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIi...} . 3f8a...(서명)
 | 경로 | 접근 |
 |---|---|
 | `/api/auth/**` (signup·login·refresh·logout) | 🔓 누구나 |
-| `GET /api/documents/**`, `GET /api/quiz` | 🔓 누구나 (읽기 공개) |
+| `GET /api/documents/**`, `GET /api/quiz`, `GET /api/quiz/**` | 🔓 누구나 (문서·문제·토론 읽기) |
+| `GET /api/problems`, `/api/learning-paths/**`, `/api/map`, `/api/domains`, `/api/stats` | 🔓 누구나 (비로그인이면 진도가 0) |
+| `POST /api/quiz/*/check`, `/api/quiz/*/model-answer` | 🔓 누구나 (기록을 남기지 않는 채점) |
 | `GET /api/notices`, `GET /api/notices/**` | 🔓 누구나 (공지 읽기) |
 | `/swagger-ui/**`, `/v3/api-docs/**` | 🔓 누구나 (API 문서) |
 | `POST /api/quiz/submit` | 🔒 로그인 필요 |

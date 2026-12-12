@@ -4310,6 +4310,10 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 #sampleMore details { margin-top: 10px; font-size: var(--fs-2); }
 #sampleMore summary { padding: 10px 0; font-weight: 700; cursor: pointer; }
 #sampleMore p { margin: 0; color: var(--text-2); white-space: pre-wrap; }
+.land-join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--primary-soft); font-size: var(--fs-2); }
+#sampleMore .land-join p { flex: 1 1 200px; color: var(--text); white-space: normal; word-break: keep-all; }
+.land-join b { display: block; }
+.land-join .btn { border-radius: 999px; }
 .land-track { overflow-x: auto; background: rgba(16, 16, 42, .55); }
 .land-track ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-width: 720px; margin: 0 auto; padding-top: 22px; padding-bottom: 20px; list-style: none; }
 .land-track li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: var(--fs-2); font-weight: 600; line-height: 1.25; text-align: center; }
@@ -4388,7 +4392,7 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
   .land-quiz { margin-bottom: 22px; border-radius: 18px; }
   .land-quiz-body { padding: 14px 16px 16px; }
   .land-quiz h2 { font-size: 1.0625rem; }
-  .land-quiz-foot button { width: 100%; }
+  .land-quiz-foot button, .land-join .btn { width: 100%; }
   .land-track { display: none; }
   .land-sec { padding-top: 34px; }
   .land-sec h2, .land-crew h2 { margin-bottom: 16px; font-size: 1.75rem; }
