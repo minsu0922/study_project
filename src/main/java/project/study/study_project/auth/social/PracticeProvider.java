@@ -63,7 +63,7 @@ class PracticeProvider {
     /** 진짜 등록 정보에서 가는 곳만 이 서버로 바꾼다. */
     ClientRegistration imitate(ClientRegistration real) {
         return ClientRegistration.withClientRegistration(real)
-                .clientId(CLIENT_ID).clientSecret(CLIENT_ID).issuerUri(base)
+                .clientId(CLIENT_ID).clientSecret(UUID.randomUUID().toString()).issuerUri(base)
                 .authorizationUri(base + "/auth/" + real.getRegistrationId())
                 .tokenUri(base + "/token").jwkSetUri(base + "/jwks").build();
     }
