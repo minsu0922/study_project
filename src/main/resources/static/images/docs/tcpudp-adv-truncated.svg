@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" role="img" aria-label="두 컷 그림. 왼쪽은 중계 서버 20대일 때로, 360바이트 답이 UDP 한 통으로 온다. 오른쪽은 40대일 때로, 680바이트 답이 512바이트에서 잘리고 잘림 표시가 온다. 통화 서버가 TCP 53번으로 다시 묻지만 방화벽이 막는다">
+<defs><marker id="m-tcpudp-adv-truncated" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker></defs>
+<rect x="0" y="0" width="314" height="350" rx="8" class="f-panel" fill="#f1f5f9"/>
+<text x="14" y="27" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">중계 서버 20대</text>
+<rect x="10" y="42" width="110" height="40" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="65.0" y="67.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">통화 서버</text>
+<rect x="194" y="42" width="110" height="40" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="249.0" y="67.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">DNS 서버</text>
+<line x1="65" y1="82" x2="65" y2="336" class="f-line" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="249" y1="82" x2="249" y2="336" class="f-line" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="326" y="0" width="314" height="350" rx="8" class="f-panel" fill="#f1f5f9"/>
+<text x="340" y="27" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">중계 서버 40대</text>
+<rect x="336" y="42" width="110" height="40" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="391.0" y="67.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">통화 서버</text>
+<rect x="520" y="42" width="110" height="40" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="575.0" y="67.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">DNS 서버</text>
+<line x1="391" y1="82" x2="391" y2="336" class="f-line" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="575" y1="82" x2="575" y2="336" class="f-line" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M65 118 L241 130" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-tcpudp-adv-truncated)"/>
+<text x="157" y="112" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">UDP 질문</text>
+<path d="M249 178 L73 190" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-tcpudp-adv-truncated)"/>
+<text x="157" y="172" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">UDP 답 360바이트</text>
+<text x="157" y="240" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">주소 20개를 모두 받았다</text>
+<text x="157" y="262" class="f-sm" fill="#556274" font-size="13" text-anchor="middle">512바이트 안에 든다</text>
+<path d="M391 118 L567 130" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-tcpudp-adv-truncated)"/>
+<text x="483" y="112" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">UDP 질문</text>
+<path d="M575 178 L399 190" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-tcpudp-adv-truncated)"/>
+<text x="483" y="172" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">잘림 표시</text>
+<text x="483" y="210" class="f-sm" fill="#556274" font-size="13" text-anchor="middle">답 680바이트 &gt; 512</text>
+<rect x="468" y="262" width="20" height="60" rx="3" class="f-house" fill="#e2e8f0" stroke="#556274" stroke-width="1.5"/>
+<text x="478.0" y="254" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">방화벽</text>
+<path d="M391 284 L462 289" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+<path d="M468 282 L488 302 M488 282 L468 302" class="f-strike" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+<text x="398" y="312" class="f-acc" fill="#4f46e5" font-size="13" font-weight="700" text-anchor="start">TCP 53</text>
+<text x="496" y="297" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="start">막혔다</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-label="실무 지도. 통화 서버 안에는 ① 이름 풀이의 대기 시간과 시도 횟수, ② 지표를 UDP로 보낼지 TCP로 보낼지가 있다. 통화 서버와 바깥 사이 방화벽에는 ③ 포트마다 UDP와 TCP를 함께 열지가, 중계 서버에는 ④ 데이터그램 하나의 최대 크기가 있다">
+<defs><marker id="m-tcpudp-adv-prac-map" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker></defs>
+<rect x="0" y="0" width="640" height="330" rx="8" class="f-panel" fill="#f1f5f9"/>
+<rect x="16" y="44" width="250" height="250" rx="10" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="141" y="70" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">통화 서버</text>
+<rect x="30" y="90" width="222" height="56" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="141.0" y="115.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">① 이름 풀이</text>
+<text x="141.0" y="133.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">대기 시간과 시도 횟수</text>
+<rect x="30" y="200" width="222" height="56" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="141.0" y="225.0" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">② 지표 보내기</text>
+<text x="141.0" y="243.0" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">UDP로 보낼까 TCP로 보낼까</text>
+<rect x="312" y="66" width="30" height="228" rx="3" class="f-house" fill="#e2e8f0" stroke="#556274" stroke-width="1.5"/>
+<text x="327.0" y="58" class="f-b" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">③ 방화벽</text>
+<text x="327" y="312" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">포트마다 UDP와 TCP</text>
+<rect x="440" y="60" width="184" height="50" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="532.0" y="90.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">DNS 서버</text>
+<rect x="440" y="140" width="184" height="50" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="532.0" y="170.0" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">지표 수집 서버</text>
+<rect x="440" y="220" width="184" height="74" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="532" y="242" class="f-t" fill="#0f172a" font-size="14" text-anchor="middle">중계 서버</text>
+<text x="532" y="264" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="middle">④ 데이터그램 크기</text>
+<text x="532" y="282" class="f-sm" fill="#556274" font-size="12.5" text-anchor="middle">한 통의 최대 크기</text>
+<path d="M254 112 L432 86" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-tcpudp-adv-prac-map)"/>
+<path d="M254 222 L432 168" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-tcpudp-adv-prac-map)"/>
+<path d="M268 274 L432 262" class="f-arrow" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#m-tcpudp-adv-prac-map)"/>
+</svg>

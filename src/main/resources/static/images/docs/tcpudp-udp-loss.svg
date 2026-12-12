@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" role="img" aria-label="시간표 그림. 장면 1부터 6까지를 33ms 간격으로 보여 준다. 세 번째 장면이 사라졌을 때, TCP 줄은 장면 2에서 멈춰 있다가 다시 받은 뒤 3, 4, 5, 6을 한꺼번에 건네받는다. UDP 줄은 장면 3 자리만 비고 4, 5, 6이 제때 나온다">
+<defs><marker id="m-tcpudp-udp-loss" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-dot" fill="#4f46e5"/></marker></defs>
+<rect x="0" y="0" width="640" height="166" rx="8" class="f-panel" fill="#f1f5f9"/>
+<text x="16" y="27" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">TCP: 장면 3을 다시 받을 때까지 멈춘다</text>
+<text x="16" y="80" class="f-sm" fill="#556274" font-size="13" text-anchor="start">화면</text>
+<rect x="96" y="50" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="123.0" y="79.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">1</text>
+<rect x="154" y="50" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="181.0" y="79.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">2</text>
+<rect x="212" y="50" width="54" height="48" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="239" y="79" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<rect x="270" y="50" width="54" height="48" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="297" y="79" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<rect x="328" y="50" width="54" height="48" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="355" y="79" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<rect x="386" y="50" width="54" height="48" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="413" y="79" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<rect x="444" y="50" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="471.0" y="79.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">3~6</text>
+<rect x="502" y="50" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="529.0" y="79.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">7</text>
+<rect x="560" y="50" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="587.0" y="79.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">8</text>
+<text x="96" y="124" class="f-bad" fill="#dc2626" font-size="14" font-weight="700" text-anchor="start">장면 2에서 멈췄다가 3, 4, 5, 6이 한꺼번에 온다</text>
+<text x="96" y="148" class="f-sm" fill="#556274" font-size="12.5" text-anchor="start">한 칸은 33ms</text>
+<rect x="0" y="178" width="640" height="166" rx="8" class="f-panel" fill="#f1f5f9"/>
+<text x="16" y="205" class="f-b" fill="#0f172a" font-size="15" font-weight="700" text-anchor="start">UDP: 장면 3만 비고 제때 이어진다</text>
+<text x="16" y="258" class="f-sm" fill="#556274" font-size="13" text-anchor="start">화면</text>
+<rect x="96" y="228" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="123.0" y="257.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">1</text>
+<rect x="154" y="228" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="181.0" y="257.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">2</text>
+<rect x="212" y="228" width="54" height="48" rx="6" class="f-paper" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M231 244 L247 260 M247 244 L231 260" class="f-strike" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+<rect x="270" y="228" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="297.0" y="257.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">4</text>
+<rect x="328" y="228" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="355.0" y="257.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">5</text>
+<rect x="386" y="228" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="413.0" y="257.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">6</text>
+<rect x="444" y="228" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="471.0" y="257.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">7</text>
+<rect x="502" y="228" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="529.0" y="257.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">8</text>
+<rect x="560" y="228" width="54" height="48" rx="6" class="f-screen" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="587.0" y="257.0" class="f-acc" fill="#4f46e5" font-size="16" font-weight="700" text-anchor="middle">9</text>
+<text x="96" y="302" class="f-acc" fill="#4f46e5" font-size="14" font-weight="700" text-anchor="start">빈칸 하나만 지나고 바로 이어진다</text>
+<text x="96" y="326" class="f-sm" fill="#556274" font-size="12.5" text-anchor="start">한 칸은 33ms</text>
+<text x="16" y="364" class="f-sm" fill="#556274" font-size="14" text-anchor="start"></text>
+</svg>
