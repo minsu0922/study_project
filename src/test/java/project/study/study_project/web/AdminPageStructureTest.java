@@ -46,6 +46,7 @@ class AdminPageStructureTest {
             "distribution.html",
             "documents.html",
             "generate.html",
+            "inquiries.html",
             "lines.html",
             "llm.html",
             "notices.html",

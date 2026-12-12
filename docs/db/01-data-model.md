@@ -331,6 +331,16 @@
 - 글쓴이 컬럼이 없다. 누가 썼는지는 관리자 처리 기록(`admin_audit_log`)에 남는다.
 - **`(popup_end, popup_start)` 인덱스** — 첫 화면이 열릴 때마다 지금 팝업을 찾는다.
 
+### inquiry — 이용자 문의 (`V64__create_inquiry.sql`)
+
+| 컬럼 | 타입 | 비고 |
+|---|---|---|
+| user_id | BIGINT | FK → user, CASCADE. 탈퇴하면 문의도 지운다 |
+| category | VARCHAR(20) | enum `InquiryCategory` 4종 |
+| body | VARCHAR(1000) | |
+| answer | VARCHAR(1000) | 운영자의 답. 문의 하나에 하나다 |
+| created_at / answered_at | DATETIME(6) | `answered_at`이 NULL이면 아직 답하지 않았다 |
+
 ### domain_stats — 통계 뷰 (`R__domain_stats_view.sql`)
 
 도메인별 정답률. **테이블이 아니라 뷰**라 PK가 없고 수정도 안 된다.

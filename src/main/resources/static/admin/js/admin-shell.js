@@ -40,6 +40,7 @@ const ADMIN_MENUS = [
     { key: "reports",   label: "오류 제보",   href: "/admin/reports.html",   icon: "flag" },
     // 제보 옆인 이유: 둘 다 학습자가 올린 것을 읽고 판정하는 화면이다. 대상이 문제냐 토론방의 글·댓글이냐만 다르다.
     { key: "comments",  label: "게시글 신고", href: "/admin/comments.html",  icon: "message" },
+    { key: "inquiries", label: "문의",        href: "/admin/inquiries.html", icon: "reply" },
   ]},
   { group: "콘텐츠", items: [
     { key: "problems",  label: "문제",      href: "/admin/problems.html",  icon: "list" },
@@ -497,12 +498,13 @@ async function refreshAdminBadges() {
     // 배지는 장식이라 화면을 막지 않는다. 0으로 채우지도 않는다 — 주제 대기열은 0이 경고라 거짓 경보가 된다
     return;
   }
-  const { problems, documents, topics, reports, commentReports, errata } = c;
+  const { problems, documents, topics, reports, commentReports, inquiries, errata } = c;
 
   setBadge("llm", problems + documents, false);
   setBadge("topics", topics === 0 ? "범위 없음" : null, topics === 0);
   setBadge("reports", reports + errata, reports + errata > 0);
   setBadge("comments", commentReports, commentReports > 0);
+  setBadge("inquiries", inquiries, inquiries > 0);
   renderBatchChip(c);
   renderPublishChip(c.publish);
 

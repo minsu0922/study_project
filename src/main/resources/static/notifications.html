@@ -21,7 +21,7 @@ try {
   <nav class="my-side" id="mySide" aria-label="내 메뉴"></nav>
   <div class="my-body">
   <h1>알림</h1>
-  <p class="meta">내 글에 댓글이 달리거나, 보낸 문제 오류 제보가 판정되면 여기에 쌓여요.</p>
+  <p class="meta">내 글에 댓글이 달리거나, 보낸 문제 오류 제보나 문의에 답이 오면 여기에 쌓여요.</p>
 
   <div style="margin-bottom:12px">
     <button id="readAllBtn" class="btn-outline" hidden>모두 읽음으로</button>
@@ -39,7 +39,7 @@ try {
 renderShell({ title: "알림" });
 renderMySide("notifications");
 
-const ICONS = { POST_COMMENT: "message", COMMENT_REPLY: "reply", REPORT_ACCEPTED: "checkCircle", REPORT_DISMISSED: "noteX", STATION_OPENED: "transit" };
+const ICONS = { POST_COMMENT: "message", COMMENT_REPLY: "reply", REPORT_ACCEPTED: "checkCircle", REPORT_DISMISSED: "noteX", STATION_OPENED: "transit", INQUIRY_ANSWERED: "message" };
 
 if (!isLoggedIn()) {
   document.getElementById("message").innerHTML =

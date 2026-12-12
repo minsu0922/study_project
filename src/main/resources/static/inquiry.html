@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문의하기 — csquiz</title>
+<script>
+/* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — FOUC 방지(review.html의 같은 주석 참고). */
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="shell"></div>
+
+<main class="container my-layout">
+  <!-- "나" 구역 사이드바(shell.js renderMySide) -->
+  <nav class="my-side" id="mySide" aria-label="내 메뉴"></nav>
+  <div class="my-body inquiry">
+  <h1>문의하기</h1>
+  <p class="meta">쓰다가 막힌 것이나 바라는 점을 적어 주세요. 답하면 알림으로 알려 드려요.<br>
+    문제가 틀렸다면 채점 뒤에 나오는 「이 문제가 이상한가요?」로 보내 주세요.</p>
+
+  <div id="message" role="status"></div>
+  <div id="ui" hidden>
+    <form id="form">
+      <fieldset class="inquiry-kinds">
+        <legend>종류</legend>
+        <label><input type="radio" name="category" value="SCREEN" checked><span>화면이 이상해요</span></label>
+        <label><input type="radio" name="category" value="ACCOUNT"><span>계정</span></label>
+        <label><input type="radio" name="category" value="SUGGESTION"><span>건의</span></label>
+        <label><input type="radio" name="category" value="ETC"><span>기타</span></label>
+      </fieldset>
+      <div class="field"><label for="body">내용</label>
+        <textarea id="body" rows="5" maxlength="1000" required
+                  placeholder="어느 화면에서 무엇을 했을 때 그랬는지 적어 주면 빨리 찾아요."></textarea></div>
+      <div class="inquiry-foot"><span class="meta" id="count">0 / 1,000자</span>
+        <button type="submit" class="btn" id="sendBtn">보내기</button></div>
+    </form>
+
+    <div class="section-label"><span>내가 보낸 문의</span></div>
+    <div id="listMessage" role="alert"></div>
+    <div id="list"></div>
+    <div class="pager" id="pager" hidden></div>
+  </div>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script>
+/* 문의하기 — POST·GET /api/me/inquiries. 답은 관리 콘솔(admin/inquiries.html)에서 한다. */
+renderShell({ title: "문의하기" });
+renderMySide("inquiry");
+
+const $ = id => document.getElementById(id);
+let page = 0;
+const pager = mountPager($("pager"), p => { page = p; load(); });
+
+function row(q) {
+  const id = "inquiry-" + q.id;
+  return `<details class="inquiry-item" id="${id}"${location.hash === "#" + id ? " open" : ""}>
+    <summary><div><b>${escapeHtml(q.body)}</b><span class="meta">${escapeHtml(q.categoryLabel)} · ${shortDay(q.createdAt)}</span></div>
+      ${q.answeredAt ? '<span class="badge green">답이 왔어요</span>' : '<span class="badge gray">확인 중</span>'}</summary>
+    <p>${escapeHtml(q.body)}</p>
+    ${q.answeredAt ? `<div class="inquiry-answer"><b>csquiz의 답 · ${shortDay(q.answeredAt)}</b><p>${linkifyText(q.answer)}</p></div>` : ""}
+  </details>`;
+}
+
+async function load() {
+  const list = $("list");
+  $("listMessage").innerHTML = "";
+  showLoading(list);
+  try {
+    const data = await api("/api/me/inquiries?page=" + page);
+    if (data.content.length) list.innerHTML = data.content.map(row).join("");
+    else showEmpty(list, "아직 보낸 문의가 없어요.");
+    pager.update(data);
+    // 알림을 눌러 왔으면 그 문의로 간다. 목록이 늦게 그려져 브라우저가 스스로 찾지 못한다
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
+  } catch (e) {
+    showErrorAlert($("listMessage"), e, "불러오지 못했어요");
+  } finally {
+    clearLoading(list);
+  }
+}
+
+function showCount() {
+  $("count").textContent = `${$("body").value.length.toLocaleString()} / 1,000자`;
+}
+
+async function send(e) {
+  e.preventDefault();
+  const btn = $("sendBtn");
+  btn.disabled = true;
+  try {
+    await api("/api/me/inquiries", { method: "POST", body: JSON.stringify({
+      category: new FormData($("form")).get("category"), body: $("body").value }) });
+    $("form").reset();
+    showCount();
+    $("message").innerHTML = `<div class="alert info">문의를 보냈어요. 답하면 알림으로 알려 드릴게요.</div>`;
+    page = 0;
+    load();
+  } catch (err) {
+    showErrorAlert($("message"), err);   // 쓴 글은 그대로 둔다
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+if (!isLoggedIn()) {
+  $("message").innerHTML = loginNotice("답을 <b>내 알림</b>으로 보내서 로그인이 필요해요.");
+} else {
+  $("ui").hidden = false;
+  $("body").addEventListener("input", showCount);
+  $("form").addEventListener("submit", send);
+  load();
+}
+</script>
+</body>
+</html>

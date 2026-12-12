@@ -400,6 +400,7 @@ const MY_MENUS = [
     { key: "notifications", label: "알림",      href: "/notifications.html", icon: "bell" },
     { key: "account",       label: "계정 설정", href: "/mypage.html#account", icon: "key" },
     { key: "settings",      label: "화면 설정", href: "/settings.html",      icon: "sliders" },
+    { key: "inquiry",       label: "문의하기",  href: "/inquiry.html",       icon: "message" },
   ] },
 ];
 
@@ -456,6 +457,7 @@ function footerHtml(items) {
       <nav class="shell-foot-links" aria-label="바로가기">
         <span class="shell-foot-label">바로가기</span>
         ${items.map(m => `<a href="${m.href}">${escapeHtml(menuLabel(m))}</a>`).join("")}
+        <a href="/inquiry.html">문의하기</a>
       </nav>
       <div class="shell-foot-links">
         <span class="shell-foot-label">만든 곳</span>
@@ -702,13 +704,13 @@ async function loadAdminBadge() {
   if (!isAdmin()) return;
   let c;
   try { c = await api("/api/admin/badge-counts"); } catch (e) { return; }
-  const 문제 = c.problems, 문서 = c.documents, 제보 = c.reports;
-  const 합 = 문제 + 문서 + 제보;
+  const 문제 = c.problems, 문서 = c.documents, 제보 = c.reports, 문의 = c.inquiries;
+  const 합 = 문제 + 문서 + 제보 + 문의;
   if (합 === 0) return;   // 0은 안 띄운다 — 늘 붙어 있으면 숫자가 신호이기를 그만둔다
 
   // 무엇으로 이루어진 숫자인지 마우스를 올리면 보이게 한다. 배지는 좁아서 한 숫자만
   // 들어가는데, 3이 "제보 3"인지 "검수 3"인지에 따라 갈 화면이 다르다.
-  const 풀이 = `검수 대기 ${문제 + 문서} · 제보 대기 ${제보}`;
+  const 풀이 = `검수 대기 ${문제 + 문서} · 제보 대기 ${제보} · 문의 ${문의}`;
   const html = `<span class="nav-badge" title="${풀이}">${합}</span>`;
   // 넓은 화면은 기둥, 좁은 화면은 상단 바의 문. 어느 쪽이 보이는지는 CSS가 정하므로
   // 여기서는 둘 다 채운다(복습 배지와 같은 방식).

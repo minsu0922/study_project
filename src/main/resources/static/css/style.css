@@ -4630,3 +4630,29 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .notice-dialog-actions { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-2);
   margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--border); }
 .notice-dialog:focus { outline: none; }
+
+/* 문의하기(inquiry.html)와 관리 콘솔 문의(admin/inquiries.html) */
+.my-body.inquiry { max-width: 720px; word-break: keep-all; }
+.inquiry-kinds { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; }
+.inquiry-kinds legend { margin-bottom: 6px; padding: 0; color: var(--muted); font-size: var(--fs-1); }
+.inquiry-kinds label { position: relative; cursor: pointer; }
+.inquiry-kinds input { position: absolute; opacity: 0; }
+.inquiry-kinds span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--control-border); border-radius: 999px; background: var(--card); color: var(--text); font-size: var(--fs-2); }
+.inquiry-kinds input:checked + span { border-color: var(--primary); background: var(--primary); color: var(--on-primary); font-weight: 700; }
+.inquiry-kinds input:focus-visible + span { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.inquiry textarea { resize: vertical; line-height: 1.6; }
+.inquiry-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+.inquiry-item { border-top: 1px solid var(--border); }
+.inquiry-item:last-child { border-bottom: 1px solid var(--border); }
+.inquiry-item summary { display: flex; align-items: center; gap: 12px; padding: 14px 4px; cursor: pointer; list-style: none; }
+.inquiry-item summary::-webkit-details-marker { display: none; }
+.inquiry-item summary > div { flex: 1; min-width: 0; }
+.inquiry-item summary b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.inquiry-item summary .badge { flex: none; }
+.inquiry-item summary::after { content: "펼치기"; flex: none; color: var(--muted); font-size: var(--fs-1); }
+.inquiry-item[open] summary::after { content: "접기"; }
+.inquiry-item p, .inquiry-answer p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.inquiry-item > p { padding: 0 4px 14px; }
+.inquiry-answer { margin-top: 12px; padding: 14px 16px; border-radius: var(--radius-lg); background: var(--primary-soft); }
+.inquiry-item .inquiry-answer { margin: 0 0 18px; }
+.inquiry-answer b { display: block; margin-bottom: 4px; color: var(--primary-dark); }

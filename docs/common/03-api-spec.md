@@ -14,6 +14,7 @@
 | **문제 목록** | `GET /api/problems` 🔒 · `GET /api/me/study-summary` 🔒 | [↓](#get-apiproblems-) |
 | **내 학습** | `GET /api/me/wrong-answers` 🔒<br>`GET /api/me/reviews` · `/reviews/today` 🔒<br>`GET /api/me/daily-quiz` 🔒 | [↓](#get-apimewrong-answers-) |
 | **오류 제보** | `POST /api/me/problem-reports` 🔒 | [↓](#post-apimeproblem-reports-) |
+| **문의** | `GET`·`POST /api/me/inquiries` 🔒 · `GET /api/admin/inquiries` · `POST /{id}/answer` 🛡️ | [↓](#문의-api) |
 | **학습 로드맵** | `GET /api/learning-paths` · `/{key}` · `/{key}/steps/{seq}/problems`<br>`GET /api/me/learning-paths/current` · `/recommended` 🔒 · `POST`·`DELETE /api/me/learning-paths/{key}` 🔒<br>`/api/admin/learning-paths`(8) 🛡️ | [↓](#학습-로드맵-api) |
 | **토론방** | `GET /api/quiz/posts` · `/{problemId}/posts` · `/posts/{postId}` · `/posts/{postId}/comments` · `/post-counts`<br>`POST`·`PUT`·`DELETE /api/me/posts` 🔒 · `/api/me/comments` 🔒 · `POST /api/me/comment-reports` 🔒 | [↓](#토론방-api) |
 | **관리자·문제** | `GET`·`POST /api/admin/problems` · `GET`·`PUT`·`DELETE /{id}` · 제목/근거 백필 🛡️ | [↓](#관리자-api-️) |
@@ -549,6 +550,23 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 - 되먹임은 거절 사유와 **같은 파일**(`generated/_rejection-notes.json`)로 합류하고,
   사유 앞에 `[출제 후 제보] `가 붙는다. 파일을 새로 파지 않은 이유는
   `LlmProblemService.REPORT_NOTE_PREFIX` 주석에 있다.
+
+---
+
+## 문의 API
+
+이용자가 운영자에게 묻고 답을 받는다(V64, SR #150). 로그인한 사람만 보낸다.
+
+| 메서드 | 경로 | 비고 |
+|---|---|---|
+| POST | `/api/me/inquiries` | 바디 `{category, body}`. `category`는 `SCREEN`·`ACCOUNT`·`SUGGESTION`·`ETC`, `body`는 1,000자까지. 201 🔒 |
+| GET | `/api/me/inquiries?page=` | 내가 보낸 문의, 최신순 20건씩. `{id, categoryLabel, body, answer, createdAt, answeredAt}`. 답이 없으면 `answer`·`answeredAt`이 null 🔒 |
+| GET | `/api/admin/inquiries?answered=false&page=` | 답할 것은 오래된 순, 답한 것은 최근에 답한 순. 보낸 사람의 `userId`·`username`·`nickname`이 붙는다 🛡️ |
+| POST | `/api/admin/inquiries/{id}/answer` | 바디 `{answer}`(1,000자까지). 이용자에게 `INQUIRY_ANSWERED` 알림이 간다 🛡️ |
+
+- 답은 한 번만 보낸다. 다시 보내면 `INQUIRY_002`(409)다. 이용자가 되물으려면 새로 문의한다.
+- 글쓰기가 정지된 사람도 문의는 보낸다. 정지된 까닭을 물을 곳이 여기뿐이다.
+- 글·댓글 쓰기와 요청 제한을 나눠 쓴다(`RateLimitFilter` `WRITE_PATHS`).
 
 ---
 

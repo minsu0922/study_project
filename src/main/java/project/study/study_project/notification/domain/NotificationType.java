@@ -11,5 +11,7 @@ public enum NotificationType {
     /** 내가 보낸 문제 오류 제보가 기각됐다 */
     REPORT_DISMISSED,
     /** 알림을 신청한 공사 중 역이 열렸다 */
-    STATION_OPENED
+    STATION_OPENED,
+    /** 보낸 문의에 운영자가 답했다 */
+    INQUIRY_ANSWERED
 }

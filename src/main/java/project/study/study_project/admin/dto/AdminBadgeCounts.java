@@ -13,6 +13,7 @@ package project.study.study_project.admin.dto;
  * @param topics           개념 문서 주제 수. 0이면 배치가 모델에게 주제를 맡긴다
  * @param reports          대기 중인 문제 제보
  * @param commentReports   대기 중인 게시글 신고
+ * @param inquiries        답하지 않은 문의
  * @param errata           답이 안 달린 토론방 오류 지적 글
  * @param batchEnabled     일일 배치 스위치({@code llm.generation.batch-enabled}). 상단 띠의 배치 칩
  * @param codeTopics       코드 문제 주제 수. 0이면 주간 코드 배치가 건너뛴다
@@ -20,7 +21,7 @@ package project.study.study_project.admin.dto;
  * @param publish          배치로 보낼 변경(docs/29). 상단 띠의 "보낼 변경" 칩
  */
 public record AdminBadgeCounts(long problems, long conceptProblems, long codeProblems, long documents,
-                               long topics, long reports, long commentReports, long errata,
+                               long topics, long reports, long commentReports, long inquiries, long errata,
                                boolean batchEnabled, long codeTopics, java.time.LocalDateTime codeNextRunAt,
                                project.study.study_project.llm.dto.GeneratedPublishSummary publish) {
 }

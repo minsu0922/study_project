@@ -143,7 +143,9 @@ public enum ErrorCode {
     USER_004("USER_004", HttpStatus.CONFLICT, "정지 중인 사용자는 관리자로 올릴 수 없어요. 정지를 먼저 풀어 주세요."),
     USER_005("USER_005", HttpStatus.BAD_REQUEST, "관리자 계정은 탈퇴시킬 수 없어요. 먼저 사용자로 내려 주세요."),
     NOTICE_001("NOTICE_001", HttpStatus.NOT_FOUND, "공지를 찾을 수 없어요."),
-    NOTICE_002("NOTICE_002", HttpStatus.BAD_REQUEST, "팝업 기간이 맞지 않아요.");
+    NOTICE_002("NOTICE_002", HttpStatus.BAD_REQUEST, "팝업 기간이 맞지 않아요."),
+    INQUIRY_001("INQUIRY_001", HttpStatus.NOT_FOUND, "문의를 찾을 수 없어요."),
+    INQUIRY_002("INQUIRY_002", HttpStatus.CONFLICT, "이미 답한 문의예요.");
 
     private final String code;
     private final HttpStatus httpStatus;

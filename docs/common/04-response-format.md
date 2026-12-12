@@ -107,6 +107,8 @@ public record FieldError(String field, String reason) {}
 | `REPORT_001` | 409 | 같은 문제를 이미 제보함(한 사람당 한 번 · DB UNIQUE) |
 | `REPORT_002` | 404 | 제보 없음 |
 | `REPORT_003` | 409 | 이미 인정·기각한 제보 |
+| `INQUIRY_001` | 404 | 문의 없음 (관리자) |
+| `INQUIRY_002` | 409 | 이미 답한 문의 (관리자) |
 | `DISCUSSION_001` | 404 | 댓글 없음 |
 | `DISCUSSION_002` | 403 | 안 푼 문제의 토론에 쓰기 |
 | `DISCUSSION_003` | 409 | 닉네임 없이 쓰기(가입 때 닉네임을 받기 전에 만든 계정) → 화면이 마이페이지로 안내 |
