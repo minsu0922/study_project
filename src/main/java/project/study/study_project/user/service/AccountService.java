@@ -158,13 +158,10 @@ public class AccountService {
      * 막아 준다는 사실을 적어 두는 편이 낫다.
      */
     @Transactional
-    public void withdraw(Long userId, WithdrawRequest request) {
+    public void withdraw(Long userId, WithdrawRequest request, boolean socialConfirmed) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.AUTH_002));
-
-        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
-            throw new BusinessException(ErrorCode.AUTH_002);
-        }
+        requireOwner(user, request.password(), socialConfirmed);
 
         deleteAccount(user);
         log.info("탈퇴: userId={}", userId);
@@ -210,6 +207,23 @@ public class AccountService {
         user.changeRecoveryCodeHash(passwordEncoder.encode(RecoveryCode.normalize(code)));
         log.info("복구 코드 재발급: userId={}", userId);
         return code;
+    }
+
+    /** 지금 앉아 있는 사람이 본인인지 본다. 소셜 계정을 연결하기 전에 부른다 — 남의 계정이 붙으면 비밀번호를 바꿔도 계속 들어온다. */
+    @Transactional(readOnly = true)
+    public void verifyOwner(Long userId, String password, boolean socialConfirmed) {
+        requireOwner(userRepository.getAuthenticated(userId), password, socialConfirmed);
+    }
+
+    /** 비밀번호가 있으면 비밀번호로, 없으면 소셜 계정으로 한 본인 확인으로 본다. */
+    private void requireOwner(User user, String password, boolean socialConfirmed) {
+        if (!user.hasPassword()) {
+            if (!socialConfirmed) {
+                throw new BusinessException(ErrorCode.SOCIAL_004);
+            }
+        } else if (password == null || !passwordEncoder.matches(password, user.getPasswordHash())) {
+            throw new BusinessException(ErrorCode.AUTH_002);
+        }
     }
 
     /** 지우는 순서가 곧 제약 조건이다. 이유는 {@link #withdraw} 주석에 있다. */

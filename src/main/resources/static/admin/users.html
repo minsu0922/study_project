@@ -65,7 +65,7 @@ function loadUsers(opts) {
     url: "/api/admin/users",
     filters: () => filterQuery({ q: "q", suspendedOnly: "fuStatus" }),
     columns: [
-      { head: "아이디", cell: u => escapeHtml(u.username) },
+      { head: "아이디", cell: u => u.username ? escapeHtml(u.username) : `<span class="meta">(소셜 가입)</span>` },
       { head: "닉네임", cell: u => u.nickname ? escapeHtml(u.nickname) : `<span class="meta">(없음)</span>` },
       { head: "권한", width: "90px", cell: u => u.role === "ADMIN" ? `<span class="badge">관리자</span>` : "사용자" },
       { head: "가입일", width: "150px", cell: u => formatDate(u.createdAt) },

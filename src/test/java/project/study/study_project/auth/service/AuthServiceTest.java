@@ -19,6 +19,7 @@ import project.study.study_project.global.exception.ErrorCode;
 import project.study.study_project.user.domain.Role;
 import project.study.study_project.user.domain.User;
 import project.study.study_project.user.repository.UserRepository;
+import project.study.study_project.user.service.SocialAccountService;
 
 import java.time.Duration;
 import java.util.Optional;
@@ -49,12 +50,15 @@ class AuthServiceTest {
     private JwtTokenProvider jwtTokenProvider;
     @Mock
     private RefreshTokenStore refreshTokenStore;
+    @Mock
+    private SocialAccountService socialAccountService;
 
     private AuthService authService;
 
     @BeforeEach
     void setUp() {
-        authService = new AuthService(userRepository, passwordEncoder, jwtTokenProvider, refreshTokenStore);
+        authService = new AuthService(userRepository, passwordEncoder, jwtTokenProvider, refreshTokenStore,
+                socialAccountService);
         // refreshValiditySeconds는 생성자 인자가 아니라 @Value 필드 주입(application.yml)이라
         // 스프링 컨텍스트 없는 단위 테스트에서는 리플렉션으로 직접 채워 넣는다.
         ReflectionTestUtils.setField(authService, "refreshValiditySeconds", 1_209_600L);

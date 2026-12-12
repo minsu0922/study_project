@@ -1,7 +1,5 @@
 package project.study.study_project.user.dto;
 
-import jakarta.validation.constraints.NotBlank;
-
 /**
  * 탈퇴 요청 (2026-09-08).
  *
@@ -11,9 +9,8 @@ import jakarta.validation.constraints.NotBlank;
  * <p>형식은 검사하지 않는다({@code @Pattern}이 없다). 로그인과 같은 이유다 —
  * 형식 오류를 친절히 알려 주면 "이 비밀번호는 형식이 맞다"는 사실만으로 후보를 좁혀 준다.
  * 맞는지 아닌지는 서비스가 판단하고, 틀리면 한 가지 답만 준다.
+ *
+ * <p>소셜로 가입한 회원은 비밀번호가 없어 비워 보낸다. 그때는 소셜 계정으로 한 본인 확인을 본다.
  */
-public record WithdrawRequest(
-        @NotBlank(message = "비밀번호는 필수예요.")
-        String password
-) {
+public record WithdrawRequest(String password) {
 }

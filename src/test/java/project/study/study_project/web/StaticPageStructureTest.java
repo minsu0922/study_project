@@ -97,6 +97,7 @@ class StaticPageStructureTest {
             "review.html",
             "settings.html",
             "signup.html",
+            "social-signup.html",
             "stamps.html");
 
     /**

@@ -29,10 +29,11 @@ const USERNAME_KEY = "csquiz_username";
 
 /* ── 토큰 보관 ── */
 function getToken() { return localStorage.getItem(TOKEN_KEY); }
+/** @param username 소셜로 가입한 회원은 아이디가 없다(null) */
 function setLogin(accessToken, username) {
   localStorage.setItem(TOKEN_KEY, accessToken);
   localStorage.removeItem(LEGACY_REFRESH_KEY);
-  localStorage.setItem(USERNAME_KEY, username);
+  localStorage.setItem(USERNAME_KEY, username || "");
   // 앞 사람의 닉네임이 헤더에 남지 않게 지운다. 로그아웃 없이 다른 계정으로 로그인할 수 있다.
   localStorage.removeItem("csquiz_nickname");
 }

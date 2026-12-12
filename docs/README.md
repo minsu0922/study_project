@@ -12,7 +12,7 @@ CS(컴퓨터 과학) 개념을 정리해 두고 문제로 풀어 보는 학습 �
 | 구분 | 문서 | 언제 고치나 |
 |---|---|---|
 | 명세 | 01~07, 11, 16, 28, GLOSSARY, WRITING_STYLE, PROJECT_SUMMARY | 코드와 늘 맞아야 한다. SR PR 안에서 함께 고친다 |
-| 기능 설계 | 08~10, 12, 14, 15, 17, 18, 20~27, 29, 30, 32, 33 | 그 기능을 만들 때의 결정과 버린 안. 큰 변경 때만 고친다 |
+| 기능 설계 | 08~10, 12, 14, 15, 17, 18, 20~27, 29, 30, 32~34 | 그 기능을 만들 때의 결정과 버린 안. 큰 변경 때만 고친다 |
 | 이력 | IMPROVEMENTS(~2026-12-07), INTERVIEW_SCRIPT, adr/ | 지난 일을 남긴다. 12-07 이후 이력은 SR Issue와 PR에 있다 |
 
 SR 한 건은 이렇게 처리한다.
@@ -37,7 +37,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | `screens/` | 화면 구성, 메뉴, 디자인 |
 | `ai-content/` | 문서와 문제를 만들고 검수하고 공개하는 흐름 |
 
-- 번호는 폴더와 상관없이 하나로 이어 쓴다. 다음 번호는 34다.
+- 번호는 폴더와 상관없이 하나로 이어 쓴다. 다음 번호는 35다.
 - 한 번 쓴 번호는 바꾸지 않는다. 코드 주석이 `docs/14`처럼 번호로 문서를 가리킨다.
 - 두 폴더에 걸치면 그 문서를 고칠 일이 더 자주 생기는 쪽에 둔다.
 
@@ -75,6 +75,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | [30-problem-discussion](learning/30-problem-discussion.md) | 문제별 토론 — 푼 사람만 쓰고 누구나 읽는 토론방, 관리자 가림, 처음 설계와 바뀐 구조 |
 | [32-problem-type-mix](ai-content/32-problem-type-mix.md) | 문제 세트에 유형 섞기 — 초급 4·1·1·1, 중급 4·1, 재료 없는 유형은 객관식으로 |
 | [33-subway-map](screens/33-subway-map.md) | 기술 노선도와 지하철 콘셉트 — 문서와 주제 잇기, 이어지는 주제, 불 켜기·레벨, 새 역, 자바 코드 노선 |
+| [34-social-login](login-security/34-social-login.md) | 소셜 로그인 — 구글·카카오는 본인 확인만, 소셜 계정 표, 마이페이지에서 연결 (구글 구현, 카카오 예정) |
 | [GLOSSARY](GLOSSARY.md) | **용어집** — 이 저장소에서 쓰는 말과 쓰지 않는 말 (빠진 값 채우기·들여오기·현황 파일…) |
 | [adr/](adr/README.md) | 기술 결정 기록 (Architecture Decision Records) |
 

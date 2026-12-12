@@ -19,8 +19,10 @@ import project.study.study_project.auth.jwt.JwtTokenProvider;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
 import project.study.study_project.user.domain.Role;
+import project.study.study_project.user.domain.SocialProvider;
 import project.study.study_project.user.domain.User;
 import project.study.study_project.user.repository.UserRepository;
+import project.study.study_project.user.service.SocialAccountService;
 import project.study.study_project.user.support.NicknameRule;
 
 import java.time.Duration;
@@ -45,6 +47,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
     private final RefreshTokenStore refreshTokenStore;
+    private final SocialAccountService socialAccountService;
 
     @Value("${jwt.refresh-token-validity-seconds}")
     private long refreshValiditySeconds;
@@ -94,13 +97,7 @@ public class AuthService {
         if (userRepository.existsByUsername(username)) {
             throw new BusinessException(ErrorCode.AUTH_001);
         }
-        if (NicknameRule.isReserved(request.nickname())) {
-            throw new BusinessException(ErrorCode.DISCUSSION_010);
-        }
-        // 닉네임도 유일해야 한다 — 토론에서 두 사람이 같은 이름으로 보이면 구분할 수 없다.
-        if (userRepository.existsByNickname(request.nickname())) {
-            throw new BusinessException(ErrorCode.DISCUSSION_004);
-        }
+        requireNicknameFree(request.nickname());
         User user = User.builder()
                 .username(username)
                 // email은 넘기지 않는다 — 이 서비스는 메일을 보내지 않아 받을 이유가 없다(V12).
@@ -124,6 +121,35 @@ public class AuthService {
                     ? ErrorCode.AUTH_001 : ErrorCode.DISCUSSION_004);
         }
         return SignupResponse.of(saved, issueTokens(saved), recoveryCode);
+    }
+
+    /**
+     * 제공자 확인을 마친 사람의 가입. 아이디·비밀번호·복구 코드 없이 닉네임만 갖는다(docs/34).
+     *
+     * @throws BusinessException 그 사이 같은 소셜 계정이 가입했으면 SOCIAL_002
+     */
+    @Transactional
+    public LoginResponse signupWithSocial(SocialProvider provider, String providerUserId, String nickname) {
+        requireNicknameFree(nickname);
+        User user = User.builder().build();
+        user.changeNickname(nickname);
+        try {
+            userRepository.saveAndFlush(user);
+        } catch (DataIntegrityViolationException e) {
+            throw new BusinessException(ErrorCode.DISCUSSION_004);
+        }
+        socialAccountService.link(user.getId(), provider, providerUserId);
+        return issueTokens(user);
+    }
+
+    private void requireNicknameFree(String nickname) {
+        if (NicknameRule.isReserved(nickname)) {
+            throw new BusinessException(ErrorCode.DISCUSSION_010);
+        }
+        // 닉네임도 유일해야 한다 — 토론에서 두 사람이 같은 이름으로 보이면 구분할 수 없다.
+        if (userRepository.existsByNickname(nickname)) {
+            throw new BusinessException(ErrorCode.DISCUSSION_004);
+        }
     }
 
     /**
@@ -166,6 +192,12 @@ public class AuthService {
             throw new BusinessException(ErrorCode.AUTH_002);
         }
         return issueTokens(user);
+    }
+
+    /** 제공자가 본인임을 확인해 준 회원의 로그인. 비밀번호를 보지 않으므로 {@code SocialLoginFlow}만 부른다. */
+    @Transactional(readOnly = true)
+    public LoginResponse loginAs(Long userId) {
+        return issueTokens(userRepository.getAuthenticated(userId));
     }
 
     /**

@@ -147,7 +147,7 @@ function render(u) {
       ${admin ? `<span class="badge">관리자</span>` : ""}
       ${u.suspended ? `<span class="badge orange">정지 중</span>` : ""}
     </div>
-    <div class="meta">아이디 ${escapeHtml(u.username)} · 가입 ${formatDate(u.createdAt)}
+    <div class="meta">아이디 ${escapeHtml(u.username || "없음(소셜 가입)")} · 가입 ${formatDate(u.createdAt)}
       · 권한 ${admin ? "관리자" : "사용자"}</div>
     ${u.nickname ? `
       <div class="row-actions" style="margin-top:10px">
@@ -251,7 +251,7 @@ function removeHtml(u, admin) {
       쓴 글과 댓글은 "탈퇴한 사용자"의 것으로 남으니, 지워야 할 글은 먼저 가려 주세요.
       이 사람이 한 신고도 함께 지워져요. 같은 아이디로 다시 가입할 수 있어요.</p>
     <div class="row-actions">
-      <button class="danger" onclick="removeUser('${escapeHtml(u.username)}', this)">강제 탈퇴</button>
+      <button class="danger" onclick="removeUser('${escapeHtml(u.username || u.nickname)}', this)">강제 탈퇴</button>
     </div>`;
 }
 

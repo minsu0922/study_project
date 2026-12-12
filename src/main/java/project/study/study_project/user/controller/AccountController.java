@@ -4,17 +4,22 @@ import java.util.Map;
 import org.springframework.web.bind.annotation.PostMapping;
 import project.study.study_project.user.dto.RecoveryCodeResponse;
 import project.study.study_project.user.dto.RecoveryCodeIssueRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import project.study.study_project.global.response.ApiResponse;
 import project.study.study_project.user.dto.ChangePasswordRequest;
+import project.study.study_project.user.domain.SocialProvider;
+import project.study.study_project.user.dto.LoginMethodsResponse;
 import project.study.study_project.user.dto.NicknameRequest;
 import project.study.study_project.user.dto.NicknameResponse;
 import project.study.study_project.user.dto.SuspensionResponse;
 import project.study.study_project.user.dto.WithdrawRequest;
 import project.study.study_project.user.service.AccountService;
+import project.study.study_project.user.service.SocialAccountService;
+import project.study.study_project.user.support.SocialConfirmation;
 
 /**
  * 내 계정 — 비밀번호 변경과 탈퇴 (2026-09-08).
@@ -30,6 +35,7 @@ import project.study.study_project.user.service.AccountService;
 public class AccountController {
 
     private final AccountService accountService;
+    private final SocialAccountService socialAccountService;
 
     /** 지금 닉네임. 아직 안 정했으면 {@code nickname}이 null이다. */
     @GetMapping("/nickname")
@@ -67,8 +73,23 @@ public class AccountController {
      */
     @DeleteMapping
     public ApiResponse<Void> withdraw(@AuthenticationPrincipal Long userId,
-                                      @Valid @RequestBody WithdrawRequest request) {
-        accountService.withdraw(userId, request);
+                                      @RequestBody WithdrawRequest request,
+                                      HttpServletRequest httpRequest) {
+        accountService.withdraw(userId, request, SocialConfirmation.isFresh(httpRequest, userId));
+        return ApiResponse.ok(null);
+    }
+
+    /** 내 로그인 방법 — 아이디와 비밀번호가 있는지, 어떤 소셜 계정이 연결됐는지(docs/34). */
+    @GetMapping("/social")
+    public ApiResponse<LoginMethodsResponse> loginMethods(@AuthenticationPrincipal Long userId,
+                                                          HttpServletRequest httpRequest) {
+        return ApiResponse.ok(socialAccountService.methods(userId, SocialConfirmation.isFresh(httpRequest, userId)));
+    }
+
+    /** 소셜 계정 연결 끊기. 잇는 쪽은 구글에 다녀와야 해서 auth 패키지에 있다(SocialController). */
+    @DeleteMapping("/social/{provider}")
+    public ApiResponse<Void> unlinkSocial(@AuthenticationPrincipal Long userId, @PathVariable String provider) {
+        socialAccountService.unlink(userId, SocialProvider.from(provider));
         return ApiResponse.ok(null);
     }
 

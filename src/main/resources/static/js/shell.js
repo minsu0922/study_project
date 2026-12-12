@@ -571,7 +571,7 @@ async function loadNickname() {
  * 가장 중요한 것이 그것인데, 예전에는 로그인과 나란한 테두리 버튼이라 무게가 같았다.
  */
 function authAreaHtml() {
-  const name = escapeHtml(localStorage.getItem(USERNAME_KEY) || "");
+  const name = escapeHtml(localStorage.getItem(USERNAME_KEY) || localStorage.getItem(NICKNAME_KEY) || "내 계정");
   if (isLoggedIn()) {
     // 폰 상단 바에만 쓰인다(넓은 화면은 accountMenuHtml). 자리가 좁아 긴 아이디는 잘리므로 title을 준다.
     return `<a class="user-email" href="/mypage.html" title="${name} — 마이페이지">${name}</a>`;

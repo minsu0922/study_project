@@ -112,7 +112,7 @@ eyJhbGciOiJIUzI1NiJ9 . eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIi...} . 3f8a...(서명)
 
 | 경로 | 접근 |
 |---|---|
-| `/api/auth/**` (signup·login·refresh·logout) | 🔓 누구나 |
+| `/api/auth/**` (signup·login·refresh·logout·social) | 🔓 누구나 |
 | `GET /api/documents/**`, `GET /api/quiz`, `GET /api/quiz/**` | 🔓 누구나 (문서·문제·토론 읽기) |
 | `GET /api/problems`, `/api/learning-paths/**`, `/api/map`, `/api/domains`, `/api/stats` | 🔓 누구나 (비로그인이면 진도가 0) |
 | `POST /api/quiz/*/check`, `/api/quiz/*/model-answer` | 🔓 누구나 (기록을 남기지 않는 채점) |
@@ -135,6 +135,7 @@ eyJhbGciOiJIUzI1NiJ9 . eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIi...} . 3f8a...(서명)
 ### 세션은 쓰지 않는다 (Stateless)
 
 - `SessionCreationPolicy.STATELESS` — 서버가 로그인 상태를 기억하지 않는다. 매 요청의 토큰만으로 판단한다.
+- 소셜 로그인이 구글에 다녀오는 동안(길어야 10분)에는 세션을 쓴다. 무엇을 하러 갔는지만 적고 로그인 상태는 적지 않는다([34](34-social-login.md)).
 - 그래서 **CSRF 보호는 끈다**(`csrf.disable()`). CSRF 공격은 브라우저가 자동으로 쿠키/세션을 실어 보내기 때문에 생기는데, 우리는 세션 쿠키가 아니라 헤더의 토큰을 쓰므로 해당되지 않는다.
 - 로그인 폼/기본 로그인 화면(`formLogin`, `httpBasic`)도 끈다. 우리는 JSON API로만 로그인한다.
 

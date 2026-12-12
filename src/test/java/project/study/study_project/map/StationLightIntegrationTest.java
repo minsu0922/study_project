@@ -201,7 +201,7 @@ class StationLightIntegrationTest {
     void withdrawDeletesRecords() {
         correct(problem(doc(topic(TestDomains.NETWORK))));
         em.flush();
-        accountService.withdraw(me.getId(), new WithdrawRequest(TestFixtures.PASSWORD));
+        accountService.withdraw(me.getId(), new WithdrawRequest(TestFixtures.PASSWORD), false);
 
         assertThat(jdbc.queryForObject("select count(*) from document_clear where user_id = ?",
                 Integer.class, me.getId())).isZero();

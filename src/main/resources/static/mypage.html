@@ -38,9 +38,10 @@ try {
 
   <section id="account" aria-labelledby="accountTitle">
     <h2 class="mp-h2" id="accountTitle">계정</h2>
+    <div id="accountMessage" role="status"></div>
     <div class="mp-rows">
       <div class="mp-row">
-        <b>아이디</b><span class="mp-val" id="accountLine"></span>
+        <b id="accountLabel">아이디</b><span class="mp-val" id="accountLine"></span>
         <!-- id가 아니라 data-action이다. 로그아웃이 놓이는 자리가 여럿이라(여기 · 콘솔 띠)
              id로 잡으면 문서에 같은 id가 둘 이상 생기고, getElementById가 그중 하나만
              돌려주는 바람에 <보이는 버튼이 안 눌리는> 일이 실제로 있었다(shell.js 주석). -->
@@ -65,7 +66,7 @@ try {
         </form>
       </div>
 
-      <div class="mp-row">
+      <div class="mp-row" data-needs-password>
         <b>비밀번호</b><span class="mp-val" aria-hidden="true">••••••••</span>
         <button class="btn btn-outline btn-sm" data-open="password" aria-expanded="false" aria-controls="pwPanel">바꾸기</button>
       </div>
@@ -98,7 +99,7 @@ try {
       </div>
 
       <!-- 복구 코드(V32). 비밀번호를 잊으면 이 코드로만 다시 정할 수 있다. -->
-      <div class="mp-row">
+      <div class="mp-row" data-needs-password>
         <b>복구 코드</b><span class="mp-val" id="recoveryShort">비밀번호를 잊었을 때 쓰는 코드</span>
         <button class="btn btn-outline btn-sm" data-open="recovery" aria-expanded="false" aria-controls="recoveryPanel">새로 받기</button>
       </div>
@@ -117,6 +118,24 @@ try {
         <div class="recovery-code" id="recoveryCode" hidden></div>
       </div>
 
+      <!-- 구글 연결(docs/34). 서버에 구글 키가 없고 연결한 적도 없으면 줄이 안 보인다(showLoginMethods) -->
+      <div class="mp-row" id="googleRow" hidden>
+        <b>Google</b><span class="mp-val" id="googleState"></span>
+        <button class="btn btn-outline btn-sm" id="googleUnlink" hidden>연결 끊기</button>
+        <button class="btn btn-outline btn-sm" id="googleOpen" data-open="google" aria-expanded="false" aria-controls="googlePanel" hidden>연결하기</button>
+      </div>
+      <div class="mp-panel" id="googlePanel" data-panel="google" hidden>
+        <div class="meta">비밀번호를 확인한 뒤 Google로 넘어가요. 이메일과 이름은 받지 않아요.</div>
+        <div id="googleMessage" role="alert" aria-live="assertive"></div>
+        <form id="googleForm">
+          <div class="field">
+            <label for="googlePw">지금 비밀번호</label>
+            <input type="password" id="googlePw" required autocomplete="current-password">
+          </div>
+          <button type="submit" id="googleSubmit">Google 연결하기</button>
+        </form>
+      </div>
+
       <div class="mp-row">
         <b>회원 탈퇴</b><span class="mp-val">학습 기록은 지워지고, 쓴 글은 이름 없이 남아요</span>
         <button class="btn btn-outline btn-sm mp-danger" data-open="leave" aria-expanded="false" aria-controls="byePanel">탈퇴하기</button>
@@ -130,8 +149,14 @@ try {
           토론에 쓴 글과 댓글은 <b>"탈퇴한 사용자"</b>의 것으로 남아요. 지우고 싶은 글은 탈퇴하기 전에 지워 주세요.
         </p>
         <div id="byeMessage" role="alert" aria-live="assertive"></div>
+        <!-- 비밀번호가 없는 회원(소셜 가입)에게만 보인다 -->
+        <div class="bye-confirm" id="byeConfirm" hidden>
+          <p class="meta"><b>1. 본인인지 확인해요</b></p>
+          <button type="button" class="social-btn" id="byeGoogle"></button>
+          <p class="meta"><b>2. 확인이 끝나면 탈퇴할 수 있어요</b><br>확인하고 5분 안에 눌러 주세요. 두 번 눌러야 지워져요.</p>
+        </div>
         <form id="byeForm">
-          <div class="field">
+          <div class="field" id="byePwField">
             <label for="byePw">확인을 위해 비밀번호를 입력하세요</label>
             <input type="password" id="byePw" required autocomplete="current-password">
           </div>
@@ -148,6 +173,7 @@ try {
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
 <script src="/js/buu.js"></script>
+<script src="/js/social.js"></script>
 <script>
 /* 마이페이지 — 「나」 구역의 첫 화면. 내 상태(부우·숫자 넷·최근 켠 역)를 보이고, 계정 일은 맨 아래 줄에서 한다.
  *
@@ -157,7 +183,7 @@ try {
  *
  * [내 기록과 나누는 것] 통계와 진도는 내 기록(me.html)이 맡는다. 여기 숫자 넷은 <눌러서 갈 곳>이다.
  * 숫자 하나가 실패해도 그 칸만 비고 나머지는 선다. */
-const PANELS = ["profile", "password", "recovery", "leave"];
+const PANELS = ["profile", "password", "recovery", "google", "leave"];
 
 /** 줄 하나를 연다(같은 줄을 다시 누르면 닫는다). 열린 줄의 첫 입력 칸에 초점을 둔다 */
 function openRow(key, focus = true) {
@@ -190,8 +216,9 @@ if (!isLoggedIn()) {
   document.querySelectorAll("[data-open]").forEach(btn =>
     btn.addEventListener("click", () => openRow(btn.dataset.open)));
 
-  document.getElementById("accountLine").textContent =
-    `${localStorage.getItem(USERNAME_KEY) || ""} · ${isAdmin() ? "관리자" : "일반 회원"}`;
+  showAccountLine(localStorage.getItem(USERNAME_KEY) || "");
+  const socialResult = takeSocialResult();
+  document.getElementById(location.hash === "#leave" ? "byeMessage" : "accountMessage").innerHTML = socialResultHtml(socialResult);
 
   // 로그아웃은 셸과 <같은 함수>를 쓴다. 복사해 두면 서버 토큰 폐기가 빠진 사본이 생겨,
   // 이 화면에서 로그아웃했을 때만 서버에 14일짜리 출입증이 남는 상태가 된다.
@@ -203,6 +230,83 @@ if (!isLoggedIn()) {
   wirePasswordChange();
   wireRecoveryCode();
   wireWithdraw();
+  wireGoogle();
+  showLoginMethods();
+}
+
+function showAccountLine(who) {
+  document.getElementById("accountLine").textContent = `${who} · ${isAdmin() ? "관리자" : "일반 회원"}`;
+}
+
+/** 로그인 방법에 따라 계정 줄을 고른다. 못 받으면 아이디로 가입한 사람의 모양 그대로 둔다. */
+async function showLoginMethods() {
+  let me, available;
+  try {
+    [me, available] = await Promise.all([
+      api("/api/me/social"), api("/api/auth/social").then(s => s.providers.includes("GOOGLE"))]);
+  } catch (e) { return; }
+  const linked = me.linked.includes("GOOGLE");
+
+  if (!me.hasPassword) {
+    document.querySelectorAll("[data-needs-password], #pwPanel, #recoveryPanel").forEach(el => { el.hidden = true; });
+    document.getElementById("accountLabel").textContent = "가입 방법";
+    showAccountLine(me.linked.map(p => SOCIAL_LABEL[p]).join(", "));
+    // 비밀번호 칸을 감추기만 하면 required가 남아 탈퇴 버튼이 안 눌린다
+    document.getElementById("byePwField").remove();
+    document.getElementById("byeConfirm").hidden = false;
+  }
+
+  document.getElementById("googleRow").hidden = !linked && !available;
+  document.getElementById("googleState").textContent = !linked ? "연결 안 됨"
+    : me.hasPassword ? "연결됨. Google로도 로그인할 수 있어요" : "연결됨. 로그인 방법이 이것뿐이라 끊을 수 없어요";
+  document.getElementById("googleUnlink").hidden = !linked || !me.hasPassword;
+  document.getElementById("googleOpen").hidden = linked;
+}
+
+/** 구글 연결·끊기와, 비밀번호가 없는 회원의 본인 확인. 구글로 떠날 주소는 서버가 준다. */
+function wireGoogle() {
+  const msg = document.getElementById("googleMessage");
+  const top = document.getElementById("accountMessage");
+  const submit = document.getElementById("googleSubmit");
+  document.getElementById("googleForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    submit.disabled = true;
+    msg.innerHTML = "";
+    try {
+      const { url } = await api("/api/me/social/google/link", { method: "POST",
+        body: JSON.stringify({ currentPassword: document.getElementById("googlePw").value }) });
+      location.href = url;
+    } catch (e2) {
+      showErrorAlert(msg, e2);
+      submit.disabled = false;
+    }
+  });
+
+  const unlink = document.getElementById("googleUnlink");
+  unlink.addEventListener("click", async () => {
+    unlink.disabled = true;
+    try {
+      await api("/api/me/social/google", { method: "DELETE" });
+      top.innerHTML = `<div class="alert info">Google 연결을 끊었어요. 이제 아이디와 비밀번호로만 로그인해요.</div>`;
+      await showLoginMethods();
+    } catch (e) {
+      showErrorAlert(top, e);
+    } finally {
+      unlink.disabled = false;
+    }
+  });
+
+  const confirm = document.getElementById("byeGoogle");
+  confirm.innerHTML = `${SOCIAL_LOGO.GOOGLE}<span>Google로 확인하기</span>`;
+  confirm.addEventListener("click", async () => {
+    confirm.disabled = true;
+    try {
+      location.href = (await api("/api/me/social/google/confirm", { method: "POST" })).url;
+    } catch (e) {
+      showErrorAlert(document.getElementById("byeMessage"), e);
+      confirm.disabled = false;
+    }
+  });
 }
 
 /** 부우 카드와 최근 불 켠 역. 못 받으면 둘 다 비운다 — 계정 일은 그대로 할 수 있다 */
@@ -427,7 +531,7 @@ function wireWithdraw() {
     msg.innerHTML = "";
     try {
       await api("/api/me", { method: "DELETE", body: JSON.stringify({
-        password: document.getElementById("byePw").value }) });
+        password: document.getElementById("byePw")?.value }) });   // 소셜로 가입했으면 칸이 없다
       // 서버에서 계정이 사라졌으므로 이 브라우저의 토큰도 함께 버린다.
       // 안 지우면 다음 요청이 401을 받고 "로그인이 풀렸다"로 보인다 — 탈퇴한 사실이
       // 아니라 오류처럼 읽힌다.

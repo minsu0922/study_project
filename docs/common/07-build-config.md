@@ -142,6 +142,8 @@ docker compose up -d          # MySQL 8 기동 (healthy 될 때까지 몇 초)
 
 - 운영/공유 환경에서는 `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `ADMIN_PASSWORD`를
   **환경변수로** 넣어 기본값을 덮어쓴다.
+- 구글 로그인은 `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`을 넣으면 켜진다. 로컬은 `gradle.properties`의
+  `googleClientId`·`googleClientSecret`을 `bootRun`이 넘긴다. 없으면 버튼만 안 보인다([34](../login-security/34-social-login.md)).
 - `ANTHROPIC_API_KEY`는 **로컬에 두지 않는다.** GitHub 암호화 시크릿에만 있고, 배치가 도는
   순간에만 러너에 풀린다. 키가 없어도 앱은 정상 기동하고 생성 기능만 `LLM_004`로 안내된다.
   (윈도우 사용자 환경변수는 레지스트리에 **평문**으로 저장돼 내 계정으로 도는 아무 프로그램이나 읽는다.)

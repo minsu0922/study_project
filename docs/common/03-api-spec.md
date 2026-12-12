@@ -9,6 +9,7 @@
 | 묶음 | 엔드포인트 | |
 |---|---|---|
 | **인증** | `POST /api/auth/signup` · `login` · `refresh` · `logout` · `GET /api/auth/availability` | [↓](#post-apiauthsignup) |
+| **소셜 로그인** | `GET /api/auth/social` · `POST /api/auth/social/signup`<br>`GET /api/me/social` · `POST /api/me/social/{provider}/link` · `/confirm` · `DELETE /api/me/social/{provider}` 🔒 | [34](../login-security/34-social-login.md#api) |
 | **문서** | `GET /api/documents` · `/{slug}` | [↓](#get-apidocuments) |
 | **퀴즈** | `GET /api/quiz` · `/{problemId}` · `POST /api/quiz/submit` 🔒 | [↓](#get-apiquiz) |
 | **문제 목록** | `GET /api/problems` 🔒 · `GET /api/me/study-summary` 🔒 | [↓](#get-apiproblems-) |
