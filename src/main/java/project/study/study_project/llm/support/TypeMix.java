@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- * 한 번의 생성에 넣을 문제 유형과 개수, 유형별 재료 절(2026-11-27, docs/32-problem-type-mix.md).
+ * 한 번의 생성에 넣을 문제 유형과 개수, 유형별 재료 절(2026-11-27, docs/ai-content/32-problem-type-mix.md).
  *
  * <p>재료 판정은 검수함 카드 표시와 같은 {@link ProblemTypeHints}를 쓴다. 두 곳이 다르게 세면
  * "카드는 짝짓기가 된다는데 배치는 안 낸" 어긋남이 생긴다.

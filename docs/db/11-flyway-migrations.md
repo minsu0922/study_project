@@ -90,16 +90,16 @@ R__의 조건은 **멱등성**(몇 번 실행해도 결과가 같음) — `CREAT
 |---|---|---|
 | `V1__init.sql` | MVP 8개 표 (user·document·tag·document_tag·problem·choice·problem_tag·submission) | [01](01-data-model.md) |
 | ~~`V2`·`V2_1`·`V3`~~ | ~~문제·문서 시드~~ → **삭제됨** (2026-08-12, 아래 참고) | |
-| `V4__review_item.sql` | 복습 사다리 표 + **기존 오답 이관** | [10](10-spaced-repetition.md) |
-| `V5__daily_quiz.sql` | 오늘의 퀴즈 세트 2개 표 | [12](12-daily-quiz.md) |
-| `V6__generated_problem_draft.sql` | AI 문제 초안 | [13](13-llm-problem-generation.md) |
-| `V7__imported_draft_file.sql` | 들여온 파일 도장 | [14](14-problem-generation-and-batch.md) |
-| `V8__generated_document_draft.sql` | AI 개념 문서 초안 | [15](15-llm-concept-documents.md) |
-| `V9__problem_document_slug.sql` | `problem`·초안에 `document_slug` 컬럼 | [15](15-llm-concept-documents.md) |
-| `V10__topic_queue.sql` | 주제 대기열 표 | [16](16-llm-pipeline-operations.md) |
-| `V11__topic_queue_repeatable.sql` | 대기열에 재사용 표시 | [16](16-llm-pipeline-operations.md) |
-| `V12__user_username.sql` | 로그인 아이디를 이메일 → `username`으로 | [06](06-security-jwt.md) |
-| `V13__problem_title.sql` | `problem`·초안에 `title` 컬럼(목록 화면용) | [18](18-problem-list-ui.md) |
+| `V4__review_item.sql` | 복습 사다리 표 + **기존 오답 이관** | [10](../learning/10-spaced-repetition.md) |
+| `V5__daily_quiz.sql` | 오늘의 퀴즈 세트 2개 표 | [12](../learning/12-daily-quiz.md) |
+| `V6__generated_problem_draft.sql` | AI 문제 초안 | [13](../ai-content/13-llm-problem-generation.md) |
+| `V7__imported_draft_file.sql` | 들여온 파일 도장 | [14](../ai-content/14-problem-generation-and-batch.md) |
+| `V8__generated_document_draft.sql` | AI 개념 문서 초안 | [15](../ai-content/15-llm-concept-documents.md) |
+| `V9__problem_document_slug.sql` | `problem`·초안에 `document_slug` 컬럼 | [15](../ai-content/15-llm-concept-documents.md) |
+| `V10__topic_queue.sql` | 주제 대기열 표 | [16](../ai-content/16-llm-pipeline-operations.md) |
+| `V11__topic_queue_repeatable.sql` | 대기열에 재사용 표시 | [16](../ai-content/16-llm-pipeline-operations.md) |
+| `V12__user_username.sql` | 로그인 아이디를 이메일 → `username`으로 | [06](../login-security/06-security-jwt.md) |
+| `V13__problem_title.sql` | `problem`·초안에 `title` 컬럼(목록 화면용) | [18](../screens/18-problem-list-ui.md) |
 | `R__domain_stats_view.sql` | 도메인별 정답률 뷰 | [01](01-data-model.md) |
 
 **번호가 V1 다음 V4로 뛴다.** 삭제된 V2·V3의 자리다. 번호를 당겨 메우지 않는 이유는

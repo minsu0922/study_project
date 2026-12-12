@@ -27,6 +27,7 @@
 
 ## 문서 위치
 
+- 새 설계 문서: `docs/README.md` 「폴더와 번호」에서 폴더와 다음 번호를 고른다
 - 개선 경위: 2026-12-07까지는 `docs/IMPROVEMENTS.md`, 그 뒤는 SR Issue·PR
 - 면접 대본: `docs/INTERVIEW_SCRIPT.md` (주석에 넣지 않는다)
 - 용어: `docs/GLOSSARY.md`에 정한 말을 쓴다

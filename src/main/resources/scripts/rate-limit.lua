@@ -1,4 +1,4 @@
--- 토큰 버킷(token bucket) 요청 제한 — 로드맵 3. 설계는 docs/09-rate-limiting, 결정 배경은 ADR-0003.
+-- 토큰 버킷(token bucket) 요청 제한 — 로드맵 3. 설계는 docs/login-security/09-rate-limiting, 결정 배경은 ADR-0003.
 --
 -- [왜 Lua 스크립트인가]
 -- 요청 제한은 "현재 토큰 수를 읽고 → 계산하고 → 다시 쓰는" 3단계 작업이다.

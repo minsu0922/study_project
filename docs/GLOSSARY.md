@@ -91,8 +91,8 @@
 
 | 말 | 뜻 | 왜 두는가 |
 |---|---|---|
-| **봉투** | 모든 API 응답을 감싸는 `{success, data, error}` 껍데기 | [04-response-format](04-response-format.md)에 📮 비유까지 붙어 있다. 읽으면 바로 통한다 |
-| **사다리** | 맞힐수록 다음 복습을 미루는 간격 단계(stage 0~4) | [10-spaced-repetition](10-spaced-repetition.md)에서 "칸을 오르내린다"로 설명이 끝난다 |
+| **봉투** | 모든 API 응답을 감싸는 `{success, data, error}` 껍데기 | [04-response-format](common/04-response-format.md)에 📮 비유까지 붙어 있다. 읽으면 바로 통한다 |
+| **사다리** | 맞힐수록 다음 복습을 미루는 간격 단계(stage 0~4) | [10-spaced-repetition](learning/10-spaced-repetition.md)에서 "칸을 오르내린다"로 설명이 끝난다 |
 | **초안 / 검수 / 승인** | LLM이 만든 문제가 사용자에게 나가기까지의 3단계 | 이미 한국어이고 뜻이 겹치지 않는다 |
 | **문제 / 보기 / 해설 / 오답 설명** | 도메인 낱말 | 바꿀 이유가 없다 |
 | 트랜잭션 · 커밋 · 캐시 · 인덱스 · 스레드 · 마이그레이션 | — | 규칙 3번. 번역하면 검색이 안 된다 |

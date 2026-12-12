@@ -3,7 +3,7 @@
 > 용도: 포트폴리오 면접에서 나올 질문과 답변을 한 곳에 모은 문서.
 > 최종 확인일: 2026-08-04 (실제 코드·커밋 대조 완료)
 >
-> 근거 문서: [08-performance-experiments](08-performance-experiments.md) · [09-rate-limiting](09-rate-limiting.md)
+> 근거 문서: [08-performance-experiments](db/08-performance-experiments.md) · [09-rate-limiting](login-security/09-rate-limiting.md)
 > · [ADR-0002](adr/0002-wrong-answers-query-based.md) · [ADR-0003](adr/0003-token-bucket-rate-limiting.md)
 
 ## 쓰는 법

@@ -86,13 +86,13 @@ public record FieldError(String field, String reason) {}
 | `COMMON_405` | 405 | 그 주소가 받지 않는 메서드(GET 전용에 POST 등) |
 | `COMMON_413` | 413 | 업로드가 multipart 상한(파일 1MB)을 넘음 |
 | `COMMON_415` | 415 | 받지 않는 Content-Type(JSON 자리에 text/plain 등) |
-| `COMMON_429` | 429 | 요청 횟수 초과(rate limit) — `Retry-After` 헤더 동반, [09](09-rate-limiting.md) |
+| `COMMON_429` | 429 | 요청 횟수 초과(rate limit) — `Retry-After` 헤더 동반, [09](../login-security/09-rate-limiting.md) |
 | `COMMON_500` | 500 | 서버 내부 오류 |
 | `AUTH_001` | 409 | 아이디 중복 |
 | `AUTH_002` | 401 | 로그인 실패(이메일/비번 불일치) |
 | `AUTH_003` | 401 | 토큰 없음/만료/위조 |
 | `AUTH_004` | 403 | 권한 부족 |
-| `AUTH_005` | 401 | 리프레시 토큰이 유효하지 않음 → 다시 로그인 ([06](06-security-jwt.md)) |
+| `AUTH_005` | 401 | 리프레시 토큰이 유효하지 않음 → 다시 로그인 ([06](../login-security/06-security-jwt.md)) |
 | `QUIZ_001` | 404 | 문제 없음 |
 | `QUIZ_002` | 400 | 지원하지 않는 문제 타입 채점 요청(예 ESSAY) |
 | `QUIZ_003` | 409 | 제출 이력이 있는 문제는 삭제 불가 (관리자) |
@@ -103,7 +103,7 @@ public record FieldError(String field, String reason) {}
 | `LLM_002` | 409 | 이미 처리된 초안(승인/거절 두 번) |
 | `LLM_003` | 502 | Claude API 실패 |
 | `LLM_004` | 503 | `ANTHROPIC_API_KEY` 미설정 |
-| `LLM_005` | 409 | 자동 검증에 걸린 문서 초안은 승인 불가 ([15](15-llm-concept-documents.md)) |
+| `LLM_005` | 409 | 자동 검증에 걸린 문서 초안은 승인 불가 ([15](../ai-content/15-llm-concept-documents.md)) |
 | `REPORT_001` | 409 | 같은 문제를 이미 제보함(한 사람당 한 번 · DB UNIQUE) |
 | `REPORT_002` | 404 | 제보 없음 |
 | `REPORT_003` | 409 | 이미 인정·기각한 제보 |

@@ -20,7 +20,7 @@ import project.study.study_project.global.response.PageResponse;
 import java.util.List;
 
 /**
- * 문서 조회 API — 목록/단건. 명세는 docs/03-api-spec. 둘 다 인증 없이 공개(SecurityConfig).
+ * 문서 조회 API — 목록/단건. 명세는 docs/common/03-api-spec. 둘 다 인증 없이 공개(SecurityConfig).
  */
 @RestController
 @RequestMapping("/api/documents")

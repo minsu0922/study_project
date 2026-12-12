@@ -2,7 +2,7 @@
 
 - 상태: 채택됨
 - 날짜: 2026-07-15
-- 관련 로드맵: 로드맵 6 (오늘의 퀴즈 · 데일리 세트) — [12-daily-quiz](../12-daily-quiz.md)
+- 관련 로드맵: 로드맵 6 (오늘의 퀴즈 · 데일리 세트) — [12-daily-quiz](../learning/12-daily-quiz.md)
 
 ## 맥락 (Context)
 

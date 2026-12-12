@@ -9,7 +9,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 해설·오답 설명의 꼴을 코드로 센다. 기준 번호는 docs/22-ai-quality-check.md 11.1의 기준표다.
+ * 해설·오답 설명의 꼴을 코드로 센다. 기준 번호는 docs/ai-content/22-ai-quality-check.md 11.1의 기준표다.
  *
  * <p>생성 직후 경고(1차 검사)와, AI가 고친 해설을 넣기 전 재검사에 같은 규칙을 쓴다.
  * 두 곳이 다른 기준을 쓰면 넣은 글이 다음 날 경고에 걸린다.

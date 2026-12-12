@@ -13,7 +13,7 @@
 > 관련: [13-llm-problem-generation](13-llm-problem-generation.md)(문제 생성·검수 본체) ·
 > [14-problem-generation-and-batch](14-problem-generation-and-batch.md)(배치 구조) ·
 > [16-llm-pipeline-operations](16-llm-pipeline-operations.md)(사용법·점검) ·
-> [11-flyway-migrations](11-flyway-migrations.md)(V8, V9)
+> [11-flyway-migrations](../db/11-flyway-migrations.md)(V8, V9)
 >
 > ✅ **1~3단계 전부 완료**(2026-08-12~13). 문서 생성도 예약 배치에 편입했다. 아래 [완료 기록](#15-완료-기록) 참고.
 >
@@ -93,7 +93,7 @@
 - 요약은 글 끝 「정리」에 모았다. 글 앞에 모으면 「글의 주제」 바로 뒤에서 결론이 되풀이된다.
 - 옛 문서는 `## 무엇인가`나 `## 면접 한 줄 요약`이 있으면 옛 필수 절로 검사한다. 이미 나간 문서는 다시 쓰지 않았다.
 - 중급 재료를 자르는 코드가 첫 `###`에서 멈춰 실무 절 1,209자 중 76자만 실리던 버그를 함께 고쳤다.
-- 같은 문장 지우기는 11-22 중복 검사로 하려다 11-24에 철회했다. 편마다 0~1문장만 지웠다. 경위는 [IMPROVEMENTS](IMPROVEMENTS.md)에 있다.
+- 같은 문장 지우기는 11-22 중복 검사로 하려다 11-24에 철회했다. 편마다 0~1문장만 지웠다. 경위는 [IMPROVEMENTS](../IMPROVEMENTS.md)에 있다.
 
 ### 옛 절 이름도 받는다
 

@@ -3,7 +3,7 @@
 - 상태: 채택됨
 - 날짜: 2026-07-06
 - 관련 로드맵: 로드맵 3 (요청 제한 + 표준 에러 응답 확장)
-- 관련 문서: [09-rate-limiting](../09-rate-limiting.md)
+- 관련 문서: [09-rate-limiting](../login-security/09-rate-limiting.md)
 
 ## 맥락 (Context)
 로그인 무차별 대입과 API 폭주를 막기 위한 요청 제한이 필요하다. 결정할 것이 세 층위:

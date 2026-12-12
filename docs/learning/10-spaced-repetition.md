@@ -1,7 +1,7 @@
 # 10. 복습 추천 (망각곡선) — 로드맵 4
 
-> 결정 기록: [ADR-0004](adr/0004-review-item-interval-ladder.md) (ReviewItem 분리 + 고정 간격 사다리)
-> 선행 문서: [ADR-0002](adr/0002-wrong-answers-query-based.md) — 여기 적힌 재검토 트리거를 이행하는 단계다.
+> 결정 기록: [ADR-0004](../adr/0004-review-item-interval-ladder.md) (ReviewItem 분리 + 고정 간격 사다리)
+> 선행 문서: [ADR-0002](../adr/0002-wrong-answers-query-based.md) — 여기 적힌 재검토 트리거를 이행하는 단계다.
 
 ## 쉽게 말하면
 

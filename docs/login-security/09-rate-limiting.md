@@ -1,7 +1,7 @@
 # 09. 요청 제한 (Rate Limiting) — 로드맵 3
 
 서버에 "일정 시간 동안 보낼 수 있는 요청 횟수"의 상한을 둔다.
-왜 토큰 버킷 + Redis Lua로 직접 구현했는지의 결정 배경은 [ADR-0003](adr/0003-token-bucket-rate-limiting.md).
+왜 토큰 버킷 + Redis Lua로 직접 구현했는지의 결정 배경은 [ADR-0003](../adr/0003-token-bucket-rate-limiting.md).
 
 ## 왜 필요한가
 

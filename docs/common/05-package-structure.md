@@ -11,7 +11,7 @@
 (B) "회원 관련은 회원 폴더에, 문제 관련은 문제 폴더에" **기능(도메인)별**로 모으거나.
 우리는 **(B) 기능별**로 나눈다. 한 기능을 고칠 때 폴더 하나만 열면 돼서 찾기 쉽고, 기능이 늘어도 구조가 안 무너진다.
 단, 여러 기능이 공통으로 쓰는 것(응답 봉투·예외·보안 설정)은 `global` 폴더 한 곳에 모은다.
-인증/보안 코드(`auth`, `auth/config/SecurityConfig`)의 구체적인 동작은 [06-security-jwt](06-security-jwt.md) 참고.
+인증/보안 코드(`auth`, `auth/config/SecurityConfig`)의 구체적인 동작은 [06-security-jwt](../login-security/06-security-jwt.md) 참고.
 
 ```
 project.study.study_project

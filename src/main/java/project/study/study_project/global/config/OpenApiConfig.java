@@ -28,7 +28,7 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("csquiz API")
-                        .description("CS 지식베이스 & 문제풀이 플랫폼 — 명세는 docs/03-api-spec.md")
+                        .description("CS 지식베이스 & 문제풀이 플랫폼 — 명세는 docs/common/03-api-spec.md")
                         .version("v1 (MVP)"))
                 // "bearerAuth"라는 이름의 보안 스킴 정의: HTTP bearer + JWT 형식
                 .components(new Components().addSecuritySchemes(SECURITY_SCHEME_NAME,

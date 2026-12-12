@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * 독자 점검이 짚은 곳 하나 — 막힘·되풀이와 고친 문장 제안. 글을 고치지 않고 짚기만 한다
- * (docs/15-llm-concept-documents.md 9절).
+ * (docs/ai-content/15-llm-concept-documents.md 9절).
  */
 public record ReaderFinding(
 
