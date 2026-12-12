@@ -25,7 +25,7 @@ try {
        셋만 있었다. 입력하다 손을 멈춘 사람에게 왜 하고 있었는지를 다시 말해 주는 한 줄이다.
        이메일을 안 받는다는 사실도 여기서 미리 말한다 — 아래 경고와 짝이 되는 정보이고,
        "이메일 없이 가입되네?"를 확인하려고 칸을 다시 훑지 않아도 된다. -->
-  <p class="meta" id="signupIntro">아이디·닉네임·비밀번호만 정하면 돼요. 이메일은 받지 않아요.
+  <p class="meta" id="signupIntro"><span id="introById">아이디·닉네임·비밀번호만 정하면 돼요. 이메일은 받지 않아요.</span>
     가입하면 매일 10문제가 준비되고, 틀린 문제는 복습으로 돌아와요.</p>
   <!-- 로그인한 채로 이 주소에 들어온 경우 — 로그인 화면과 같은 처리다(그쪽 주석 참고).
        가입 폼을 그대로 보여 주면 "지금 계정은 어떻게 되는 거지"가 된다. -->
@@ -43,6 +43,12 @@ try {
   <div id="message" role="alert" aria-live="assertive"></div>
 
   <form id="signupForm" class="card signup-form">
+    <!-- 쓸 수 있는 소셜 로그인이 있을 때만 열린다(js/social.js). 키를 넣지 않은 서버에서는 안 보인다 -->
+    <div class="social-box" id="socialBox" hidden>
+      <div class="social-buttons"></div>
+      <p class="meta">비밀번호 없이 닉네임만 정하면 돼요. 이메일과 이름은 받지 않아요.</p>
+      <div class="social-or">또는 아이디로 가입</div>
+    </div>
     <div class="field">
       <!-- 라벨에는 칸 이름만 둔다. 규칙을 괄호로 붙였더니 네 라벨이 모두 긴 회색 한 줄이 되어
            어느 칸이 무엇인지도, 규칙도 눈에 안 들어왔다. 규칙은 칸 아래 도움말로 내렸다.
@@ -151,6 +157,8 @@ try {
 
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
+<script src="/js/field-check.js"></script>
+<script src="/js/social.js"></script>
 <script>
 /* 회원가입 페이지 — 가입 응답에 실려 온 토큰으로 곧바로 로그인 상태가 된다.
  * (가입 → 로그인 화면 → 또 입력의 번거로움 제거) */
@@ -161,8 +169,12 @@ if (isLoggedIn()) {
   // 폼만 감추면 "이메일은 받지 않습니다"·"이미 계정이 있으신가요?"가 남는다 —
   // 로그인한 사람에게는 둘 다 뜻이 없는 말이다.
   ["signupForm", "signupIntro", "signupHelp"].forEach(id => document.getElementById(id).hidden = true);
-  document.getElementById("alreadyWho").textContent = localStorage.getItem(USERNAME_KEY) || "이미 계정";
+  document.getElementById("alreadyWho").textContent = localStorage.getItem(USERNAME_KEY) || localStorage.getItem(NICKNAME_KEY) || "이미 계정";
   document.getElementById("already").hidden = false;
+} else {
+  mountSocialButtons(document.getElementById("socialBox"), "시작하기").then(shown => {
+    document.getElementById("introById").hidden = shown;   // 버튼 아래에 같은 말이 있다
+  });
 }
 
 /* 두 비밀번호가 같은지 본다.
@@ -229,73 +241,10 @@ document.getElementById("pwReveal").addEventListener("change", e => {
 /* 서버 오류 코드 → 고쳐야 할 칸. 여기 없는 코드(요청 제한 등)는 맨 위 알림으로 간다. */
 const FIELD_OF_ERROR = { AUTH_001: "username", DISCUSSION_004: "nickname", DISCUSSION_010: "nickname" };
 
-function showFieldError(fieldId, text) {
-  const input = document.getElementById(fieldId);
-  const box = document.getElementById(fieldId + "Error");
-  // 미리 확인한 뒤 제출하는 사이에 남이 먼저 가져갈 수 있다. "쓸 수 있습니다"가 오류 옆에 남지 않게 한다.
-  document.getElementById(fieldId + "Ok").hidden = true;
-  document.getElementById(fieldId + "Hint").hidden = true;
-  box.textContent = text;
-  box.hidden = false;
-  input.classList.add("invalid");
-  input.setAttribute("aria-describedby", box.id);
-  input.focus();
-}
-
 function clearFieldErrors() {
   ["username", "nickname"].forEach(clearFieldMark);
 }
 
-/* 한 칸의 오류·확인 표시를 모두 거둔다. */
-function clearFieldMark(id) {
-  document.getElementById(id + "Error").hidden = true;
-  document.getElementById(id + "Ok").hidden = true;
-  document.getElementById(id + "Hint").hidden = false;   // 결과가 사라지면 규칙 안내가 돌아온다
-  document.getElementById(id).classList.remove("invalid");
-}
-
-/* [쓸 수 있는지 입력 도중에 확인한다]
- *
- * 전에는 "가입하기"를 눌러야 겹치는지 알 수 있었다. 아이디와 닉네임을 둘 다 고쳐야 하면
- * 두 번 제출해야 했고, 그때마다 인증 요청 제한(분당 5회)을 하나씩 썼다.
- *
- * - 치는 동안에는 0.5초 멈췄을 때만, 형식이 맞을 때만 묻는다. 두 글자째에 "4자 이상"을
- *   띄우면 아직 다 치지도 않은 사람을 나무라게 된다(비밀번호 확인 칸과 같은 판단).
- * - 칸을 떠날 때는 형식이 틀려도 묻는다. 그때는 다 쳤다는 뜻이라 이유를 알려 준다.
- * - 답이 오는 사이에 값이 바뀌었으면 그 답은 버린다. 늦게 온 옛 답이 지금 값 아래에 붙으면
- *   "쓸 수 있습니다"가 거짓이 된다.
- * - 확인이 실패해도(요청 제한, 서버 오류) 조용히 넘긴다. 제출하면 서버가 어차피 다시 본다.
- * - 커서는 옮기지 않는다. 다음 칸을 치고 있는 사람을 끌어오면 안 된다. */
-const AVAILABLE_TEXT = { username: "쓸 수 있는 아이디예요.", nickname: "쓸 수 있는 닉네임이에요." };
-
-function wireAvailability(id) {
-  const input = document.getElementById(id);
-  let timer = null;
-
-  async function check(evenIfMalformed) {
-    const value = input.value.trim();
-    if (!value) return;
-    if (!evenIfMalformed && !input.checkValidity()) return;
-    try {
-      const r = await api(`/api/auth/availability?${id}=${encodeURIComponent(value)}`);
-      if (input.value.trim() !== value) return;   // 그 사이에 값이 바뀌었다
-      clearFieldMark(id);
-      const box = document.getElementById(id + (r.available ? "Ok" : "Error"));
-      box.textContent = r.available ? "✓ " + AVAILABLE_TEXT[id] : r.reason;
-      box.hidden = false;
-      document.getElementById(id + "Hint").hidden = true;
-      input.classList.toggle("invalid", !r.available);
-    } catch (e) { /* 확인은 없어도 가입은 된다 */ }
-  }
-
-  input.addEventListener("input", () => {
-    // 고치기 시작하면 표시를 거둔다 — 이미 바꾼 값 아래에 옛 결과가 남으면 지금 값의 결과인 줄 안다.
-    clearFieldMark(id);
-    clearTimeout(timer);
-    timer = setTimeout(() => check(false), 500);
-  });
-  input.addEventListener("blur", () => { clearTimeout(timer); check(true); });
-}
 ["username", "nickname"].forEach(wireAvailability);
 
 document.getElementById("recoveryForm").addEventListener("submit", e => {

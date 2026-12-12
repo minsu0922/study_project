@@ -1571,6 +1571,17 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
   padding: 2px 0 2px 10px; margin: 0 0 var(--sp-4); line-height: 1.6;
 }
 
+/* ── 소셜 로그인 (js/social.js) ──
+   버튼 색은 구글이 정한 값이라 테마 변수를 쓰지 않는다. 다크에서도 흰 바탕 그대로다. */
+.social-buttons { display: flex; flex-direction: column; gap: 10px; }
+.social-btn { width: 100%; min-height: 48px; gap: 10px; border: 1px solid #747775; border-radius: 8px; background: #fff; color: #1f1f1f; }
+.social-btn svg { flex: none; }
+@media (hover: hover) { .social-btn:hover { background: #f2f2f2; } }
+.social-box > .meta { margin: 10px 0 0; }
+.social-or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted); font-size: var(--fs-2); }
+.social-or::before, .social-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.social-confirmed { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--text-2); font-size: var(--fs-2); }
+
 /* ── 알림/결과 박스 ── */
 .alert { border-radius: var(--radius); padding: 11px 14px; margin: 12px 0; font-size: var(--fs-3); }
 /* 글자는 --wrong이 아니라 --wrong-fg다. --wrong(#dc2626)을 --wrong-bg 위에 얹으면

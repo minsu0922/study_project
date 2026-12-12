@@ -118,7 +118,7 @@ function renderAdminShell(active = "") {
       </button>
       <!-- 콘솔에는 설정 화면이 없어 테마를 바꾸려면 학습 화면 설정까지 다녀와야 했다 -->
       <button type="button" class="bar-icon" id="barTheme"></button>
-      <span class="who">${escapeHtml(localStorage.getItem(USERNAME_KEY) || "")} · 관리자</span>
+      <span class="who">${escapeHtml(localStorage.getItem(USERNAME_KEY) || localStorage.getItem(NICKNAME_KEY) || "")} · 관리자</span>
       <!-- &nbsp;인 이유: 링크가 flex라 칸 앞의 보통 공백은 지워진다 -->
       <a href="/">← 학습<span class="bar-wide">&nbsp;화면으로</span></a>
       <!-- 콘솔에는 설정 화면이 없어 로그아웃이 띠에 남는다. 사용자 화면 쪽은
@@ -406,7 +406,7 @@ function renderResults(q, r, scope) {
       `#${d.id}`, d.title, `${d.code ? "코드 · " : ""}${DRAFT_STATUS_LABEL[d.status] || d.status}`], null],
     ["문서", r.documents, d => [`/admin/documents.html?edit=${d.id}`, `#${d.id}`, d.title, d.hidden ? "내림" : ""],
       `/admin/documents.html?q=${enc}`],
-    ["사용자", r.users, u => [`/admin/user.html?id=${u.id}`, u.username, u.nickname, ""],
+    ["사용자", r.users, u => [`/admin/user.html?id=${u.id}`, u.username || "소셜 가입", u.nickname, ""],
       `/admin/users.html?q=${enc}`],
   ].filter(([name, section]) => section.items.length && (!keep || name === keep));
   // 범위를 골랐으면 결과 위에 적어 둔다. 칸의 안내 글은 글자를 치는 순간 사라진다

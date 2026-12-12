@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>닉네임 정하기 — csquiz</title>
+<script>
+/* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — 이 화면들에서 유일하게 인라인인 코드다.
+   shell.js는 <body> 끝에서 도는데 거기서 붙이면 다크를 고른 사람도 첫 그림이 라이트로
+   한 번 번쩍인다(FOUC). 눈에 확실히 보이는 결함이라 예외를 하나만 만들었다.
+   나머지 테마 코드(전환 UI·저장·기기 설정 감지)는 전부 shell.js와 style.css에 있다. */
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="shell"></div>
+
+<main class="container narrow">
+  <h1>닉네임만 정하면 끝나요</h1>
+  <div id="message" role="alert" aria-live="assertive"></div>
+
+  <!-- 주소를 직접 쳤거나 10분이 지나 확인 기록이 없는 사람 -->
+  <div class="card" id="expired" hidden>
+    Google 확인이 끝나지 않았거나 시간이 지났어요. 로그인 화면에서 다시 시작해 주세요.
+    <div class="row-actions" style="margin-top:12px"><a class="btn" href="/login.html">로그인 화면으로</a></div>
+  </div>
+
+  <form id="nickForm" class="card signup-form" hidden>
+    <div class="social-confirmed" id="confirmed"></div>
+    <div class="field">
+      <label for="nickname">닉네임</label>
+      <input type="text" id="nickname" required minlength="2" maxlength="12" autocomplete="nickname"
+             aria-describedby="nicknameHint"
+             pattern="[가-힣A-Za-z0-9_]{2,12}" title="2~12자의 한글·영문·숫자·밑줄(_)">
+      <div class="field-hint" id="nicknameHint">한글·영문·숫자·밑줄 2~12자. 다른 사람에게 보이고, 마이페이지에서 바꿀 수 있어요.</div>
+      <div class="field-error" id="nicknameError" hidden></div>
+      <div class="field-ok" id="nicknameOk" role="status" hidden></div>
+    </div>
+    <button type="submit" id="submitBtn" style="width:100%">시작하기</button>
+  </form>
+
+  <div class="warn-note meta" id="haveAccount" hidden>
+    <b>csquiz 계정이 이미 있나요?</b><br>
+    여기서 시작하면 계정이 하나 더 생겨요. 쓰던 계정으로 <a href="/login.html">로그인</a>한 뒤
+    마이페이지에서 Google을 연결해 주세요.
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/field-check.js"></script>
+<script src="/js/social.js"></script>
+<script>
+/* 소셜 계정으로 처음 온 사람의 가입(docs/34). 누구인지는 서버가 세션에 기억하고, 여기서는 닉네임만 보낸다. */
+renderShell({ title: "닉네임 정하기" });
+
+const msg = document.getElementById("message");
+const form = document.getElementById("nickForm");
+const show = (id, on) => { document.getElementById(id).hidden = !on; };
+
+(async () => {
+  try {
+    const { pending } = await api("/api/auth/social");
+    if (!pending) return show("expired", true);
+    document.getElementById("confirmed").innerHTML =
+      `${SOCIAL_LOGO[pending]}<span>${SOCIAL_LABEL[pending]} 계정을 확인했어요.</span>`;
+    form.hidden = false;
+    show("haveAccount", true);
+    wireAvailability("nickname");
+    document.getElementById("nickname").focus();
+  } catch (e) {
+    showErrorAlert(msg, e);
+  }
+})();
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  msg.innerHTML = "";
+  clearFieldMark("nickname");
+  try {
+    const { accessToken } = await api("/api/auth/social/signup", { method: "POST",
+      body: JSON.stringify({ nickname: document.getElementById("nickname").value.trim() }) });
+    setLogin(accessToken, null);
+    location.replace("/");
+  } catch (err) {
+    btn.disabled = false;
+    if (["DISCUSSION_004", "DISCUSSION_010"].includes(err.code)) return showFieldError("nickname", err.message);
+    if (err.code === "SOCIAL_001") {
+      form.hidden = true;
+      show("haveAccount", false);
+      return show("expired", true);
+    }
+    showErrorAlert(msg, err);
+  }
+});
+</script>
+</body>
+</html>
