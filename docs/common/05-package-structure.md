@@ -135,7 +135,7 @@ global(response/exception/config)은 전 계층에서 참조 가능(역참조 �
 ```
 admin
 llm · discussion
-report · bookmark · dailyquiz
+report · bookmark · dailyquiz · inquiry
 review
 quiz
 document

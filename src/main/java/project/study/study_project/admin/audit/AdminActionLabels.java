@@ -50,7 +50,8 @@ final class AdminActionLabels {
             Map.entry("POST /api/admin/generated/publish", "배치로 보내기"),
             Map.entry("POST /api/admin/notices", "공지 등록"),
             Map.entry("PUT /api/admin/notices/{id}", "공지 수정"),
-            Map.entry("DELETE /api/admin/notices/{id}", "공지 삭제")
+            Map.entry("DELETE /api/admin/notices/{id}", "공지 삭제"),
+            Map.entry("POST /api/admin/inquiries/{id}/answer", "문의 답변")
     );
 
     private AdminActionLabels() {

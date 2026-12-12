@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 · 문의 — csquiz</title>
+<script>
+/* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다 — FOUC 방지(review.html의 같은 주석 참고). */
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-shell">
+<div id="shell"></div>
+
+<main class="container admin">
+  <h1>문의</h1>
+  <div id="guard"></div>
+
+  <div id="adminUi" hidden>
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab-btn active" data-answered="false">답할 것</button>
+      <button type="button" class="tab-btn" data-answered="true">답한 것</button>
+    </div>
+    <div id="message" role="alert"></div>
+    <div id="list"></div>
+    <div class="pager" id="pager" hidden></div>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/admin/js/admin-shell.js"></script>
+<script src="/admin/js/admin-table.js"></script>
+<script src="/admin/js/admin-common.js"></script>
+<script>
+/* 문의함 — GET /api/admin/inquiries?answered=&page=, POST /{id}/answer.
+ * 답한 카드는 그 자리에서만 바꾼다. 목록을 다시 그리면 옆 카드에 쓰던 답이 사라진다(reports.html과 같다). */
+const list = document.getElementById("list"), message = document.getElementById("message");
+let answered = "false", page = 0;
+const pager = mountPager(document.getElementById("pager"), p => { page = p; load(); });
+
+function card(q) {
+  const done = !!q.answeredAt;
+  return `<div class="card ${done ? "draft-done" : ""}" id="inquiry-${q.id}">
+    <div style="margin-bottom:6px">
+      <span class="badge ${done ? "green" : "orange"}">${done ? "답함" : "답 전"}</span>
+      <span class="badge gray">${escapeHtml(q.categoryLabel)}</span>
+      <span class="meta">${formatDate(q.createdAt)} ·
+        <a href="/admin/user.html?id=${q.userId}">${escapeHtml(q.nickname || q.username)}</a></span>
+    </div>
+    <div style="white-space:pre-wrap; overflow-wrap:anywhere">${escapeHtml(q.body)}</div>
+    ${done ? `<div class="inquiry-answer"><b>보낸 답 · ${formatDate(q.answeredAt)}</b><p>${escapeHtml(q.answer)}</p></div>` : `
+    <form data-id="${q.id}" style="margin-top:14px">
+      <div class="field"><label for="answer-${q.id}">답 <span class="meta">(보내면 이용자에게 알림이 가요. 보낸 뒤에는 고칠 수 없어요)</span></label>
+        <textarea id="answer-${q.id}" rows="4" maxlength="1000" required></textarea></div>
+      <button type="submit" class="btn">답 보내기</button>
+    </form>`}
+  </div>`;
+}
+
+async function load() {
+  message.innerHTML = "";
+  try {
+    const data = await api("/api/admin/inquiries?" + new URLSearchParams({ answered, page }));
+    if (data.content.length) list.innerHTML = data.content.map(card).join("");
+    else showEmpty(list, answered === "true" ? "답한 문의가 없어요." : "답을 기다리는 문의가 없어요.");
+    pager.update(data);
+  } catch (e) {
+    showErrorAlert(message, e);
+  }
+}
+
+if (initAdminPage("inquiries")) {
+  document.getElementById("tabs").addEventListener("click", e => {
+    const btn = e.target.closest("[data-answered]");
+    if (!btn) return;
+    document.querySelectorAll("#tabs .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    answered = btn.dataset.answered;
+    page = 0;
+    load();
+  });
+  list.addEventListener("submit", async e => {
+    e.preventDefault();
+    const form = e.target, btn = form.querySelector("button");
+    btn.disabled = true;
+    message.innerHTML = "";
+    try {
+      const updated = await api(`/api/admin/inquiries/${form.dataset.id}/answer`, {
+        method: "POST", body: JSON.stringify({ answer: form.querySelector("textarea").value }) });
+      form.closest(".card").outerHTML = card(updated);
+      refreshAdminBadges();
+    } catch (err) {
+      btn.disabled = false;
+      showErrorAlert(message, err);
+    }
+  });
+  load();
+}
+</script>
+</body>
+</html>

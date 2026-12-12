@@ -80,6 +80,7 @@ class StaticPageStructureTest {
             "document.html",
             "documents.html",
             "history.html",
+            "inquiry.html",
             "login.html",
             "map.html",
             "me.html",

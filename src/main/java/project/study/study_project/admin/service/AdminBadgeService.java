@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import project.study.study_project.admin.dto.AdminBadgeCounts;
 import project.study.study_project.discussion.service.CommentReportService;
 import project.study.study_project.discussion.service.PostService;
+import project.study.study_project.inquiry.service.InquiryService;
 import project.study.study_project.llm.domain.TopicKind;
 import project.study.study_project.llm.dto.GeneratedPublishSummary;
 import project.study.study_project.llm.service.GeneratedPublisher;
@@ -33,6 +34,7 @@ public class AdminBadgeService {
     private final ProblemReportService problemReportService;
     private final CommentReportService commentReportService;
     private final PostService postService;
+    private final InquiryService inquiryService;
     /** 설정으로 끄면 빈이 없다. 그때 칩은 숨는다 */
     private final ObjectProvider<GeneratedPublisher> generatedPublisher;
 
@@ -50,6 +52,7 @@ public class AdminBadgeService {
                 topicQueueService.count(TopicKind.CONCEPT),
                 problemReportService.pendingCount(),
                 commentReportService.pendingCount(),
+                inquiryService.pendingCount(),
                 postService.errataPendingCount(),
                 batchEnabled,
                 topicQueueService.count(TopicKind.CODE),

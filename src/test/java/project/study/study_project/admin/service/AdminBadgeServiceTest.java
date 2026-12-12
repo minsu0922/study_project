@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import project.study.study_project.admin.dto.AdminBadgeCounts;
 import project.study.study_project.discussion.service.CommentReportService;
 import project.study.study_project.discussion.service.PostService;
+import project.study.study_project.inquiry.service.InquiryService;
 import project.study.study_project.llm.domain.TopicKind;
 import org.springframework.beans.factory.ObjectProvider;
 import project.study.study_project.llm.dto.GeneratedPublishSummary;
@@ -22,7 +23,7 @@ import static org.mockito.Mockito.when;
 class AdminBadgeServiceTest {
 
     @Test
-    @DisplayName("개수 여덟을 한 응답에 모으고, 문제 대기는 개념과 코드의 합이다")
+    @DisplayName("개수를 한 응답에 모으고, 문제 대기는 개념과 코드의 합이다")
     void collectsAllCounts() {
         LlmProblemService problems = mock(LlmProblemService.class);
         LlmDocumentService documents = mock(LlmDocumentService.class);
@@ -30,6 +31,7 @@ class AdminBadgeServiceTest {
         ProblemReportService reports = mock(ProblemReportService.class);
         CommentReportService comments = mock(CommentReportService.class);
         PostService posts = mock(PostService.class);
+        InquiryService inquiries = mock(InquiryService.class);
         when(problems.pendingCount(false)).thenReturn(5L);
         when(problems.pendingCount(true)).thenReturn(2L);
         when(documents.pendingCount()).thenReturn(1L);
@@ -37,6 +39,7 @@ class AdminBadgeServiceTest {
         when(reports.pendingCount()).thenReturn(3L);
         when(comments.pendingCount()).thenReturn(4L);
         when(posts.errataPendingCount()).thenReturn(6L);
+        when(inquiries.pendingCount()).thenReturn(9L);
         when(topics.count(TopicKind.CODE)).thenReturn(8L);
 
         GeneratedPublisher publisher = mock(GeneratedPublisher.class);
@@ -46,13 +49,13 @@ class AdminBadgeServiceTest {
         when(provider.getIfAvailable()).thenReturn(publisher);
 
         AdminBadgeCounts c = new AdminBadgeService(problems, documents, topics, reports, comments, posts,
-                provider).counts();
+                inquiries, provider).counts();
 
         assertThat(c).extracting(AdminBadgeCounts::problems, AdminBadgeCounts::conceptProblems,
                         AdminBadgeCounts::codeProblems, AdminBadgeCounts::documents, AdminBadgeCounts::topics,
                         AdminBadgeCounts::reports, AdminBadgeCounts::commentReports, AdminBadgeCounts::errata,
-                        AdminBadgeCounts::codeTopics)
-                .containsExactly(7L, 5L, 2L, 1L, 49L, 3L, 4L, 6L, 8L);
+                        AdminBadgeCounts::codeTopics, AdminBadgeCounts::inquiries)
+                .containsExactly(7L, 5L, 2L, 1L, 49L, 3L, 4L, 6L, 8L, 9L);
         assertThat(c.codeNextRunAt().getDayOfWeek()).isEqualTo(java.time.DayOfWeek.SUNDAY);
         assertThat(c.publish().count()).isEqualTo(3);
     }
@@ -65,7 +68,7 @@ class AdminBadgeServiceTest {
 
         AdminBadgeCounts c = new AdminBadgeService(mock(LlmProblemService.class), mock(LlmDocumentService.class),
                 mock(TopicQueueService.class), mock(ProblemReportService.class), mock(CommentReportService.class),
-                mock(PostService.class), provider).counts();
+                mock(PostService.class), mock(InquiryService.class), provider).counts();
 
         assertThat(c.publish().available()).isFalse();
     }
