@@ -2755,7 +2755,7 @@ table.grid td.click-cell:hover { background: var(--primary-soft); cursor: pointe
  * 주면 table-cell이 아니게 되어 표 레이아웃이 깨진다. */
 .row-actions button { padding: 4px 10px; font-size: var(--fs-2); }
 .row-actions button + button, .row-actions button + .btn { margin-left: 6px; }
-.danger { background: var(--danger-solid); }
+.danger { background: var(--danger-solid); color: var(--on-wrong); }
 /* 호버는 한 단계 더 진하게. 라이트에서 --wrong-fg(#b91c1c)는 면색(#a01717)보다
    <밝아서> 눌리는 느낌이 거꾸로 난다 — 어두워지는 쪽으로 섞는다. */
 .danger:hover { background: color-mix(in srgb, var(--danger-solid) 82%, var(--text)); }
