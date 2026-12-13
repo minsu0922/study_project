@@ -134,7 +134,8 @@ eyJhbGciOiJIUzI1NiJ9 . eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIi...} . 3f8a...(서명)
 
 ### 세션은 쓰지 않는다 (Stateless)
 
-- `SessionCreationPolicy.STATELESS` — 서버가 로그인 상태를 기억하지 않는다. 매 요청의 토큰만으로 판단한다.
+- 서버가 로그인 상태를 기억하지 않는다. 매 요청의 토큰만으로 판단한다(`RequestAttributeSecurityContextRepository`).
+- `SessionCreationPolicy.STATELESS`는 쓰지 않는다. 켜면 토큰이 실린 요청마다 세션 번호가 바뀐다. 요청이 한꺼번에 나가는 마이페이지에서 소셜 본인 확인 기록을 잃어 탈퇴가 막혔다(SR #162).
 - 소셜 로그인이 구글에 다녀오는 동안(길어야 10분)에는 세션을 쓴다. 무엇을 하러 갔는지만 적고 로그인 상태는 적지 않는다([34](34-social-login.md)).
 - 그래서 **CSRF 보호는 끈다**(`csrf.disable()`). CSRF 공격은 브라우저가 자동으로 쿠키/세션을 실어 보내기 때문에 생기는데, 우리는 세션 쿠키가 아니라 헤더의 토큰을 쓰므로 해당되지 않는다.
 - 로그인 폼/기본 로그인 화면(`formLogin`, `httpBasic`)도 끈다. 우리는 JSON API로만 로그인한다.
@@ -257,7 +258,7 @@ Spring Security가 막는 경우에도 응답 모양이 다른 API와 똑같아�
 - [x] `PasswordEncoder`(BCrypt) `@Bean`
 - [x] `JwtTokenProvider` — 발급(`createToken`)·검증(`validateToken`)·클레임 추출
 - [x] `JwtAuthenticationFilter` — `Authorization` 헤더 파싱 → SecurityContext 세팅
-- [x] `SecurityConfig` — 경로 규칙 + STATELESS + CSRF off + 두 실패 처리기 등록
+- [x] `SecurityConfig` — 경로 규칙 + 로그인 상태를 세션에 두지 않음 + CSRF off + 두 실패 처리기 등록
 - [x] `AuthService` — 회원가입(중복 검사 → AUTH_001), 로그인(불일치 → AUTH_002)
 - [x] `AuthController` — `/signup`, `/login`
 

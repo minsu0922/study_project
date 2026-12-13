@@ -105,9 +105,7 @@ public class AccountService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.AUTH_002));
 
-        if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
-            throw new BusinessException(ErrorCode.AUTH_002);
-        }
+        requirePassword(user, request.currentPassword());
         user.changePassword(passwordEncoder.encode(request.newPassword()));
         // 인증 쪽이 듣고 refresh 토큰을 전부 끊는다. 이 기기의 토큰도 함께 끊긴다 —
         // 화면이 다시 로그인하게 한다(mypage.html).
@@ -202,9 +200,7 @@ public class AccountService {
     public String issueRecoveryCode(Long userId, String currentPassword) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.AUTH_002));
-        if (!passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
-            throw new BusinessException(ErrorCode.AUTH_002);
-        }
+        requirePassword(user, currentPassword);
         String code = RecoveryCode.generate();
         user.changeRecoveryCodeHash(passwordEncoder.encode(RecoveryCode.normalize(code)));
         log.info("복구 코드 재발급: userId={}", userId);
@@ -223,8 +219,15 @@ public class AccountService {
             if (!socialConfirmed) {
                 throw new BusinessException(ErrorCode.SOCIAL_004);
             }
-        } else if (password == null || !passwordEncoder.matches(password, user.getPasswordHash())) {
-            throw new BusinessException(ErrorCode.AUTH_002);
+        } else {
+            requirePassword(user, password);
+        }
+    }
+
+    /** 이미 로그인한 사람에게 묻는 자리라 로그인의 "아이디 또는 비밀번호" 문구를 쓰지 않는다. 화면에 아이디 칸이 없다. */
+    private void requirePassword(User user, String password) {
+        if (password == null || !passwordEncoder.matches(password, user.getPasswordHash())) {
+            throw new BusinessException(ErrorCode.AUTH_002, "비밀번호가 올바르지 않아요.");
         }
     }
 

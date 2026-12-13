@@ -173,7 +173,9 @@ class SocialLoginIntegrationTest {
     void linkRequiresPassword() throws Exception {
         User user = fixtures.user(Role.USER);
 
-        startLink(user, "wrong").andExpect(status().isUnauthorized()).andExpect(jsonPath("$.error.code").value("AUTH_002"));
+        startLink(user, "wrong").andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.error.code").value("AUTH_002"))
+                .andExpect(jsonPath("$.error.message").value("비밀번호가 올바르지 않아요."));
         startLink(user, null).andExpect(status().isUnauthorized());
 
         visit(urlOf(startLink(user, TestFixtures.PASSWORD)), sub)
@@ -240,6 +242,27 @@ class SocialLoginIntegrationTest {
         entityManager.clear();
         assertThat(userRepository.findById(user.getId())).isEmpty();
         assertThat(socialAccountRepository.findByProviderAndProviderUserId(SocialProvider.GOOGLE, sub)).isEmpty();
+    }
+
+    @Test
+    @DisplayName("세션 번호는 제공자에서 돌아올 때만 바뀐다 — 요청마다 바뀌면 동시에 나간 요청이 본인 확인 기록을 잃는다")
+    void sessionIdChangesOnlyOnReturn() throws Exception {
+        User user = socialOnly();
+        String url = urlOf(startConfirm(user));
+        String before = session.getId();
+        visit(url, sub).andExpect(redirectedUrl("/mypage.html?social=confirmed&by=google#leave"));
+        String after = session.getId();
+        assertThat(after).isNotEqualTo(before);
+
+        mockMvc.perform(as(user, get("/api/me/social"))).andExpect(jsonPath("$.data.confirmed").value(true));
+        assertThat(session.getId()).isEqualTo(after);
+    }
+
+    @Test
+    @DisplayName("로그인하지 않은 요청을 거절할 때 세션을 만들지 않는다")
+    void rejectedRequestCreatesNoSession() throws Exception {
+        MvcResult result = mockMvc.perform(get("/api/me/social")).andExpect(status().isUnauthorized()).andReturn();
+        assertThat(result.getRequest().getSession(false)).isNull();
     }
 
     @Test
