@@ -125,6 +125,12 @@ try {
       <input type="checkbox" id="pwReveal"> 비밀번호 보기
     </label>
 
+    <div class="agree">
+      <!-- 새 탭으로 연다. 이 탭에서 열면 돌아왔을 때 적던 내용이 사라진다 -->
+      <label><input type="checkbox" id="agreed" required>
+        <span>만 14세 이상이고 <a href="/terms.html" target="_blank" rel="noopener">이용약관</a>에 동의해요</span></label>
+      <p class="meta">무엇을 저장하고 언제 지우는지는 <a href="/privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에 적어 뒀어요.</p>
+    </div>
     <button type="submit" id="submitBtn" style="width:100%">가입하기</button>
   </form>
 
@@ -235,7 +241,8 @@ document.getElementById("signupForm").addEventListener("submit", async e => {
   try {
     // 가입 응답이 토큰을 함께 준다. 로그인을 따로 부르면 인증 요청 제한(분당 5회)을 하나 더 써서,
     // 닉네임이 겹쳐 몇 번 실패한 사람은 가입에 성공하고도 로그인이 막혔다.
-    const data = await api("/api/auth/signup", { method: "POST", body: JSON.stringify({ username, password, nickname }) });
+    const data = await api("/api/auth/signup", { method: "POST", body: JSON.stringify({ username, password, nickname,
+      agreed: document.getElementById("agreed").checked }) });
     setLogin(data.tokens.accessToken, username);
     ["signupForm", "signupIntro", "signupHelp"].forEach(id => document.getElementById(id).hidden = true);
     showRecoveryCode(document.getElementById("recoveryCode"), data.recoveryCode);

@@ -14,13 +14,13 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import project.study.study_project.auth.cookie.LoginCookies;
 import project.study.study_project.auth.dto.LoginResponse;
+import project.study.study_project.auth.dto.SocialSignupRequest;
 import project.study.study_project.auth.service.AuthService;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
 import project.study.study_project.global.response.ApiResponse;
 import project.study.study_project.user.domain.SocialProvider;
 import project.study.study_project.user.dto.LoginMethodsResponse;
-import project.study.study_project.user.dto.NicknameRequest;
 import project.study.study_project.user.service.AccountService;
 import project.study.study_project.user.service.SocialAccountService;
 import project.study.study_project.user.support.SocialConfirmation;
@@ -62,7 +62,7 @@ public class SocialController {
     /** 닉네임을 받아 가입을 끝낸다. 쿠키는 아이디 가입과 같게 다룬다(AuthController.signup). */
     @PostMapping("/api/auth/social/signup")
     @ResponseStatus(HttpStatus.CREATED)
-    public ApiResponse<LoginResponse> signup(@Valid @RequestBody NicknameRequest body,
+    public ApiResponse<LoginResponse> signup(@Valid @RequestBody SocialSignupRequest body,
                                              HttpServletRequest request, HttpServletResponse response) {
         PendingSignup pending = PendingSignup.find(request);
         if (pending == null) {

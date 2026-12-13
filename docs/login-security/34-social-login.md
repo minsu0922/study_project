@@ -68,7 +68,7 @@ ALTER TABLE `user` MODIFY COLUMN password_hash VARCHAR(255) NULL;
 | GET | `/api/auth/social` | `providers`는 지금 쓸 수 있는 제공자(화면은 여기 있는 버튼만 그린다), `pending`은 닉네임만 남은 제공자 |
 | GET | `/oauth2/authorization/{provider}` | 구글(`google`)이나 카카오(`kakao`)로 보낸다 |
 | GET | `/login/oauth2/code/{provider}` | 제공자가 돌려보내는 주소 |
-| POST | `/api/auth/social/signup` | 닉네임을 받아 가입을 끝낸다. 요청 제한은 `auth`([09](09-rate-limiting.md)) |
+| POST | `/api/auth/social/signup` | 바디 `{nickname, agreed}`를 받아 가입을 끝낸다. 요청 제한은 `auth`([09](09-rate-limiting.md)) |
 | GET | `/api/me/social` | 내 로그인 방법: 아이디, 비밀번호가 있는지, 연결한 제공자, 본인 확인을 마쳤는지 |
 | POST | `/api/me/social/{provider}/link` | 연결을 시작한다. 바디 `{currentPassword}`, 응답 `{url}`로 화면이 이동한다 |
 | POST | `/api/me/social/{provider}/confirm` | 탈퇴하기 전 본인 확인을 시작한다. 응답 `{url}` |

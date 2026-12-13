@@ -63,11 +63,12 @@ API는 **앱과 서버가 주고받는 창구 목록**이다. 🪟
 
 **Request**
 ```json
-{ "username": "minsu_01", "password": "abcd1234", "nickname": "민수" }
+{ "username": "minsu_01", "password": "abcd1234", "nickname": "민수", "agreed": true }
 ```
 - `username`: 영문·숫자·밑줄 4~20자, 필수, 중복 불가(소문자로 낮춰 저장)
 - `password`: 8자 이상, 영문+숫자 포함, 72바이트까지(영문 72자, 한글 24자)
 - `nickname`: 한글·영문·숫자·밑줄 2~12자, 필수, 중복 불가. 운영진으로 보이는 말(관리자·운영자·admin 등)은 받지 않는다
+- `agreed`: 만 14세 이상이고 이용약관에 동의했는지. `true`가 아니거나 빠지면 400
 
 **Response 201**
 ```json

@@ -1,5 +1,6 @@
 package project.study.study_project.auth.dto;
 
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import project.study.study_project.user.support.NicknameRule;
@@ -36,7 +37,12 @@ public record SignupRequest(
         // 흐름이 끊기고, 닉네임 없는 계정이 계속 쌓인다. 규칙은 NicknameRequest와 같다.
         @NotBlank(message = "닉네임은 필수예요.")
         @Pattern(regexp = NicknameRule.PATTERN, message = NicknameRule.MESSAGE)
-        String nickname
+        String nickname,
+
+        // 만 14세 이상이고 이용약관에 동의했는가. 동의 없이는 계정이 생기지 않아 따로 저장하지 않는다 —
+        // 가입 시각이 곧 동의한 시각이다. 값을 안 보내면 false라 거절된다.
+        @AssertTrue(message = AGREE_MESSAGE)
+        boolean agreed
 ) {
 
     /*
@@ -46,4 +52,5 @@ public record SignupRequest(
      */
     public static final String USERNAME_PATTERN = "^[A-Za-z0-9_]{4,20}$";
     public static final String USERNAME_MESSAGE = "아이디는 영문·숫자·밑줄(_)로 4~20자여야 해요.";
+    public static final String AGREE_MESSAGE = "만 14세 이상인지와 이용약관 동의를 확인해 주세요.";
 }

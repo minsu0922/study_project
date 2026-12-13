@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 처리방침 — csquiz</title>
+<script>
+/* 저장된 테마를 CSS가 오기 전에 <html>에 붙인다(이유는 review.html의 같은 자리 주석). */
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="shell"></div>
+
+<!-- 저장하는 것, 지우는 때, 쓰는 외부 서비스가 바뀌면 이 글도 같은 PR에서 고친다(docs/login-security/06).
+     [대괄호] 자리는 공개하기 전에 채운다. -->
+<main class="container policy">
+  <h1>개인정보 처리방침</h1>
+  <p class="meta">시행일 [공개하는 날]</p>
+  <div class="policy-short"><b>짧게 말하면</b>
+    <ul>
+      <li>이메일, 이름, 전화번호를 받지 않아요.</li>
+      <li>탈퇴하면 계정과 학습 기록을 바로 지워요.</li>
+      <li>광고에 쓰거나 다른 곳에 팔지 않아요.</li>
+    </ul>
+  </div>
+
+  <h2>1. 무엇을 저장하나요</h2>
+  <p>가입하고 문제를 푸는 데 꼭 필요한 것만 저장해요.</p>
+  <dl>
+    <div><dt>아이디로 가입</dt>
+      <dd>아이디, 닉네임, 비밀번호, 복구 코드, 가입한 때. 비밀번호와 복구 코드는 원래 글자를 알 수 없게 바꿔 저장해요.</dd>
+      <dd>쓰는 곳: 로그인, 본인 확인, 글쓴이 표시</dd>
+      <dd>지우는 때: 탈퇴할 때</dd></div>
+    <div><dt>Google·카카오로 가입</dt>
+      <dd>두 회사가 회원마다 붙인 번호, 닉네임, 가입한 때</dd>
+      <dd>쓰는 곳: 로그인, 본인 확인, 글쓴이 표시</dd>
+      <dd>지우는 때: 탈퇴할 때. 회원 번호는 연결을 끊을 때도 지워요</dd></div>
+    <div><dt>학습 기록</dt>
+      <dd>푼 문제와 답, 복습 일정, 북마크, 코스와 노선도 진행</dd>
+      <dd>쓰는 곳: 복습 추천, 진도 표시</dd>
+      <dd>지우는 때: 탈퇴할 때</dd></div>
+    <div><dt>글과 활동</dt>
+      <dd>글, 댓글, 좋아요, 신고, 문제 제보, 문의, 알림</dd>
+      <dd>쓰는 곳: 커뮤니티 운영, 문의 답변</dd>
+      <dd>지우는 때: 탈퇴할 때. 글과 댓글은 이름을 떼고 남겨요</dd></div>
+    <div><dt>이용 정지</dt>
+      <dd>정지 기간과 이유</dd>
+      <dd>쓰는 곳: 규칙을 어긴 회원의 글쓰기 제한</dd>
+      <dd>지우는 때: 탈퇴할 때</dd></div>
+    <div><dt>접속 주소(IP)</dt>
+      <dd>접속한 기기의 인터넷 주소</dd>
+      <dd>쓰는 곳: 짧은 시간에 너무 많은 요청 막기</dd>
+      <dd>지우는 때: 몇 분 안에 저절로</dd></div>
+  </dl>
+
+  <h2>2. 어떻게 지우나요</h2>
+  <p>탈퇴하면 데이터베이스에서 바로 지우고, 되살릴 수 없어요. 로그인 유지 정보는 길어도 14일 뒤에 사라져요.</p>
+
+  <h2>3. 다른 회사가 함께 다루나요</h2>
+  <p>개인정보를 다른 곳에 넘기지 않아요. 사이트를 움직이는 데 아래 회사의 서비스를 써요.</p>
+  <ul>
+    <li>Amazon Web Services: 서버와 데이터베이스 운영(서울)</li>
+    <li>Google, 카카오: 그 계정으로 로그인할 때 본인 확인</li>
+    <li>jsDelivr: 글꼴과 그림 도구 내려받기. 이때 접속 주소가 전달돼요.</li>
+  </ul>
+
+  <h2>4. 브라우저에 남는 것</h2>
+  <ul>
+    <li>로그인 유지 쿠키: 14일</li>
+    <li>Google·카카오 로그인 쿠키: 브라우저를 닫을 때까지</li>
+    <li>로그인 정보, 닉네임, 화면 설정: 브라우저 저장소</li>
+  </ul>
+  <p>브라우저 설정에서 지우거나 막을 수 있어요. 막으면 로그인이 유지되지 않아요. 광고나 추적용 쿠키는 쓰지 않아요.</p>
+
+  <h2>5. 내 정보를 보고, 고치고, 지우려면</h2>
+  <p>닉네임과 비밀번호 바꾸기, 탈퇴는 <a href="/mypage.html">마이페이지</a>에서 바로 할 수 있어요. 그 밖의 열람, 수정, 삭제, 처리 정지는 <a href="/inquiry.html">문의하기</a>나 아래 연락처로 요청해 주세요.</p>
+
+  <h2>6. 만 14세 미만</h2>
+  <p>만 14세 미만은 가입할 수 없어요. 가입한 사실을 알게 되면 계정을 지워요.</p>
+
+  <h2>7. 개인정보 보호책임자</h2>
+  <ul>
+    <li>이름: [운영자 이름]</li>
+    <li>연락처: [운영용 이메일]</li>
+  </ul>
+  <p>다른 기관의 도움이 필요하면 개인정보침해 신고센터(국번 없이 118)에 상담할 수 있어요.</p>
+
+  <h2>8. 내용이 바뀌면</h2>
+  <p>바뀌기 7일 전부터 <a href="/notices.html">공지사항</a>에 올려요.</p>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script>renderShell({ title: "개인정보 처리방침" });</script>
+</body>
+</html>

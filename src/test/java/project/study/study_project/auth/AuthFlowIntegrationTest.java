@@ -20,6 +20,7 @@ import project.study.study_project.user.domain.Role;
 import project.study.study_project.user.domain.User;
 import project.study.study_project.user.repository.UserRepository;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -78,7 +79,7 @@ class AuthFlowIntegrationTest {
 
     private String signupBody(String username, String password, String nickname) {
         return """
-                {"username":"%s","password":"%s","nickname":"%s"}""".formatted(username, password, nickname);
+                {"username":"%s","password":"%s","nickname":"%s","agreed":true}""".formatted(username, password, nickname);
     }
 
     private MvcResult signup(String username, String password) throws Exception {
@@ -108,6 +109,17 @@ class AuthFlowIntegrationTest {
                 .role(Role.ADMIN)
                 .build());
         return jwtTokenProvider.createToken(admin.getId(), Role.ADMIN);
+    }
+
+    @Test
+    @DisplayName("나이와 약관 동의를 확인하지 않으면 가입되지 않는다 — 값을 빼고 보내도 같다")
+    void signupNeedsAgreement() throws Exception {
+        String agreed = signupBody(freshUsername(), "password1", freshNickname());
+        for (String body : List.of(agreed.replace("true", "false"), agreed.replace(",\"agreed\":true", ""))) {
+            mockMvc.perform(post("/api/auth/signup").contentType(MediaType.APPLICATION_JSON).content(body))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.error.fieldErrors[0].field").value("agreed"));
+        }
     }
 
     @Test

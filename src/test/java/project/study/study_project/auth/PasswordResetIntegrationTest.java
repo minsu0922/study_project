@@ -128,7 +128,7 @@ class PasswordResetIntegrationTest {
     }
 
     private SignupResponse signup() {
-        return authService.signup(new SignupRequest("reset" + key(), TestFixtures.PASSWORD, "닉" + key()));
+        return authService.signup(new SignupRequest("reset" + key(), TestFixtures.PASSWORD, "닉" + key(), true));
     }
 
     private String key() {
