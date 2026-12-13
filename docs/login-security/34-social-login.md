@@ -100,6 +100,8 @@ ALTER TABLE `user` MODIFY COLUMN password_hash VARCHAR(255) NULL;
 ### 로컬에서 해 보기
 
 `bootRun`으로 띄우면 키가 없는 제공자는 연습용 확인 화면(`PracticeProvider`)으로 간다. 연습 계정 둘과 취소가 있어 가입부터 탈퇴까지 해 본다.
+IntelliJ 실행 버튼은 Gradle을 거치지 않는다. 공유 실행 구성 「StudyProjectApplication (local)」에는 `SPRING_PROFILES_ACTIVE=dev`가 들어 있다.
+직접 만든 실행 구성에는 이 값을 넣어야 버튼이 보인다. 진짜 키도 `gradle.properties`에서 오지 않으므로 실행 구성의 환경변수에 `KAKAO_CLIENT_ID` 같은 이름으로 넣는다.
 키를 넣은 제공자는 진짜로 간다. 연습용 화면은 `dev` 프로필에서만 뜨므로 운영에는 없다.
 연습 계정은 진짜 계정과 번호가 달라서, 키를 넣은 뒤에는 그 회원으로 다시 들어갈 수 없다.
 
