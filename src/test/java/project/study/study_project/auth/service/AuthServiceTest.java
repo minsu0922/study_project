@@ -80,7 +80,7 @@ class AuthServiceTest {
         void duplicateUsernameFails() {
             when(userRepository.existsByUsername("tester")).thenReturn(true);
 
-            assertThatThrownBy(() -> authService.signup(new SignupRequest("tester", "password1", "테스터")))
+            assertThatThrownBy(() -> authService.signup(new SignupRequest("tester", "password1", "테스터", true)))
                     .isInstanceOf(BusinessException.class)
                     .extracting("errorCode").isEqualTo(ErrorCode.AUTH_001);
             verify(userRepository, never()).save(any());
@@ -92,7 +92,7 @@ class AuthServiceTest {
             when(userRepository.existsByUsername("tester")).thenReturn(false);
             when(userRepository.existsByNickname("테스터")).thenReturn(true);
 
-            assertThatThrownBy(() -> authService.signup(new SignupRequest("tester", "password1", "테스터")))
+            assertThatThrownBy(() -> authService.signup(new SignupRequest("tester", "password1", "테스터", true)))
                     .isInstanceOf(BusinessException.class)
                     .extracting("errorCode").isEqualTo(ErrorCode.DISCUSSION_004);
             verify(userRepository, never()).save(any());
@@ -109,7 +109,7 @@ class AuthServiceTest {
             when(jwtTokenProvider.createToken(1L, Role.USER)).thenReturn("access-token");
             when(refreshTokenStore.issue(eq(1L), any(Duration.class))).thenReturn("refresh-token");
 
-            SignupResponse response = authService.signup(new SignupRequest("tester", "password1", "테스터"));
+            SignupResponse response = authService.signup(new SignupRequest("tester", "password1", "테스터", true));
 
             assertThat(saved.getValue().getNickname()).as("가입할 때 받은 닉네임을 저장한다").isEqualTo("테스터");
             assertThat(response.id()).isEqualTo(1L);
@@ -126,7 +126,7 @@ class AuthServiceTest {
         void reservedNicknameFails() {
             when(userRepository.existsByUsername("tester")).thenReturn(false);
 
-            assertThatThrownBy(() -> authService.signup(new SignupRequest("tester", "password1", "관리자")))
+            assertThatThrownBy(() -> authService.signup(new SignupRequest("tester", "password1", "관리자", true)))
                     .isInstanceOf(BusinessException.class)
                     .extracting("errorCode").isEqualTo(ErrorCode.DISCUSSION_010);
             verify(userRepository, never()).saveAndFlush(any());
@@ -145,7 +145,7 @@ class AuthServiceTest {
             when(userRepository.saveAndFlush(any(User.class)))
                     .thenThrow(new org.springframework.dao.DataIntegrityViolationException("uk_user_nickname"));
 
-            assertThatThrownBy(() -> authService.signup(new SignupRequest("tester", "password1", "테스터")))
+            assertThatThrownBy(() -> authService.signup(new SignupRequest("tester", "password1", "테스터", true)))
                     .isInstanceOf(BusinessException.class)
                     .extracting("errorCode").isEqualTo(ErrorCode.DISCUSSION_004);
         }
@@ -160,7 +160,7 @@ class AuthServiceTest {
             when(userRepository.saveAndFlush(any(User.class)))
                     .thenThrow(new org.springframework.dao.DataIntegrityViolationException("uk_user_username"));
 
-            assertThatThrownBy(() -> authService.signup(new SignupRequest("tester", "password1", "테스터")))
+            assertThatThrownBy(() -> authService.signup(new SignupRequest("tester", "password1", "테스터", true)))
                     .isInstanceOf(BusinessException.class)
                     .extracting("errorCode").isEqualTo(ErrorCode.AUTH_001);
         }

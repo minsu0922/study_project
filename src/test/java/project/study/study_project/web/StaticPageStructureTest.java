@@ -91,6 +91,7 @@ class StaticPageStructureTest {
             "path.html",
             "paths.html",
             "post.html",
+            "privacy.html",
             "problems.html",
             "quiz.html",
             "reset-password.html",
@@ -98,7 +99,8 @@ class StaticPageStructureTest {
             "settings.html",
             "signup.html",
             "social-signup.html",
-            "stamps.html");
+            "stamps.html",
+            "terms.html");
 
     /**
      * 옛 주소를 새 화면으로 넘기기만 하는 파일 — 메뉴·테마가 없으므로 위 규칙에서 뺀다.

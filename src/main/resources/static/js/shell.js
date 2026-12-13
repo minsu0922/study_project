@@ -459,6 +459,11 @@ function footerHtml(items) {
         ${items.map(m => `<a href="${m.href}">${escapeHtml(menuLabel(m))}</a>`).join("")}
         <a href="/inquiry.html">문의하기</a>
       </nav>
+      <nav class="shell-foot-links" aria-label="약관과 개인정보">
+        <span class="shell-foot-label">약관과 개인정보</span>
+        <a href="/terms.html">이용약관</a>
+        <a href="/privacy.html"><b>개인정보 처리방침</b></a>
+      </nav>
       <div class="shell-foot-links">
         <span class="shell-foot-label">만든 곳</span>
         <a href="https://github.com/minsu0922/study_project" target="_blank" rel="noopener">GitHub 저장소 ↗</a>

@@ -336,7 +336,7 @@ class SocialLoginIntegrationTest {
     private ResultActions signup(String nickname) throws Exception {
         return mockMvc.perform(post("/api/auth/social/signup").session(session)
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(Map.of("nickname", nickname))));
+                .content(objectMapper.writeValueAsString(Map.of("nickname", nickname, "agreed", true))));
     }
 
     private ResultActions startLink(User user, String password) throws Exception {

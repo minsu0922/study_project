@@ -38,6 +38,12 @@ try {
       <div class="field-error" id="nicknameError" hidden></div>
       <div class="field-ok" id="nicknameOk" role="status" hidden></div>
     </div>
+    <div class="agree">
+      <!-- 새 탭으로 연다. 이 탭에서 열면 돌아왔을 때 적던 내용이 사라진다 -->
+      <label><input type="checkbox" id="agreed" required>
+        <span>만 14세 이상이고 <a href="/terms.html" target="_blank" rel="noopener">이용약관</a>에 동의해요</span></label>
+      <p class="meta">무엇을 저장하고 언제 지우는지는 <a href="/privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에 적어 뒀어요.</p>
+    </div>
     <button type="submit" id="submitBtn" style="width:100%">시작하기</button>
   </form>
 
@@ -84,7 +90,8 @@ form.addEventListener("submit", async e => {
   clearFieldMark("nickname");
   try {
     const { accessToken } = await api("/api/auth/social/signup", { method: "POST",
-      body: JSON.stringify({ nickname: document.getElementById("nickname").value.trim() }) });
+      body: JSON.stringify({ nickname: document.getElementById("nickname").value.trim(),
+        agreed: document.getElementById("agreed").checked }) });
     setLogin(accessToken, null);
     location.replace("/");
   } catch (err) {

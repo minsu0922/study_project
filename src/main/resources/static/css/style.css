@@ -920,7 +920,7 @@ body {
 /* 넓은 화면에서는 헤더와 같이 양 끝에 맞춘다 — 소개는 왼쪽 끝, 링크 두 묶음은 오른쪽 끝.
    좌우 여백(32px)이 헤더와 같아서 브랜드끼리, 계정과 "만든 곳"끼리 세로로 줄이 맞는다. */
 @media (min-width: 768px) {
-  .shell-foot-inner { grid-template-columns: minmax(0, 1fr) auto auto; gap: 56px; padding: 32px; }
+  .shell-foot-inner { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 40px; padding: 32px; }
   .shell-foot-about { max-width: 520px; }
 }
 
@@ -4668,3 +4668,24 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .inquiry-answer { margin-top: 12px; padding: 14px 16px; border-radius: var(--radius-lg); background: var(--primary-soft); }
 .inquiry-item .inquiry-answer { margin: 0 0 18px; }
 .inquiry-answer b { display: block; margin-bottom: 4px; color: var(--primary-dark); }
+
+/* 가입 동의(signup.html, social-signup.html) */
+.agree { margin-bottom: var(--sp-4); }
+.signup-form .agree label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-3); font-weight: 400; cursor: pointer; }
+.agree input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--primary); }
+.agree .meta { margin: 0; }
+/* .card a(본문 색, 밑줄 없음)를 이기려고 :not까지 쓴다 */
+.signup-form .agree a:not(.btn) { color: var(--primary-dark); text-decoration: underline; }
+
+/* 이용약관(terms.html)과 개인정보 처리방침(privacy.html) */
+.policy { max-width: 720px; font-size: var(--fs-3); line-height: 1.7; color: var(--text-2); word-break: keep-all; overflow-wrap: anywhere; }
+.policy h1 { margin-bottom: var(--sp-1); color: var(--text); }
+.policy h2 { margin: 32px 0 10px; font-size: var(--fs-4); color: var(--text); }
+.policy p { margin: 0 0 10px; }
+.policy ul { display: grid; gap: 6px; margin: 0 0 10px; padding-left: 18px; }
+.policy-short { margin: var(--sp-4) 0; padding: var(--sp-4); border-radius: var(--radius); background: var(--primary-soft); }
+.policy-short b, .policy dt { color: var(--text); font-weight: 700; }
+.policy-short ul { margin: var(--sp-2) 0 0; }
+.policy dl { margin: 0; }
+.policy dl > div { padding: 12px 0; border-top: 1px solid var(--border); }
+.policy dd { margin: 0; font-size: 14px; }

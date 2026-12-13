@@ -471,7 +471,7 @@ class UserSuspensionIntegrationTest {
                 .andExpect(status().isOk());
 
         mockMvc.perform(post("/api/auth/signup").contentType("application/json")
-                        .content("{\"username\":\"%s\",\"password\":\"Password123!\",\"nickname\":\"%s\"}".formatted(username, nickname)))
+                        .content("{\"username\":\"%s\",\"password\":\"Password123!\",\"nickname\":\"%s\",\"agreed\":true}".formatted(username, nickname)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.username").value(username));
     }
