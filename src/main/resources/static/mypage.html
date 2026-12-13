@@ -231,7 +231,10 @@ async function showLoginMethods() {
   } catch (e) { return; }
 
   if (!me.hasPassword) {
-    document.querySelectorAll("[data-needs-password], #pwPanel, #recoveryPanel").forEach(el => { el.hidden = true; });
+    document.querySelectorAll("[data-needs-password], #pwPanel, #recoveryPanel").forEach(el => {
+      el.hidden = true;
+      delete el.dataset.panel;   // 옛 주소(#password)로도 열리지 않게 한다
+    });
     document.getElementById("accountLabel").textContent = "로그인";
     showAccountLine(me.linked.map(p => SOCIAL[p].name).join(", "));
     // 비밀번호 칸을 감추기만 하면 required가 남아 탈퇴 버튼이 안 눌린다

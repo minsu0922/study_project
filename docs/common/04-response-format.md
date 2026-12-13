@@ -89,7 +89,7 @@ public record FieldError(String field, String reason) {}
 | `COMMON_429` | 429 | 요청 횟수 초과(rate limit) — `Retry-After` 헤더 동반, [09](../login-security/09-rate-limiting.md) |
 | `COMMON_500` | 500 | 서버 내부 오류 |
 | `AUTH_001` | 409 | 아이디 중복 |
-| `AUTH_002` | 401 | 로그인 실패(이메일/비번 불일치) |
+| `AUTH_002` | 401 | 로그인 실패(아이디나 비밀번호 불일치), 로그인한 뒤 다시 물은 비밀번호가 틀림 |
 | `AUTH_003` | 401 | 토큰 없음/만료/위조 |
 | `AUTH_004` | 403 | 권한 부족 |
 | `AUTH_005` | 401 | 리프레시 토큰이 유효하지 않음 → 다시 로그인 ([06](../login-security/06-security-jwt.md)) |
