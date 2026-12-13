@@ -61,6 +61,8 @@
     -->
     <option name="SPRING_BOOT_MAIN_CLASS" value="project.study.study_project.StudyProjectApplication" />
     <envs>
+      <!-- bootRun처럼 개발 프로필로 띄운다. 빠지면 구글·카카오 연습용 화면과 SQL 로그가 없다(docs/34). -->
+      <env name="SPRING_PROFILES_ACTIVE" value="dev" />
       <!-- HS384 서명이라 384비트(48바이트) 이상이어야 한다. 짧으면 JwtTokenProvider 생성 단계에서 터진다. -->
       <env name="JWT_SECRET" value="csquiz-local-development-only-signing-key-not-used-in-production-0123456789" />
       <!-- AdminAccountInitializer가 ADMIN 계정이 하나도 없을 때 이 비밀번호로 admin을 만든다. -->
