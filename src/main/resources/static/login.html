@@ -45,11 +45,6 @@ try {
   <div class="card" id="finishing" role="status" hidden>로그인하고 있어요…</div>
 
   <form id="loginForm" class="card">
-    <!-- 쓸 수 있는 소셜 로그인이 있을 때만 열린다(js/social.js). 키를 넣지 않은 서버에서는 안 보인다 -->
-    <div class="social-box" id="socialBox" hidden>
-      <div class="social-buttons"></div>
-      <div class="social-or">또는 아이디로</div>
-    </div>
     <div class="field">
       <label for="username">아이디</label>
       <!-- autocomplete=username: 브라우저 비밀번호 관리자가 "이 칸이 아이디"임을 알아야
@@ -69,6 +64,11 @@ try {
       <input type="checkbox" id="pwReveal"> 비밀번호 보기
     </label>
     <button type="submit" id="submitBtn" style="width:100%">로그인</button>
+    <!-- 쓸 수 있는 소셜 로그인이 있을 때만 열린다(js/social.js). 키를 넣지 않은 서버에서는 안 보인다 -->
+    <div class="social-box" id="socialBox" hidden>
+      <div class="social-or">또는</div>
+      <div class="social-buttons"></div>
+    </div>
   </form>
 
   <!-- 아래 두 줄은 <로그인하려는 사람에게만> 할 말이라 폼과 운명을 같이한다.
