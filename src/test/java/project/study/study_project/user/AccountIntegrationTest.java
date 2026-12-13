@@ -242,6 +242,22 @@ class AccountIntegrationTest {
     }
 
     @Test
+    @DisplayName("관리자는 스스로 탈퇴할 수 없다 — 마지막 관리자가 사라지지 않게")
+    void adminCannotWithdraw() throws Exception {
+        User admin = userRepository.save(User.builder()
+                .username("adm" + UUID.randomUUID().toString().substring(0, 8))
+                .passwordHash(passwordEncoder.encode(지금비밀번호)).role(Role.ADMIN).build());
+
+        mockMvc.perform(delete("/api/me")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtTokenProvider.createToken(admin.getId(), Role.ADMIN))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("password", 지금비밀번호))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error.code").value("USER_005"));
+        assertThat(userRepository.existsById(admin.getId())).isTrue();
+    }
+
+    @Test
     @DisplayName("비밀번호가 틀리면 탈퇴되지 않는다")
     void withdrawRejectsWrongPassword() throws Exception {
         mockMvc.perform(delete("/api/me")

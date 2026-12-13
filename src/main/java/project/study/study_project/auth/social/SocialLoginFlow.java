@@ -20,9 +20,8 @@ import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.endpoint.OAuth2AuthorizationRequest;
 import org.springframework.stereotype.Component;
 import org.springframework.web.util.UriUtils;
-import project.study.study_project.auth.cookie.RefreshTokenCookie;
+import project.study.study_project.auth.cookie.LoginCookies;
 import project.study.study_project.auth.dto.LoginResponse;
-import project.study.study_project.auth.gate.AdminGateCookie;
 import project.study.study_project.auth.service.AuthService;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.user.domain.SocialProvider;
@@ -47,8 +46,7 @@ public class SocialLoginFlow {
     private final SocialClients clients;
     private final SocialAccountService socialAccountService;
     private final AuthService authService;
-    private final RefreshTokenCookie refreshTokenCookie;
-    private final AdminGateCookie adminGateCookie;
+    private final LoginCookies loginCookies;
 
     /** 키가 없으면 아무것도 켜지 않는다. 그때 {@code /oauth2/**}는 없는 주소(404)다. */
     public void configure(HttpSecurity http) throws Exception {
@@ -92,8 +90,7 @@ public class SocialLoginFlow {
         if (tokens.refreshToken() == null) {
             return loginPage("unavailable", provider.id());
         }
-        adminGateCookie.issue(request, response, tokens.accessToken());
-        refreshTokenCookie.issue(request, response, tokens.refreshToken());
+        loginCookies.issue(request, response, tokens);
         return loginPage("done", provider.id());
     }
 

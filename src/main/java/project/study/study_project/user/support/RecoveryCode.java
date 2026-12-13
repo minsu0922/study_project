@@ -1,5 +1,8 @@
 package project.study.study_project.user.support;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
+import project.study.study_project.user.domain.User;
+
 import java.security.SecureRandom;
 
 /**
@@ -18,8 +21,19 @@ public final class RecoveryCode {
     private RecoveryCode() {
     }
 
+    /**
+     * 회원에게 새 코드를 준다. 전에 받은 코드는 이 순간부터 통하지 않는다.
+     *
+     * @return 원문. 회원에게는 해시만 남으므로 이때 한 번만 보여 줄 수 있다
+     */
+    public static String issueTo(User user, PasswordEncoder encoder) {
+        String code = generate();
+        user.changeRecoveryCodeHash(encoder.encode(normalize(code)));
+        return code;
+    }
+
     /** 사람에게 보여 줄 모양(XXXX-XXXX-XXXX-XXXX-XXXX). */
-    public static String generate() {
+    static String generate() {
         StringBuilder sb = new StringBuilder();
         for (int g = 0; g < GROUPS; g++) {
             if (g > 0) {

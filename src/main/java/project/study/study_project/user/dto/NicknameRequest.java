@@ -2,6 +2,7 @@ package project.study.study_project.user.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import project.study.study_project.user.support.NicknameRule;
 
 /**
  * 닉네임 설정 요청.
@@ -10,8 +11,7 @@ import jakarta.validation.constraints.Pattern;
  */
 public record NicknameRequest(
         @NotBlank(message = "닉네임을 입력해 주세요.")
-        @Pattern(regexp = "^[가-힣A-Za-z0-9_]{2,12}$",
-                message = "닉네임은 2~12자의 한글·영문·숫자·밑줄만 쓸 수 있어요.")
+        @Pattern(regexp = NicknameRule.PATTERN, message = NicknameRule.MESSAGE)
         String nickname
 ) {
 }

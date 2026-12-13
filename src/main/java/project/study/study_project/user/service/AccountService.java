@@ -23,20 +23,9 @@ import project.study.study_project.user.repository.UserRepository;
 import java.util.List;
 
 /**
- * 내 계정 관리 — 비밀번호 변경과 탈퇴 (2026-09-08).
+ * 내 계정 관리 — 닉네임·비밀번호 변경, 복구 코드 발급, 탈퇴. 비밀번호를 잊은 사람의 재설정은 {@code AuthService}가 한다.
  *
- * <h2>왜 이제야 생겼나</h2>
- *
- * <p>기능 점검(docs/IMPROVEMENTS.md 2026-09-07)에서 3순위로 나왔다. 한 번 정한
- * 비밀번호를 <b>바꿀 수도, 계정을 지울 수도 없었다.</b>
- *
- * <h2>비밀번호 <b>찾기</b>는 여기 없다</h2>
- *
- * <p>이메일을 안 받으므로 재설정 메일을 보낼 곳이 없다 — 미룬 것이 아니라 지금 구조에서
- * <b>불가능</b>하다. 소셜 로그인이 붙으면 그 계정 자체가 복구 경로가 되므로 그때 함께
- * 정한다. 화면은 이 사실을 숨기지 않고 적는다.
- *
- * <h2>둘 다 지금 비밀번호를 요구한다</h2>
+ * <h2>비밀번호 변경과 탈퇴는 본인인지 다시 묻는다</h2>
  *
  * <p>토큰이 있다는 것은 "이 브라우저가 로그인했다"이지 "지금 앉아 있는 사람이 본인이다"가
  * 아니다. 잠깐 자리를 비운 사이 남이 만지면, 확인이 없을 때 비밀번호가 바뀌어 계정을
@@ -77,13 +66,9 @@ public class AccountService {
     @Transactional
     public String changeNickname(Long userId, String nickname) {
         User user = userRepository.getAuthenticated(userId);
-        // 운영진으로 보이는 이름은 관리자만 쓴다 — 가입과 같은 목록이다(NicknameRule).
-        if (user.getRole() != Role.ADMIN && NicknameRule.isReserved(nickname)) {
-            throw new BusinessException(ErrorCode.DISCUSSION_010);
-        }
-        if (userRepository.existsByNicknameAndIdNot(nickname, userId)) {
-            throw new BusinessException(ErrorCode.DISCUSSION_004);
-        }
+        NicknameRule.findProblem(nickname, user, userRepository).ifPresent(problem -> {
+            throw new BusinessException(problem);
+        });
         try {
             user.changeNickname(nickname);
             userRepository.saveAndFlush(user);
@@ -170,17 +155,11 @@ public class AccountService {
     /**
      * 관리자가 시키는 탈퇴. 지우는 것은 본인 탈퇴와 같다 — 계정과 학습 기록은 지워지고,
      * 쓴 글과 댓글은 "탈퇴한 사용자"의 것으로 남는다. 같은 아이디로 다시 가입할 수 있다.
-     *
-     * <p>관리자 계정은 받지 않는다. 먼저 사용자로 내려야 한다 — 두 단계를 거치게 해서
-     * 관리자가 실수로 자기나 다른 관리자를 지우는 일을 막는다.
      */
     @Transactional
     public void withdrawByAdmin(Long actorId, Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.USER_001));
-        if (user.getRole() == Role.ADMIN) {
-            throw new BusinessException(ErrorCode.USER_005);
-        }
         deleteAccount(user);
         log.info("강제 탈퇴: userId={} by={}", userId, actorId);
     }
@@ -201,8 +180,7 @@ public class AccountService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.AUTH_002));
         requirePassword(user, currentPassword);
-        String code = RecoveryCode.generate();
-        user.changeRecoveryCodeHash(passwordEncoder.encode(RecoveryCode.normalize(code)));
+        String code = RecoveryCode.issueTo(user, passwordEncoder);
         log.info("복구 코드 재발급: userId={}", userId);
         return code;
     }
@@ -231,14 +209,22 @@ public class AccountService {
         }
     }
 
-    /** 지우는 순서가 곧 제약 조건이다. 이유는 {@link #withdraw} 주석에 있다. */
+    /**
+     * 지우는 순서가 곧 제약 조건이다. 이유는 {@link #withdraw} 주석에 있다.
+     *
+     * <p>관리자 계정은 스스로도, 남이 시켜도 지우지 않는다. 자기 권한은 스스로 내릴 수 없어(USER_003)
+     * 마지막 관리자가 사라지는 일도 함께 막는다.
+     */
     private void deleteAccount(User user) {
+        if (user.getRole() == Role.ADMIN) {
+            throw new BusinessException(ErrorCode.USER_005);
+        }
         Long userId = user.getId();
         socialAccountRepository.findByUserIdOrderById(userId).forEach(account -> eventPublisher.publishEvent(
                 new SocialDisconnected(account.getProvider(), account.getProviderUserId())));
         dataCleaners.forEach(cleaner -> cleaner.deleteFor(userId));
         userRepository.delete(user);
-        userRepository.flush();
-        eventPublisher.publishEvent(new AccountDeleted(userId));   // 여기서 SQL을 확정한다 — 성공으로 돌아간 뒤에 제약 위반이 터지지 않게
+        userRepository.flush();   // 여기서 SQL을 확정한다 — 성공으로 돌아간 뒤에 제약 위반이 터지지 않게
+        eventPublisher.publishEvent(new AccountDeleted(userId));
     }
 }

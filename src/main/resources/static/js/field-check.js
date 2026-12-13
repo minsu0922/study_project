@@ -1,5 +1,58 @@
-/* 아이디·닉네임 칸의 오류 표시와 「쓸 수 있는지」 확인 — 가입(signup.html)과 소셜 가입의 닉네임 화면이 함께 쓴다.
- * 칸 id가 x면 xHint·xError·xOk 상자가 아래에 있어야 한다. */
+/* 계정 입력 칸 — 가입·로그인·재설정·마이페이지가 함께 쓴다. 규칙은 서버(NicknameRule, PasswordRule)와 같다. */
+
+/** 닉네임 칸에 형식 규칙을 건다. */
+function applyNicknameRule(input) {
+  Object.assign(input, { required: true, minLength: 2, maxLength: 12, pattern: "[가-힣A-Za-z0-9_]{2,12}",
+    title: "2~12자의 한글·영문·숫자·밑줄(_)" });
+}
+
+const PASSWORD_RULES = {
+  length: v => v.length >= 8,
+  letter: v => /[A-Za-z]/.test(v),
+  digit: v => /\d/.test(v),
+};
+
+/** 새 비밀번호로 쓸 수 없는 이유. 쓸 수 있으면 빈 문자열이다. */
+function passwordProblem(value) {
+  if (!Object.values(PASSWORD_RULES).every(ok => ok(value))) return "8자 이상, 영문과 숫자를 함께 넣어 주세요.";
+  // 서버가 쓰는 BCrypt는 72바이트까지만 본다
+  if (new TextEncoder().encode(value).length > 72) return "비밀번호가 너무 길어요. 영문은 72자, 한글은 24자까지 쓸 수 있어요.";
+  return "";
+}
+
+/**
+ * 새 비밀번호와 확인 칸. 규칙에 안 맞거나 서로 다르면 setCustomValidity로 제출을 막는다 —
+ * 화면의 글과 브라우저의 판단이 같은 사실을 말하게 된다.
+ * 서로 다르다는 말은 확인 칸에 손을 댄 뒤부터 한다. 아직 다 치지도 않은 사람을 나무라지 않는다.
+ *
+ * @param error 서로 다를 때 여는 상자
+ * @returns 제출 직전에 한 번 더 보는 함수. 보내도 되면 true
+ */
+function wireNewPassword(pw, pw2, error) {
+  let touched = false;
+  function check() {
+    const mismatch = pw2.value !== "" && pw.value !== pw2.value;
+    pw.setCustomValidity(passwordProblem(pw.value));
+    pw2.setCustomValidity(mismatch ? "비밀번호가 서로 달라요." : "");
+    error.hidden = !(mismatch && touched);
+    pw2.classList.toggle("invalid", mismatch && touched);
+  }
+  pw.addEventListener("input", check);
+  pw2.addEventListener("input", () => { touched = true; check(); });
+  return () => {
+    touched = true;
+    check();
+    return pw.reportValidity() && pw2.reportValidity();
+  };
+}
+
+/** 「비밀번호 보기」(#pwReveal) — 칸을 모두 함께 여닫는다. 하나만 열면 지금 보이는 것이 어느 칸인지 되묻게 된다. */
+function wirePasswordReveal(...inputs) {
+  document.getElementById("pwReveal").addEventListener("change", e =>
+    inputs.forEach(el => { el.type = e.target.checked ? "text" : "password"; }));
+}
+
+/* [오류 표시와 「쓸 수 있는지」 확인] 칸 id가 x면 xHint·xError·xOk 상자가 아래에 있어야 한다. */
 
 function showFieldError(fieldId, text) {
   const input = document.getElementById(fieldId);

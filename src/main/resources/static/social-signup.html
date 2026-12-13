@@ -33,9 +33,7 @@ try {
     <div class="social-confirmed" id="confirmed"></div>
     <div class="field">
       <label for="nickname">닉네임</label>
-      <input type="text" id="nickname" required minlength="2" maxlength="12" autocomplete="nickname"
-             aria-describedby="nicknameHint"
-             pattern="[가-힣A-Za-z0-9_]{2,12}" title="2~12자의 한글·영문·숫자·밑줄(_)">
+      <input type="text" id="nickname" required autocomplete="nickname" aria-describedby="nicknameHint">
       <div class="field-hint" id="nicknameHint">한글·영문·숫자·밑줄 2~12자. 다른 사람에게 보이고, 마이페이지에서 바꿀 수 있어요.</div>
       <div class="field-error" id="nicknameError" hidden></div>
       <div class="field-ok" id="nicknameOk" role="status" hidden></div>
@@ -70,6 +68,7 @@ const show = (id, on) => { document.getElementById(id).hidden = !on; };
     document.getElementById("linkTarget").textContent = SOCIAL[pending].object;
     form.hidden = false;
     show("haveAccount", true);
+    applyNicknameRule(document.getElementById("nickname"));
     wireAvailability("nickname");
     document.getElementById("nickname").focus();
   } catch (e) {

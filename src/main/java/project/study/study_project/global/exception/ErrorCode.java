@@ -148,7 +148,7 @@ public enum ErrorCode {
     USER_003("USER_003", HttpStatus.BAD_REQUEST, "내 권한은 바꿀 수 없어요."),
     // 409인 이유: 요청 자체는 받을 수 있는 것이고, 지금 정지 중이라는 상태와 부딪힌다.
     USER_004("USER_004", HttpStatus.CONFLICT, "정지 중인 사용자는 관리자로 올릴 수 없어요. 정지를 먼저 풀어 주세요."),
-    USER_005("USER_005", HttpStatus.BAD_REQUEST, "관리자 계정은 탈퇴시킬 수 없어요. 먼저 사용자로 내려 주세요."),
+    USER_005("USER_005", HttpStatus.BAD_REQUEST, "관리자 계정은 탈퇴할 수 없어요. 먼저 다른 관리자가 사용자로 내려야 해요."),
     NOTICE_001("NOTICE_001", HttpStatus.NOT_FOUND, "공지를 찾을 수 없어요."),
     NOTICE_002("NOTICE_002", HttpStatus.BAD_REQUEST, "팝업 기간이 맞지 않아요."),
     INQUIRY_001("INQUIRY_001", HttpStatus.NOT_FOUND, "문의를 찾을 수 없어요."),
