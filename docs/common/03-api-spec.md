@@ -645,8 +645,8 @@ dev-notes `notice-board` 모듈을 REST로 옮겼다(#83). 본문은 글자 그�
 | POST | `/api/me/comment-reports` | ✓ | 댓글 신고 `{commentId, reason, detail}` → 201, 접수증 `{id, status}`만 돌려준다 |
 | POST | `/api/me/post-reports` | ✓ | 글 신고 `{postId, reason, detail}` → 201, 접수증 `{id, status}`. 글쓴이 정보는 신고함(관리자)에만 실린다 |
 | GET | `/api/admin/comment-reports?status=` | 🛡️ | 신고함(글·댓글 한 목록). 한 줄의 `targetType`이 `POST`·`COMMENT`를 가르고, `targetUsername`·`targetSuspended`로 글쓴이와 정지 여부를 싣는다 |
-| POST | `/api/admin/posts/{id}/hide` · `/restore` | 🛡️ | 글 가림·복구. 가리면 그 글의 대기 신고가 모두 닫힌다 |
-| POST | `/api/admin/comments/{id}/hide` · `/restore` | 🛡️ | 댓글 가림·복구 |
+| POST | `/api/admin/posts/{id}/hide` · `/restore` | 🛡️ | 글 가림·복구. 가리면 그 글의 대기 신고가 모두 닫히고, 쓴 사람에게 `CONTENT_HIDDEN` 알림이 간다 |
+| POST | `/api/admin/comments/{id}/hide` · `/restore` | 🛡️ | 댓글 가림·복구. 가리면 쓴 사람에게 `CONTENT_HIDDEN` 알림이 간다 |
 | POST | `/api/admin/comment-reports/{id}/dismiss` | 🛡️ | 신고 기각 `{note}` — 대상은 그대로 두고 그 신고만 닫는다 |
 | GET | `/api/admin/errata-posts?unanswered=&page=` | 🛡️ | 말머리가 "오류 지적"인 글(본문 전문, 문제 id·제목 포함). `unanswered=true`(기본)면 운영진 댓글이 없는 글만 온다. 한 줄의 `staffReplied`가 운영진이 답했는지를 싣는다 |
 | GET | `/api/admin/errata-posts/pending-count` | 🛡️ | 운영진 댓글이 없는 "오류 지적" 글 수 `{count}`. 제보 메뉴의 배지에 합친다 |

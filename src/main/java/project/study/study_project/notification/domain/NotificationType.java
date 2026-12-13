@@ -13,5 +13,7 @@ public enum NotificationType {
     /** 알림을 신청한 공사 중 역이 열렸다 */
     STATION_OPENED,
     /** 보낸 문의에 운영자가 답했다 */
-    INQUIRY_ANSWERED
+    INQUIRY_ANSWERED,
+    /** 내가 쓴 글이나 댓글을 관리자가 가렸다 */
+    CONTENT_HIDDEN
 }

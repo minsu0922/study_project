@@ -253,6 +253,27 @@ class CommentReportIntegrationTest {
     }
 
     @Test
+    @DisplayName("글이나 댓글을 가리면 쓴 사람에게 알림이 간다. 이미 가린 것을 또 가려도 한 번뿐이다")
+    void hideNotifiesAuthor() throws Exception {
+        User writer = fixtures.user(Role.USER);
+        Post own = fixtures.post(fixtures.problem(), writer.getId(), PostCategory.QUESTION, "가려질 글", "본문");
+        Comment ownComment = commentRepository.saveAndFlush(
+                Comment.of(savePost().getId(), writer.getId(), null, "가려질 댓글"));
+        String admin = fixtures.bearer(Role.ADMIN);
+        for (String path : List.of("posts/" + own.getId(), "posts/" + own.getId(), "comments/" + ownComment.getId())) {
+            mockMvc.perform(post("/api/admin/" + path + "/hide").header("Authorization", admin))
+                    .andExpect(status().isOk());
+        }
+
+        mockMvc.perform(get("/api/me/notifications").header("Authorization", fixtures.bearer(writer)))
+                .andExpect(jsonPath("$.data.content.length()").value(2))
+                .andExpect(jsonPath("$.data.content[0].message").value(
+                        "내가 쓴 댓글이 규칙에 어긋나 가려졌어요. 잘못된 조치라면 문의해 주세요: 신고될 글"))
+                .andExpect(jsonPath("$.data.content[1].type").value("CONTENT_HIDDEN"))
+                .andExpect(jsonPath("$.data.content[1].link").value("/inquiry.html"));
+    }
+
+    @Test
     @DisplayName("글 가림·복구는 관리자만 한다")
     void postModerationIsAdminOnly() throws Exception {
         Long postId = savePost().getId();
