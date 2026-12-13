@@ -24,6 +24,8 @@ import project.study.study_project.global.common.Texts;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
 import project.study.study_project.global.response.PageResponse;
+import project.study.study_project.notification.domain.NotificationType;
+import project.study.study_project.notification.service.NotificationService;
 import project.study.study_project.quiz.domain.Problem;
 import project.study.study_project.quiz.repository.ProblemRepository;
 import project.study.study_project.report.domain.ReportStatus;
@@ -50,6 +52,7 @@ public class CommentReportService {
     private final DiscussionRepository discussionRepository;
     private final ProblemRepository problemRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     /* ── 학습자 ───────────────────────────────────────────── */
 
@@ -122,6 +125,9 @@ public class CommentReportService {
         if (comment.getStatus() == CommentStatus.DELETED) {
             throw new BusinessException(ErrorCode.DISCUSSION_006);
         }
+        if (comment.isVisible()) {   // 이미 가린 것을 또 눌러도 알림은 한 번만 간다
+            notifyHidden(comment.getUserId(), "댓글", requirePost(comment.getPostId()));
+        }
         comment.hide();
         int accepted = reportRepository.acceptPendingOf(
                 commentId, ReportStatus.PENDING, ReportStatus.ACCEPTED, LocalDateTime.now());
@@ -146,6 +152,9 @@ public class CommentReportService {
         Post post = requirePost(postId);
         if (post.isDeleted()) {
             throw new BusinessException(ErrorCode.DISCUSSION_006);
+        }
+        if (post.isVisible()) {
+            notifyHidden(post.getUserId(), "글", post);
         }
         post.hide();
         int accepted = reportRepository.acceptPendingOfPost(
@@ -179,6 +188,13 @@ public class CommentReportService {
     }
 
     /* ── 내부 ─────────────────────────────────────────────── */
+
+    /** 가린 글은 열어도 내용이 없어, 이의를 보낼 수 있는 문의 화면으로 잇는다(이용약관 4번). */
+    private void notifyHidden(Long authorId, String what, Post post) {
+        notificationService.notify(authorId, null, NotificationType.CONTENT_HIDDEN,
+                "내가 쓴 " + what + "이 규칙에 어긋나 가려졌어요. 잘못된 조치라면 문의해 주세요: " + post.getTitle(),
+                "/inquiry.html");
+    }
 
     /** 화면은 자기 글에 신고 버튼을 내지 않지만 주소는 직접 부를 수 있다. 내리고 싶으면 지우면 된다. */
     private void rejectOwn(Long userId, Long authorId) {
