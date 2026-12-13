@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import project.study.study_project.auth.cookie.LoginCookies;
 import project.study.study_project.auth.cookie.RefreshTokenCookie;
 import project.study.study_project.auth.dto.AvailabilityResponse;
 import project.study.study_project.auth.dto.LoginRequest;
@@ -21,7 +22,6 @@ import project.study.study_project.auth.dto.LoginResponse;
 import project.study.study_project.auth.dto.RefreshRequest;
 import project.study.study_project.auth.dto.SignupRequest;
 import project.study.study_project.auth.dto.SignupResponse;
-import project.study.study_project.auth.gate.AdminGateCookie;
 import project.study.study_project.auth.service.AuthService;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
@@ -40,17 +40,7 @@ public class AuthController {
 
     private final AuthService authService;
 
-    /**
-     * 관리 화면 출입증 쿠키 — 로그인·재발급에 붙이고 로그아웃에 지운다.
-     *
-     * <p><b>왜 서비스가 아니라 컨트롤러가 다루나.</b> 쿠키는 HTTP의 물건이지 인증 로직의
-     * 물건이 아니다. {@code AuthService}는 지금 "누구인지 확인하고 토큰을 만든다"만 알면
-     * 되는데, 여기에 {@code HttpServletResponse}를 들여보내면 서비스가 웹 계층에 묶여
-     * 테스트도 어려워진다. 컨트롤러가 <b>토큰을 쿠키로 옮겨 담는</b> 일만 한다.
-     */
-    private final AdminGateCookie adminGateCookie;
-
-    /** refresh 토큰은 응답 본문이 아니라 이 쿠키로 나간다. 다루는 자리가 컨트롤러인 이유는 위와 같다. */
+    private final LoginCookies loginCookies;
     private final RefreshTokenCookie refreshTokenCookie;
 
     /**
@@ -83,8 +73,7 @@ public class AuthController {
                                               HttpServletRequest httpRequest,
                                               HttpServletResponse httpResponse) {
         SignupResponse response = authService.signup(request);
-        adminGateCookie.issue(httpRequest, httpResponse, response.tokens().accessToken());
-        refreshTokenCookie.issue(httpRequest, httpResponse, response.tokens().refreshToken());
+        loginCookies.issue(httpRequest, httpResponse, response.tokens());
         return ApiResponse.ok(response);
     }
 
@@ -101,8 +90,7 @@ public class AuthController {
                                             HttpServletRequest httpRequest,
                                             HttpServletResponse httpResponse) {
         LoginResponse response = authService.login(request);
-        adminGateCookie.issue(httpRequest, httpResponse, response.accessToken());
-        refreshTokenCookie.issue(httpRequest, httpResponse, response.refreshToken());
+        loginCookies.issue(httpRequest, httpResponse, response);
         return ApiResponse.ok(response);
     }
 
@@ -119,10 +107,9 @@ public class AuthController {
             throw new BusinessException(ErrorCode.AUTH_005);
         }
         LoginResponse response = authService.refresh(refreshToken);
-        refreshTokenCookie.issue(httpRequest, httpResponse, response.refreshToken());
         // 출입증도 함께 갱신한다. 안 하면 access 토큰 수명(1시간)이 지나는 순간 관리 화면이
         // 404가 되는데, 정작 API는 재발급으로 멀쩡히 돈다 — 원인을 짐작하기 어려운 상태다.
-        adminGateCookie.issue(httpRequest, httpResponse, response.accessToken());
+        loginCookies.issue(httpRequest, httpResponse, response);
         return ApiResponse.ok(response);
     }
 
@@ -149,8 +136,7 @@ public class AuthController {
         if (refreshToken != null) {
             authService.logout(refreshToken);
         }
-        adminGateCookie.clear(httpRequest, httpResponse);
-        refreshTokenCookie.clear(httpRequest, httpResponse);
+        loginCookies.clear(httpRequest, httpResponse);
         return ApiResponse.ok();
     }
 

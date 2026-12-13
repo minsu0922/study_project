@@ -81,7 +81,7 @@
 | created_at | DATETIME(6) | NOT NULL | |
 
 - 인덱스: `uk_user_email (email)`
-- 비밀번호 정책(검증): 8자 이상, 영문+숫자 포함 (Validation 계층에서 검사, DB엔 해시만).
+- 비밀번호 정책(검증): 8자 이상, 영문+숫자 포함, 72바이트까지 (Validation 계층에서 검사, DB엔 해시만).
 
 ### Document
 | 컬럼 | 타입 | 제약 | 비고 |

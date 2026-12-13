@@ -12,9 +12,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import project.study.study_project.auth.cookie.RefreshTokenCookie;
+import project.study.study_project.auth.cookie.LoginCookies;
 import project.study.study_project.auth.dto.LoginResponse;
-import project.study.study_project.auth.gate.AdminGateCookie;
 import project.study.study_project.auth.service.AuthService;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
@@ -37,8 +36,7 @@ public class SocialController {
     private final AuthService authService;
     private final AccountService accountService;
     private final SocialAccountService socialAccountService;
-    private final AdminGateCookie adminGateCookie;
-    private final RefreshTokenCookie refreshTokenCookie;
+    private final LoginCookies loginCookies;
 
     /**
      * @param providers 지금 쓸 수 있는 제공자. 화면은 여기 있는 버튼만 그린다
@@ -73,8 +71,7 @@ public class SocialController {
         LoginResponse tokens = authService.signupWithSocial(
                 pending.provider(), pending.providerUserId(), body.nickname());
         PendingSignup.clear(request);
-        adminGateCookie.issue(request, response, tokens.accessToken());
-        refreshTokenCookie.issue(request, response, tokens.refreshToken());
+        loginCookies.issue(request, response, tokens);
         return ApiResponse.ok(tokens);
     }
 

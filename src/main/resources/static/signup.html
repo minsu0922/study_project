@@ -70,21 +70,15 @@ try {
       <!-- 토론에서 글쓴이로 보이는 이름이다(V21). 아이디와 따로 받는 이유: 로그인 아이디를
            그대로 보여 주면 남이 그 아이디로 로그인을 시도할 수 있다. 가입할 때 받는 이유:
            글을 쓰다 말고 닉네임을 정하게 하면 흐름이 끊긴다. -->
-      <input type="text" id="nickname" required minlength="2" maxlength="12" autocomplete="nickname"
-             aria-describedby="nicknameHint"
-             pattern="[가-힣A-Za-z0-9_]{2,12}" title="2~12자의 한글·영문·숫자·밑줄(_)">
+      <input type="text" id="nickname" required autocomplete="nickname" aria-describedby="nicknameHint">
       <div class="field-hint" id="nicknameHint">한글·영문·숫자·밑줄 2~12자. 다른 사람에게 보이는 이름이에요.</div>
       <div class="field-error" id="nicknameError" hidden></div>
       <div class="field-ok" id="nicknameOk" role="status" hidden></div>
     </div>
     <div class="field">
       <label for="password">비밀번호</label>
-      <!-- 서버(SignupRequest)와 <같은 정규식>이다. 아이디에는 pattern이 있는데 비밀번호에는
-           없어서, 규칙이 라벨에만 적혀 있고 어긋난 값은 서버를 다녀와야 알 수 있었다.
-           앞을 내다보는 검사(?=...)는 HTML pattern에서도 그대로 동작한다. -->
       <input type="password" id="password" required autocomplete="new-password"
-             pattern="(?=.*[A-Za-z])(?=.*\d).{8,}"
-             title="8자 이상, 영문과 숫자를 함께 넣어 주세요" aria-describedby="pwRules pwLostNote">
+             aria-describedby="pwRules pwLostNote">
       <!-- 규칙 셋을 따로 적고, 치는 동안 채워진 것부터 ✓로 바꾼다(아래 checkPasswordRules).
            전에는 규칙이 라벨에만 있어서 "abc"를 쳐도 아무 말이 없었고 제출해야 알 수 있었다.
            아이디·닉네임은 입력 도중에 알려 주는데 이 칸만 달랐다. -->
@@ -177,42 +171,24 @@ if (isLoggedIn()) {
   });
 }
 
-/* 두 비밀번호가 같은지 본다.
- *
- * <입력하는 동안>에도 검사하지만, 두 번째 칸에 손을 댄 뒤부터만 한다. 처음부터 켜면
- * 첫 글자를 치자마자 "서로 다릅니다"가 떠서, 아직 다 치지도 않은 사람을 나무라게 된다.
- *
- * 브라우저의 setCustomValidity도 함께 쓴다. 그래야 폼 제출이 실제로 막히고,
- * 화면의 글과 브라우저의 판단이 <같은 사실>을 말하게 된다. */
 const pw = document.getElementById("password");
 const pw2 = document.getElementById("password2");
-const pw2Error = document.getElementById("pw2Error");
-let pw2Touched = false;
+const passwordReady = wireNewPassword(pw, pw2, document.getElementById("pw2Error"));
+wirePasswordReveal(pw, pw2);
+applyNicknameRule(document.getElementById("nickname"));
 
-function checkPasswordMatch() {
-  const mismatch = pw2.value !== "" && pw.value !== pw2.value;
-  pw2.setCustomValidity(mismatch ? "비밀번호가 서로 달라요." : "");
-  pw2Error.hidden = !(mismatch && pw2Touched);
-  pw2.classList.toggle("invalid", mismatch && pw2Touched);
-}
-
-/* 비밀번호 규칙 셋을 하나씩 본다. 정규식은 서버(SignupRequest)의 것을 셋으로 쪼갠 것이다.
+/* 비밀번호 규칙 셋(PASSWORD_RULES)을 하나씩 본다.
  *
  * 치는 동안에는 채워진 것만 ✓로 바꾸고, 안 채워진 것은 회색으로 둔다 — 첫 글자를 치자마자
  * 빨간 줄 셋이 뜨면 아직 다 치지도 않은 사람을 나무라게 된다. 칸을 떠났는데도 남은 것이
  * 있으면 그때 ✕로 바꾼다(비밀번호 확인 칸, 아이디 확인과 같은 판단). */
-const PW_RULES = {
-  length: v => v.length >= 8,
-  letter: v => /[A-Za-z]/.test(v),
-  digit: v => /\d/.test(v),
-};
 let pwLeft = false;   // 비밀번호 칸을 한 번이라도 떠났는가
 
 function checkPasswordRules() {
   const value = pw.value;
   let allMet = true;
   document.querySelectorAll("#pwRules li").forEach(li => {
-    const met = PW_RULES[li.dataset.rule](value);
+    const met = PASSWORD_RULES[li.dataset.rule](value);
     allMet = allMet && met;
     li.classList.toggle("met", met);
     li.classList.toggle("unmet", !met && pwLeft && value !== "");
@@ -222,21 +198,6 @@ function checkPasswordRules() {
 
 pw.addEventListener("input", checkPasswordRules);
 pw.addEventListener("blur", () => { pwLeft = true; checkPasswordRules(); });
-
-pw2.addEventListener("input", () => { pw2Touched = true; checkPasswordMatch(); });
-// 첫 칸을 나중에 고치는 경우도 있다 — 그때도 판단이 따라와야 한다.
-pw.addEventListener("input", checkPasswordMatch);
-
-/* 두 비밀번호 칸을 함께 여닫는다.
- *
- * type을 바꾸는 것이 값에는 영향을 주지 않는다 — 브라우저가 같은 input의 value를 그대로 든다.
- * autocomplete는 그대로 두는데, new-password는 <칸의 역할>을 말하는 값이라 보이는지 여부와
- * 무관하다. 열어 둔 채로 제출해도 문제될 것이 없어 되돌리지 않는다. */
-document.getElementById("pwReveal").addEventListener("change", e => {
-  const type = e.target.checked ? "text" : "password";
-  pw.type = type;
-  pw2.type = type;
-});
 
 /* 서버 오류 코드 → 고쳐야 할 칸. 여기 없는 코드(요청 제한 등)는 맨 위 알림으로 간다. */
 const FIELD_OF_ERROR = { AUTH_001: "username", DISCUSSION_004: "nickname", DISCUSSION_010: "nickname" };
@@ -259,14 +220,9 @@ document.getElementById("signupForm").addEventListener("submit", async e => {
 
   // 서버에 보내기 전에 한 번 더 본다. 입력 중 검사만 믿으면, 붙여넣기처럼
   // input 이벤트를 거치지 않는 경로로 어긋난 값이 그대로 나갈 수 있다.
-  pw2Touched = true;
   pwLeft = true;
   checkPasswordRules();
-  checkPasswordMatch();
-  if (pw.value !== pw2.value) {
-    pw2.focus();
-    return;
-  }
+  if (!passwordReady()) return;
 
   btn.disabled = true;
   msg.innerHTML = "";

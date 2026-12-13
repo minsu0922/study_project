@@ -76,15 +76,12 @@ public class AuthService {
     @Transactional(readOnly = true)
     public AvailabilityResponse checkNickname(String raw) {
         String nickname = raw == null ? "" : raw.trim();
-        if (!nickname.matches(SignupRequest.NICKNAME_PATTERN)) {
-            return AvailabilityResponse.no(SignupRequest.NICKNAME_MESSAGE);
+        if (!nickname.matches(NicknameRule.PATTERN)) {
+            return AvailabilityResponse.no(NicknameRule.MESSAGE);
         }
-        if (NicknameRule.isReserved(nickname)) {
-            return AvailabilityResponse.no(ErrorCode.DISCUSSION_010.getDefaultMessage());
-        }
-        return userRepository.existsByNickname(nickname)
-                ? AvailabilityResponse.no(ErrorCode.DISCUSSION_004.getDefaultMessage())
-                : AvailabilityResponse.ok();
+        return NicknameRule.findProblem(nickname, null, userRepository)
+                .map(problem -> AvailabilityResponse.no(problem.getDefaultMessage()))
+                .orElseGet(AvailabilityResponse::ok);
     }
 
     /**
@@ -105,8 +102,7 @@ public class AuthService {
                 .role(Role.USER)
                 .build();
         user.changeNickname(request.nickname());
-        String recoveryCode = RecoveryCode.generate();
-        user.changeRecoveryCodeHash(passwordEncoder.encode(RecoveryCode.normalize(recoveryCode)));
+        String recoveryCode = RecoveryCode.issueTo(user, passwordEncoder);
 
         User saved;
         try {
@@ -143,13 +139,9 @@ public class AuthService {
     }
 
     private void requireNicknameFree(String nickname) {
-        if (NicknameRule.isReserved(nickname)) {
-            throw new BusinessException(ErrorCode.DISCUSSION_010);
-        }
-        // 닉네임도 유일해야 한다 — 토론에서 두 사람이 같은 이름으로 보이면 구분할 수 없다.
-        if (userRepository.existsByNickname(nickname)) {
-            throw new BusinessException(ErrorCode.DISCUSSION_004);
-        }
+        NicknameRule.findProblem(nickname, null, userRepository).ifPresent(problem -> {
+            throw new BusinessException(problem);
+        });
     }
 
     /**
@@ -171,8 +163,7 @@ public class AuthService {
 
         user.changePassword(passwordEncoder.encode(request.newPassword()));
         refreshTokenStore.revokeAll(user.getId());
-        String next = RecoveryCode.generate();
-        user.changeRecoveryCodeHash(passwordEncoder.encode(RecoveryCode.normalize(next)));
+        String next = RecoveryCode.issueTo(user, passwordEncoder);
         log.info("복구 코드로 비밀번호 재설정: userId={}", user.getId());   // 값은 남기지 않는다
         return new RecoveryCodeResponse(next);
     }

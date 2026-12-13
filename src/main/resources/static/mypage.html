@@ -59,8 +59,7 @@ try {
         <form id="nickForm">
           <div class="field">
             <label for="nickInput">닉네임 (2~12자, 한글·영문·숫자·밑줄)</label>
-            <input type="text" id="nickInput" required minlength="2" maxlength="12"
-                   pattern="[가-힣A-Za-z0-9_]{2,12}" autocomplete="nickname">
+            <input type="text" id="nickInput" required autocomplete="nickname">
           </div>
           <button type="submit" id="nickSubmit">닉네임 저장</button>
         </form>
@@ -79,9 +78,7 @@ try {
           </div>
           <div class="field">
             <label for="newPw">새 비밀번호 (8자 이상, 영문+숫자 포함)</label>
-            <input type="password" id="newPw" required autocomplete="new-password"
-                   pattern="(?=.*[A-Za-z])(?=.*\d).{8,}"
-                   title="8자 이상, 영문과 숫자를 함께 넣어 주세요">
+            <input type="password" id="newPw" required autocomplete="new-password">
           </div>
           <div class="field">
             <label for="newPw2">새 비밀번호 확인</label>
@@ -157,6 +154,7 @@ try {
 
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
+<script src="/js/field-check.js"></script>
 <script src="/js/buu.js"></script>
 <script src="/js/social.js"></script>
 <script>
@@ -418,6 +416,7 @@ async function wireNickname() {
   const input = document.getElementById("nickInput");
   const msg = document.getElementById("nickMessage");
   const btn = document.getElementById("nickSubmit");
+  applyNicknameRule(input);
 
   document.getElementById("nickForm").addEventListener("submit", async e => {
     e.preventDefault();
@@ -453,10 +452,6 @@ async function wireNickname() {
 /**
  * 비밀번호 변경.
  *
- * <p>확인 칸 검사는 가입 화면과 <b>같은 방식</b>이다 — 두 번째 칸에 손을 댄 뒤부터만
- * 말하고, 브라우저의 setCustomValidity로 제출 자체를 막는다. 화면의 글과 브라우저의
- * 판단이 같은 사실을 말하게 하려는 것이다(signup.html 주석).
- *
  * <p>성공하면 <b>폼을 지운다.</b> 값이 남아 있으면 "저장이 된 건가" 싶어 한 번 더 누르게
  * 되는데, 두 번째 누름은 지금 비밀번호가 이미 바뀌었으므로 실패한다 — 성공 뒤에 실패
  * 메시지를 보는 흐름이 된다.
@@ -465,30 +460,14 @@ function wirePasswordChange() {
   const cur = document.getElementById("curPw");
   const pw = document.getElementById("newPw");
   const pw2 = document.getElementById("newPw2");
-  const err = document.getElementById("pw2Error");
   const msg = document.getElementById("pwMessage");
   const btn = document.getElementById("pwSubmit");
-  let touched = false;
-
-  function match() {
-    const 다름 = pw2.value !== "" && pw.value !== pw2.value;
-    pw2.setCustomValidity(다름 ? "비밀번호가 서로 달라요." : "");
-    err.hidden = !(다름 && touched);
-    pw2.classList.toggle("invalid", 다름 && touched);
-  }
-  pw2.addEventListener("input", () => { touched = true; match(); });
-  pw.addEventListener("input", match);
-
-  // 칸 셋을 함께 여닫는다 — 하나만 열면 "지금 보이는 게 어느 칸이지"를 되묻게 된다.
-  document.getElementById("pwReveal").addEventListener("change", e => {
-    const type = e.target.checked ? "text" : "password";
-    [cur, pw, pw2].forEach(el => el.type = type);
-  });
+  const passwordReady = wireNewPassword(pw, pw2, document.getElementById("pw2Error"));
+  wirePasswordReveal(cur, pw, pw2);
 
   document.getElementById("pwForm").addEventListener("submit", async e => {
     e.preventDefault();
-    touched = true; match();
-    if (pw.value !== pw2.value) { pw2.focus(); return; }
+    if (!passwordReady()) return;
 
     btn.disabled = true;
     msg.innerHTML = "";
@@ -496,8 +475,7 @@ function wirePasswordChange() {
       await api("/api/me/password", { method: "PATCH", body: JSON.stringify({
         currentPassword: cur.value, newPassword: pw.value }) });
       // 값을 지운다 — 위 주석 참고
-      [cur, pw, pw2].forEach(el => { el.value = ""; el.classList.remove("invalid"); });
-      err.hidden = true;
+      [cur, pw, pw2].forEach(el => { el.value = ""; });
       msg.innerHTML = `<div class="alert" style="background:var(--correct-bg); color:var(--correct-fg)">
         비밀번호를 바꿨어요. 새 비밀번호로 다시 로그인해 주세요.</div>`;
       // 서버가 이 계정의 refresh 토큰을 전부 끊었다. 그대로 두면 한 시간 안에 까닭 없이 로그아웃된다.

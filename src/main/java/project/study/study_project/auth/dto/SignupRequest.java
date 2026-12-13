@@ -2,6 +2,8 @@ package project.study.study_project.auth.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import project.study.study_project.user.support.NicknameRule;
+import project.study.study_project.user.support.PasswordRule;
 
 /**
  * 회원가입 요청 바디 — API 스펙(docs/03) 기준.
@@ -14,8 +16,6 @@ import jakarta.validation.constraints.Pattern;
  *       이 프로젝트는 이미 한글 경로 때문에 빌드가 깨지는 문제를 겪고 있다(CLAUDE.md).
  *       하이픈을 뺀 것은 나중에 아이디가 주소에 들어갈 때 구분자와 헷갈리지 않게 하려는 것.
  *   <li>비밀번호 규칙(8자 이상 + 영문·숫자 포함)의 근거는 docs/06 참고.
- *   <li>정규식 {@code (?=.*[A-Za-z])}: 영문자 최소 1개, {@code (?=.*\d)}: 숫자 최소 1개,
- *       {@code .{8,}}: 전체 길이 8 이상. (?=...)는 "앞을 내다보는" 검사라 위치를 소비하지 않는다.
  * </ul>
  *
  * <p>대문자를 <b>막지 않고 받아서 소문자로 낮춰</b> 저장한다({@code AuthService}) —
@@ -29,16 +29,13 @@ public record SignupRequest(
         String username,
 
         @NotBlank(message = "비밀번호는 필수예요.")
-        @Pattern(
-                regexp = "^(?=.*[A-Za-z])(?=.*\\d).{8,}$",
-                message = "비밀번호는 8자 이상이며 영문과 숫자를 포함해야 해요."
-        )
+        @PasswordRule
         String password,
 
         // 토론에서 글쓴이로 보이는 이름(V21). 가입할 때 받는다 — 글을 쓰다 말고 정하게 하면
         // 흐름이 끊기고, 닉네임 없는 계정이 계속 쌓인다. 규칙은 NicknameRequest와 같다.
         @NotBlank(message = "닉네임은 필수예요.")
-        @Pattern(regexp = NICKNAME_PATTERN, message = NICKNAME_MESSAGE)
+        @Pattern(regexp = NicknameRule.PATTERN, message = NicknameRule.MESSAGE)
         String nickname
 ) {
 
@@ -49,6 +46,4 @@ public record SignupRequest(
      */
     public static final String USERNAME_PATTERN = "^[A-Za-z0-9_]{4,20}$";
     public static final String USERNAME_MESSAGE = "아이디는 영문·숫자·밑줄(_)로 4~20자여야 해요.";
-    public static final String NICKNAME_PATTERN = "^[가-힣A-Za-z0-9_]{2,12}$";
-    public static final String NICKNAME_MESSAGE = "닉네임은 2~12자의 한글·영문·숫자·밑줄만 쓸 수 있어요.";
 }

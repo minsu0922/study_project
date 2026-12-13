@@ -83,6 +83,7 @@ try {
 
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
+<script src="/js/field-check.js"></script>
 <script src="/js/social.js"></script>
 <script>
 /* 로그인 페이지 — POST /api/auth/login → accessToken을 localStorage에 저장.
@@ -163,10 +164,7 @@ async function finishSocialLogin() {
   }
 }
 
-/* 비밀번호 보기 — 가입 화면과 같은 동작이다. 칸이 하나라 여닫을 대상도 하나뿐이다. */
-document.getElementById("pwReveal").addEventListener("change", e => {
-  document.getElementById("password").type = e.target.checked ? "text" : "password";
-});
+wirePasswordReveal(document.getElementById("password"));
 
 document.getElementById("loginForm").addEventListener("submit", async e => {
   e.preventDefault(); // 폼 기본 동작(페이지 새로고침 제출)을 막고 JS로 처리

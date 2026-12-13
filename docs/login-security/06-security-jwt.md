@@ -83,11 +83,12 @@ eyJhbGciOiJIUzI1NiJ9 . eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIi...} . 3f8a...(서명)
 - Spring Security의 `BCryptPasswordEncoder`(기본 강도 10)를 `@Bean`으로 등록해 쓴다.
 - 왜 BCrypt? 일부러 느리게 설계된 해시라서, 유출돼도 무차별 대입(brute-force)이 어렵다. 매번 다른 salt가 자동으로 붙어 같은 비밀번호도 해시값이 달라진다.
 
-### 비밀번호 형식 규칙 (가입 시 검증)
+### 비밀번호 형식 규칙 (가입·변경·재설정)
 
 - **8자 이상, 영문·숫자를 모두 포함.**
+- **72바이트까지.** 영문은 72자, 한글은 24자다. BCrypt가 72바이트 뒤를 버려서, 더 길게 받으면 뒤쪽이 틀려도 로그인된다.
 - 정규식: `^(?=.*[A-Za-z])(?=.*\d).{8,}$`
-- 검증 위치: 요청 DTO(`SignupRequest`)에 `@Pattern`으로. 실패하면 전역 예외처리가 `VALIDATION_ERROR`(400)로 변환(→ [04-response-format](../common/04-response-format.md)).
+- 검증 위치: 요청 DTO 셋이 `@PasswordRule` 하나를 함께 쓴다. 화면의 같은 규칙은 `js/field-check.js`에 있다. 로그인에는 걸지 않아 전에 정한 긴 비밀번호도 통한다. 실패하면 전역 예외처리가 `VALIDATION_ERROR`(400)로 변환(→ [04-response-format](../common/04-response-format.md)).
 
 ---
 
