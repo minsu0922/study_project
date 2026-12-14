@@ -2561,7 +2561,7 @@ body.admin-shell .shell-link.active {
 .doc-body h3 .scene-badge { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 6px;
   font-size: .88rem; color: var(--on-primary); background: var(--primary); }
 
-/* 「핵심 요약」: 줄마다 옅은 카드 */
+/* 「핵심 요약」·「정리」·「심화편 정리」 목록: 줄마다 옅은 카드 */
 .doc-body ul.summary { list-style: none; padding-left: 0; display: grid; gap: 8px; }
 .doc-body ul.summary li { background: var(--fill); border-radius: 8px; padding: 10px 14px; }
 .doc-body ul.summary li > strong:first-child { display: block; background: none; }
