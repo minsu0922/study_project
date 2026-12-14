@@ -222,8 +222,10 @@ function decorateBody(root) {
       if (s && s.tagName === "STRONG" && host.firstChild === s && li.textContent.includes(" — ")) li.classList.add("def");
     });
   });
-  const sum = [...root.querySelectorAll("h2")].find(h => h.textContent.trim() === "핵심 요약");
-  const list = sum && sum.nextElementSibling;
+  // 새 구조는 요약이 글 끝 「정리」에 있고, 목록 앞에 줄인 답 문단이 먼저 온다
+  const sum = [...root.querySelectorAll("h2")].find(h => ["핵심 요약", "정리", "심화편 정리"].includes(h.textContent.trim()));
+  let list = sum && sum.nextElementSibling;
+  if (list && list.tagName === "P") list = list.nextElementSibling;
   if (list && list.tagName === "UL") {
     list.classList.add("summary");
     list.querySelectorAll("li").forEach(li => {
