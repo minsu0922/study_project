@@ -166,13 +166,29 @@ public final class DocumentDraftValidator {
             // 아래 둘은 입문편에만 있는 절·규칙을 본다. 심화편에서 돌리면 전부 헛울린다 —
             // 심화편에는 ## 무엇인가도 ## 바탕이 되는 개념도 없는 것이 정상이다.
             checkDesignRationaleHeading(structure, checks);
+            checkLength(body, BEGINNER_MAX_LENGTH, "입문편", checks);
         } else {
             checkFailureScenes(body, structure, checks);
+            checkLength(body, ADVANCED_MAX_LENGTH, "심화편", checks);
             // 입문편은 용어 표가 필수 절이라 checkRequiredSections가 이미 차단으로 잡는다.
             // 여기서 또 세면 한 결함에 메시지가 둘 뜬다.
             checkGlossaryTable(structure, checks);
         }
         return checks;
+    }
+
+    /**
+     * 읽는 시간 상한(1분 500자로 어림): 입문편 약 15분, 심화편 약 18분(SR #174).
+     * 하한은 두지 않는다. 프롬프트에 글자 수를 적었을 때 채우려고 군말을 썼다(2026-11-13).
+     */
+    static final int BEGINNER_MAX_LENGTH = 8_000;
+    static final int ADVANCED_MAX_LENGTH = 9_500;
+
+    private static void checkLength(String body, int max, String edition, List<DraftCheck> checks) {
+        if (body.length() > max) {
+            checks.add(DraftCheck.warning("%s이 %,d자입니다(상한 %,d자). 프롬프트 [분량]의 개수를 넘긴 절부터 줄이세요."
+                    .formatted(edition, body.length(), max)));
+        }
     }
 
     /* ── 개념편 규칙(설계 2026-12-03 6.3) ─────────────────────────
@@ -821,7 +837,7 @@ public final class DocumentDraftValidator {
         }
         if (starts.isEmpty()) {
             checks.add(DraftCheck.warning(
-                    "'## 어떤 때 통하지 않는가'에 '### 장면 ①' 소제목이 없습니다. 실패 사례를 장면 2~3개로 묶으세요."));
+                    "'## 어떤 때 통하지 않는가'에 '### 장면 ①' 소제목이 없습니다. 실패 사례를 장면 아래로 묶으세요."));
             return;
         }
         for (int i = 0; i < starts.size(); i++) {
