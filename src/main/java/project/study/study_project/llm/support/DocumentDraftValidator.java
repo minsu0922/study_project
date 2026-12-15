@@ -178,16 +178,27 @@ public final class DocumentDraftValidator {
     }
 
     /**
-     * 읽는 시간 상한(1분 500자로 어림): 입문편 약 15분, 심화편 약 18분(SR #174).
-     * 하한은 두지 않는다. 프롬프트에 글자 수를 적었을 때 채우려고 군말을 썼다(2026-11-13).
+     * 읽는 본문 상한(1분 500자로 어림): 입문편 약 12분, 심화편 약 14분(SR #182). 프롬프트 [분량]과 같은 값이다.
+     * 하한은 두지 않는다. 하한·목표치를 적었을 때 채우려고 군말을 썼다(2026-11-13).
      */
-    static final int BEGINNER_MAX_LENGTH = 8_000;
-    static final int ADVANCED_MAX_LENGTH = 9_500;
+    static final int BEGINNER_MAX_LENGTH = 6_000;
+    static final int ADVANCED_MAX_LENGTH = 7_000;
+
+    /** 다시 찾아보는 자리(용어 표·참고 자료)와 훑어보는 자리(코드·그림)는 읽는 시간에 넣지 않는다 */
+    private static final Pattern GLOSSARY_SUBSECTION = Pattern.compile("(?s)\\n### 용어 한눈에.*?(?=\\n## |\\z)");
+    private static final Pattern REFERENCES_PART = Pattern.compile("(?s)\\n## 참고 자료.*?(?=\\n## |\\z)");
+
+    static int readingLength(String body) {
+        String text = FENCED_CODE.matcher(body.replace("\r", "")).replaceAll("");
+        text = GLOSSARY_SUBSECTION.matcher(text).replaceAll("");
+        return REFERENCES_PART.matcher(text).replaceAll("").length();
+    }
 
     private static void checkLength(String body, int max, String edition, List<DraftCheck> checks) {
-        if (body.length() > max) {
-            checks.add(DraftCheck.warning("%s이 %,d자입니다(상한 %,d자). 프롬프트 [분량]의 개수를 넘긴 절부터 줄이세요."
-                    .formatted(edition, body.length(), max)));
+        int length = readingLength(body);
+        if (length > max) {
+            checks.add(DraftCheck.warning("%s 읽는 본문이 %,d자입니다(상한 %,d자, 용어 표·참고 자료·코드·그림 제외). 본론과 정리의 설명부터 줄이세요."
+                    .formatted(edition, length, max)));
         }
     }
 
