@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 244" role="img" aria-label="세 층 그림. 맨 위 프로그램 층의 브라우저·음악 재생기·문서 편집기에서 나온 화살표는 모두 가운데 운영체제 층의 커널로 가고, 커널에서 맨 아래 자원 층의 CPU·메모리·디스크로 간다. 프로그램에서 자원으로 바로 가는 점선 화살표는 X로 막혀 있다"><defs><marker id="os-role-concept-layers-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="os-role-concept-layers-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="5" y="8" width="368" height="58" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1"/>
+<text x="14" y="26" text-anchor="start" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">프로그램</text>
+<rect x="85" y="22" width="80" height="30" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="125" y="41" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">브라우저</text>
+<rect x="180" y="22" width="80" height="30" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="220" y="41" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">음악 재생기</text>
+<rect x="275" y="22" width="80" height="30" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="315" y="41" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">문서 편집기</text>
+<rect x="5" y="82" width="368" height="72" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1"/>
+<text x="14" y="100" text-anchor="start" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">운영체제</text>
+<rect x="85" y="110" width="270" height="36" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="220" y="133" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">커널</text>
+<rect x="5" y="170" width="368" height="66" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1"/>
+<text x="14" y="188" text-anchor="start" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">자원</text>
+<rect x="85" y="192" width="80" height="30" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="125" y="211" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">CPU</text>
+<path d="M125 53 L125 108" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-layers-asc)"/>
+<path d="M125 147 L125 190" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-layers-asc)"/>
+<rect x="180" y="192" width="80" height="30" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="220" y="211" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">메모리</text>
+<path d="M220 53 L220 108" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-layers-asc)"/>
+<path d="M220 147 L220 190" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-layers-asc)"/>
+<rect x="275" y="192" width="80" height="30" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="315" y="211" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">디스크</text>
+<path d="M315 53 L315 108" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-layers-asc)"/>
+<path d="M315 147 L315 190" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-layers-asc)"/>
+<path d="M355 37 L388 37 L388 207 L357 207" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#os-role-concept-layers-abd)"/>
+<path d="M382 112 L394 124" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M382 124 L394 112" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

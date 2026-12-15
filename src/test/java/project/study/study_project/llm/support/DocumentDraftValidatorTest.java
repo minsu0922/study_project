@@ -305,6 +305,14 @@ class DocumentDraftValidatorTest {
                 .isEqualTo("# 제목\n\n본문 열 자입니다.\n\n\n\n## 정리\n\n결론.\n".length());
     }
 
+    @Test
+    @DisplayName("SR #188 손그림 줄도 그림 자리처럼 읽는 본문에서 뺀다")
+    void readingLengthSkipsImageLines() {
+        String md = "# 제목\n\n본문.\n\n![긴 그림 설명이 여기에 들어간다](/images/docs/x.svg)\n\n끝.\n";
+
+        assertThat(DocumentDraftValidator.readingLength(md)).isEqualTo("# 제목\n\n본문.\n\n\n\n끝.\n".length());
+    }
+
     /* ── 여러 건 ─────────────────────────────────────────────── */
 
     @Test

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 192" role="img" aria-label="시간표. 브라우저가 짧게 실행하다 사진 읽기를 부탁하고 긴 대기에 들어간다. 그동안 SSD 줄은 읽는 중이고, 음악 재생기와 문서 편집기 줄이 번갈아 CPU를 쓴다. SSD가 끝 신호를 보내면 브라우저는 잠깐 준비 상태로 기다렸다가 다시 실행한다"><defs><marker id="os-role-disk-wait-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="82" y="48" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">브라우저</text>
+<rect x="90" y="32" width="300" height="22" rx="3" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<text x="82" y="82" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">음악 재생기</text>
+<rect x="90" y="66" width="300" height="22" rx="3" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<text x="82" y="116" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">문서 편집기</text>
+<rect x="90" y="100" width="300" height="22" rx="3" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<text x="82" y="150" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">SSD</text>
+<rect x="90" y="134" width="300" height="22" rx="3" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<rect x="90" y="33" width="30" height="20" rx="2" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="120" y="22" text-anchor="middle" font-size="9" class="cf-ink" fill="#1b1a3a">사진 읽기 부탁</text>
+<path d="M120 25 L120 31" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-disk-wait-aink)"/>
+<rect x="121" y="33" width="178" height="20" rx="2" class="cf-pp cs-mut" fill="#ffffff" stroke="#5a5975" stroke-width="1" stroke-dasharray="3 2"/>
+<path d="M121 53 L131 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M129 53 L139 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M137 53 L147 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M145 53 L155 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M153 53 L163 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M161 53 L171 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M169 53 L179 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M177 53 L187 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 53 L195 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M193 53 L203 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M201 53 L211 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M209 53 L219 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M217 53 L227 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M225 53 L235 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233 53 L243 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M241 53 L251 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M249 53 L259 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M257 53 L267 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M265 53 L275 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M273 53 L283 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281 53 L291 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M289 53 L299 33" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="193" y="37" width="34" height="13" rx="2" class="cf-pp" fill="#ffffff" stroke-width="1.5"/>
+<text x="210" y="47" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">대기</text>
+<rect x="300" y="33" width="18" height="20" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="309" y="22" text-anchor="middle" font-size="9" class="cf-sc" fill="#4f46e5">준비</text>
+<rect x="319" y="33" width="71" height="20" rx="2" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<rect x="122" y="67" width="37" height="20" rx="2" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<rect x="161" y="101" width="38" height="20" rx="2" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<rect x="201" y="67" width="38" height="20" rx="2" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<rect x="241" y="101" width="38" height="20" rx="2" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<rect x="281" y="67" width="36" height="20" rx="2" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<rect x="122" y="135" width="176" height="20" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="210" y="150" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">읽는 중</text>
+<path d="M304 131 L298 143 L305 143 L299 156" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="310" y="168" text-anchor="start" font-size="9" font-weight="700" class="cf-rc" fill="#92400e">끝 신호</text>
+<rect x="90" y="176" width="10" height="9" rx="1" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="105" y="184" text-anchor="start" font-size="9" class="cf-sc" fill="#4f46e5">CPU를 쓰는 칸</text>
+<text x="390" y="184" text-anchor="end" font-size="9" class="cf-mut" fill="#5a5975">시간 →</text>
+</svg>

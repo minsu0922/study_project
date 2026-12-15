@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 246" role="img" aria-label="세 층 그림. 맨 위 사용자 모드에 브라우저·음악 재생기·문서 편집기, 가운데 커널 모드에 커널과 그 안의 스케줄러, 맨 아래 하드웨어에 CPU·메모리·SSD·타이머가 있다. 두 모드 사이 굵은 경계선에서 열린 곳은 시스템 콜 문 하나뿐이고, 브라우저가 SSD로 곧장 가려는 화살표는 경계선에서 CPU가 거부한다"><defs><marker id="os-role-modes-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="5" y="8" width="390" height="62" rx="3" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<text x="12" y="25" text-anchor="start" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">사용자 모드</text>
+<rect x="110" y="32" width="80" height="26" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="150" y="49" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">브라우저</text>
+<rect x="200" y="32" width="80" height="26" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="240" y="49" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">음악 재생기</text>
+<rect x="290" y="32" width="80" height="26" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="330" y="49" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">문서 편집기</text>
+<rect x="5" y="90" width="390" height="72" rx="3" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<text x="12" y="107" text-anchor="start" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">커널 모드</text>
+<rect x="110" y="114" width="270" height="40" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="165" y="139" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">커널</text>
+<rect x="230" y="121" width="130" height="26" rx="4" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="295" y="138" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">스케줄러</text>
+<path d="M5 80 L172 80" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M238 80 L395 80" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="172" y="72" width="66" height="17" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="205" y="85" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">시스템 콜</text>
+<path d="M160 59 Q170 66 186 71" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-modes-asc)"/>
+<path d="M205 90 L205 112" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-modes-asc)"/>
+<rect x="5" y="170" width="390" height="70" rx="3" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<text x="12" y="187" text-anchor="start" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">하드웨어</text>
+<rect x="110" y="200" width="60" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="140" y="218" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">CPU</text>
+<path d="M140 155 L140 198" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-modes-asc)"/>
+<rect x="180" y="200" width="60" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="210" y="218" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">메모리</text>
+<path d="M210 155 L210 198" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-modes-asc)"/>
+<rect x="250" y="200" width="60" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="280" y="218" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">SSD</text>
+<path d="M280 155 L280 198" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-modes-asc)"/>
+<rect x="320" y="200" width="60" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="350" y="218" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">타이머</text>
+<path d="M350 155 L350 198" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-modes-asc)"/>
+<path d="M125 59 L125 77" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M120 75 L130 85" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120 85 L130 75" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="117" y="68" text-anchor="end" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">CPU가 거부</text>
+</svg>
