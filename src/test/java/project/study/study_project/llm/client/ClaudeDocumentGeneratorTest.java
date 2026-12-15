@@ -671,12 +671,13 @@ class ClaudeDocumentGeneratorTest {
      * 다시 설정값 목록으로 돌아간다.
      */
     @Test
-    @DisplayName("'실무에서는 이렇게 쓴다'는 쓰는 장면을 요구한다 — 카탈로그나 본론 요약으로 변질되지 않게")
+    @DisplayName("'실무에서는 이렇게 쓴다'는 떠올릴 신호만 적는다 — 카탈로그나 본론 요약으로 변질되지 않게")
     void pinsHowItIsUsedInPracticeSection() {
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
                 .contains("## 실무에서는 이렇게 쓴다")
-                .as("장면 하나를 처음부터 끝까지 — 이게 이 절의 알맹이다")
-                .contains("순간 하나를 골라 처음부터 끝까지")
+                .as("SR #186 이야기 문단은 빼고 신호만 — 실무 장면은 심화편이 맡는다")
+                .contains("첫 문단 1~2문장으로 그 신호만 적는다")
+                .contains("이야기 문단은 쓰지 마라")
                 .as("방치하면 본론 요약이 된다")
                 .contains("앞 절에 나온 원리·동작 순서·코드·그림을 다시 설명하지 마라")
                 .as("설정값 목록으로 흐르는 것은 금지 항목이 막는다")
@@ -759,13 +760,14 @@ class ClaudeDocumentGeneratorTest {
     }
 
     @Test
-    @DisplayName("입문편 실무 절은 소제목 없이 한 흐름으로 쓰고 앞 절을 결과로 되짚지 않는다")
+    @DisplayName("입문편 실무 절은 소제목 없이 신호만 쓰고 앞 절을 되짚지 않는다")
     void beginnerPracticeDoesNotRepeatEarlierSections() {
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
                 .contains("이 절의 소제목은 맨 끝의 \"### 헷갈리기 쉬운 점\" 하나뿐이다")
-                .contains("앞 절에 없는 결과만 1~2문장으로 적는다")
                 .contains("앞 절에 나온 원리·동작 순서·코드·그림을 다시 설명하지 마라")
-                .contains("앞 절의 그림과 다른 장면을 보여 줄 때만 하나")
+                .contains("\"## 실무에서는 이렇게 쓴다\"에는 두지 않는다")
+                .as("SR #186 바탕은 2단계까지")
+                .contains("단계는 2개까지다")
                 .doesNotContain("그래서 무엇이 달라지는가");
     }
 
@@ -794,8 +796,7 @@ class ClaudeDocumentGeneratorTest {
                 .as("무대는 한 곳에서 한 번만 세워야 절마다 다시 소개하지 않는다")
                 .contains("[무대] — 실제 서비스 한 곳을 세워 절마다 이어 붙인다")
                 .contains("무대는 「무엇이고 왜 필요한가」에서 한 번만 세운다")
-                .contains("다른 서비스로 옮겨 새 예시를 세우지 마라")
-                .contains("앞에서 세운 무대에서 이 개념을 쓰는 순간 하나를 골라");
+                .contains("다른 서비스로 옮겨 새 예시를 세우지 마라");
         assertThat(ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT)
                 .as("심화편이 새 무대를 세우면 사례가 흩어진다")
                 .contains("[무대] — 입문편의 무대를 이어받는다")
