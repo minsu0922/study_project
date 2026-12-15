@@ -291,8 +291,18 @@ class DocumentDraftValidatorTest {
 
         assertThat(checks).singleElement().satisfies(c -> {
             assertThat(c.severity()).isEqualTo(DraftCheck.Severity.WARNING);
-            assertThat(c.message()).contains("입문편").contains("상한 8,000자");
+            assertThat(c.message()).contains("입문편").contains("상한 6,000자");
         });
+    }
+
+    @Test
+    @DisplayName("SR #182 읽는 본문은 용어 표·참고 자료·코드·그림을 빼고 잰다")
+    void readingLengthSkipsLookupParts() {
+        String md = "# 제목\n\n본문 열 자입니다.\n\n```java\nint x = 1;\n```\n\n## 정리\n\n결론.\n\n"
+                + "### 용어 한눈에\n\n| 용어 | 뜻 |\n|---|---|\n| a | b |\n\n## 참고 자료\n\n- [문서](https://example.com)\n";
+
+        assertThat(DocumentDraftValidator.readingLength(md))
+                .isEqualTo("# 제목\n\n본문 열 자입니다.\n\n\n\n## 정리\n\n결론.\n".length());
     }
 
     /* ── 여러 건 ─────────────────────────────────────────────── */
