@@ -282,6 +282,19 @@ class DocumentDraftValidatorTest {
 
     /* ── 분량 ────────────────────────────────────────────────── */
 
+    @Test
+    @DisplayName("SR #174 입문편이 상한을 넘으면 경고만 한다 — 승인은 막지 않는다")
+    void warnsWhenBeginnerTooLong() {
+        String longBody = body(TITLE, "본문 문장이다. ".repeat(DocumentDraftValidator.BEGINNER_MAX_LENGTH / 9));
+
+        List<DraftCheck> checks = DocumentDraftValidator.validate(TITLE, "cache-strategy", longBody);
+
+        assertThat(checks).singleElement().satisfies(c -> {
+            assertThat(c.severity()).isEqualTo(DraftCheck.Severity.WARNING);
+            assertThat(c.message()).contains("입문편").contains("상한 8,000자");
+        });
+    }
+
     /* ── 여러 건 ─────────────────────────────────────────────── */
 
     @Test

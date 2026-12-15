@@ -245,8 +245,8 @@ class ClaudeDocumentGeneratorTest {
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
                 .as("용어를 정의 없이 지나가면 초급 재료가 통째로 비는 셈이 된다")
                 .contains("[용어 다루기]")
-                .as("2026-11-13 분량 숫자를 뺐다 — 글의 주제에 다 답하면 멈춘다")
-                .contains("분량은 정해 두지 않는다")
+                .as("SR #174 글자 수 대신 절마다 개수를 정한다 — 글자 수는 채우기 글을 불렀다(2026-11-13)")
+                .contains("글자 수는 정하지 않는다. 대신 절마다 쓸 개수를 정했다")
                 .doesNotContain("11,000~14,000자")
                 .as("면접 질문 절은 심화편이 쓴다 — 두 편에 다 있으면 재료 판정이 갈리지 않는다")
                 .doesNotContain("## 면접에서 이렇게 물어본다\n");
@@ -293,11 +293,11 @@ class ClaudeDocumentGeneratorTest {
     /**
      * <b>심화편 요약·용어 표·오해가 합쳐진 자리에 있는지</b>(2026-11-22).
      *
-     * <p>글 끝 복습 자리를 「심화편 정리」 하나로 모았고, 오해는 면접 절로 옮겼다.
+     * <p>글 끝 복습 자리를 「심화편 정리」 하나로 모았다. 오해 모음은 SR #174에서 뺐다.
      * 고급 재료인 「어떤 때 통하지 않는가」에는 장면만 남는다.
      */
     @Test
-    @DisplayName("심화편은 오해를 면접 절에, 요약과 용어 표를 「심화편 정리」에 둔다")
+    @DisplayName("심화편은 오해 모음 없이 요약과 용어 표를 「심화편 정리」에 둔다")
     void advancedMergedSectionsSitInOrder() {
         String prompt = ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT;
 
@@ -309,12 +309,11 @@ class ClaudeDocumentGeneratorTest {
 
         int failure = prompt.indexOf("\n## 어떤 때 통하지 않는가\n");
         int interview = prompt.indexOf("\n## 면접에서 이렇게 물어본다\n");
-        int misconception = prompt.indexOf("\"### 흔한 오해\"");
         int summary = prompt.indexOf("\n## 심화편 정리\n");
         int glossary = prompt.indexOf("\"### 용어 한눈에\"를 둔다");
 
         assertThat(failure).isPositive().isLessThan(interview);
-        assertThat(misconception).as("오해는 면접 질문 뒤").isGreaterThan(interview).isLessThan(summary);
+        assertThat(prompt).as("SR #174 오해는 입문편 「헷갈리기 쉬운 점」이 맡는다").doesNotContain("\"### 흔한 오해\"");
         assertThat(glossary).as("용어 표는 정리 아래").isGreaterThan(summary);
     }
 
@@ -779,7 +778,6 @@ class ClaudeDocumentGeneratorTest {
                 .contains("여기에는 고르는 기준만, 장면에는 깨진 모습과 대처만 쓴다")
                 .contains("장면을 \"첫째, 둘째\"로 미리 소개하지 마라")
                 .contains("같은 판단을 묻는 질문을 둘 만들지 마라")
-                .contains("장면의 결론을 뒤집어 적은 것뿐이면 쓰지 마라")
                 .as("다음 글 추천 카드가 첫 항목을 쓰므로 목록은 없애지 않는다")
                 .contains("결론 2~4개")
                 .contains("대본 문장을 항목으로 쪼개 다시 적지 마라")
