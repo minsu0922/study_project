@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 222" role="img" aria-label="놀이공원에서 브라우저·음악 재생기·문서 편집기 손님 셋은 운영팀 건물 안 통제실의 커널에게만 말을 건다. 놀이기구 CPU, 사물함 메모리, 창고 디스크는 울타리 안에 있어 통제실 직원만 손이 닿고, 손님이 바로 가는 길은 막혀 있다"><defs><marker id="os-role-concept-park-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="os-role-concept-park-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<circle cx="40" cy="42" r="7" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M28 70 Q28 52 40 52 Q52 52 52 70 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="84" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">브라우저</text>
+<path d="M58 56 L128 96" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-park-amut)"/>
+<circle cx="40" cy="98" r="7" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M28 126 Q28 108 40 108 Q52 108 52 126 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="140" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">음악 재생기</text>
+<path d="M58 112 L128 112" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-park-amut)"/>
+<circle cx="40" cy="154" r="7" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M28 182 Q28 164 40 164 Q52 164 52 182 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="196" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">문서 편집기</text>
+<path d="M58 168 L128 128" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-park-amut)"/>
+<rect x="108" y="24" width="144" height="180" rx="4" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="180" y="42" text-anchor="middle" font-size="11" font-weight="700" class="cf-mut" fill="#5a5975">운영체제(운영팀)</text>
+<rect x="130" y="74" width="100" height="84" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="158" cy="100" r="7" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M146 128 Q146 110 158 110 Q170 110 170 128 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="190" y="104" width="28" height="18" rx="4" class="cf-sc" fill="#4f46e5" stroke-width="1.5" fill-opacity="0.4"/>
+<circle cx="204" cy="98" r="4" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="180" y="150" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">통제실 = 커널</text>
+<rect x="278" y="24" width="114" height="180" rx="4" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-dasharray="2 4"/>
+<circle cx="335" cy="54" r="17" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<path d="M335 37 L335 71" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M318 54 L352 54" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M323 42 L347 66" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M347 42 L323 66" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="335" y="88" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">놀이기구 = CPU</text>
+<rect x="316" y="104" width="11" height="10" rx="1.5" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="329" y="104" width="11" height="10" rx="1.5" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="342" y="104" width="11" height="10" rx="1.5" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="316" y="116" width="11" height="10" rx="1.5" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="329" y="116" width="11" height="10" rx="1.5" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="342" y="116" width="11" height="10" rx="1.5" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="335" y="142" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">사물함 = 메모리</text>
+<path d="M315 166 L335 152 L355 166 Z" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="318" y="166" width="34" height="20" rx="1" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="330" y="174" width="10" height="12" rx="1" class="cf-sc" fill="#4f46e5" stroke-width="1.5" fill-opacity="0.5"/>
+<text x="335" y="200" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">창고 = 디스크</text>
+<path d="M232 116 L306 54" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-park-asc)"/>
+<path d="M232 116 L306 110" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-park-asc)"/>
+<path d="M232 116 L306 172" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-concept-park-asc)"/>
+<path d="M40 32 L40 12 L300 12 L300 22" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M295 19 L305 29" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M295 29 L305 19" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="216" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">울타리 안에는 통제실만 손이 닿는다</text>
+</svg>

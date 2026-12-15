@@ -187,9 +187,12 @@ public final class DocumentDraftValidator {
     /** 다시 찾아보는 자리(용어 표·참고 자료)와 훑어보는 자리(코드·그림)는 읽는 시간에 넣지 않는다 */
     private static final Pattern GLOSSARY_SUBSECTION = Pattern.compile("(?s)\\n### 용어 한눈에.*?(?=\\n## |\\z)");
     private static final Pattern REFERENCES_PART = Pattern.compile("(?s)\\n## 참고 자료.*?(?=\\n## |\\z)");
+    /** 손그림으로 바꾼 그림 줄. 설명 글자는 화면에 보이지 않는다(SR #188) */
+    private static final Pattern IMAGE_LINE = Pattern.compile("(?m)^!\\[[^\\n]*\\]\\([^)\\n]+\\)[ \\t]*$");
 
     static int readingLength(String body) {
         String text = FENCED_CODE.matcher(body.replace("\r", "")).replaceAll("");
+        text = IMAGE_LINE.matcher(text).replaceAll("");
         text = GLOSSARY_SUBSECTION.matcher(text).replaceAll("");
         return REFERENCES_PART.matcher(text).replaceAll("").length();
     }

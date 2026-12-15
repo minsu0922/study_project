@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 152" role="img" aria-label="가로 막대 셋. CPU 명령 하나 약 1나노초는 아주 짧고, 메모리 읽기 약 100나노초는 조금 길고, SSD 읽기 약 10만 나노초는 너무 길어 중간을 끊어 그렸다. 1나노초를 1초로 늘리면 각각 1초, 1분 40초, 약 28시간이다"><defs></defs>
+<text x="390" y="18" text-anchor="end" font-size="9" class="cf-mut" fill="#5a5975">1ns를 1초로 늘리면</text>
+<text x="105" y="48" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">CPU 명령 하나</text>
+<text x="390" y="48" text-anchor="end" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">1초</text>
+<text x="105" y="82" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">메모리에서 읽기</text>
+<text x="390" y="82" text-anchor="end" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">1분 40초</text>
+<text x="105" y="116" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">SSD에서 읽기</text>
+<text x="390" y="116" text-anchor="end" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">약 28시간</text>
+<rect x="112" y="35" width="3" height="18" rx="1" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="122" y="48" text-anchor="start" font-size="10" class="cf-sc" fill="#4f46e5">약 1ns</text>
+<rect x="112" y="69" width="30" height="18" rx="2" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="149" y="82" text-anchor="start" font-size="10" class="cf-sc" fill="#4f46e5">약 100ns</text>
+<rect x="112" y="103" width="86" height="18" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="208" y="103" width="112" height="18" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<path d="M198 99 q4 4 0 8 q-4 4 0 8 q4 4 0 8" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M208 99 q4 4 0 8 q-4 4 0 8 q4 4 0 8" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="264" y="116" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">약 100,000ns</text>
+<text x="200" y="146" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">SSD 막대는 CPU 막대의 약 10만 배</text>
+</svg>
