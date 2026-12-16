@@ -653,9 +653,14 @@ class ClaudeDocumentGeneratorTest {
     @DisplayName("핵심 용어는 하이픈 목록으로 요구한다 — 줄만 바꾸면 화면에서 한 문단으로 붙는다")
     void requiresBulletedTermList() {
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
-                .contains("핵심 용어 3~5개를 하이픈 목록으로 정의한다")
+                .contains("핵심 용어를 하이픈 목록으로 정의한다")
                 .as("왜 하이픈이어야 하는지를 함께 적어야 모델이 규칙을 지킨다")
-                .contains("줄만 바꾸면 마크다운이 한 문단으로 붙여 버린다");
+                .contains("줄만 바꾸면 마크다운이 한 문단으로 붙여 버린다")
+                .as("SR #198 새 용어가 11개 쏟아져 입문 독자가 버거웠다 — 두 절 합쳐 6개, 표는 하나로 센다")
+                .contains("[새 용어] — 한 글에 6개까지")
+                .contains("구성 요소 표는 통째로 하나로 센다")
+                .contains("앞 절과 합쳐 6개를 넘기지 마라")
+                .doesNotContain("8~12행이 적당하다");
     }
 
     /**
