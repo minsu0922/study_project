@@ -1,21 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 236" role="img" aria-label="프로세스 상태도. 생성에서 준비로, 준비에서 실행으로(스케줄러가 고름), 실행에서 준비로(받은 시간을 다 씀), 실행에서 대기로(디스크 읽기 부탁), 대기에서 준비로(디스크 읽기 끝), 실행에서 종료로 간다. 대기에서 실행으로 곧장 가는 길은 없다"><defs><marker id="os-role-states-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="os-role-states-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
-<circle cx="40" cy="70" r="24" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
-<text x="40" y="74" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">생성</text>
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 236" role="img" aria-label="프로세스 상태도. 준비에서 실행으로(스케줄러가 고름), 실행에서 준비로(받은 시간을 다 씀), 실행에서 대기로(디스크 읽기 부탁), 대기에서 준비로(디스크 읽기 끝) 간다. 대기에서 실행으로 곧장 가는 길은 없다"><defs><marker id="os-role-states-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="os-role-states-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs><g transform="translate(-10,0)">
 <circle cx="130" cy="70" r="24" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
 <text x="130" y="74" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">준비</text>
 <circle cx="270" cy="70" r="24" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
 <text x="270" y="74" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">실행</text>
-<circle cx="365" cy="70" r="24" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
-<text x="365" y="74" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">종료</text>
 <circle cx="200" cy="185" r="24" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
 <text x="200" y="189" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">대기</text>
-<text x="40" y="108" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">입장권</text>
 <text x="104" y="106" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">줄</text>
 <text x="300" y="108" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">놀이기구</text>
-<text x="365" y="108" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">퇴장문</text>
 <text x="200" y="226" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">벤치</text>
-<path d="M64 70 L104 70" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-states-aink)"/>
-<path d="M294 70 L339 70" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-states-aink)"/>
 <path d="M150 55 Q200 15 250 55" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-states-aink)"/>
 <text x="200" y="26" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">스케줄러가 고름</text>
 <path d="M250 86 Q200 126 150 86" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-role-states-aink)"/>
@@ -27,4 +19,5 @@
 <path d="M205.3 159.3 L249.3 86.3" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
 <path d="M211.3 136 L221.3 146" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M211.3 146 L221.3 136" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
 </svg>
