@@ -1350,4 +1350,12 @@ class ClaudeProblemGeneratorPromptTest {
         assertThat(project.study.study_project.llm.support.DifficultyMaterialRule.hasMaterialFor(concept.contentMd(), Difficulty.BEGINNER)).isTrue();
     }
 
+    @Test
+    @DisplayName("보기는 평서문으로 쓰라고 한다 — 「~인지」 꼴 보기는 무엇을 주장하는지 흐리다(초안 7765·7766)")
+    void requiresDeclarativeChoices() {
+        assertThat(ClaudeProblemGenerator.SYSTEM_PROMPT)
+                .contains("보기는 참·거짓이 갈리는 평서문으로 쓴다")
+                .contains("기준과 그 기준에 따른 결정을 한 문장에 함께 쓴다");
+    }
+
 }
