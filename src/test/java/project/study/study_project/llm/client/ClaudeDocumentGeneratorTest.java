@@ -780,7 +780,7 @@ class ClaudeDocumentGeneratorTest {
     }
 
     @Test
-    @DisplayName("손그림 자리는 대기 목록에 잡히고 그림 형식 경고를 내지 않는다")
+    @DisplayName("손그림 자리는 대기 목록에 잡히고 그림 형식 경고를 내지 않는다(남은 요청의 승인 차단은 따로 뜬다, SR #206)")
     void figurePlaceholderPassesChecks() {
         String placeholder = """
                 ```mermaid
@@ -795,7 +795,8 @@ class ClaudeDocumentGeneratorTest {
         assertThat(FigureRequests.extract(body)).hasSize(2).allMatch(r -> r.startsWith("장면."));
         assertThat(DocumentDraftValidator.validate("제목", "title-slug", body))
                 .map(Object::toString)
-                .noneMatch(c -> c.contains("번째 그림") || c.contains("손그림 요청") || c.contains("그림이 없"));
+                .noneMatch(c -> c.contains("번째 그림") || c.contains("설명이 빈 손그림 요청")
+                        || c.contains("펜스 밖에 손그림 요청") || c.contains("그림이 없"));
     }
 
     @Test

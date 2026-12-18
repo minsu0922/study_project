@@ -82,4 +82,14 @@ class DocumentDraftValidatorNewRulesTest {
         assertThat(messages(advancedWithTerms(9))).anyMatch(m -> m.contains("심화편 새 용어가 9개입니다(8개까지)"));
         assertThat(messages(advancedWithTerms(8))).noneMatch(m -> m.contains("심화편 새 용어가"));
     }
+
+    @Test
+    void 손그림_요청이_남아_있으면_승인을_막는다() {
+        String doc = "# 제목\n\n" + BOX + "\n```mermaid\nflowchart LR\n  %% 손그림: 장면. 칸이 찬다\n  A[\"손그림 자리: 찬 칸\"]\n```\n";
+
+        assertThat(DocumentDraftValidator.validate("제목", "title", doc))
+                .anyMatch(c -> c.isBlocking() && c.message().contains("손그림 요청이 1개 남아 있습니다"));
+        assertThat(messages("# 제목\n\n" + BOX + "\n![그림](/images/docs/cookie-return.svg)\n"))
+                .noneMatch(m -> m.contains("손그림 요청이"));
+    }
 }

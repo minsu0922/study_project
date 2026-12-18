@@ -710,6 +710,12 @@ public final class DocumentDraftValidator {
 
     /** 손그림 요청 줄이 제자리에 있고 설명이 있는지(2026-11-15, {@link FigureRequests}). */
     private static void checkFigureRequests(String body, List<DraftCheck> checks) {
+        // 손그림이 없는 문서는 내보내지 않는다(SR #206). mermaid 자리 그림이 그대로 나가 있던 일을 막는다
+        int requests = FigureRequests.extract(body).size();
+        if (requests > 0) {
+            checks.add(DraftCheck.blocking(
+                    "손그림 요청이 %d개 남아 있습니다. 그림을 그려 이미지 줄로 바꾼 뒤 승인하세요.".formatted(requests)));
+        }
         long empty = FigureRequests.extract(body).stream().filter(String::isEmpty).count();
         if (empty > 0) {
             checks.add(DraftCheck.warning(
