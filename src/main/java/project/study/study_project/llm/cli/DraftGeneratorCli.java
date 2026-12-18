@@ -6,6 +6,7 @@ import project.study.study_project.llm.support.JsonMappers;
 import project.study.study_project.global.common.Difficulty;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.global.common.ProblemType;
+import project.study.study_project.llm.client.DocumentEdition;
 import project.study.study_project.llm.client.ClaudeCalls;
 import project.study.study_project.llm.client.ClaudeProblemGenerator;
 import project.study.study_project.llm.client.ProblemReviewer;
@@ -72,6 +73,8 @@ import java.util.Objects;
  *                            (batch-count-by-difficulty, 초7·중5·고3) → batch-count 순
  *   --out=generated          출력 디렉터리
  *   --force=true             batch-enabled=false여도 이번 한 번은 생성(수동 실행 전용)
+ *   --edition=advanced --topic-id=1110  나간 주제의 심화편(또는 beginner: 입문편)만 다시 만든다
+ *   --document-file=2026-12-18-x-advanced  근거 문서를 날짜 대신 documents/ 아래 파일 이름으로 지목한다
  * </pre>
  *
  * <p><b>중단 스위치</b>: {@code llm.generation.batch-enabled=false}면 API를 부르지 않고 즉시
@@ -159,6 +162,14 @@ public final class DraftGeneratorCli {
                     BatchOptions.polishEnabled(generation), BatchOptions.readerCheckEnabled(generation));
             return;
         }
+        // 한 편만 다시 만들기(SR #204). 나머지 편은 주제의 최근 문서 파일에서 옮겨 싣는다
+        String edition = opts.getOrDefault("edition", "").strip();
+        if ("beginner".equalsIgnoreCase(edition) || "advanced".equalsIgnoreCase(edition)) {
+            DocumentBatch.generateEditionOnly(opts, model, settings,
+                    BatchOptions.polishEnabled(generation), BatchOptions.readerCheckEnabled(generation),
+                    "beginner".equalsIgnoreCase(edition) ? DocumentEdition.BEGINNER : DocumentEdition.ADVANCED);
+            return;
+        }
 
         // 개념 문서는 대상 선정 방식도, 출력 위치(generated/documents/)도 다르다.
         // 한 흐름 안에서 if로 갈라면 두 관심사가 뒤엉키므로 아예 따로 뗀다.
@@ -215,10 +226,12 @@ public final class DraftGeneratorCli {
         // ── 5. 근거 문서 찾기(2단계) ──────────────────────────────
         // 못 찾으면 null — 그때는 예전처럼 모델의 지식으로 만든다(폴백). 문서 생성이 실패했거나
         // 검수에서 거절된 주기에도 그날의 문제는 나와야 하기 때문.
-        LocalDate documentDate = BatchOptions.resolveDocumentDate(opts, plan);
-        boolean documentPinned = opts.containsKey(BatchOptions.DOCUMENT_DATE_OPT);
+        String documentFile = opts.containsKey("document-file")
+                ? opts.get("document-file").strip()
+                : BatchOptions.resolveDocumentDate(opts, plan).toString();
+        boolean documentPinned = opts.containsKey(BatchOptions.DOCUMENT_DATE_OPT) || opts.containsKey("document-file");
 
-        SourceDocumentFinder.ResolvedSource resolved = SourceDocumentFinder.findSourceDocument(outDir, documentDate, difficulty, type);
+        SourceDocumentFinder.ResolvedSource resolved = SourceDocumentFinder.findSourceDocument(outDir, documentFile, difficulty, type);
         SourceDocument source = resolved == null ? null : resolved.document();
 
         // 지목한 문서를 못 쓰면 <b>폴백하지 않고 실패</b>시킨다. 폴백은 "예약 실행이 그날을 통째로
@@ -227,7 +240,7 @@ public final class DraftGeneratorCli {
         // 안다(documentSlug가 null). 요금까지 나간 뒤에 알게 되는 셈이라 호출 전에 끊는다.
         if (documentPinned && resolved == null) {
             throw new IllegalStateException(
-                    "지목한 근거 문서를 쓸 수 없습니다: " + outDir.resolve(BatchOptions.DOCUMENT_SUBDIR).resolve(documentDate + ".json")
+                    "지목한 근거 문서를 쓸 수 없습니다: " + outDir.resolve(BatchOptions.DOCUMENT_SUBDIR).resolve(documentFile + ".json")
                     + " (위에 찍힌 사유 참고). 요금 0으로 중단합니다.");
         }
 

@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import project.study.study_project.document.domain.Document;
 import project.study.study_project.document.dto.AdminDocumentRequest;
 import project.study.study_project.document.service.AdminDocumentService;
 import project.study.study_project.document.dto.DocumentDetailResponse;
@@ -187,12 +188,19 @@ public class LlmDocumentService {
                     "승인 불가: 처리하지 않은 AI 지적이 %d건 있어요. 「고침」이나 「헛경보」로 처리하세요.".formatted(open));
         }
 
-        DocumentDetailResponse created = adminDocumentService.create(new AdminDocumentRequest(
+        // 같은 주제·같은 slug 문서가 있으면 그 문서를 바꾼다 — 한 편만 다시 만든 초안이다(--edition, SR #204).
+        // 지우고 넣으면 코스 단계·문제 연결이 끊긴다. 주제가 다르거나 모르면 지금처럼 slug 중복(409)으로 막는다
+        var existing = documentRepository.findBySlug(draft.getSlug())
+                .filter(doc -> draft.getTopicId() != null && draft.getTopicId().equals(doc.getTopicId()));
+        AdminDocumentRequest request = new AdminDocumentRequest(
                 draft.getDomain(), draft.getTitle(), draft.getSlug(), draft.getContentMd(),
-                // source는 비워 둔다. AI에게 출처를 적게 하면 그럴듯한 가짜 URL을 지어내기
+                // 새 문서의 source는 비워 둔다. AI에게 출처를 적게 하면 그럴듯한 가짜 URL을 지어내기
                 // 때문에 애초에 생성 스키마에 넣지 않았다(GeneratedDocumentItem 주석).
-                null,
-                readTags(draft.getTagsJson())));
+                existing.map(Document::getSource).orElse(null),
+                readTags(draft.getTagsJson()));
+        DocumentDetailResponse created = existing.isPresent()
+                ? adminDocumentService.update(existing.get().getId(), request)
+                : adminDocumentService.create(request);
 
         Long topicId = draft.getTopicId();
         if (topicId != null && topicQueueItemRepository.existsById(topicId)) {

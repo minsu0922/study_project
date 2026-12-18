@@ -361,6 +361,139 @@ final class DocumentBatch {
                 queue.earlierUsedTopicsInBlock(picked));
     }
 
+    /**
+     * 이미 나간 주제에 입문편이나 심화편 한 편만 다시 만든다(SR #204, {@code --edition=beginner|advanced --topic-id=N}).
+     * 나머지 편은 주제의 가장 최근 문서 파일에서 그대로 옮겨 실어, 이 파일 하나로 문제를 다시 낼 수 있게 한다.
+     * 옮겨 실은 편은 나간 문서와 본문이 같아 흡수가 건너뛰고, 새 편 초안은 승인하면 같은 slug 문서를 바꾼다.
+     * 제목·slug는 나간 편 것을 그대로 쓴다. 대기열 차례를 쓰지 않고 사용 기록도 남기지 않는다.
+     */
+    static void generateEditionOnly(Map<String, String> opts, String model, DomainSettings settings,
+                                    boolean polishEnabled, boolean readerCheckEnabled,
+                                    DocumentEdition edition) throws Exception {
+        LocalDate date = BatchOptions.resolveDate(opts);
+        Path outDir = BatchOptions.resolveOutDir(opts);
+        Path docDir = outDir.resolve(BatchOptions.DOCUMENT_SUBDIR);
+        String name = edition == DocumentEdition.BEGINNER ? "입문편" : "심화편";
+
+        Long id = parseTopicId(opts.get("topic-id"));
+        TopicQueue queue = TopicQueue.read(outDir);
+        TopicQueue.Picked picked = id == null ? null : queue.byId(id);
+        if (picked == null) {
+            BatchReports.announce("⏭️ **아무것도 만들지 않았습니다 — 주제 번호(`--topic-id`)가 없거나 대기열에 없습니다**\n\n지금 값: `%s`"
+                    .formatted(opts.get("topic-id")));
+            return;
+        }
+        TopicBrief brief = TopicBrief.withTopicBoxes(TopicBrief.parse(picked.memo()),
+                picked.beginnerTopicBox(), picked.advancedTopicBox());
+        String box = brief == null ? null
+                : edition == DocumentEdition.BEGINNER ? brief.beginnerTopicBox() : brief.advancedTopicBox();
+        if (box == null || box.isBlank()) {
+            BatchReports.announce("⏭️ **아무것도 만들지 않았습니다 — 주제 %d번에 %s 「글의 주제」가 없습니다**\n\n%s"
+                    .formatted(id, name, picked.topic()));
+            return;
+        }
+        brief = brief.withLaterTopics(queue.laterTopicsInBlock(picked));
+
+        GeneratedDocumentFile base = baseFile(docDir, picked);
+        if (base == null || !hasSlug(base.document())) {
+            BatchReports.announce("⏭️ **아무것도 만들지 않았습니다 — 주제 %d번의 문서 파일을 찾지 못했습니다**\n\n입문편이 아직 안 나간 주제는 평소 배치가 함께 만듭니다."
+                    .formatted(id));
+            return;
+        }
+        String slug = base.document().slug().strip();
+        String suffix = edition == DocumentEdition.BEGINNER ? "beginner" : "advanced";
+        Path outFile = docDir.resolve(date + "-" + slug + "-" + suffix + ".json");
+        if (Files.exists(outFile)) {
+            BatchReports.announce("⏭️ **아무것도 만들지 않았습니다 — 같은 파일이 이미 있습니다**\n\n`%s`".formatted(outFile));
+            return;
+        }
+
+        ExistingDocuments snapshot = readExistingDocuments(outDir);
+        ClaudeDocumentGenerator generator = new ClaudeDocumentGenerator(model, settings);
+        GeneratedDocumentItem concept = base.conceptDocument() != null ? base.conceptDocument() : latestConcept(docDir, id);
+        GeneratedDocumentItem beginner = base.document();
+        GeneratedDocumentItem advanced = base.advancedDocument();
+        System.out.printf("%s만 만들기: %s / 주제 %d번 %s / 기준 파일의 입문편 %s%n",
+                name, picked.domain(), id, picked.topic(), slug);
+
+        GeneratedDocumentItem made = edition == DocumentEdition.BEGINNER
+                ? ClaudeDocumentGenerator.withIdentity(
+                        generator.generate(picked.domain(), picked.topic(), brief, snapshot.titles(), snapshot.tags(), concept),
+                        beginner.title(), slug)
+                : ClaudeDocumentGenerator.withIdentity(
+                        generator.generateAdvanced(picked.domain(), beginner, brief, snapshot.tags()),
+                        beginner.title(), slug + project.study.study_project.document.support.DocumentEditions.ADVANCED_SUFFIX);
+        if (made == null || made.contentMd() == null || made.contentMd().isBlank()) {
+            throw new IllegalStateException("모델이 " + name + " 본문을 반환하지 않았습니다 — 프롬프트/모델 설정을 확인하세요.");
+        }
+        if (edition == DocumentEdition.BEGINNER) {
+            beginner = made;
+        } else {
+            advanced = made;
+        }
+
+        GeneratedDocumentFile file = documentFile(date, picked.domain(), model, beginner, advanced, picked)
+                .withConceptDocument(concept);
+        Files.createDirectories(docDir);
+        Files.writeString(outFile, FileFormats.toJson(MAPPER, FileFormats.Kind.DOCUMENTS, file));
+        BatchReports.announce("✅ **%s %s 1편** — %s → `%s`%n%n> %s(%,d자) %s"
+                .formatted(date, name, picked.domain(), outFile, name, made.contentMd().length(), made.slug()));
+
+        // 윤문·검수는 새로 만든 편만 돈다. 옮겨 실은 편은 이미 검수를 마치고 나간 글이다
+        boolean isBeginner = edition == DocumentEdition.BEGINNER;
+        if (polishEnabled) {
+            BothEditions.Three<PolishOutcome> outcomes = PolishStep.polishAll(new ClaudeDocumentPolisher(model),
+                    null, isBeginner ? beginner : null, isBeginner ? null : advanced, brief);
+            BatchReports.announce(PolishStep.summaryLine(name, isBeginner ? outcomes.beginner() : outcomes.advanced()));
+            file = applyPolish(outFile, file, outcomes);
+            made = isBeginner ? file.document() : file.advancedDocument();
+        }
+        BatchReports.reportDraftChecks(made, date, box);
+        // 검수는 새 편만 담은 사본으로 돌리고, 지적만 세 편 파일에 옮겨 싣는다
+        GeneratedDocumentFile onlyNew = new GeneratedDocumentFile(file.note(), file.date(), file.generatedAt(),
+                file.domain(), file.model(), isBeginner ? made : null, isBeginner ? null : made);
+        Path checkFile = outFile.resolveSibling(outFile.getFileName() + ".check");
+        GeneratedDocumentFile checked = checkAndAttach(checkFile, onlyNew, date, new ClaudeDocumentFactChecker(model),
+                readerCheckEnabled ? new ClaudeDocumentReaderCheck(model) : null,
+                queue.earlierUsedTopicsInBlock(picked));
+        Files.deleteIfExists(checkFile);
+        if (checked != onlyNew) {
+            GeneratedDocumentFile full = file;
+            if (checked.factFindings() != null) {
+                full = full.withFactFindings(checked.factFindings());
+            }
+            if (checked.readerFindings() != null) {
+                full = full.withReaderFindings(checked.readerFindings());
+            }
+            String error = replaceFile(outFile, full);
+            if (error != null) {
+                BatchReports.announce("⚠️ 검수 결과를 파일에 싣지 못했습니다 — 지적은 위 요약에만 있습니다 (%s)".formatted(error));
+            }
+        }
+    }
+
+    /** 주제 번호가 적힌 문서 파일 가운데 가장 최근 것. 한 편만 만든 파일도 세 편을 다 실어 기준이 될 수 있다 */
+    static GeneratedDocumentFile baseFile(Path docDir, TopicQueue.Picked picked) {
+        GeneratedDocumentFile found = null;
+        for (GeneratedDocumentFile parsed : readDocumentFiles(docDir)) {
+            if (picked.id() != null && picked.id().equals(parsed.topicId()) && hasSlug(parsed.document())) {
+                found = parsed;
+            }
+        }
+        return found;
+    }
+
+    /** 개념편만 만든 파일(concept/)에 있는 이 주제의 가장 최근 개념편 */
+    private static GeneratedDocumentItem latestConcept(Path docDir, Long topicId) {
+        GeneratedDocumentItem found = null;
+        for (GeneratedDocumentFile parsed : readDocumentFiles(docDir.resolve(CONCEPT_SUBDIR))) {
+            if (topicId.equals(parsed.topicId()) && parsed.conceptDocument() != null) {
+                found = parsed.conceptDocument();
+            }
+        }
+        return found;
+    }
+
     /** 있는 편을 모두 윤문하고 채택한 본문을 파일에 싣는다. 요약 줄은 편마다 하나 */
     private static GeneratedDocumentFile polishAndApply(Path outFile, GeneratedDocumentFile file, String model,
                                                         TopicBrief brief) {

@@ -1,6 +1,7 @@
 package project.study.study_project.llm.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.document.repository.DocumentRepository;
 import project.study.study_project.llm.support.FileFormats;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -60,6 +61,7 @@ public class DocumentImportService {
     private final ObjectMapper objectMapper;
     /** 분야 존재 확인용(5번 작업) — 아래 {@link #importFile} 주석의 "등록되지 않은 분야" 문단 참고. */
     private final DomainCatalog domainCatalog;
+    private final DocumentRepository documentRepository;
 
     /**
      * 흡수 이력의 열쇠 — <b>폴더 이름을 반드시 포함한다</b>.
@@ -211,6 +213,12 @@ public class DocumentImportService {
     /** 한 편을 초안으로 저장하고 로그를 남긴다 — 두 편의 처리가 갈리지 않도록 한 곳에 둔다. */
     private int saveOne(GeneratedDocumentFile parsed, GeneratedDocumentItem item, DocumentEdition edition,
                         String model, String key) throws IOException {
+        // 한 편만 다시 만든 파일(--edition, SR #204)은 그대로 둔 편도 싣는다. 나간 문서와 본문이 같으면 검수할 것이 없다
+        if (item.slug() != null && documentRepository.findBySlug(item.slug().strip())
+                .filter(doc -> item.contentMd().equals(doc.getContentMd())).isPresent()) {
+            log.info("문서 초안 건너뜀: {} — \"{}\"는 나간 문서와 본문이 같습니다", key, item.slug());
+            return 0;
+        }
         GeneratedDocumentDraft draft = llmDocumentService.saveDraft(parsed.domain(), item, model);
         draft.recordFactFindings(factFindingsJsonOf(parsed, item));
         draft.recordReaderFindings(readerFindingsJsonOf(parsed, edition));

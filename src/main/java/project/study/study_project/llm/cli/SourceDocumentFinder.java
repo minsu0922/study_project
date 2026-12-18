@@ -90,10 +90,16 @@ final class SourceDocumentFinder {
     // 실제로 부르는가>다. 인자를 하나 빠뜨려도 컴파일은 되므로, 그 실수는 테스트로만 잡힌다.
     static ResolvedSource findSourceDocument(Path outDir, LocalDate documentDate,
                                              Difficulty difficulty, ProblemType type) {
+        return findSourceDocument(outDir, documentDate.toString(), difficulty, type);
+    }
+
+    /** 파일 이름(확장자 뺌)으로 찾는다 — 한 편만 다시 만든 파일은 날짜 이름이 아니다(SR #204) */
+    static ResolvedSource findSourceDocument(Path outDir, String fileStem,
+                                             Difficulty difficulty, ProblemType type) {
         if (difficulty == null) {
             return null; // 문서일에는 근거 문서를 찾을 일이 없다(방어)
         }
-        Path file = outDir.resolve(BatchOptions.DOCUMENT_SUBDIR).resolve(documentDate + ".json");
+        Path file = outDir.resolve(BatchOptions.DOCUMENT_SUBDIR).resolve(fileStem + ".json");
         if (!Files.exists(file)) {
             System.out.println("근거 문서 없음, 폴백으로 생성합니다: " + file);
             return null;
