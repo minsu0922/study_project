@@ -67,6 +67,7 @@ try {
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
 <script src="/js/bookmark.js"></script>
+<script src="/js/buu.js"></script>
 <script>
 /* 문서 상세 페이지 — URL의 ?slug=... 로 문서 하나를 불러온다.
  * slug는 사람이 읽는 영문 식별자(예 osi-7-layer)라 URL 공유가 쉽다(docs/01). */
@@ -185,7 +186,9 @@ function decorateBody(root) {
     if (first && first.textContent.trim() === "글의 주제") { q.classList.add("topic-box"); return; }
     let h = q.previousElementSibling;
     while (h && !/^H[2-4]$/.test(h.tagName)) h = h.previousElementSibling;
-    q.classList.add(h && h.querySelector("del") ? "fact-box" : "key-box");
+    const fact = h && h.querySelector("del");
+    q.classList.add(fact ? "fact-box" : "key-box");
+    if (!fact) q.insertAdjacentHTML("afterbegin", buuSvg("APPRENTICE", "point"));
   });
   root.querySelectorAll("h3, h4").forEach(t => {
     if (t.querySelector("del")) t.classList.add("myth");
@@ -225,8 +228,29 @@ function decorateBody(root) {
   // 새 구조는 요약이 글 끝 「정리」에 있고, 목록 앞에 줄인 답 문단이 먼저 온다
   const sum = [...root.querySelectorAll("h2")].find(h => ["핵심 요약", "정리", "심화편 정리"].includes(h.textContent.trim()));
   let list = sum && sum.nextElementSibling;
-  if (list && list.tagName === "P") list = list.nextElementSibling;
+  const answer = list && list.tagName === "P" ? list : null;
+  if (answer) list = list.nextElementSibling;
   if (list && list.tagName === "UL") {
+    // 절 머리·줄인 답·목록을 한 카드로 묶는다. 목차는 data-toc로 원래 제목만 읽는다
+    const card = document.createElement("section");
+    card.className = "summary-card";
+    sum.before(card);
+    sum.dataset.toc = sum.textContent.trim();
+    sum.insertAdjacentHTML("afterbegin", buuSvg());
+    sum.insertAdjacentHTML("beforeend", `<span class="summary-sub">다 읽었다면 이 ${["한", "두", "세", "네", "다섯", "여섯"][list.children.length - 1] || list.children.length} 줄만 기억하세요</span>`);
+    card.append(sum);
+    if (answer) {
+      answer.classList.add("summary-answer");
+      // 줄인 답을 감싼 따옴표만 떼어 낸다. 안쪽 굵게 등은 그대로 둔다
+      const first = answer.firstChild, last = answer.lastChild;
+      if (first?.nodeType === Node.TEXT_NODE && last?.nodeType === Node.TEXT_NODE
+          && /^\s*["“]/.test(first.textContent) && /["”]\s*$/.test(last.textContent)) {
+        first.textContent = first.textContent.replace(/^\s*["“]/, "");
+        last.textContent = last.textContent.replace(/["”]\s*$/, "");
+      }
+      card.append(answer);
+    }
+    card.append(list);
     list.classList.add("summary");
     list.querySelectorAll("li").forEach(li => {
       li.classList.remove("def");
