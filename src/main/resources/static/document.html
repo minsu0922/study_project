@@ -183,12 +183,32 @@ const TAG_CLASS = { "증상": "tag-symptom", "원인": "tag-cause", "대처": "t
 function decorateBody(root) {
   root.querySelectorAll("blockquote").forEach(q => {
     const first = q.querySelector("p");
-    if (first && first.textContent.trim() === "글의 주제") { q.classList.add("topic-box"); return; }
+    if (first && first.textContent.trim() === "글의 주제") {
+      q.classList.add("topic-box");
+      q.insertAdjacentHTML("afterbegin", buuSvg());
+      return;
+    }
     let h = q.previousElementSibling;
     while (h && !/^H[2-4]$/.test(h.tagName)) h = h.previousElementSibling;
     const fact = h && h.querySelector("del");
     q.classList.add(fact ? "fact-box" : "key-box");
     if (!fact) q.insertAdjacentHTML("afterbegin", buuSvg("APPRENTICE", "point"));
+  });
+  // 본문 바로 아래 번호 목록은 동작 과정이다 — 단계를 세로선으로 잇는다
+  root.querySelectorAll(":scope > ol").forEach(ol => ol.classList.add("steps"));
+  // 면접 질문 「### Q. …」: 질문과 다음 제목 전까지의 답을 카드 하나로 묶는다
+  root.querySelectorAll("h3").forEach(h => {
+    const lead = h.firstChild;
+    if (lead?.nodeType !== Node.TEXT_NODE || !/^\s*Q\.\s/.test(lead.textContent)) return;
+    const card = document.createElement("section");
+    card.className = "qa-card";
+    h.before(card);
+    h.dataset.toc = h.textContent.trim();
+    lead.textContent = lead.textContent.replace(/^\s*Q\.\s*/, "");   // 질문 안의 코드 조각은 그대로 둔다
+    h.insertAdjacentHTML("afterbegin", `<span class="qa-badge">Q</span>`);
+    let n = h.nextElementSibling;
+    card.append(h);
+    while (n && !/^H[1-3]$/.test(n.tagName)) { const next = n.nextElementSibling; card.append(n); n = next; }
   });
   root.querySelectorAll("h3, h4").forEach(t => {
     if (t.querySelector("del")) t.classList.add("myth");
