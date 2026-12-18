@@ -62,7 +62,7 @@
 
   /* 개념 문서 본문의 강조 글자(2026-11-12). 굵게·결론 상자·바른 사실을 본문 검정보다
      한 단계 진한 인디고·초록으로 칠한다. 흰 카드 위 대비 7:1 이상. */
-  --doc-em: #33308a; --doc-key-ink: #2b2877; --doc-fact-ink: #14532d; --doc-hl: #d6d3fa;
+  --doc-em: #2b2877; --doc-key-ink: #2b2877; --doc-fact-ink: #14532d; --doc-hl: #b9b2ff;
   --doc-key-bg: #fff7d6; --doc-key-line: #f2b705;
   /* 입문편·심화편 — 남색의 농도로 가른다. 난이도의 초록·빨강을 함께 쓰면 심화편이 경고처럼 보인다 */
   --ed1-bg: #eeedfb; --ed1-fg: #3a3695; --ed2-bg: #c9c6f5; --ed2-fg: #2b2877;
@@ -339,7 +339,7 @@
   --lv1-bg: #10352f; --lv1-fg: #6ee7b7; --lv1-solid: #34d399;
   --lv2-bg: #45301a; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
   --lv3-bg: #4c1830; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
-  --doc-em: #e0ddff; --doc-key-ink: #f1f0ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(185, 180, 255, .32);
+  --doc-em: #ffffff; --doc-key-ink: #f1f0ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(140, 130, 255, .6);
   --doc-key-bg: #3b3317; --doc-key-line: #e0a800;
 
   --overlay-shadow: 0 8px 24px rgba(0, 0, 0, .45);
@@ -401,7 +401,7 @@
     --ed1-bg: #33307a; --ed1-fg: #c9c5ff; --ed2-bg: #5b57b0; --ed2-fg: #f1f0ff;
     --lv1-bg: #10352f; --lv1-fg: #6ee7b7; --lv1-solid: #34d399;
     --lv2-bg: #45301a; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
-    --doc-em: #e0ddff; --doc-key-ink: #f1f0ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(185, 180, 255, .32);
+    --doc-em: #ffffff; --doc-key-ink: #f1f0ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(140, 130, 255, .6);
   --doc-key-bg: #3b3317; --doc-key-line: #e0a800;
     --lv3-bg: #4c1830; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
 
@@ -2518,7 +2518,7 @@ body.admin-shell .shell-link.active {
  * 문서 원문은 그대로 두고, document.html의 decorateBody가 모양을 보고 붙인 class로 칠한다.
  * 마크다운만으로는 결론 상자와 「바른 사실」 상자가 똑같은 인용(>)이라 화면에서 가를 수 없어서다.
  * 굵게: 짙은 인디고 글자 + 아래쪽 절반 형광 밑줄. 제목·표 머리 안의 굵게는 칠하지 않는다. */
-.doc-body strong { color: var(--doc-em); background: linear-gradient(transparent 60%, var(--doc-hl) 60%); padding: 0 1px; }
+.doc-body strong { color: var(--doc-em); background: linear-gradient(transparent 50%, var(--doc-hl) 50%); padding: 0 1px; }
 .doc-body h2 strong, .doc-body h3 strong, .doc-body h4 strong, .doc-body th strong { color: inherit; background: none; }
 
 /* 「글의 주제」 상자: 보라 면 카드, 머리표는 남색 띠, 오른쪽 위에서 부우가 인사한다 */
