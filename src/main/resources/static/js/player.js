@@ -158,8 +158,7 @@ function startPlayer(mountEl, problems, opts = {}) {
       </div>
 
       <div class="card player-card fade-in">
-        <div class="q-text">${escapeHtml(p.question)}</div>
-        ${codeBlockHtml(p.code, p.codeFocusLine, p.codeLanguage)}
+        ${questionHtml(p.question, codeBlockHtml(p.code, p.codeFocusLine, p.codeLanguage))}
         <div id="optArea">${renderInput(p)}</div>
         <div id="feedback"></div>
         <!-- 모든 유형이 [제출]을 거친다(2026-10-18). 객관식·OX도 보기를 누르면 고르기만 한다(selectOption).
@@ -206,6 +205,16 @@ function startPlayer(mountEl, problems, opts = {}) {
    *
    * <p>객관식·OX에서만 숫자가 실제로 동작한다(OX는 1=O, 2=X). 순서 배열은 2026-11-28에 뺐다.
    */
+  /** 지문을 상황 설명과 마지막 묻는 문장으로 가른다. 자료는 둘 사이에 둬서 "아래는 …"이 바로 이어지게 하고,
+   *  묻는 문장만 「질문」 표와 함께 굵게 둔다. */
+  function questionHtml(question, exhibitHtml) {
+    const sentences = String(question ?? "").trim().split(/(?<=[.?!])\s+/);
+    const ask = sentences.pop();
+    const situation = sentences.join(" ");
+    return `<div class="q-text">${situation ? `<p class="q-situation">${escapeHtml(situation)}</p>` : ""}${exhibitHtml}`
+      + `<div class="q-ask"><span class="q-ask-tag">질문</span><p>${escapeHtml(ask)}</p></div></div>`;
+  }
+
   function shortcutHint(type) {
     // 서술형은 Enter가 줄바꿈이라 단축키가 없다. 없는 기능을 안내하지 않는다.
     if (type === "ESSAY") return `답을 적고 모범 답안과 견줘 스스로 채점해요`;
@@ -662,13 +671,27 @@ function startPlayer(mountEl, problems, opts = {}) {
     while (lines.length && !lines[lines.length - 1]) lines.pop();
     const m = (lines[lines.length - 1] || "").match(REREAD_LINE);
     if (m) lines.pop();
-    const html = lines.filter(Boolean).map(l => {
+    // 따라가기 줄 「행동: 결과」는 번호 단계로 묶는다. 콜론 앞 따옴표가 홀수면 따옴표 속 명령의 콜론이라 단계로 보지 않는다
+    const STEP_LINE = /^([^:]{2,60}):\s+(.+)$/;
+    const stepOf = l => { const m = l.match(STEP_LINE); return m && (m[1].match(/["“”]/g) || []).length % 2 === 0 ? m : null; };
+    const arrow = s => escapeHtml(s).replaceAll("→", `<span class="exp-arrow">→</span>`);
+    const out = [];
+    let steps = [];
+    const flush = () => { if (steps.length) out.push(`<ol class="exp-steps">${steps.join("")}</ol>`); steps = []; };
+    lines.filter(Boolean).forEach(l => {
+      const s = !/^(규칙|그래서)/.test(l) && stepOf(l);
+      if (s) { steps.push(`<li><b>${escapeHtml(s[1])}</b><span>${arrow(s[2])}</span></li>`); return; }
+      flush();
       if (/^규칙\s*:/.test(l)) {
-        return `<div class="exp-rule"><span class="exp-label">규칙</span>${escapeHtml(l.replace(/^규칙\s*:\s*/, ""))}</div>`;
+        out.push(`<div class="exp-rule"><span class="exp-label">규칙</span>${escapeHtml(l.replace(/^규칙\s*:\s*/, ""))}</div>`);
+      } else if (/^그래서\s/.test(l)) {
+        out.push(`<p class="exp-conclusion"><span class="exp-label">★ 그래서</span>${escapeHtml(l.replace(/^그래서\s+/, ""))}</p>`);
+      } else {
+        out.push(`<p>${arrow(l)}</p>`);
       }
-      if (/^그래서\s/.test(l)) return `<p class="exp-conclusion">${escapeHtml(l)}</p>`;
-      return `<p>${escapeHtml(l)}</p>`;
-    }).join("");
+    });
+    flush();
+    const html = out.join("");
     return { html, reread: m ? m[1].replace(/^(개념편|입문편|심화편)의\s/, "$1 ") : null };
   }
 
@@ -701,13 +724,14 @@ function startPlayer(mountEl, problems, opts = {}) {
     const rows = (p.choices || [])
       .map(c => ({ seq: c.seq, result: byId.get(String(c.id)) }))
       .filter(x => x.result && !x.result.correct && x.result.rationale)
-      .map(x => `<li><b>${x.seq}번</b> — ${escapeHtml(x.result.rationale)}</li>`);
+      .map(x => {
+        const mine = String(x.result.id) === String(state.selected);
+        return `<li${mine ? ` class="is-mine"` : ""}><b>${x.seq}번</b>${mine ? `<span class="mine-tag">내 답</span>` : ""}`
+          + `<span>${escapeHtml(x.result.rationale)}</span></li>`;
+      });
 
     if (rows.length === 0) return "";
-    return `<div class="explain wrong-analysis">
-      <div class="wrong-analysis-title">오답 분석</div>
-      <ul>${rows.join("")}</ul>
-    </div>`;
+    return `<div class="explain wrong-analysis"><div class="wrong-analysis-title">오답 분석</div><ul>${rows.join("")}</ul></div>`;
   }
 
   /** 채점 결과를 보기 색 + 피드백 박스로 표시하고, [다음] 버튼으로 바꾼다. */
@@ -756,10 +780,13 @@ function startPlayer(mountEl, problems, opts = {}) {
     mountEl.querySelector("#feedback").innerHTML = `
       <div class="feedback ${r.correct ? "correct" : "wrong"} fade-in">
         <div class="fb-head">
+          ${typeof buuSvg === "function" ? buuSvg("APPRENTICE", r.correct ? "happy" : "oops") : ""}
+          <div class="fb-verdict">
           <span class="verdict">${p.type === "ESSAY"
             ? (r.correct ? "✓ 맞게 썼다고 기록했어요" : "다시 볼 문제로 기록했어요")
             : (r.correct ? "✓ 정답이에요" : "✕ 아쉬워요, 오답이에요")}</span>
           ${r.correct || !r.correctAnswer ? "" : `<div class="answer-line">정답: <b>${escapeHtml(r.correctAnswer)}</b></div>`}
+          </div>
         </div>
         <div class="fb-body">
           ${arrivalNote(r.arrival)}
