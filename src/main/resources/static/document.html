@@ -242,7 +242,17 @@ function decorateBody(root) {
       const host = li.firstElementChild && li.firstChild === li.firstElementChild && li.firstElementChild.tagName === "P"
         ? li.firstElementChild : li;
       const s = host.firstElementChild;
-      if (s && s.tagName === "STRONG" && host.firstChild === s && li.textContent.includes(" — ")) li.classList.add("def");
+      if (!(s && s.tagName === "STRONG" && host.firstChild === s && li.textContent.includes(" — "))) return;
+      li.classList.add("def");
+      // 용어를 한 줄로 세우고 괄호 속 원어는 작게 — 뒤따르는 " — "는 떼어 낸다
+      const term = s.lastChild;
+      const m = term?.nodeType === Node.TEXT_NODE && term.textContent.match(/^(.*?)\s*\((.+)\)$/);
+      if (m) {
+        term.textContent = m[1];
+        s.insertAdjacentHTML("beforeend", ` <span class="def-en">${escapeHtml(m[2])}</span>`);
+      }
+      const next = s.nextSibling;
+      if (next && next.nodeType === Node.TEXT_NODE) next.textContent = next.textContent.replace(/^\s*—\s*/, "");
     });
   });
   // 새 구조는 요약이 글 끝 「정리」에 있고, 목록 앞에 줄인 답 문단이 먼저 온다
