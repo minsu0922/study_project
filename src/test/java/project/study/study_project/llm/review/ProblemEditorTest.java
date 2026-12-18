@@ -136,6 +136,19 @@ class ProblemEditorTest {
     }
 
     @Test
+    @DisplayName("오답 설명의 사실 오류(C5)는 오답 설명만 고치고 해설 지적을 내지 않는다")
+    void rationaleFactFixesOnlyRationale() {
+        String fixed = "서버 포트는 두 연결 모두 443이라 같다. 같은 값으로는 두 연결을 가를 수 없어 답이 되지 못한다.";
+        List<Finding> f = findings(FINE, edit("C5: 「" + R + "」 — 까닭이 틀렸다", List.of("C5"), "",
+                List.of(new RationaleFix(2, fixed)), "", ""), Map.of());
+
+        assertThat(f).singleElement().satisfies(x -> {
+            assertThat(x.type()).isEqualTo(FindingType.RATIONALE_REWRITTEN);
+            assertThat(x.suggestion().choiceIndex()).isEqualTo(1);
+        });
+    }
+
+    @Test
     @DisplayName("원래와 같은 해설을 보내고 걸린 근거도 없으면 지적이 없다")
     void sameTextMakesNoFinding() {
         assertThat(findings(FINE, edit("", List.of(), NEW, List.of(), "", ""), Map.of())).isEmpty();
