@@ -2582,10 +2582,14 @@ body.admin-shell .shell-link.active {
 .doc-body code.tag-fix { background: var(--correct-bg); color: var(--correct-fg); }
 .doc-body code.tag-look { background: var(--primary-soft); color: var(--primary-dark); }
 
-/* 용어 정의 `- **용어** — 뜻`: 왼쪽 선을 둔 정의 카드 */
+/* 용어 정의 `- **용어** — 뜻`: 사전 카드. 용어는 한 줄로 크게, 괄호 속 원어는 작게, 뜻은 아래에 */
 .doc-body ul:has(> li.def) { padding-left: 0; }
-.doc-body li.def { list-style: none; border-left: 3px solid var(--primary); padding: 2px 0 2px 12px; margin: 10px 0; }
-.doc-body li.def strong:first-child { background: none; }
+.doc-body li.def { list-style: none; position: relative; margin: 10px 0; padding: 10px 16px 10px 46px;
+  border: 1px solid var(--border-strong); border-radius: 10px; background: var(--fill); }
+.doc-body li.def::before { content: "용어"; position: absolute; left: 10px; top: 12px; padding: 1px 0; width: 28px; border-radius: 4px;
+  text-align: center; font-size: .62rem; font-weight: 800; color: #fff; background: #3a3695; }
+.doc-body li.def strong:first-child { display: block; margin-bottom: 2px; font-size: 1.05rem; color: var(--doc-key-ink); background: none; }
+.doc-body li.def .def-en { font-size: .8rem; font-weight: 500; color: var(--muted); }
 .doc-body li.def > p { margin: 0; }
 
 /* 장면 소제목의 "장면 ①" 배지 */
