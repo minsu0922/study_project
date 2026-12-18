@@ -1940,7 +1940,7 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
   border: 1.5px dashed var(--border-strong); border-radius: var(--radius); color: var(--muted);
 }
 .order-slot.next { border-color: var(--primary); color: var(--text-2); }
-.order-undo { margin-left: auto; font-size: var(--fs-2); color: var(--muted); font-weight: 500; }
+.order-undo { margin-left: auto; font-size: var(--fs-2); color: var(--muted); font-weight: 500; white-space: nowrap; }
 .order-pool { display: flex; flex-direction: column; gap: 8px; padding-top: var(--sp-3); border-top: 1px solid var(--border); }
 /* 지금 고른 왼쪽 — "이제 오른쪽을 누르세요"를 색으로 알린다.
    .selected(이어짐)와 달라야 한다: 하나는 진행 중, 하나는 끝난 상태다. */
@@ -1964,6 +1964,11 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
 .fb-head { padding: 12px 18px; display: flex; gap: 14px; align-items: center; }
 .fb-head .buu { flex: none; width: 56px; height: auto; }
 .fb-verdict { min-width: 0; }
+/* 폰에서는 부우를 줄여 정답 글이 좁은 기둥으로 접히지 않게 한다 */
+@media (max-width: 560px) {
+  .fb-head { align-items: flex-start; gap: 10px; padding: 12px 14px; }
+  .fb-head .buu { width: 38px; }
+}
 .feedback.correct .fb-head { background: var(--correct-bg); }
 .feedback.wrong .fb-head { background: var(--wrong-bg); }
 .fb-body { padding: 4px 18px 14px; }
