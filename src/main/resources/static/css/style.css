@@ -2521,11 +2521,32 @@ body.admin-shell .shell-link.active {
 .doc-body strong { color: var(--doc-em); background: linear-gradient(transparent 60%, var(--doc-hl) 60%); padding: 0 1px; }
 .doc-body h2 strong, .doc-body h3 strong, .doc-body h4 strong, .doc-body th strong { color: inherit; background: none; }
 
-/* 「글의 주제」 상자: 따로 선 카드, 첫 줄은 작은 머리표 */
-.doc-body .topic-box { color: var(--text); border: 1px solid var(--border-strong); background: var(--fill);
-  border-radius: 10px; padding: 14px 20px 6px; margin: 4px 0 26px; font-size: 1.02rem; }
-.doc-body .topic-box > p:first-child { margin: 0 0 4px; font-size: .78rem; letter-spacing: .08em; }
-.doc-body .topic-box > p:first-child strong { color: var(--primary); background: none; }
+/* 「글의 주제」 상자: 보라 면 카드, 머리표는 남색 띠, 오른쪽 위에서 부우가 인사한다 */
+.doc-body .topic-box { position: relative; color: var(--text); border: 2px solid var(--primary); background: var(--primary-soft);
+  border-radius: 14px; padding: 16px 104px 8px 22px; margin: 4px 0 30px; font-size: 1.02rem; }
+.doc-body .topic-box > p:first-of-type { margin: 0 0 8px; }
+.doc-body .topic-box > p:first-of-type strong { display: inline-block; padding: 2px 12px; border-radius: 999px;
+  font-size: .8rem; letter-spacing: .04em; color: #fff; background: #3a3695; }
+.doc-body .topic-box .buu { position: absolute; right: 14px; top: 12px; width: 76px; height: auto; }
+@media (max-width: 560px) {
+  .doc-body .topic-box { padding-right: 18px; }
+  .doc-body .topic-box .buu { width: 48px; top: 8px; right: 10px; }
+}
+
+/* 동작 과정 번호 목록: 동그란 번호를 세로선으로 잇는다 */
+.doc-body ol.steps { list-style: none; padding-left: 0; counter-reset: step; }
+.doc-body ol.steps > li { position: relative; padding: 0 0 14px 46px; counter-increment: step; }
+.doc-body ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 1px; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-size: .9rem; font-weight: 800; color: #fff; background: #3a3695; }
+.doc-body ol.steps > li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 2px;
+  width: 2px; background: var(--doc-hl); }
+
+/* 면접 질문: 질문과 답을 한 카드로, 질문 앞에 「Q」 표 */
+.doc-body .qa-card { border: 1px solid var(--border-strong); border-radius: 12px; padding: 14px 20px 4px; margin: 14px 0; background: var(--card); }
+.doc-body .qa-card > h3 { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 8px; color: var(--doc-key-ink); font-size: 1.05rem; }
+.doc-body .qa-badge { flex: none; width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center;
+  font-size: .85rem; font-weight: 800; color: var(--on-go); background: var(--doc-key-line); }
+.doc-body .qa-card > p { padding-left: 36px; }
 
 /* 결론 상자: 노란 면과 테두리, 「★ 핵심」 표, 왼쪽에서 부우가 가리킨다.
  * 노랑은 위쪽 띠(--go)와 같은 계열이라 오해 표시의 빨강·초록과 겹치지 않는다 */
