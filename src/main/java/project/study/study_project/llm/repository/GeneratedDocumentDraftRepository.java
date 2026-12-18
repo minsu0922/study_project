@@ -40,6 +40,9 @@ public interface GeneratedDocumentDraftRepository extends JpaRepository<Generate
     /** 대기 건수 — 관리자 화면 배지("문서 검수 대기 N건")용. */
     long countByStatus(DraftStatus status);
 
+    /** 앱이 뜰 때 배치 파일 맞추기가 검수 대기 본문을 덮지 않게 쓴다(SR #206) */
+    List<GeneratedDocumentDraft> findByStatus(DraftStatus status);
+
     /**
      * 분야 삭제 전 사용량 확인(6번 작업, {@code DomainSettingService#delete})용 — 상태를 가리지
      * 않고 이 분야를 쓰는 초안이 몇 건인지({@code GeneratedProblemDraftRepository#countByDomain}과

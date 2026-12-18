@@ -28,6 +28,23 @@ class ApprovedDocumentFileSyncTest {
     Path root;
 
     private final DocumentRepository repository = mock(DocumentRepository.class);
+    private final project.study.study_project.llm.repository.GeneratedDocumentDraftRepository drafts =
+            mock(project.study.study_project.llm.repository.GeneratedDocumentDraftRepository.class);
+
+    @Test
+    @DisplayName("검수 대기 초안과 본문이 같은 편은 덮지 않는다 — 한 편만 다시 만든 파일이 승인 전에 옛 글로 돌아갔다(SR #206)")
+    void startupKeepsPendingDraftContent() throws Exception {
+        Path file = writeFile("2026-12-18-thread-advanced.json", item("thread", "입문 본문"), item("thread-advanced", "새 심화"));
+        project.study.study_project.llm.domain.GeneratedDocumentDraft pending =
+                mock(project.study.study_project.llm.domain.GeneratedDocumentDraft.class);
+        when(pending.getContentMd()).thenReturn("새 심화");
+        when(drafts.findByStatus(project.study.study_project.llm.domain.DraftStatus.PENDING)).thenReturn(List.of(pending));
+        when(repository.findAll()).thenReturn(List.of(doc("thread", "입문 본문"), doc("thread-advanced", "옛 심화")));
+
+        new ApprovedDocumentFileSync(repository, sync(), drafts).run(null);
+
+        assertThat(read(file).advancedDocument().contentMd()).isEqualTo("새 심화");
+    }
 
     @Test
     @DisplayName("앱이 뜨면 정식 문서와 다른 편만 파일을 고치고, 같은 파일과 배치 파일 없는 문서는 건드리지 않는다")
@@ -40,7 +57,7 @@ class ApprovedDocumentFileSyncTest {
                 doc("thread", "고친 본문"), doc("thread-advanced", "심화 본문"),
                 doc("cache", "같은 본문"), doc("hand-written", "손으로 등록한 문서")));
 
-        new ApprovedDocumentFileSync(repository, sync()).run(null);
+        new ApprovedDocumentFileSync(repository, sync(), drafts).run(null);
 
         GeneratedDocumentFile after = read(drifted);
         assertThat(after.document().contentMd()).isEqualTo("고친 본문");
@@ -55,7 +72,7 @@ class ApprovedDocumentFileSyncTest {
     void editFollowsSlugAndTitleChange() throws Exception {
         Path file = writeFile("2026-10-21.json", item("old-slug", "본문"), null);
 
-        new ApprovedDocumentFileSync(repository, sync())
+        new ApprovedDocumentFileSync(repository, sync(), drafts)
                 .onDocumentContentChanged(new DocumentContentChanged("old-slug", "new-slug", "새 제목", "새 본문"));
 
         GeneratedDocumentItem after = read(file).document();
@@ -71,7 +88,7 @@ class ApprovedDocumentFileSyncTest {
         when(repository.findAll()).thenReturn(List.of(doc("thread", "본문")));
 
         assertThatCode(() -> new ApprovedDocumentFileSync(repository,
-                new DocumentFileSync(root.resolve("nope").toString())).run(null))
+                new DocumentFileSync(root.resolve("nope").toString()), drafts).run(null))
                 .doesNotThrowAnyException();
     }
 

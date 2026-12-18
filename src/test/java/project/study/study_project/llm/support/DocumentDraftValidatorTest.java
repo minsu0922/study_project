@@ -801,8 +801,9 @@ class DocumentDraftValidatorTest {
     @Test
     @DisplayName("심화편도 지적 사항이 없다 — 입문편 전용 검사가 심화편에서 돌면 헛경고가 넷 붙는다")
     void passesValidAdvancedDocument() {
+        // 견본의 손그림 요청은 승인 차단(SR #206)에 걸린다. 그 하나만 남아야 한다
         assertThat(DocumentDraftValidator.validate(TITLE, "cache-strategy", advancedBody(TITLE)))
-                .isEmpty();
+                .extracting(DraftCheck::message).allMatch(m -> m.startsWith("손그림 요청이"));
     }
 
     /**

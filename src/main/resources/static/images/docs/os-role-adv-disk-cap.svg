@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 420 250" role="img" aria-label="금요일 오후부터 월요일 새벽 3시까지 남은 칸. 상한이 없으면 로그가 하루 30GB씩 쌓여 남은 칸이 80, 50, 20, 0GB로 줄고, 0GB에서 업로드와 주문 저장이 거절된다. totalSizeCap 20GB를 걸면 로그 막대가 20GB에서 멈춰 남은 칸이 60GB에 머문다"><defs></defs>
+<text x="10" y="14" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">상한 없음</text>
+<text x="10" y="30" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">로그 하루 30GB</text>
+<path d="M100 86 L410 86" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="114" y="30" width="32" height="56" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="130" y="25" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">남은 80GB</text>
+<rect x="188" y="65" width="32" height="21" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="188" y="30" width="32" height="35" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="204" y="25" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">남은 50GB</text>
+<rect x="262" y="44" width="32" height="42" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="262" y="30" width="32" height="14" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="278" y="25" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">남은 20GB</text>
+<rect x="344" y="30" width="32" height="56" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="360" y="25" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">남은 0GB</text>
+<rect x="8" y="48" width="88" height="32" rx="4" class="cf-rs cs-bd" fill="#fffbeb" stroke="#dc2626" stroke-width="1.5"/>
+<text x="52" y="61" text-anchor="middle" font-size="9" font-weight="700" class="cf-bd" fill="#dc2626">월 새벽부터</text>
+<text x="52" y="75" text-anchor="middle" font-size="9" font-weight="700" class="cf-bd" fill="#dc2626">업로드·주문 거절</text>
+<text x="10" y="124" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">상한 20GB</text>
+<text x="10" y="140" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">totalSizeCap 20GB</text>
+<path d="M100 196 L410 196" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="114" y="140" width="32" height="56" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="130" y="135" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">남은 80GB</text>
+<rect x="188" y="182" width="32" height="14" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="188" y="140" width="32" height="42" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="204" y="135" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">남은 60GB</text>
+<rect x="262" y="182" width="32" height="14" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="262" y="140" width="32" height="42" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="278" y="135" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">남은 60GB</text>
+<rect x="344" y="182" width="32" height="14" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="344" y="140" width="32" height="42" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="360" y="135" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">남은 60GB</text>
+<text x="10" y="176" text-anchor="start" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">로그가 20GB에서</text>
+<text x="10" y="190" text-anchor="start" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">더 자라지 않는다</text>
+<text x="130" y="216" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">금 오후</text>
+<text x="204" y="216" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">토</text>
+<text x="278" y="216" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">일</text>
+<text x="360" y="216" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">월 새벽 3시</text>
+<rect x="130" y="230" width="12" height="10" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="148" y="239" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">로그</text>
+<rect x="196" y="230" width="12" height="10" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="214" y="239" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">남은 빈 칸</text>
+</svg>

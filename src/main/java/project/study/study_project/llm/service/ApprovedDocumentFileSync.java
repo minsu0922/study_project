@@ -1,6 +1,9 @@
 package project.study.study_project.llm.service;
 
 import lombok.RequiredArgsConstructor;
+import project.study.study_project.llm.domain.DraftStatus;
+import project.study.study_project.llm.domain.GeneratedDocumentDraft;
+import project.study.study_project.llm.repository.GeneratedDocumentDraftRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -38,6 +41,7 @@ public class ApprovedDocumentFileSync implements ApplicationRunner {
 
     private final DocumentRepository documentRepository;
     private final DocumentFileSync documentFileSync;
+    private final GeneratedDocumentDraftRepository draftRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -45,7 +49,10 @@ public class ApprovedDocumentFileSync implements ApplicationRunner {
         try {
             documentFileSync.syncLatest(documentRepository.findAll().stream()
                     .map(d -> new DocumentFileSync.Latest(d.getSlug(), d.getSlug(), d.getTitle(), d.getContentMd()))
-                    .toList());
+                    .toList(),
+                    draftRepository.findByStatus(DraftStatus.PENDING).stream()
+                            .map(GeneratedDocumentDraft::getContentMd)
+                            .collect(java.util.stream.Collectors.toSet()));
         } catch (RuntimeException e) {
             // 파일을 못 맞춰도 앱은 떠야 한다. 다음 기동이나 다음 수정 때 다시 맞춘다
             log.warn("정식 문서를 배치 파일에 맞추지 못했습니다: {}", e.getMessage());

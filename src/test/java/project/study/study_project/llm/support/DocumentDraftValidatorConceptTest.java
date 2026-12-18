@@ -89,7 +89,8 @@ class DocumentDraftValidatorConceptTest {
     void 규칙을_지킨_개념편은_개념편_경고가_없다() {
         List<DraftCheck> checks = DocumentDraftValidator.validate("TCP 연결 수립", "tcp-handshake-concept", concept());
 
-        assertThat(checks).noneMatch(DraftCheck::isBlocking);
+        // 견본은 손그림 요청을 품고 있어 그 차단(SR #206)만은 뜬다. 여기서는 편 규칙만 본다
+        assertThat(checks).filteredOn(c -> !c.message().startsWith("손그림 요청이")).noneMatch(DraftCheck::isBlocking);
         assertThat(checks).extracting(DraftCheck::message).noneMatch(m -> m.contains("개념편"))
                 .as("입문편 필수 절이나 심화편 규칙으로 판정하지 않는다").noneMatch(m -> m.contains("입문편에 필수 절"));
     }

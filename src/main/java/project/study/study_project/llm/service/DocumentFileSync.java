@@ -73,6 +73,14 @@ public class DocumentFileSync {
      * @return 고친 파일 이름들
      */
     public List<String> syncLatest(List<Latest> latest) {
+        return syncLatest(latest, java.util.Set.of());
+    }
+
+    /**
+     * @param pending 검수 대기 초안의 본문들. 파일의 편이 이 가운데 하나면 덮지 않는다 — 한 편만 다시 만든
+     *                파일(SR #204)은 나간 문서와 slug가 같아, 덮으면 승인 전에 새 글이 옛 글로 돌아간다
+     */
+    public List<String> syncLatest(List<Latest> latest, java.util.Set<String> pending) {
         Map<String, Latest> bySlug = new HashMap<>();
         for (Latest l : latest) {
             bySlug.put(l.fileSlug(), l);
@@ -81,7 +89,7 @@ public class DocumentFileSync {
         for (Path file : files()) {
             rewrite(file, item -> {
                 Latest l = bySlug.get(slugOf(item));
-                if (l == null) {
+                if (l == null || pending.contains(item.contentMd())) {
                     return null;
                 }
                 GeneratedDocumentItem fixed = new GeneratedDocumentItem(l.title(), l.slug(), l.contentMd(), item.tags());
