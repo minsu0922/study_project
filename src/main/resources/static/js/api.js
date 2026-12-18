@@ -772,6 +772,13 @@ function codeBlockHtml(code, focusLine, language) {
   if (!code) return "";
   // 글 자료(text)는 코드가 아니다. 줄 번호·고정폭이 붙으면 한글이 띄엄띄엄 읽힌다(2026-11-28)
   if (language === "text") {
+    // 명령 줄($ …)이 있으면 터미널 출력이다 — 칸을 맞춰야 읽히므로 고정폭 검은 창으로 그린다
+    const text = String(code).replaceAll("\r\n", "\n");
+    if (/^\$ /m.test(text)) {
+      return `<div class="q-term"><div class="q-term-bar" aria-hidden="true"><i></i><i></i><i></i><span>터미널 출력</span></div>`
+        + `<pre>${text.split("\n").map(line => line.startsWith("$ ")
+          ? `<span class="q-term-prompt">$</span>${escapeHtml(line.slice(1))}` : escapeHtml(line)).join("\n")}</pre></div>`;
+    }
     return `<div class="q-exhibit">${String(code).replaceAll("\r\n", "\n").split("\n")
       .map(line => `<div>${escapeHtml(line) || " "}</div>`).join("")}</div>`;
   }
