@@ -37,9 +37,9 @@ public final class ProblemEditor {
     static final String PROMPT = Prompts.load("problem-review/edit.txt") + "\n" + generationGuide();
 
     private static final Set<String> CRITERIA = Set.of(
-            "A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "B5", "B6", "C1", "C2", "C3", "C4");
-    /** 오답 설명에 관한 기준. 이 둘만 걸렸으면 해설을 고칠 일이 없다 */
-    private static final Set<String> RATIONALE_CRITERIA = Set.of("C2", "C3");
+            "A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "B5", "B6", "C1", "C2", "C3", "C4", "C5");
+    /** 오답 설명에 관한 기준. 이것만 걸렸으면 해설을 고칠 일이 없다 */
+    private static final Set<String> RATIONALE_CRITERIA = Set.of("C2", "C3", "C5");
     private static final Pattern QUOTE = Pattern.compile("「([^」]+)」");
     private static final Pattern WORD = Pattern.compile("[가-힣A-Za-z0-9_.]+");
     /** 낱말 끝에서 떼어 보는 조사. 길이가 긴 것부터 뗀다 */
@@ -63,7 +63,7 @@ public final class ProblemEditor {
             List<String> failedCriteria,
             @JsonPropertyDescription("해설 기준에 걸렸을 때만 고친 해설 전체. 정답과 보기는 그대로 두고 문서에 없는 사실을 더하지 않는다. 아니면 빈 문자열")
             String rewrittenExplanation,
-            @JsonPropertyDescription("C2·C3에 걸린 오답 보기의 고친 오답 설명. 정답 보기는 넣지 않는다. 없으면 빈 목록")
+            @JsonPropertyDescription("C2·C3·C5에 걸린 오답 보기의 고친 오답 설명. 정답 보기는 넣지 않는다. 없으면 빈 목록")
             List<RationaleFix> rewrittenRationales,
             @JsonPropertyDescription("'질문에 적힌 정답 구절'이 주어진 문제만, 그 구절을 걷어 낸 질문 전체. 아니면 빈 문자열")
             String questionFix,
