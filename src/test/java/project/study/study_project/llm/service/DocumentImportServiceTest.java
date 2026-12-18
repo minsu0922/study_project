@@ -75,7 +75,7 @@ class DocumentImportServiceTest {
         // 본다. 이 파일들이 쓰는 TestDomains.SYSTEM_DESIGN은 그 안에 있으므로 기존 테스트는
         // 그대로 통과하고, 아래 rejectsUnregisteredDomain은 그 밖의 코드로 거부를 확인한다.
         service = new DocumentImportService(llmDocumentService, importedFileRepository, draftRepository,
-                objectMapper, DefaultDomains.catalog());
+                objectMapper, DefaultDomains.catalog(), documentRepository);
 
         // save는 받은 엔티티를 그대로 돌려준다 — 실제 JPA의 동작과 같게 흉내
         lenient().when(draftRepository.save(any()))
@@ -333,6 +333,23 @@ class DocumentImportServiceTest {
         assertThat(stamp.getValue().getDraftCount())
                 .as("도장에 적히는 건수도 실제 저장 수를 따라가야 한다")
                 .isEqualTo(2);
+    }
+
+    /** SR #204: 한 편만 다시 만든 파일은 그대로 둔 편도 싣는다. 나간 문서와 본문이 같은 편은 초안으로 넣지 않는다 */
+    @Test
+    @DisplayName("나간 문서와 본문이 같은 편은 건너뛰고 새로 만든 편만 초안이 된다")
+    void skipsEditionIdenticalToPublishedDocument() throws Exception {
+        GeneratedDocumentItem beginner = item("스레드는 무엇을 따로 갖는가", "thread-memory", List.of("os"));
+        project.study.study_project.document.domain.Document published =
+                org.mockito.Mockito.mock(project.study.study_project.document.domain.Document.class);
+        org.mockito.Mockito.when(published.getContentMd()).thenReturn(beginner.contentMd());
+        org.mockito.Mockito.when(documentRepository.findBySlug("thread-memory"))
+                .thenReturn(java.util.Optional.of(published));
+        Path file = writeDocumentFile("2026-12-18-thread-memory-advanced.json", "claude-opus-5",
+                beginner, item("스레드 공유가 사고가 되는 순간", "thread-memory-advanced", List.of("os")));
+
+        assertThat(service.importFile(file)).isEqualTo(1);
+        assertThat(capturedDraft().getSlug()).isEqualTo("thread-memory-advanced");
     }
 
     /**

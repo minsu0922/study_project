@@ -60,7 +60,7 @@ class DocumentImportConceptTest {
                 objectMapper, event -> { }, DefaultDomains.catalog(), new DocumentFileSync(tempDir.toString()),
                 topicQueueItemRepository);
         service = new DocumentImportService(llm, importedFileRepository, draftRepository, objectMapper,
-                DefaultDomains.catalog());
+                DefaultDomains.catalog(), documentRepository);
         lenient().when(draftRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
     }
 

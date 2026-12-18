@@ -783,7 +783,7 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
      * 제목·slug를 정해 둔 값으로 맞춘다. 프롬프트로도 시키지만 slug가 어긋나면 편끼리 짝을 못 찾고,
      * 어긋나도 화면은 멀쩡히 떠서 아무도 모른다. 본문 맨 위 H1도 함께 바꾼다.
      */
-    static GeneratedDocumentItem withIdentity(GeneratedDocumentItem item, String title, String slug) {
+    public static GeneratedDocumentItem withIdentity(GeneratedDocumentItem item, String title, String slug) {
         if (item == null) {
             return null;
         }

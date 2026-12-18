@@ -105,6 +105,47 @@ class LlmDocumentServiceTest {
     }
 
     @Test
+    @DisplayName("같은 주제·같은 slug 문서가 있으면 새로 등록하지 않고 그 문서를 바꾼다 — 한 편만 다시 만든 초안(SR #204)")
+    void approveUpdatesExistingDocumentWithSameSlug() {
+        GeneratedDocumentDraft draft = pendingDraft("캐시 전략", "cache-strategy", validContent("캐시 전략"));
+        givenDraft(1L, draft);
+        project.study.study_project.document.domain.Document existing =
+                org.mockito.Mockito.mock(project.study.study_project.document.domain.Document.class);
+        draft.recordTopic(1110L);
+        when(existing.getTopicId()).thenReturn(1110L);
+        when(existing.getId()).thenReturn(42L);
+        when(existing.getSource()).thenReturn("https://example.com/doc");
+        when(documentRepository.findBySlug("cache-strategy")).thenReturn(java.util.Optional.of(existing));
+        when(adminDocumentService.update(eq(42L), any())).thenReturn(detail(42L));
+
+        service.approve(1L);
+
+        ArgumentCaptor<AdminDocumentRequest> captor = ArgumentCaptor.forClass(AdminDocumentRequest.class);
+        verify(adminDocumentService).update(eq(42L), captor.capture());
+        verify(adminDocumentService, org.mockito.Mockito.never()).create(any());
+        assertThat(captor.getValue().source()).as("사람이 적어 둔 출처는 지우지 않는다").isEqualTo("https://example.com/doc");
+        assertThat(draft.getApprovedDocumentId()).isEqualTo(42L);
+    }
+
+    @Test
+    @DisplayName("slug만 같고 주제가 다르면 바꾸지 않고 등록 경로로 보낸다 — 거기서 slug 중복(409)으로 막힌다")
+    void approveDoesNotReplaceDocumentOfAnotherTopic() {
+        GeneratedDocumentDraft draft = pendingDraft("캐시 전략", "cache-strategy", validContent("캐시 전략"));
+        draft.recordTopic(1110L);
+        givenDraft(1L, draft);
+        project.study.study_project.document.domain.Document other =
+                org.mockito.Mockito.mock(project.study.study_project.document.domain.Document.class);
+        when(other.getTopicId()).thenReturn(999L);
+        when(documentRepository.findBySlug("cache-strategy")).thenReturn(java.util.Optional.of(other));
+        when(adminDocumentService.create(any())).thenReturn(detail(7L));
+
+        service.approve(1L);
+
+        verify(adminDocumentService).create(any());
+        verify(adminDocumentService, org.mockito.Mockito.never()).update(any(), any());
+    }
+
+    @Test
     @DisplayName("차단 항목이 있으면 승인이 막히고 문서는 만들어지지 않는다")
     void approveBlockedWhenValidationFails() {
         // 필수 절이 하나도 없는 문서
