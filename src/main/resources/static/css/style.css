@@ -63,7 +63,7 @@
   /* 개념 문서 본문의 강조 글자(2026-11-12). 굵게·결론 상자·바른 사실을 본문 검정보다
      한 단계 진한 인디고·초록으로 칠한다. 흰 카드 위 대비 7:1 이상. */
   --doc-em: #2b2877; --doc-key-ink: #2b2877; --doc-fact-ink: #14532d; --doc-hl: #b9b2ff;
-  --doc-key-bg: #fff7d6; --doc-key-line: #f2b705;
+  --doc-key-bg: #fff7d6; --doc-key-line: #f2b705; --tag-bg: #3a3695; --tag-fg: #ffffff;
   /* 입문편·심화편 — 남색의 농도로 가른다. 난이도의 초록·빨강을 함께 쓰면 심화편이 경고처럼 보인다 */
   --ed1-bg: #eeedfb; --ed1-fg: #3a3695; --ed2-bg: #c9c6f5; --ed2-fg: #2b2877;
   --lv3-bg: #fef2f2; --lv3-fg: #991b1b; --lv3-solid: #ef4444;   /* 고급 — 배지 위 7.6:1 */
@@ -340,7 +340,7 @@
   --lv2-bg: #45301a; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
   --lv3-bg: #4c1830; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
   --doc-em: #ffffff; --doc-key-ink: #f1f0ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(140, 130, 255, .6);
-  --doc-key-bg: #3b3317; --doc-key-line: #e0a800;
+  --doc-key-bg: #3b3317; --doc-key-line: #e0a800; --tag-bg: #b9b4ff; --tag-fg: #1b1a3a;
 
   --overlay-shadow: 0 8px 24px rgba(0, 0, 0, .45);
   --led: #10102a;
@@ -402,7 +402,7 @@
     --lv1-bg: #10352f; --lv1-fg: #6ee7b7; --lv1-solid: #34d399;
     --lv2-bg: #45301a; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
     --doc-em: #ffffff; --doc-key-ink: #f1f0ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(140, 130, 255, .6);
-  --doc-key-bg: #3b3317; --doc-key-line: #e0a800;
+  --doc-key-bg: #3b3317; --doc-key-line: #e0a800; --tag-bg: #b9b4ff; --tag-fg: #1b1a3a;
     --lv3-bg: #4c1830; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
 
     --overlay-shadow: 0 8px 24px rgba(0, 0, 0, .45);
@@ -1786,7 +1786,7 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
   border-radius: 10px; background: var(--primary-soft); }
 .q-text .q-ask p { margin: 0; font-weight: 800; color: var(--doc-key-ink); }
 .q-text .q-ask-tag { flex: none; margin-top: .25em; padding: 1px 10px; border-radius: 999px;
-  font-size: .75rem; font-weight: 800; color: #fff; background: #3a3695; }
+  font-size: .75rem; font-weight: 800; color: var(--tag-fg); background: var(--tag-bg); }
 .q-text .q-exhibit, .q-text .q-code, .q-text .q-term { font-size: var(--fs-2); font-weight: 400; letter-spacing: 0; }
 .q-text .q-exhibit { font-size: var(--fs-3); }
 
@@ -1998,7 +1998,7 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
   background: var(--primary-soft); color: var(--doc-key-ink); font-weight: 700;
 }
 .exp-label { display: block; font-size: var(--fs-1); font-weight: 700; color: var(--primary-dark); margin-bottom: 2px; }
-.exp-rule .exp-label { display: inline-block; margin: 0 8px 4px 0; padding: 1px 10px; border-radius: 999px; color: #fff; background: #3a3695; }
+.exp-rule .exp-label { display: inline-block; margin: 0 8px 4px 0; padding: 1px 10px; border-radius: 999px; color: var(--tag-fg); background: var(--tag-bg); }
 .feedback .explain .exp-steps { white-space: normal; list-style: none; margin: 4px 0 8px; padding: 0; counter-reset: exp; display: grid; gap: 10px; }
 .exp-steps li { position: relative; padding-left: 38px; counter-increment: exp; }
 .exp-steps li::before { content: counter(exp); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
@@ -2563,7 +2563,7 @@ body.admin-shell .shell-link.active {
   border-radius: 14px; padding: 16px 104px 8px 22px; margin: 4px 0 30px; font-size: 1.02rem; }
 .doc-body .topic-box > p:first-of-type { margin: 0 0 8px; }
 .doc-body .topic-box > p:first-of-type strong { display: inline-block; padding: 2px 12px; border-radius: 999px;
-  font-size: .8rem; letter-spacing: .04em; color: #fff; background: #3a3695; }
+  font-size: .8rem; letter-spacing: .04em; color: var(--tag-fg); background: var(--tag-bg); }
 .doc-body .topic-box .buu { position: absolute; right: 14px; top: 12px; width: 76px; height: auto; }
 @media (max-width: 560px) {
   .doc-body .topic-box { padding-right: 18px; }
