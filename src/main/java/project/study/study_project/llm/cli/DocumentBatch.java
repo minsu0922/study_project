@@ -112,10 +112,11 @@ final class DocumentBatch {
                 // 경고를 남기는 잣대다(topicDomain Javadoc "등록부에 없는 분야는 알린다").
                 domain = topicDomain(domain, opts.get("domain"), picked, batchDomains);
                 brief = TopicBrief.parse(picked.memo());
+                brief = TopicBrief.withTopicBoxes(brief, picked.beginnerTopicBox(), picked.advancedTopicBox());
+                // 글의 주제를 얹은 뒤에 붙인다 — 옛 메모 주제는 parse가 null이라 앞에서 붙이면 빠졌다(SR #202)
                 if (brief != null) {
                     brief = brief.withLaterTopics(queue.laterTopicsInBlock(picked));
                 }
-                brief = TopicBrief.withTopicBoxes(brief, picked.beginnerTopicBox(), picked.advancedTopicBox());
                 brief = TopicBrief.withConceptTopicBox(brief, picked.conceptTopicBox());
             } else if (queue.boxlessCount() > 0) {
                 // 글의 주제는 사람이 쓴다(V48). 쓴 주제가 없을 때 모델 자동 선택으로 흘리면

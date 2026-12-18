@@ -68,4 +68,18 @@ class DocumentDraftValidatorNewRulesTest {
                 .filteredOn(m -> !m.startsWith("그림이 없는 자리가 있습니다"))
                 .noneMatch(m -> m.contains("장면"));
     }
+
+    private static String advancedWithTerms(int n) {
+        StringBuilder table = new StringBuilder("## 심화편 정리\n결론.\n\n### 용어 한눈에\n새로 나온 말이다.\n\n| 용어 | 한 줄 뜻 | 언제 쓰나 |\n|---|---|---|\n");
+        for (int k = 1; k <= n; k++) {
+            table.append("| 용어").append(k).append(" | 뜻 | 때 |\n");
+        }
+        return advanced(TAGGED.formatted("하나")) + "\n" + table;
+    }
+
+    @Test
+    void 심화편_새_용어가_8개를_넘으면_알린다() {
+        assertThat(messages(advancedWithTerms(9))).anyMatch(m -> m.contains("심화편 새 용어가 9개입니다(8개까지)"));
+        assertThat(messages(advancedWithTerms(8))).noneMatch(m -> m.contains("심화편 새 용어가"));
+    }
 }

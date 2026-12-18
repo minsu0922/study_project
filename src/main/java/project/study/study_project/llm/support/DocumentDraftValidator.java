@@ -173,6 +173,7 @@ public final class DocumentDraftValidator {
             // 입문편은 용어 표가 필수 절이라 checkRequiredSections가 이미 차단으로 잡는다.
             // 여기서 또 세면 한 결함에 메시지가 둘 뜬다.
             checkGlossaryTable(structure, checks);
+            checkAdvancedNewTerms(body, checks);
         }
         return checks;
     }
@@ -475,6 +476,22 @@ public final class DocumentDraftValidator {
                     "'### 용어 한눈에' 표가 없습니다. "
                             + "'## 심화편 정리' 아래에 두는 표입니다 — "
                             + "독자가 읽다 막혔을 때 돌아오는 자리입니다."));
+        }
+    }
+
+    static final int ADVANCED_MAX_NEW_TERMS = 8;
+
+    /** 심화편 용어 표 행 수 = 새 용어 수. 넘치면 장면이 뒤 주제나 코스 밖 개념까지 끌어온 것이다(SR #202, 1110 심화편 13개) */
+    private static void checkAdvancedNewTerms(String body, List<DraftCheck> checks) {
+        java.util.regex.Matcher m = GLOSSARY_SUBSECTION.matcher(body);
+        if (!m.find()) {
+            return;
+        }
+        // 머리 줄과 구분 줄을 뺀다
+        long rows = m.group().lines().filter(l -> l.strip().startsWith("|")).count() - 2;
+        if (rows > ADVANCED_MAX_NEW_TERMS) {
+            checks.add(DraftCheck.warning("심화편 새 용어가 %d개입니다(%d개까지). 뒤 편 주제나 코스 밖 개념을 풀어 쓰지 않았는지 보세요."
+                    .formatted(rows, ADVANCED_MAX_NEW_TERMS)));
         }
     }
 
