@@ -97,6 +97,31 @@ class ClaudeDocumentGeneratorTest {
         assertThat(prompt).contains("뒤 편이 다룰 주제는 이름만 꺼내고 설명하지 마라");
     }
 
+    /** SR #202: 옛 메모 주제(지시 형식 아님)는 [작성 지시]가 없어 뒤 편 경계도 빠졌다 */
+    @Test
+    @DisplayName("메모가 지시 형식이 아니어도 심화편에 뒤 편 주제와 경계 지시가 실린다")
+    void advancedPromptFencesOffLaterTopicsWithoutMemo() {
+        TopicBrief brief = TopicBrief.withTopicBoxes(TopicBrief.parse("옛 작업 기록"), null, "심화 상자")
+                .withLaterTopics(List.of("가상 메모리와 페이징"));
+        GeneratedDocumentItem beginner = new GeneratedDocumentItem("운영체제", "os", "# 운영체제\n본문", List.of());
+
+        String prompt = generator.buildAdvancedPrompt(TestDomains.CLOUD_INFRA, beginner, brief, List.of());
+
+        assertThat(prompt).doesNotContain("[작성 지시]")
+                .contains("뒤 편이 다룰 주제: 가상 메모리와 페이징")
+                .contains("뒤 편이 다룰 주제는 이름만 꺼내고 설명하지 마라")
+                .contains("이 주제들이 푸는 개념(그 글의 핵심 용어)도 같다");
+    }
+
+    @Test
+    @DisplayName("심화편 새 용어는 8개까지다 — 1110 심화편이 13개로 어려워졌다(SR #202)")
+    void advancedCapsNewTerms() {
+        assertThat(ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT)
+                .contains("[새 용어] — 한 글에 8개까지")
+                .contains("이름과 한 줄 뜻만 쓰고 동작은 풀지 않는다")
+                .doesNotContain("상한은 두지 않는다");
+    }
+
     /** 2026-11-24 모델 자동 선택을 없앴다. 주제 없이 부르면 글의 주제도 없는 문서가 나온다 */
     @Test
     @DisplayName("주제가 비면 프롬프트를 만들지 않는다 — 모델이 주제를 고르는 길은 없앴다")
