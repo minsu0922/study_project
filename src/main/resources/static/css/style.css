@@ -63,6 +63,7 @@
   /* 개념 문서 본문의 강조 글자(2026-11-12). 굵게·결론 상자·바른 사실을 본문 검정보다
      한 단계 진한 인디고·초록으로 칠한다. 흰 카드 위 대비 7:1 이상. */
   --doc-em: #33308a; --doc-key-ink: #2b2877; --doc-fact-ink: #14532d; --doc-hl: #d6d3fa;
+  --doc-key-bg: #fff7d6; --doc-key-line: #f2b705;
   /* 입문편·심화편 — 남색의 농도로 가른다. 난이도의 초록·빨강을 함께 쓰면 심화편이 경고처럼 보인다 */
   --ed1-bg: #eeedfb; --ed1-fg: #3a3695; --ed2-bg: #c9c6f5; --ed2-fg: #2b2877;
   --lv3-bg: #fef2f2; --lv3-fg: #991b1b; --lv3-solid: #ef4444;   /* 고급 — 배지 위 7.6:1 */
@@ -339,6 +340,7 @@
   --lv2-bg: #45301a; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
   --lv3-bg: #4c1830; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
   --doc-em: #e0ddff; --doc-key-ink: #f1f0ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(185, 180, 255, .32);
+  --doc-key-bg: #3b3317; --doc-key-line: #e0a800;
 
   --overlay-shadow: 0 8px 24px rgba(0, 0, 0, .45);
   --led: #10102a;
@@ -400,6 +402,7 @@
     --lv1-bg: #10352f; --lv1-fg: #6ee7b7; --lv1-solid: #34d399;
     --lv2-bg: #45301a; --lv2-fg: #fcd34d; --lv2-solid: #fbbf24;
     --doc-em: #e0ddff; --doc-key-ink: #f1f0ff; --doc-fact-ink: #bbf7d0; --doc-hl: rgba(185, 180, 255, .32);
+  --doc-key-bg: #3b3317; --doc-key-line: #e0a800;
     --lv3-bg: #4c1830; --lv3-fg: #fca5a5; --lv3-solid: #f87171;
 
     --overlay-shadow: 0 8px 24px rgba(0, 0, 0, .45);
@@ -2524,13 +2527,20 @@ body.admin-shell .shell-link.active {
 .doc-body .topic-box > p:first-child { margin: 0 0 4px; font-size: .78rem; letter-spacing: .08em; }
 .doc-body .topic-box > p:first-child strong { color: var(--primary); background: none; }
 
-/* 결론 상자: 옅은 보라 면, 진한 글자, 「핵심」 표 */
-.doc-body .key-box { color: var(--doc-key-ink); background: var(--primary-soft); border-left: 4px solid var(--primary);
-  border-radius: 0 8px 8px 0; padding: 10px 16px; font-weight: 600; }
+/* 결론 상자: 노란 면과 테두리, 「★ 핵심」 표, 왼쪽에서 부우가 가리킨다.
+ * 노랑은 위쪽 띠(--go)와 같은 계열이라 오해 표시의 빨강·초록과 겹치지 않는다 */
+.doc-body .key-box { position: relative; color: var(--doc-key-ink); background: var(--doc-key-bg); border: 2px solid var(--doc-key-line);
+  border-radius: 14px; padding: 18px 20px 16px 92px; margin: 22px 0; font-size: 1.1rem; font-weight: 700; }
 .doc-body .key-box p { margin: 0; }
-.doc-body .key-box strong, .doc-body .fact-box strong { color: inherit; background: none; font-weight: 700; }
-.doc-body .key-box::before { content: "핵심"; display: inline-block; margin-bottom: 4px; padding: 1px 7px; border-radius: 4px;
-  font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--on-primary); background: var(--primary); }
+.doc-body .key-box strong, .doc-body .fact-box strong { color: inherit; background: none; font-weight: inherit; }
+.doc-body .key-box::before { content: "★ 핵심"; position: absolute; top: -13px; left: 92px; padding: 2px 12px; border-radius: 999px;
+  font-size: .8rem; font-weight: 800; color: var(--on-go); background: var(--doc-key-line); }
+.doc-body .key-box .buu { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 72px; height: auto; }
+@media (max-width: 560px) {
+  .doc-body .key-box { padding: 20px 16px 14px 70px; }
+  .doc-body .key-box::before { left: 70px; }
+  .doc-body .key-box .buu { width: 52px; left: 8px; }
+}
 
 /* 오해 제목과 그 뒤의 「바른 사실」 상자 */
 .doc-body .myth { color: var(--text); }
@@ -2561,10 +2571,20 @@ body.admin-shell .shell-link.active {
 .doc-body h3 .scene-badge { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 6px;
   font-size: .88rem; color: var(--on-primary); background: var(--primary); }
 
-/* 「핵심 요약」·「정리」·「심화편 정리」 목록: 줄마다 옅은 카드 */
-.doc-body ul.summary { list-style: none; padding-left: 0; display: grid; gap: 8px; }
-.doc-body ul.summary li { background: var(--fill); border-radius: 8px; padding: 10px 14px; }
-.doc-body ul.summary li > strong:first-child { display: block; background: none; }
+/* 「정리」 절: 남색 테두리 카드. 머리띠에 부우, 줄인 답은 노란 면, 목록은 1·2·3 번호 */
+.doc-body .summary-card { border: 2px solid var(--primary); border-radius: 16px; overflow: hidden; margin: 32px 0 24px; }
+.doc-body .summary-card > h2 { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center;
+  margin: 0; padding: 12px 20px; border: 0; color: #fff; background: #3a3695; }
+.doc-body .summary-card > h2 .buu { grid-row: span 2; width: 52px; height: auto; }
+.doc-body .summary-card .summary-sub { font-size: .88rem; font-weight: 500; color: #d8d4ff; }
+.doc-body .summary-answer { margin: 18px 20px 6px; padding: 12px 16px; border-radius: 10px; font-weight: 600;
+  color: var(--doc-key-ink); background: var(--doc-key-bg); }
+.doc-body ul.summary { list-style: none; padding: 8px 20px 20px; margin: 0; display: grid; gap: 14px; counter-reset: sum; }
+.doc-body ul.summary li { position: relative; padding-left: 44px; counter-increment: sum; }
+.doc-body ul.summary li::before { content: counter(sum); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; color: #fff; background: #3a3695; }
+.doc-body ul.summary li > p { margin: 0; }
+.doc-body ul.summary li strong:first-child { display: block; font-size: 1.06rem; font-weight: 800; color: var(--doc-key-ink); background: none; }
 
 /* ── 쪽 넘기기(api.js mountPager) — 학습 화면과 관리 콘솔이 같은 모양을 쓴다 ──
    세 칸 격자: 왼쪽 전체 건수, 가운데 번호. 건수가 없는 목록도 번호가 늘 가운데에 선다 */
