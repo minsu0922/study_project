@@ -4425,11 +4425,9 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .land-choices .sample-choice[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); }
 .land-quiz-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; color: var(--text-2); font-size: var(--fs-2); }
 .land-quiz-foot button { min-height: 46px; padding: 0 26px; border-radius: 999px; }
-#sampleMore details { margin-top: 10px; font-size: var(--fs-2); }
-#sampleMore summary { padding: 10px 0; font-weight: 700; cursor: pointer; }
-#sampleMore p { margin: 0; color: var(--text-2); white-space: pre-wrap; }
+#sampleMore details { margin-top: 10px; font-size: var(--fs-3); }
 .land-join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--primary-soft); font-size: var(--fs-2); }
-#sampleMore .land-join p { flex: 1 1 200px; color: var(--text); white-space: normal; word-break: keep-all; }
+#sampleMore .land-join p { flex: 1 1 200px; margin: 0; color: var(--text); white-space: normal; word-break: keep-all; }
 .land-join b { display: block; }
 .land-join .btn { border-radius: 999px; }
 .land-track { overflow-x: auto; background: rgba(16, 16, 42, .55); }
