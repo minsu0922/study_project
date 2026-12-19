@@ -553,6 +553,7 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 - 되먹임은 거절 사유와 **같은 파일**(`generated/_rejection-notes.json`)로 합류하고,
   사유 앞에 `[출제 후 제보] `가 붙는다. 파일을 새로 파지 않은 이유는
   `LlmProblemService.REPORT_NOTE_PREFIX` 주석에 있다.
+- 되먹임에 싣는 질문은 **제보 당시의 질문**이다(V66, SR #231). 문제를 먼저 고치고 인정해도 된다.
 
 ---
 

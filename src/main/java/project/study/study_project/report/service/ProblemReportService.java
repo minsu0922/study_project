@@ -174,7 +174,7 @@ public class ProblemReportService {
     public List<ReportFeedbackNote> findAcceptedFeedback() {
         return reportRepository.findAcceptedForFeedback(PageRequest.of(0, FEEDBACK_NOTE_SIZE)).stream()
                 .map(r -> new ReportFeedbackNote(
-                        r.getProblem().getQuestion(),
+                        r.getQuestionSnapshot(),
                         r.getDetail() == null
                                 ? r.getReason().getLabel()
                                 : r.getReason().getLabel() + " — " + r.getDetail()))

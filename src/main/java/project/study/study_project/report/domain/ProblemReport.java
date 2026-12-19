@@ -69,6 +69,10 @@ public class ProblemReport {
     @Column(length = 500)
     private String detail;
 
+    /** 제보 당시의 질문(V66). 문제는 나중에 고쳐지므로 되먹임은 이 값을 쓴다. V66 전의 제보는 {@code null}. */
+    @Column(name = "question_snapshot", columnDefinition = "TEXT", updatable = false)
+    private String questionSnapshot;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 15)
     private ReportStatus status;
@@ -90,6 +94,7 @@ public class ProblemReport {
         this.userId = userId;
         this.reason = reason;
         this.detail = detail;
+        this.questionSnapshot = problem.getQuestion();
         this.status = ReportStatus.PENDING;
     }
 

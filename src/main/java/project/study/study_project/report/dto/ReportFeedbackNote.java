@@ -9,7 +9,7 @@ package project.study.study_project.report.dto;
  * 따라 바뀐다. 여기서는 "무엇을 넘길지"만 정하고 "어떤 문장이 될지"는 {@code LlmProblemService}가
  * 정한다(되먹임 문구의 접두사도 거기서 붙는다).
  *
- * @param question 제보당한 문제의 지문
+ * @param question 제보 당시의 지문(문제가 나중에 고쳐져도 그대로다)
  * @param reason   사유 코드의 문구 + 제보자가 덧붙인 상세(있으면)
  */
 public record ReportFeedbackNote(String question, String reason) {
