@@ -302,6 +302,7 @@
 | user_id | BIGINT | FK → user, CASCADE |
 | reason | VARCHAR(30) | enum `ReportReason` 6종 — 자유 입력이 아니다 |
 | detail | VARCHAR(500) | 제보자의 한 줄(선택) |
+| question_snapshot | TEXT | 제보 당시의 질문(V66). AI에게는 이 질문을 보낸다. V66 전의 제보는 NULL이고 보내지 않는다 |
 | status | VARCHAR(15) | `PENDING` → `ACCEPTED` \| `DISMISSED` |
 | admin_note | VARCHAR(500) | 처리 메모(선택) |
 | created_at / resolved_at | DATETIME(6) | 처리 전에는 `resolved_at`이 NULL |

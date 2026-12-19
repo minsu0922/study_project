@@ -66,10 +66,12 @@ public interface ProblemReportRepository extends JpaRepository<ProblemReport, Lo
      * <p>최근 처리 순인 것은 거절 사례와 같은 규칙이다 — 프롬프트를 개선한 뒤의 최신 판단이
      * 앞에 와야 한다({@code GeneratedProblemDraftRepository.findRecentRejectionNotes} 주석).
      * 개수는 호출부가 {@link Pageable}로 정한다(입력 토큰 비용과의 균형).
+     *
+     * <p>제보 당시 질문이 없는 옛 제보(V66 전)는 뺀다 — 지금 질문은 이미 고쳐진 것일 수 있다.
      */
     @Query("""
-            select r from ProblemReport r join fetch r.problem
-            where r.status = 'ACCEPTED'
+            select r from ProblemReport r
+            where r.status = 'ACCEPTED' and r.questionSnapshot is not null
             order by r.resolvedAt desc
             """)
     List<ProblemReport> findAcceptedForFeedback(Pageable pageable);

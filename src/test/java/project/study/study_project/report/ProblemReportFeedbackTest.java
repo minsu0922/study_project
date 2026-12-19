@@ -83,6 +83,23 @@ class ProblemReportFeedbackTest {
         });
     }
 
+    /** 지금 질문을 보내면 <b>고쳐 놓은 멀쩡한 질문을 나쁜 예로 가르친다</b>(SR #230에서 겪음). */
+    @Test
+    @DisplayName("제보 뒤에 문제를 고쳐도 되먹임에는 제보 당시의 질문이 들어간다")
+    void feedsBackQuestionAsReported() {
+        Problem problem = saveProblem("정답이 적혀 있는 옛 질문");
+        ProblemReport report = reportRepository.save(
+                ProblemReport.of(problem, saveUserId(), ReportReason.OTHER, "문제에 정답이 있다"));
+
+        problem.update(problem.getDomain(), problem.getDifficulty(), problem.getType(), problem.getTitle(),
+                "고쳐서 멀쩡해진 새 질문", problem.getAnswer(), problem.getExplanation(), problem.getDocumentSlug());
+        reportService.accept(report.getId(), null);
+
+        assertThat(llmProblemService.findRecentRejectionNotes()).extracting(RejectionNote::question)
+                .contains("정답이 적혀 있는 옛 질문")
+                .doesNotContain("고쳐서 멀쩡해진 새 질문");
+    }
+
     /**
      * 기각된 제보가 새어 나가면 <b>멀쩡한 출제 방식을 하지 말라고 가르치게 된다</b>.
      * 인정만 흘려보낸다는 조건이 빠져도 위 테스트는 통과하므로, 이 한 건이 따로 필요하다.
