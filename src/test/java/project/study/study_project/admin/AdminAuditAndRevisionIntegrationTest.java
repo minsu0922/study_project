@@ -62,6 +62,8 @@ class AdminAuditAndRevisionIntegrationTest {
     private DocumentService documentService;
     @Autowired
     private AdminUsageService adminUsageService;
+    @Autowired
+    private jakarta.persistence.EntityManager entityManager;
 
     /* ── 처리 기록 ── */
 
@@ -200,6 +202,75 @@ class AdminAuditAndRevisionIntegrationTest {
         // 되돌린 것도 수정이라, 되돌리기 전의 "새 제목"이 이력 맨 위에 남는다
         assertThat(adminProblemService.revisions(id)).extracting(RevisionItem::title)
                 .containsExactly("새 제목", "옛 제목");
+    }
+
+    /** 풀이 기록은 고른 보기를 번호로 적는다. 번호가 바뀌면 예전에 무엇을 골랐는지 잃는다(SR #233). */
+    @Test
+    @DisplayName("문제를 고쳐도 남는 보기는 번호가 그대로고, 지운 보기만 사라진다")
+    void updateKeepsChoiceIds() {
+        Long id = adminProblemService.create(choicesRequest(
+                choice(null, "가", true), choice(null, "나", false), choice(null, "다", false))).id();
+        flushAndClear();
+        Long a = choiceId(id, "가");
+        Long b = choiceId(id, "나");
+        Long c = choiceId(id, "다");
+
+        // 순서를 바꾸고, 「가」는 글을 고치고, 「나」는 지우고, 「라」를 더한다
+        adminProblemService.update(id, choicesRequest(
+                choice(c, "다", false), choice(a, "가 고침", true), choice(null, "라", false)));
+        flushAndClear();
+
+        List<AdminProblemDetail.ChoiceDetail> edited = adminProblemService.getProblem(id).choices();
+        assertThat(edited).extracting(AdminProblemDetail.ChoiceDetail::text).containsExactly("다", "가 고침", "라");
+        assertThat(edited).extracting(AdminProblemDetail.ChoiceDetail::id).startsWith(c, a).doesNotContain(b);
+
+        // 되돌리면 남아 있던 보기는 제 번호로, 지워진 「나」는 새 번호로 돌아온다
+        adminProblemService.restore(id, adminProblemService.revisions(id).get(0).id());
+        flushAndClear();
+
+        assertThat(choiceId(id, "가")).isEqualTo(a);
+        assertThat(choiceId(id, "다")).isEqualTo(c);
+        assertThat(adminProblemService.getProblem(id).choices())
+                .extracting(AdminProblemDetail.ChoiceDetail::text).containsExactly("가", "나", "다");
+    }
+
+    @Test
+    @DisplayName("보기 번호를 안 보내면 글이 똑같은 보기의 번호를 쓰고, 남의 문제 번호는 무시한다")
+    void updateWithoutChoiceIdsMatchesByText() {
+        Long other = adminProblemService.create(choicesRequest(
+                choice(null, "남의 정답", true), choice(null, "남의 오답", false))).id();
+        Long id = adminProblemService.create(choicesRequest(
+                choice(null, "가", true), choice(null, "나", false))).id();
+        flushAndClear();
+        Long a = choiceId(id, "가");
+        Long foreign = choiceId(other, "남의 오답");
+
+        adminProblemService.update(id, choicesRequest(
+                choice(foreign, "새 오답", false), choice(null, "가", true)));
+        flushAndClear();
+
+        assertThat(choiceId(id, "가")).isEqualTo(a);
+        assertThat(choiceId(id, "새 오답")).isNotEqualTo(foreign);
+        assertThat(choiceId(other, "남의 오답")).isEqualTo(foreign);
+    }
+
+    private void flushAndClear() {
+        entityManager.flush();
+        entityManager.clear();
+    }
+
+    private Long choiceId(Long problemId, String text) {
+        return adminProblemService.getProblem(problemId).choices().stream()
+                .filter(c -> c.text().equals(text)).findFirst().orElseThrow().id();
+    }
+
+    private static AdminProblemRequest.ChoiceItem choice(Long id, String text, boolean correct) {
+        return new AdminProblemRequest.ChoiceItem(text, correct, null, null, id);
+    }
+
+    private AdminProblemRequest choicesRequest(AdminProblemRequest.ChoiceItem... choices) {
+        return new AdminProblemRequest(TestDomains.NETWORK, Difficulty.BEGINNER, ProblemType.MULTIPLE_CHOICE,
+                "보기 번호", "보기 번호를 지키는 지문입니다.", null, "해설", List.of(choices), null);
     }
 
     @Test

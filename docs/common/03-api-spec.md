@@ -701,13 +701,16 @@ dev-notes `notice-board` 모듈을 REST로 옮겼다(#83). 본문은 글자 그�
 | GET | `/api/admin/problems` | 목록(페이지) |
 | GET | `/api/admin/problems/{id}` | 상세(정답·해설 포함) |
 | POST | `/api/admin/problems` | 등록 → 201 |
-| PUT | `/api/admin/problems/{id}` | 수정 |
+| PUT | `/api/admin/problems/{id}` | 수정. 남길 보기는 `choices[].id`를 함께 보낸다(아래) |
 | DELETE | `/api/admin/problems/{id}` | 삭제 — 제출 이력이 있으면 `QUIZ_003`(409) |
 | POST | `/api/admin/documents` | 등록 → 201. slug 중복 시 `DOC_002`(409) |
 | PUT | `/api/admin/documents/{id}` | 수정 |
 | DELETE | `/api/admin/documents/{id}` | 삭제 |
 | GET | `/api/admin/dashboard` | 통계 한 방(아래) |
 
+- **문제를 고쳐도 남는 보기는 번호가 그대로다**(SR #233). `choices[].id`로 고칠 보기를 가리킨다.
+  번호가 없으면 글이 똑같은 보기를 찾고, 그것도 없으면 새 보기로 넣는다. 풀이 기록이 보기 번호로
+  남기 때문에, 번호가 바뀌면 예전에 무엇을 골랐는지 알 수 없다.
 - **삭제를 막는 쪽을 택했다.** 제출 이력이 있는 문제를 지우면 남의 오답노트·복습 항목이
   같이 사라진다. "지울 수 있는데 데이터가 날아가는" 것보다 "못 지운다"가 낫다.
 - 문제 등록/수정은 유형별 입력 규칙을 검증한다(객관식 정답 정확히 1개 등) → 위반 시 `QUIZ_004`.

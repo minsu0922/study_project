@@ -232,9 +232,9 @@ public class Problem {
     }
 
     /**
-     * 보기 전체 교체. 기존 리스트를 비우면 orphanRemoval이 기존 행을 지우고,
-     * 새 보기를 추가하면 cascade가 INSERT한다 — "수정 = 전부 지우고 다시 넣기" 전략.
-     * 보기별 부분 수정보다 단순하고, 보기 수가 최대 5개 수준이라 성능 손해도 무시할 만하다.
+     * 보기 목록 교체. 새 목록에 없는 기존 행은 orphanRemoval이 지우고, 새 보기는 cascade가 INSERT한다.
+     * 남길 보기는 <b>기존 행 그대로</b> 담아야 한다. 새로 만들어 담으면 번호가 바뀌어
+     * 풀이 기록({@code Submission.userAnswer})이 고른 보기를 잃는다.
      */
     public void replaceChoices(List<Choice> newChoices) {
         this.choices.clear();

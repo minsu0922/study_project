@@ -121,8 +121,19 @@ public record AdminProblemRequest(
              * 그중에는 <b>인자 개수는 맞고 뜻만 바뀌는</b> 호출이 섞여 컴파일러가 잡아 주지 않는다.
              */
             @Size(max = 500, message = "짝 설명은 500자 이하여야 해요.") // DB VARCHAR(500)
-            String matchText
+            String matchText,
+
+            /**
+             * 고치는 보기의 번호({@code ChoiceDetail.id}). 새 보기는 비운다.
+             * 보내면 그 행을 고쳐 써서, 이 번호로 남은 풀이 기록({@code Submission.userAnswer})이 안 끊긴다.
+             */
+            Long id
     ) {
+        /** 번호 없이 만드는 편의 생성자 — 등록과 초안 승인은 새 보기라 번호가 없다. */
+        public ChoiceItem(String text, boolean correct, String rationale, String matchText) {
+            this(text, correct, rationale, matchText, null);
+        }
+
         /**
          * 설명 없이 만드는 편의 생성자 — 이 필드가 생기기 전 코드·테스트가 그대로 컴파일되게 한다.
          * 수동 등록 화면도 아직 이 값을 보내지 않으므로 그 경로가 이 생성자를 탄다.

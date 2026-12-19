@@ -283,8 +283,10 @@ function syncRowFields(row, type) {
  * 지금은 판으로 묶고(.choice-row), 딸린 줄은 들여쓰고 꼬리표를 붙인다(.choice-sub).
  * 생김새 규칙은 style.css의 "보기 편집기" 절에 이유와 함께 모아 뒀다 — 인라인 style로
  * 흩어 두면 왜 이 값인지 적을 자리가 없다. */
-function addChoiceRow(text = "", correct = false, rationale = "", matchText = "") {
+function addChoiceRow(text = "", correct = false, rationale = "", matchText = "", id = "") {
   const row = document.createElement("div");
+  // 보기 번호. 저장할 때 함께 보내야 예전 풀이 기록이 고른 보기를 잃지 않는다.
+  row.dataset.id = id;
   row.className = "choice-row";
   row.innerHTML = `
     <div class="choice-main">
@@ -344,6 +346,7 @@ function collectProblemBody() {
     body.choices = [...document.querySelectorAll("#pChoices .choice-row")]
       .filter(r => r.querySelector(".choice-text").value.trim() !== "") // 빈 칸은 제출에서 제외
       .map(r => ({
+        id: Number(r.dataset.id) || null,
         text: r.querySelector(".choice-text").value,
         // 객관식이 아니면 정답 보기 개념이 없다. 유형을 바꾸기 전에 눌러 둔 라디오가
         // 남아 있을 수 있어 여기서 눕힌다 — 안 그러면 짝짓기 한 쌍만 correct=true로 저장된다.
@@ -493,7 +496,7 @@ async function editProblem(id) {
   document.getElementById("pChoices").innerHTML = "";
   // matchText까지 되채워야 한다 — 빠뜨리면 짝짓기 문제를 한 번 수정할 때마다 오른쪽 열이
   // 통째로 빠진 채 제출되어 QUIZ_004로 막힌다(AdminProblemDetail.ChoiceDetail 주석).
-  p.choices.forEach(c => addChoiceRow(c.text, c.correct, c.rationale ?? "", c.matchText ?? ""));
+  p.choices.forEach(c => addChoiceRow(c.text, c.correct, c.rationale ?? "", c.matchText ?? "", c.id));
   renderTypeFields();
   renderRevisions("#pRevisions", "/api/admin/problems/" + id, () => { editProblem(id); loadProblems(); });
   window.scrollTo({ top: 0, behavior: "smooth" }); // 폼이 위에 있으니 올려 보낸다

@@ -26,10 +26,14 @@ import project.study.study_project.quiz.repository.ProblemRepository;
 import project.study.study_project.quiz.repository.SubmissionRepository;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * 관리자 문제 관리 — 등록/수정/삭제/조회. 이 기능의 핵심은 <b>타입별 규칙 검증</b>이다.
@@ -193,7 +197,7 @@ public class AdminProblemService {
                 p.getQuestion(), p.getAnswer(), p.getExplanation(),
                 p.getChoices().stream()
                         .map(c -> new AdminProblemRequest.ChoiceItem(c.getText(), c.isCorrect(),
-                                c.getRationale(), c.getMatchText()))
+                                c.getRationale(), c.getMatchText(), c.getId()))
                         .toList(),
                 p.getDocumentSlug(), p.getCode(), p.getCodeLanguage(), p.getCodeFocusLine(), p.isCodeChoices());
     }
@@ -425,15 +429,40 @@ public class AdminProblemService {
         List<Choice> choices = new ArrayList<>();
         if (r.type().usesChoiceRows()) {
             List<AdminProblemRequest.ChoiceItem> items = r.choices();
+            Map<Long, Choice> existing = new HashMap<>();
+            problem.getChoices().forEach(c -> existing.put(c.getId(), c));
+            Set<Long> requestedIds = items.stream().map(AdminProblemRequest.ChoiceItem::id)
+                    .filter(Objects::nonNull).collect(Collectors.toSet());
             for (int i = 0; i < items.size(); i++) {
                 AdminProblemRequest.ChoiceItem item = items.get(i);
-                choices.add(r.type() == ProblemType.MATCHING
+                Choice next = r.type() == ProblemType.MATCHING
                         ? Choice.pair(problem, item.text().trim(), item.matchText().trim(), i + 1)
                         : Choice.of(problem, item.text().trim(), item.correct(),
-                                normalizeRationale(item), i + 1));
+                                normalizeRationale(item), i + 1);
+                Choice kept = takeExisting(existing, requestedIds, item);
+                choices.add(kept == null ? next : kept.overwriteWith(next));
             }
         }
         return choices; // 행을 안 쓰는 유형이면 빈 리스트 → replaceChoices가 기존 보기를 정리
+    }
+
+    /**
+     * 요청의 보기가 가리키는 기존 행을 꺼낸다. 없으면 {@code null}(새 보기).
+     *
+     * <p>번호가 없거나 이미 지워진 번호면 글이 똑같은 행을 쓴다 — 번호를 싣기 전의 수정 이력으로
+     * 되돌릴 때 필요하다. 다른 보기가 번호로 지목한 행은 건드리지 않는다.
+     */
+    private static Choice takeExisting(Map<Long, Choice> existing, Set<Long> requestedIds,
+                                       AdminProblemRequest.ChoiceItem item) {
+        Choice byId = existing.remove(item.id());
+        if (byId != null) {
+            return byId;
+        }
+        return existing.values().stream()
+                .filter(c -> !requestedIds.contains(c.getId()) && c.getText().equals(item.text().trim()))
+                .findFirst()
+                .map(c -> existing.remove(c.getId()))
+                .orElse(null);
     }
 
     /**
