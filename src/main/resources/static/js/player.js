@@ -51,7 +51,7 @@ function startPlayer(mountEl, problems, opts = {}) {
     answered: false,         // 현재 문제 채점 완료 여부(Enter 키의 의미가 제출→다음으로 바뀜)
     submitting: false,       // 제출 API 진행 중 — 더블클릭/Enter 연타로 중복 제출 방지
     arrivals: [],            // 이번 풀이에서 불이 켜진 역(js/arrival.js)
-    misses: [],              // 틀린 문제 기록(결과 화면 복기용) {q, my, ans, exp}
+    misses: [],              // 틀린 문제 기록(결과 화면 복기용). 모양은 wrongCardHtml이 받는 것과 같다
     finished: false,
     // 순서 배열 — 누른 순서대로 담기는 보기 id. 순서를 배열의 위치로만 표현해서
     // 하나를 빼면 뒤 번호가 저절로 당겨진다(toggleOrder 주석).
@@ -205,16 +205,6 @@ function startPlayer(mountEl, problems, opts = {}) {
    *
    * <p>객관식·OX에서만 숫자가 실제로 동작한다(OX는 1=O, 2=X). 순서 배열은 2026-11-28에 뺐다.
    */
-  /** 지문을 상황 설명과 마지막 묻는 문장으로 가른다. 자료는 둘 사이에 둬서 "아래는 …"이 바로 이어지게 하고,
-   *  묻는 문장만 「질문」 표와 함께 굵게 둔다. */
-  function questionHtml(question, exhibitHtml) {
-    const sentences = String(question ?? "").trim().split(/(?<=[.?!])\s+/);
-    const ask = sentences.pop();
-    const situation = sentences.join(" ");
-    return `<div class="q-text">${situation ? `<p class="q-situation">${escapeHtml(situation)}</p>` : ""}${exhibitHtml}`
-      + `<div class="q-ask"><span class="q-ask-tag">질문</span><p>${escapeHtml(ask)}</p></div></div>`;
-  }
-
   function shortcutHint(type) {
     // 서술형은 Enter가 줄바꿈이라 단축키가 없다. 없는 기능을 안내하지 않는다.
     if (type === "ESSAY") return `답을 적고 모범 답안과 견줘 스스로 채점해요`;
@@ -521,14 +511,15 @@ function startPlayer(mountEl, problems, opts = {}) {
     if (r.arrival) state.arrivals.push(r.arrival);
     if (r.correct) state.score++;
     else state.misses.push({
-      q: p.question,
-      my: displayAnswer(p, state.selected),
+      question: p.question,
+      code: p.code, codeFocusLine: p.codeFocusLine, codeLanguage: p.codeLanguage,
+      myAnswer: displayAnswer(p, state.selected),
       // 내가 고른 그 보기가 왜 틀렸는지(V15). 결과 화면 복기는 보기를 다시 그리지 않으므로
       // 오답 분석 전체가 아니라 <내가 고른 것> 하나만 가져온다 — 오답노트와 같은 판단이다.
-      why: myRationale(r, state.selected),
-      ans: r.correctAnswer ?? "",
-      exp: r.explanation ?? "",
-      doc: r.documentSlug ?? null,   // 결과 화면 복기에서도 개념 문서로 갈 수 있게(docs/15)
+      myAnswerRationale: myRationale(r, state.selected),
+      correctAnswer: r.correctAnswer ?? "",
+      explanation: r.explanation ?? "",
+      documentSlug: r.documentSlug ?? null,   // 결과 화면 복기에서도 개념 문서로 갈 수 있게(docs/15)
       pid: pidOf(p),                 // 결과 화면 복기에서 그 문제의 토론방으로 갈 수 있게
     });
     showFeedback(p, r);
@@ -634,65 +625,6 @@ function startPlayer(mountEl, problems, opts = {}) {
     return `<div class="fb-note">`
       + `가입하면 이 기록이 남고, 틀린 문제는 복습으로 돌아와요. `
       + `<a href="/signup.html">가입하기</a></div>`;
-  }
-
-  /* 근거 개념 문서 링크 — 채점 결과 안에만 붙는다(docs/15 3단계).
-   *
-   * 이 문서는 이 문제의 <출제 근거>다. 풀기 전에 보여주면 답을 알려주는 꼴이라,
-   * 해설과 똑같이 "제출이라는 대가를 치른 뒤에만" 나타나야 한다.
-   * 서버가 실재하는 문서일 때만 slug를 내려주므로(QuizSubmitResponse) 여기서는 존재 여부를
-   * 다시 따지지 않는다 — 규칙이 두 곳에 있으면 언젠가 어긋난다.
-   *
-   * 새 탭(target=_blank)으로 여는 이유: 퀴즈는 여러 문제를 이어서 푸는 흐름이라, 같은 탭에서
-   * 문서로 이동하면 풀던 세트가 통째로 날아간다(점수·진행 상태가 화면 메모리에만 있다). */
-  /* 안내가 다른 편의 절을 가리키면 그 편을 연다. 개념편 문제는 입문편 절을 가리킬 수 있다(docs/15 출제) */
-  function rereadSlug(slug, reread) {
-    const m = /^(개념편|입문편|심화편) /.exec(reread || "");
-    if (!m) return slug;
-    return slug.replace(/-(advanced|concept)$/, "") + { 개념편: "-concept", 입문편: "", 심화편: "-advanced" }[m[1]];
-  }
-
-  function docLink(r, reread) {
-    if (!r.documentSlug) return "";
-    const href = `/document.html?slug=${encodeURIComponent(rereadSlug(r.documentSlug, reread))}`;
-    // 해설 끝의 "(…절을 다시 읽어 보라)"를 링크 곁으로 옮겼다. 본문에 두면 바로 아래 링크와 같은 말을 두 번 한다
-    const where = reread ? ` <span class="fb-doc-where">${escapeHtml(reread)}</span>` : "";
-    return `<a class="fb-doc" href="${href}" target="_blank" rel="noopener">${icon("book")} 개념 문서 읽기${where}</a>`;
-  }
-
-  /**
-   * 해설을 규칙 / 따라가기 / 결론 / 다시 읽을 곳으로 가른다(2026-11-28). 배치 해설은 이 형식으로 쓴다
-   * (docs: 해설 형식 예시로 따라가기). 형식이 다른 옛 해설은 줄마다 문단으로 그대로 나온다.
-   */
-  const REREAD_LINE = /^\((.+?)\s*[을를]\s*다시 읽어 보라\)$/;
-  function explanationParts(text) {
-    if (!text) return { html: "", reread: null };
-    const lines = String(text).replaceAll("\r\n", "\n").split("\n").map(l => l.trim());
-    while (lines.length && !lines[lines.length - 1]) lines.pop();
-    const m = (lines[lines.length - 1] || "").match(REREAD_LINE);
-    if (m) lines.pop();
-    // 따라가기 줄 「행동: 결과」는 번호 단계로 묶는다. 콜론 앞 따옴표가 홀수면 따옴표 속 명령의 콜론이라 단계로 보지 않는다
-    const STEP_LINE = /^([^:]{2,60}):\s+(.+)$/;
-    const stepOf = l => { const m = l.match(STEP_LINE); return m && (m[1].match(/["“”]/g) || []).length % 2 === 0 ? m : null; };
-    const arrow = s => escapeHtml(s).replaceAll("→", `<span class="exp-arrow">→</span>`);
-    const out = [];
-    let steps = [];
-    const flush = () => { if (steps.length) out.push(`<ol class="exp-steps">${steps.join("")}</ol>`); steps = []; };
-    lines.filter(Boolean).forEach(l => {
-      const s = !/^(규칙|그래서)/.test(l) && stepOf(l);
-      if (s) { steps.push(`<li><b>${escapeHtml(s[1])}</b><span>${arrow(s[2])}</span></li>`); return; }
-      flush();
-      if (/^규칙\s*:/.test(l)) {
-        out.push(`<div class="exp-rule"><span class="exp-label">규칙</span>${escapeHtml(l.replace(/^규칙\s*:\s*/, ""))}</div>`);
-      } else if (/^그래서\s/.test(l)) {
-        out.push(`<p class="exp-conclusion"><span class="exp-label">★ 그래서</span>${escapeHtml(l.replace(/^그래서\s+/, ""))}</p>`);
-      } else {
-        out.push(`<p>${arrow(l)}</p>`);
-      }
-    });
-    flush();
-    const html = out.join("");
-    return { html, reread: m ? m[1].replace(/^(개념편|입문편|심화편)의\s/, "$1 ") : null };
   }
 
   /* 오답 분석 — 오답 보기마다 왜 틀렸는지를 <이 화면의 번호>와 함께 늘어놓는다(V15).
@@ -862,18 +794,16 @@ function startPlayer(mountEl, problems, opts = {}) {
       : pct >= 50 ? "좋아요, 틀린 문제만 복습하면 금방 올라요"
       : "괜찮아요, 지금 틀린 게 실전에서 안 틀리는 길이에요";
 
+    // 역 도착 화면에는 큰 부우가 이미 나온다. 같은 화면에 둘을 세우지 않는다
+    const buu = state.arrivals.length || typeof buuSvg !== "function" ? ""
+      : buuSvg("APPRENTICE", pct >= 80 ? "happy" : pct >= 50 ? "hello" : "point");
+
     const missHtml = state.misses.length === 0 ? "" : `
       <div class="review-list">
         <h2>틀린 문제 복기 (${state.misses.length}개)</h2>
         ${state.misses.map(m => `
-          <div class="card miss-item">
-            <div class="q">${escapeHtml(m.q)}</div>
-            <div class="my">내 답: ${escapeHtml(m.my)}</div>
-            <div class="ans">정답: ${escapeHtml(m.ans)}</div>
-            ${m.why ? `<div class="my" style="margin-top:4px">왜 틀렸나: ${escapeHtml(m.why)}</div>` : ""}
-            ${m.exp ? `<div class="exp">${escapeHtml(m.exp)}</div>` : ""}
-            ${m.doc ? `<div class="exp" style="font-size:var(--fs-2)">${icon("book")} <a href="/document.html?slug=${
-              encodeURIComponent(m.doc)}" target="_blank" rel="noopener">이 문제의 개념 문서 읽기</a></div>` : ""}
+          <div class="card">
+            ${wrongCardHtml(m, { foldExplanation: true })}
             <!-- 틀린 문제를 다시 읽는 이 자리가 "왜 이게 답이지"를 묻고 싶어지는 때다. -->
             <div>${roomLink(m.pid)}</div>
           </div>`).join("")}
@@ -898,9 +828,14 @@ function startPlayer(mountEl, problems, opts = {}) {
     mountEl.innerHTML = `
       ${arrivalHtml(state.arrivals)}
       <div class="card score-board fade-in">
-        <div class="big">${score}<small> / ${total}</small></div>
-        <div class="msg">${msg}</div>
-        <div class="sub">정답률 ${pct}%${이어서}</div>
+        <div class="score-head">
+          ${buu}
+          <div>
+            <div class="big">${score}<small> / ${total}</small></div>
+            <div class="msg">${msg}</div>
+            <div class="sub">정답률 ${pct}%${이어서}</div>
+          </div>
+        </div>
         <div class="actions">
           ${retryHtml}
           <button id="exitBtn">${escapeHtml(opts.exitLabel || "새 퀴즈 만들기")}</button>
@@ -916,9 +851,98 @@ function startPlayer(mountEl, problems, opts = {}) {
       if (opts.onExit) opts.onExit();
     });
 
+    drawProblemDiagrams(mountEl);
     announceArrival(mountEl);
     loadReviewBadge();             // 방금 틀린 문제로 복습 개수가 바뀌었을 수 있다 — 배지 갱신
     if (opts.onFinish) opts.onFinish(score, total, state.misses);
     window.scrollTo({ top: 0 });
   }
+}
+
+/** 지문을 상황 설명과 마지막 묻는 문장으로 가른다. 자료는 둘 사이에 둬서 "아래는 …"이 바로 이어지게 하고,
+ *  묻는 문장만 「질문」 표와 함께 굵게 둔다. */
+function questionHtml(question, exhibitHtml) {
+  const sentences = String(question ?? "").trim().split(/(?<=[.?!])\s+/);
+  const ask = sentences.pop();
+  const situation = sentences.join(" ");
+  return `<div class="q-text">${situation ? `<p class="q-situation">${escapeHtml(situation)}</p>` : ""}${exhibitHtml}`
+    + `<div class="q-ask"><span class="q-ask-tag">질문</span><p>${escapeHtml(ask)}</p></div></div>`;
+}
+
+/* 근거 개념 문서 링크 — 채점 결과 안에만 붙는다(docs/15 3단계).
+ *
+ * 이 문서는 이 문제의 <출제 근거>다. 풀기 전에 보여주면 답을 알려주는 꼴이라,
+ * 해설과 똑같이 "제출이라는 대가를 치른 뒤에만" 나타나야 한다.
+ * 서버가 실재하는 문서일 때만 slug를 내려주므로(QuizSubmitResponse) 여기서는 존재 여부를
+ * 다시 따지지 않는다 — 규칙이 두 곳에 있으면 언젠가 어긋난다.
+ *
+ * 새 탭(target=_blank)으로 여는 이유: 퀴즈는 여러 문제를 이어서 푸는 흐름이라, 같은 탭에서
+ * 문서로 이동하면 풀던 세트가 통째로 날아간다(점수·진행 상태가 화면 메모리에만 있다). */
+/* 안내가 다른 편의 절을 가리키면 그 편을 연다. 개념편 문제는 입문편 절을 가리킬 수 있다(docs/15 출제) */
+function rereadSlug(slug, reread) {
+  const m = /^(개념편|입문편|심화편) /.exec(reread || "");
+  if (!m) return slug;
+  return slug.replace(/-(advanced|concept)$/, "") + { 개념편: "-concept", 입문편: "", 심화편: "-advanced" }[m[1]];
+}
+
+function docLink(r, reread) {
+  if (!r.documentSlug) return "";
+  const href = `/document.html?slug=${encodeURIComponent(rereadSlug(r.documentSlug, reread))}`;
+  // 해설 끝의 "(…절을 다시 읽어 보라)"를 링크 곁으로 옮겼다. 본문에 두면 바로 아래 링크와 같은 말을 두 번 한다
+  const where = reread ? ` <span class="fb-doc-where">${escapeHtml(reread)}</span>` : "";
+  return `<a class="fb-doc" href="${href}" target="_blank" rel="noopener">${icon("book")} 개념 문서 읽기${where}</a>`;
+}
+
+/**
+ * 해설을 규칙 / 따라가기 / 결론 / 다시 읽을 곳으로 가른다(2026-11-28). 배치 해설은 이 형식으로 쓴다
+ * (docs: 해설 형식 예시로 따라가기). 형식이 다른 옛 해설은 줄마다 문단으로 그대로 나온다.
+ */
+const REREAD_LINE = /^\((.+?)\s*[을를]\s*다시 읽어 보라\)$/;
+function explanationParts(text) {
+  if (!text) return { html: "", reread: null };
+  const lines = String(text).replaceAll("\r\n", "\n").split("\n").map(l => l.trim());
+  while (lines.length && !lines[lines.length - 1]) lines.pop();
+  const m = (lines[lines.length - 1] || "").match(REREAD_LINE);
+  if (m) lines.pop();
+  // 따라가기 줄 「행동: 결과」는 번호 단계로 묶는다. 콜론 앞 따옴표가 홀수면 따옴표 속 명령의 콜론이라 단계로 보지 않는다
+  const STEP_LINE = /^([^:]{2,60}):\s+(.+)$/;
+  const stepOf = l => { const m = l.match(STEP_LINE); return m && (m[1].match(/["“”]/g) || []).length % 2 === 0 ? m : null; };
+  const arrow = s => escapeHtml(s).replaceAll("→", `<span class="exp-arrow">→</span>`);
+  const out = [];
+  let steps = [];
+  const flush = () => { if (steps.length) out.push(`<ol class="exp-steps">${steps.join("")}</ol>`); steps = []; };
+  lines.filter(Boolean).forEach(l => {
+    const s = !/^(규칙|그래서)/.test(l) && stepOf(l);
+    if (s) { steps.push(`<li><b>${escapeHtml(s[1])}</b><span>${arrow(s[2])}</span></li>`); return; }
+    flush();
+    if (/^규칙\s*:/.test(l)) {
+      out.push(`<div class="exp-rule"><span class="exp-label">규칙</span>${escapeHtml(l.replace(/^규칙\s*:\s*/, ""))}</div>`);
+    } else if (/^그래서\s/.test(l)) {
+      out.push(`<p class="exp-conclusion"><span class="exp-label">★ 그래서</span>${escapeHtml(l.replace(/^그래서\s+/, ""))}</p>`);
+    } else {
+      out.push(`<p>${arrow(l)}</p>`);
+    }
+  });
+  flush();
+  const html = out.join("");
+  return { html, reread: m ? m[1].replace(/^(개념편|입문편|심화편)의\s/, "$1 ") : null };
+}
+
+/**
+ * 틀린 문제를 다시 읽는 카드: 지문·자료·내 답·정답·해설. 결과 화면 복기와 복습 화면(review.html)이 함께 쓴다.
+ * w의 필드 이름은 오답노트 응답(WrongAnswerItem)과 같다.
+ */
+function wrongCardHtml(w, { foldExplanation = false } = {}) {
+  const exp = explanationParts(w.explanation);
+  const expHtml = exp.html ? `<div class="explain">${exp.html}</div>` : "";
+  return `<div class="wrong-card">
+    ${questionHtml(w.question, codeBlockHtml(w.code, w.codeFocusLine, w.codeLanguage))}
+    <div class="wc-answer is-mine"><span class="wc-tag">✕ 내 답</span><p>${escapeHtml(w.myAnswer)}</p>${
+      w.myAnswerRationale ? `<div class="wc-why"><b>왜 틀렸나</b> ${escapeHtml(w.myAnswerRationale)}</div>` : ""}</div>
+    ${w.correctAnswer // 서술형은 한 줄 정답이 없다. 모범 답안은 해설 자리에 나온다
+      ? `<div class="wc-answer is-correct"><span class="wc-tag">✓ 정답</span><p>${escapeHtml(w.correctAnswer)}</p></div>` : ""}
+    ${foldExplanation && expHtml ? `<details class="wc-exp"><summary>해설 보기</summary>${expHtml}</details>` : expHtml}
+    ${exp.reread && !w.documentSlug ? `<div class="fb-note">다시 읽을 곳: ${escapeHtml(exp.reread)}</div>` : ""}
+    ${docLink(w, exp.reread)}
+  </div>`;
 }

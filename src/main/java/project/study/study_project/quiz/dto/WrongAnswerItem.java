@@ -41,6 +41,8 @@ public record WrongAnswerItem(
         /** 지문과 함께 보여 줄 코드(V39). 코드 문제가 아니면 {@code null}. */
         String code,
         Integer codeFocusLine,
+        /** 코드인지 글 자료(text)인지. 화면이 이 값으로 터미널 창과 코드 상자를 가른다. */
+        String codeLanguage,
         /** 접힌 줄에 보여 줄 제목. 옛 문제는 {@code null}이라 화면이 지문으로 대신한다. */
         String title
 ) {

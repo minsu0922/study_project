@@ -271,16 +271,7 @@ function rowHtml(r, w) {
   const body = w ? `
       <span class="badge gray">${escapeHtml(typeLabel(w.type))}</span>
       <span class="meta">${shortDay(w.lastSubmittedAt)}에 마지막으로 틀림</span>
-      <p class="wa-question">${escapeHtml(w.question)}</p>
-      ${codeBlockHtml(w.code, w.codeFocusLine)}
-      <div style="color:var(--wrong-fg)">내 답: ${escapeHtml(w.myAnswer)}</div>
-      <!-- 서술형은 한 줄 정답이 없다. 모범 답안은 아래 해설 줄에 나온다. -->
-      ${w.correctAnswer ? `<div style="color:var(--correct-fg)">정답: ${escapeHtml(w.correctAnswer)}</div>` : ""}
-      ${w.myAnswerRationale ? `<div class="meta" style="margin-top:6px;color:var(--wrong-fg)">
-        왜 틀렸나: ${escapeHtml(w.myAnswerRationale)}</div>` : ""}
-      ${w.explanation ? `<div class="meta" style="margin-top:6px; white-space:pre-wrap">${escapeHtml(w.explanation)}</div>` : ""}
-      ${w.documentSlug ? `<div class="meta" style="margin-top:6px">${icon("book")} <a href="/document.html?slug=${
-        encodeURIComponent(w.documentSlug)}">이 문제의 개념 문서 읽기</a></div>` : ""}`
+      ${wrongCardHtml(w)}`
     : `<p class="wa-question">${escapeHtml(r.question)}</p>
        <p class="meta">내 답·해설을 불러오지 못했어요. 다시 풀어 보면 채점 화면에서 볼 수 있어요.</p>`;
 
