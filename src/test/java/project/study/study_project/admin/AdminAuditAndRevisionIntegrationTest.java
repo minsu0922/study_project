@@ -254,6 +254,34 @@ class AdminAuditAndRevisionIntegrationTest {
         assertThat(choiceId(other, "남의 오답")).isEqualTo(foreign);
     }
 
+    /** 수정 폼은 근거 문서를 보내지 않는다. 그래도 연결이 남아야 한다. */
+    @Test
+    @DisplayName("근거 문서를 안 보내고 고치거나 되돌려도 연결이 남고, 빈 문자열을 보내면 끊긴다")
+    void updateWithoutDocumentSlugKeepsLink() {
+        Long id = adminProblemService.create(slugRequest("osi-7-layer")).id();
+
+        adminProblemService.update(id, slugRequest(null));
+        flushAndClear();
+        assertThat(documentSlugOf(id)).isEqualTo("osi-7-layer");
+
+        adminProblemService.restore(id, adminProblemService.revisions(id).get(0).id());
+        flushAndClear();
+        assertThat(documentSlugOf(id)).isEqualTo("osi-7-layer");
+
+        adminProblemService.update(id, slugRequest(""));
+        flushAndClear();
+        assertThat(documentSlugOf(id)).isNull();
+    }
+
+    private String documentSlugOf(Long problemId) {
+        return entityManager.find(Problem.class, problemId).getDocumentSlug();
+    }
+
+    private AdminProblemRequest slugRequest(String documentSlug) {
+        return new AdminProblemRequest(TestDomains.NETWORK, Difficulty.BEGINNER, ProblemType.OX,
+                "근거 문서", "근거 문서 연결을 지키는 지문입니다.", "O", "해설", List.of(), documentSlug);
+    }
+
     private void flushAndClear() {
         entityManager.flush();
         entityManager.clear();

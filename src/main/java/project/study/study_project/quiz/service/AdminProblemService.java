@@ -137,7 +137,8 @@ public class AdminProblemService {
         revisionService.snapshot(RevisionTarget.PROBLEM, id, toRequest(problem));
         problem.update(request.domain(), request.difficulty(), request.type(), Texts.trimToNull(request.title()),
                 request.question().trim(), normalizeAnswer(request), Texts.trimToNull(request.explanation()),
-                Texts.trimToNull(request.documentSlug()));
+                // 수정 폼에는 근거 문서 칸이 없어 null로 온다. 그대로 넣으면 저장할 때마다 연결이 지워진다.
+                request.documentSlug() == null ? problem.getDocumentSlug() : Texts.trimToNull(request.documentSlug()));
         problem.attachCode(codeOf(request), codeLanguageOf(request), codeFocusLineOf(request),
                 Boolean.TRUE.equals(request.codeChoices()));
         problem.replaceChoices(buildChoices(problem, request));
