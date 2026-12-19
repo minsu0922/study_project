@@ -1992,20 +1992,20 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
 .feedback .fb-tools a.room-link { color: var(--muted); }
 
 /* 해설 — 규칙은 남색 카드, 따라가기는 번호 단계(행동 / 결과 두 줄), 결론은 문서 「핵심」과 같은 노란 상자 */
-.feedback .explain p { margin: 0 0 6px; }
+:is(.feedback, .wrong-card) .explain p { margin: 0 0 6px; }
 .exp-rule {
   margin: 6px 0 14px; padding: 12px 16px; border: 2px solid var(--primary); border-radius: 12px;
   background: var(--primary-soft); color: var(--doc-key-ink); font-weight: 700;
 }
 .exp-label { display: block; font-size: var(--fs-1); font-weight: 700; color: var(--primary-dark); margin-bottom: 2px; }
 .exp-rule .exp-label { display: inline-block; margin: 0 8px 4px 0; padding: 1px 10px; border-radius: 999px; color: var(--tag-fg); background: var(--tag-bg); }
-.feedback .explain .exp-steps { white-space: normal; list-style: none; margin: 4px 0 8px; padding: 0; counter-reset: exp; display: grid; gap: 10px; }
+:is(.feedback, .wrong-card) .explain .exp-steps { white-space: normal; list-style: none; margin: 4px 0 8px; padding: 0; counter-reset: exp; display: grid; gap: 10px; }
 .exp-steps li { position: relative; padding-left: 38px; counter-increment: exp; }
 .exp-steps li::before { content: counter(exp); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
   display: grid; place-items: center; font-size: .8rem; font-weight: 800; color: #fff; background: #3a3695; }
 .exp-steps li b { display: block; color: var(--doc-key-ink); }
 .exp-arrow { font-weight: 800; color: var(--primary); }
-.feedback .explain p.exp-conclusion { position: relative; margin: 20px 0 8px; padding: 16px 16px 12px; border: 2px solid var(--doc-key-line);
+:is(.feedback, .wrong-card) .explain p.exp-conclusion { position: relative; margin: 20px 0 8px; padding: 16px 16px 12px; border: 2px solid var(--doc-key-line);
   border-radius: 12px; background: var(--doc-key-bg); font-weight: 800; color: var(--doc-key-ink); }
 .exp-conclusion .exp-label { position: absolute; top: -12px; left: 14px; padding: 1px 10px; border-radius: 999px;
   color: var(--on-go); background: var(--doc-key-line); }
@@ -2031,7 +2031,7 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
    목록을 프롬프트로 금지하는 대신 화면에서 살리는 쪽이 맞다 — 해설의 내용상
    목록이 맞는 형태이고, 금지하면 해설이 오히려 읽기 어려워진다.
    break-word는 긴 식별자(SELECT ... FOR UPDATE 같은)가 칸을 밀어내지 않게 한다. */
-.feedback .explain {
+:is(.feedback, .wrong-card) .explain {
   margin-top: 8px;
   color: var(--text-2);
   white-space: pre-wrap;
@@ -2082,6 +2082,10 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
 
 /* ── 결과 화면 ── */
 .score-board { text-align: center; padding: 40px 24px 32px; }
+.score-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; }
+.score-head .buu { flex: none; width: 104px; height: auto; }
+.score-head .buu + div { text-align: left; }
+@media (max-width: 560px) { .score-head .buu + div { text-align: center; } }
 .score-board .big {
   font-size: 3.2rem; font-weight: 800; color: var(--primary); line-height: 1.1;
   letter-spacing: -.03em;
@@ -2153,12 +2157,23 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
   .ar-dots::before { top: 5px; height: 3px; }
 }
 
-/* 결과 화면의 오답 복기 목록 — 문제·내 답·정답·해설을 한 카드에 */
+/* 결과 화면의 오답 복기 목록 */
 .review-list h2 { font-size: var(--fs-4); margin: 26px 0 12px; }
-.miss-item .q { font-weight: 600; margin-bottom: 6px; }
-.miss-item .my { color: var(--wrong); font-size: var(--fs-3); }
-.miss-item .ans { color: var(--correct); font-size: var(--fs-3); }
-.miss-item .exp { color: var(--muted); font-size: var(--fs-2); margin-top: 6px; }
+
+/* 틀린 문제를 다시 읽는 카드(player.js wrongCardHtml) — 결과 화면 복기와 복습 화면이 함께 쓴다 */
+.wrong-card { margin: 8px 0 12px; line-height: 1.65; }
+.wc-answer { margin-top: 12px; padding: 12px 14px; border: 2px solid var(--wrong); border-radius: 10px; background: var(--wrong-bg); }
+.wc-answer.is-correct { border-color: var(--correct); background: var(--correct-bg); }
+.wc-tag { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: .75rem; font-weight: 800; color: var(--card); background: var(--wrong-fg); }
+.wc-answer.is-correct .wc-tag { background: var(--correct-fg); }
+/* 짝짓기·서술형 답은 여러 줄이다 */
+.wc-answer p { margin: 6px 0 0; font-weight: 700; white-space: pre-line; overflow-wrap: anywhere; }
+.wc-why { margin-top: 6px; font-size: var(--fs-2); color: var(--text-2); }
+.wc-why b { color: var(--wrong-fg); }
+.wc-exp { margin-top: 12px; }
+.wc-exp > summary { padding: 10px 0; font-weight: 700; color: var(--primary-dark); cursor: pointer; }
+/* .fb-doc을 겹쳐 적어 .card a:not(.btn):not(.btn-outline)(0-3-1)과 무게를 맞춘다 */
+.wrong-card a.fb-doc.fb-doc { display: inline-block; padding: 10px 0; font-size: var(--fs-2); font-weight: 600; color: var(--primary-dark); }
 
 /* =====================================================================
  * 홈(index.html) — 히어로 + 빠른 시작 카드

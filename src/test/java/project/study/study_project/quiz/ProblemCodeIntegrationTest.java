@@ -102,7 +102,10 @@ class ProblemCodeIntegrationTest {
         quizService.submit(userId, new QuizSubmitRequest(created.id(), String.valueOf(wrongChoiceId)));
 
         List<WrongAnswerItem> items = wrongAnswerService.getWrongAnswers(userId, null, PageRequest.of(0, 20)).content();
-        assertThat(items).singleElement().satisfies(w -> assertThat(w.code()).isEqualTo(CODE));
+        assertThat(items).singleElement().satisfies(w -> {
+            assertThat(w.code()).isEqualTo(CODE);
+            assertThat(w.codeLanguage()).isEqualTo("java");
+        });
     }
 
     @Test

@@ -135,6 +135,7 @@ public class WrongAnswerService {
                 AnswerDisplay.userAnswerRationaleOf(p, s.getUserAnswer()),
                 p.getCode(),
                 p.getCodeFocusLine(),
+                p.getCodeLanguage(),
                 p.getTitle()
         );
     }
