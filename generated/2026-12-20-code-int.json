@@ -1,0 +1,145 @@
+{
+  "formatVersion" : 1,
+  "note" : "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
+  "date" : "2026-12-20",
+  "generatedAt" : "2026-12-19T20:37:57.634758471Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "INTERMEDIATE",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-5",
+  "documentSlug" : null,
+  "problems" : [ {
+    "type" : null,
+    "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: <, <=, >, >= 같은 크기 비교와 +는 Integer를 언박싱(객체에서 int 값을 꺼내는 것)해서 계산하지만, Integer끼리의 ==는 언박싱하지 않고 같은 객체인지를 본다.\n3행 Integer a = 1000: 1000은 캐시 범위(-128~127) 밖이라 새 객체가 만들어진다.\n4행 Integer b = 1000: 또 다른 새 객체가 만들어진다.\n5행 a <= b && a >= b: 둘 다 int 1000으로 언박싱되어 1000 <= 1000, 1000 >= 1000이 모두 참이다 → true를 출력한다.\n6행 a == b: 둘 다 Integer라 참조를 비교하고, 서로 다른 객체다 → false를 출력한다.\n7행 a + 0 == b: a + 0은 int 1000이 되므로 b도 언박싱되어 1000 == 1000을 비교한다 → true를 출력한다.\n그래서 출력은 true / false / true다.",
+    "choices" : [ {
+      "text" : "true / false / true",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "false / false / true",
+      "correct" : false,
+      "rationale" : "<=, >=도 ==처럼 객체 참조를 비교한다고 착각한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "true / false / false",
+      "correct" : false,
+      "rationale" : "a + 0의 결과도 Integer 객체라 참조 비교가 된다고 착각한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "true / true / true",
+      "correct" : false,
+      "rationale" : "Integer끼리의 ==도 값을 비교한다고 착각한 답이다",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "Integer에 쓰는 크기 비교와 == 비교",
+    "questionKind" : null,
+    "skipReason" : ""
+  }, {
+    "type" : null,
+    "question" : "빈칸에 들어갈 코드를 넣어 실행하면 \"달성\"이 출력되어야 한다. 빈칸에 알맞은 코드는 무엇인가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: Long.equals와 Integer.equals는 값보다 먼저 인자가 자기와 같은 클래스인지 확인해서 Long과 Integer는 값이 같아도 false다. 기본형 long과 Integer를 ==로 비교하면 Integer가 언박싱되고 int가 long으로 넓히기 변환(작은 타입을 큰 타입으로 바꾸는 것)되어 값을 비교한다.\n3행 Long total = 0L: total은 Long 0이다.\n4행 total += 25: 0 + 25를 long으로 계산해 Long 25가 된다.\n5행 total += 35: 25 + 35를 계산해 Long 60이 된다.\n6행 Integer goal = 60: goal은 Integer 60이다.\n7행 total.longValue() == goal: 왼쪽은 long 60이고 goal은 int 60으로 언박싱된 뒤 long으로 넓혀진다 → 60 == 60이 참이다.\n8행 println: 달성을 출력한다.\ntotal.equals(goal)이나 goal.equals(total)은 7행에서 클래스가 달라 false가 되어 미달이 나오고, total == goal은 Long과 Integer가 비교할 수 없는 타입이라 컴파일 오류가 난다.\n그래서 정답은 total.longValue() == goal이다.",
+    "choices" : [ {
+      "text" : "total.longValue() == goal",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "total.equals(goal)",
+      "correct" : false,
+      "rationale" : "값이 같으면 Long과 Integer도 equals가 true라고 착각한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "total == goal",
+      "correct" : false,
+      "rationale" : "Long과 Integer를 ==로 비교하면 언박싱된다고 착각한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "goal.equals(total)",
+      "correct" : false,
+      "rationale" : "equals를 Integer 쪽에서 부르면 타입 검사가 없다고 착각한 답이다",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "Long 합계와 Integer 목표값 비교",
+    "questionKind" : null,
+    "skipReason" : ""
+  }, {
+    "type" : null,
+    "question" : "실행하면 true와 false가 한 줄씩 출력되지만, true가 두 줄 출력되어야 한다. 3행을 어떻게 고쳐야 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: Integer끼리의 ==는 같은 객체인지를 보므로 캐시 범위(-128~127) 안에서만 우연히 맞고, 값 비교는 equals로 해야 한다. Integer.equals는 인자가 Integer이고 값이 같을 때만 true다.\n10행 same(a, b): x와 y는 Integer 100이다.\n3행 return x.equals(y): 값 100끼리 같다 → true를 돌려주고 10행이 true를 출력한다.\n11행 same(c, d): x와 y는 서로 다른 Integer 1000 객체다.\n3행 return x.equals(y): 객체는 달라도 값 1000끼리 같다 → true를 돌려주고 11행이 true를 출력한다.\n원래 코드 x == y는 11행 호출에서 1000이 캐시 밖이라 서로 다른 객체가 되어 false가 나온다.\n그래서 3행을 return x.equals(y);로 바꾸면 출력이 true / true가 된다.",
+    "choices" : [ {
+      "text" : "return x.equals(y);",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "return x == (Object) y;",
+      "correct" : false,
+      "rationale" : "Object로 바꿔도 여전히 참조 비교라 1000에서 false가 남는다는 것을 놓친 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "return x.equals(y.longValue());",
+      "correct" : false,
+      "rationale" : "longValue로 바꾸면 Long으로 박싱되어 Integer와 equals가 늘 false인 것을 놓친 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "return x.compareTo(y) == 1;",
+      "correct" : false,
+      "rationale" : "compareTo가 같을 때 1을 돌려준다고 착각한 답이다",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "Integer 두 개가 같은지 판단하는 메서드",
+    "questionKind" : null,
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : [ {
+    "problemIndex" : 0,
+    "type" : "ENVIRONMENT_DEPENDENT",
+    "message" : "실행 환경에 따라 답이 바뀔 수 있습니다",
+    "detail" : "Integer 캐시의 상한은 JVM 옵션 -XX:AutoBoxCacheMax나 시스템 속성 java.lang.Integer.IntegerCache.high로 127보다 크게 늘릴 수 있다. 상한을 1000 이상으로 두면 3행과 4행이 같은 캐시 객체를 받아 6행 a == b가 true가 되고, 출력은 true / true / true로 바뀐다. 문제는 기본 캐시 범위(-128~127)를 전제로 한다고 밝히지 않았다.",
+    "suggestion" : null
+  }, {
+    "problemIndex" : 2,
+    "type" : "ENVIRONMENT_DEPENDENT",
+    "message" : "실행 환경에 따라 답이 바뀔 수 있습니다",
+    "detail" : "고치기 전 출력 true / false는 기본 캐시 범위(-128~127)를 전제로 한다. -XX:AutoBoxCacheMax나 java.lang.Integer.IntegerCache.high로 캐시 상한을 1000 이상으로 늘리면 8행과 9행이 같은 캐시 객체를 받는다. 그러면 원래 코드와 2번 보기도 true / true를 출력해 질문의 전제가 무너진다. 문제는 이 전제를 밝히지 않았다.",
+    "suggestion" : null
+  } ],
+  "codeTopic" : "==과 equals, Integer 캐시",
+  "codeParts" : [ {
+    "problemIndex" : 0,
+    "kind" : "CODE_OUTPUT",
+    "language" : "java",
+    "code" : "public class Main {\n    public static void main(String[] args) {\n        Integer a = 1000;\n        Integer b = 1000;\n        System.out.println(a <= b && a >= b);\n        System.out.println(a == b);\n        System.out.println(a + 0 == b);\n    }\n}",
+    "expectedOutput" : "true\nfalse\ntrue",
+    "targetLine" : 0,
+    "errorType" : ""
+  }, {
+    "problemIndex" : 1,
+    "kind" : "CODE_BLANK",
+    "language" : "java",
+    "code" : "public class Main {\n    public static void main(String[] args) {\n        Long total = 0L;\n        total += 25;\n        total += 35;\n        Integer goal = 60;\n        if (____) {\n            System.out.println(\"달성\");\n        } else {\n            System.out.println(\"미달\");\n        }\n    }\n}",
+    "expectedOutput" : "달성",
+    "targetLine" : 0,
+    "errorType" : ""
+  }, {
+    "problemIndex" : 2,
+    "kind" : "CODE_FIX",
+    "language" : "java",
+    "code" : "public class Main {\n    static boolean same(Integer x, Integer y) {\n        return x == y;\n    }\n    public static void main(String[] args) {\n        Integer a = 100;\n        Integer b = 100;\n        Integer c = 1000;\n        Integer d = 1000;\n        System.out.println(same(a, b));\n        System.out.println(same(c, d));\n    }\n}",
+    "expectedOutput" : "true\ntrue",
+    "targetLine" : 3,
+    "errorType" : ""
+  } ]
+}

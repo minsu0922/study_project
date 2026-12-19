@@ -49,5 +49,11 @@
     "topic" : "리스트 순회 중 수정과 ConcurrentModificationException",
     "lastUsedAt" : "2026-12-06",
     "usedCount" : 1
+  }, {
+    "id" : 1151,
+    "domain" : "LANGUAGE_RUNTIME",
+    "topic" : "==과 equals, Integer 캐시",
+    "lastUsedAt" : "2026-12-20",
+    "usedCount" : 1
   } ]
 }

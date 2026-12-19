@@ -1,0 +1,94 @@
+{
+  "formatVersion" : 1,
+  "note" : "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
+  "date" : "2026-12-20",
+  "generatedAt" : "2026-12-19T20:37:57.588044432Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-5",
+  "documentSlug" : null,
+  "problems" : [ {
+    "type" : null,
+    "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: ==의 한쪽이 int 같은 기본형이면 Integer 쪽이 언박싱(객체에서 기본형 값을 꺼내는 것)되어 값끼리 비교한다. equals에 int를 넘기면 박싱(기본형을 객체로 감싸는 것)되어 Integer로 들어간다.\n3행 Integer a = 500: 값이 500인 Integer 객체가 a에 담긴다.\n4행 int b = 500: b는 기본형 int 500이다.\n5행 a == b: b가 int라 a가 int 500으로 언박싱되고 500 == 500을 비교한다 → true를 출력한다.\n6행 a.equals(b): b가 Integer 500으로 박싱되어 넘어가고, 타입과 값이 같다 → true를 출력한다.\n그래서 출력은 true / true다.",
+    "choices" : [ {
+      "text" : "true / true",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "false / true",
+      "correct" : false,
+      "rationale" : "500이 캐시 범위 밖이라 ==가 객체를 비교한다고 착각한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "true / false",
+      "correct" : false,
+      "rationale" : "equals에 int를 넘기면 타입이 달라 false라고 착각한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "false / false",
+      "correct" : false,
+      "rationale" : "Integer와 int는 서로 다른 타입이라 둘 다 다르다고 본 답이다",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "Integer와 int를 ==로 비교할 때",
+    "questionKind" : null,
+    "skipReason" : ""
+  }, {
+    "type" : null,
+    "question" : "다음 코드는 컴파일되는가? 되지 않는다면 어느 줄에서 오류가 나는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 두 참조형을 ==로 비교하려면 한쪽이 다른 쪽으로 형변환될 수 있어야 한다. 서로 아무 관계가 없는 클래스끼리는 비교 자체가 컴파일 오류다. 반면 equals는 Object를 인자로 받아 어떤 객체든 넘길 수 있다.\n3행 Integer num = 5: int 5가 오토박싱(자동으로 객체로 감싸는 것)되어 Integer에 담긴다 → 문제없다.\n4행 String text = \"5\": 문자열을 담는다 → 문제없다.\n5행 num.equals(text): equals(Object)라 String도 넘길 수 있다 → 컴파일된다(실행하면 false).\n6행 num == text: Integer와 String은 서로 형변환될 수 없는 타입이다 → incomparable types 컴파일 오류가 난다.\n그래서 정답은 6행에서 컴파일 오류가 난다는 보기다.",
+    "choices" : [ {
+      "text" : "5행에서 컴파일 오류가 난다",
+      "correct" : false,
+      "rationale" : "equals가 같은 타입만 인자로 받는다고 착각한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "6행에서 컴파일 오류가 난다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "3행에서 컴파일 오류가 난다",
+      "correct" : false,
+      "rationale" : "정수 리터럴을 Integer에 바로 담을 수 없다고 착각한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "컴파일된다",
+      "correct" : false,
+      "rationale" : "==는 어떤 두 객체든 참조를 비교할 수 있다고 착각한 답이다",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "서로 다른 래퍼 타입과 문자열의 비교",
+    "questionKind" : null,
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : [ ],
+  "codeTopic" : "==과 equals, Integer 캐시",
+  "codeParts" : [ {
+    "problemIndex" : 0,
+    "kind" : "CODE_OUTPUT",
+    "language" : "java",
+    "code" : "public class Main {\n    public static void main(String[] args) {\n        Integer a = 500;\n        int b = 500;\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n    }\n}",
+    "expectedOutput" : "true\ntrue",
+    "targetLine" : 0,
+    "errorType" : ""
+  }, {
+    "problemIndex" : 1,
+    "kind" : "CODE_COMPILE",
+    "language" : "java",
+    "code" : "public class Main {\n    public static void main(String[] args) {\n        Integer num = 5;\n        String text = \"5\";\n        System.out.println(num.equals(text));\n        System.out.println(num == text);\n    }\n}",
+    "expectedOutput" : "",
+    "targetLine" : 6,
+    "errorType" : ""
+  } ]
+}

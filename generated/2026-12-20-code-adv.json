@@ -1,0 +1,61 @@
+{
+  "formatVersion" : 1,
+  "note" : "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
+  "date" : "2026-12-20",
+  "generatedAt" : "2026-12-19T20:37:57.636737178Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "ADVANCED",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-5",
+  "documentSlug" : null,
+  "problems" : [ {
+    "type" : null,
+    "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: Integer 객체는 값을 바꿀 수 없다(불변). 그래서 a++는 a = Integer.valueOf(a + 1)처럼 새 값을 박싱해 변수에 다시 담는 일이고, 캐시 범위(-128~127) 밖의 값이면 매번 새 객체가 만들어진다.\n3행 Integer a = 1000: 값 1000인 객체가 a에 담긴다.\n4행 Integer b = a: b는 a와 같은 객체를 가리킨다.\n5행 a == b: 같은 객체라 true를 출력한다.\n6행 a++: 1000 + 1 = 1001을 박싱하는데 캐시 밖이라 새 객체가 a에 담긴다. b는 여전히 1000 객체를 가리킨다.\n7행 b++: 1000 + 1 = 1001을 박싱해 또 다른 새 객체가 b에 담긴다.\n8행 a == b: 둘 다 1001이지만 6행과 7행에서 따로 만든 객체라 false를 출력한다.\n9행 a.equals(b): 값 1001끼리 비교해 true를 출력한다.\n그래서 출력은 true / false / true다.",
+    "choices" : [ {
+      "text" : "true / false / true",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "true / true / true",
+      "correct" : false,
+      "rationale" : "a와 b가 한 객체를 공유해 ++가 그 객체를 바꾼다고 착각한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "true / false / false",
+      "correct" : false,
+      "rationale" : "a++와 b++가 각각 따로 1이 더해져 값이 어긋난다고 착각한 답이다",
+      "matchText" : ""
+    }, {
+      "text" : "false / false / true",
+      "correct" : false,
+      "rationale" : "b = a가 값을 복사해 처음부터 다른 객체라고 착각한 답이다",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "같은 Integer를 가리키는 두 변수와 증가 연산",
+    "questionKind" : null,
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : [ {
+    "problemIndex" : 0,
+    "type" : "ENVIRONMENT_DEPENDENT",
+    "message" : "실행 환경에 따라 답이 바뀔 수 있습니다",
+    "detail" : "캐시 상한을 -XX:AutoBoxCacheMax나 java.lang.Integer.IntegerCache.high로 1001 이상으로 늘리면 6행과 7행의 박싱이 같은 캐시 객체 1001을 돌려준다. 그러면 8행 a == b가 true가 되어 출력이 true / true / true로 바뀐다. 문제는 기본 캐시 범위를 전제로 한다고 밝히지 않았다.",
+    "suggestion" : null
+  } ],
+  "codeTopic" : "==과 equals, Integer 캐시",
+  "codeParts" : [ {
+    "problemIndex" : 0,
+    "kind" : "CODE_OUTPUT",
+    "language" : "java",
+    "code" : "public class Main {\n    public static void main(String[] args) {\n        Integer a = 1000;\n        Integer b = a;\n        System.out.println(a == b);\n        a++;\n        b++;\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n    }\n}",
+    "expectedOutput" : "true\nfalse\ntrue",
+    "targetLine" : 0,
+    "errorType" : ""
+  } ]
+}
