@@ -135,4 +135,14 @@ public class Choice {
         return new Choice(problem, text, null, correct, null, seq);
     }
 
+    /** 번호(id)는 두고 내용만 {@code other}의 것으로 바꾼다 — 풀이 기록이 이 번호를 가리킨다. */
+    public Choice overwriteWith(Choice other) {
+        this.text = other.text;
+        this.matchText = other.matchText;
+        this.correct = other.correct;
+        this.rationale = other.rationale;
+        this.seq = other.seq;
+        return this;
+    }
+
 }
