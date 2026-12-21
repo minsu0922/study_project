@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 356" role="img" aria-label="이미지 서버의 쓰기 하나가 지나는 두 갈림길. 첫째, 곧바로 파일에서 봐야 하면 줄마다 플러시하고 아니면 버퍼가 차거나 주기마다 플러시한다. 두 길 모두 페이지 캐시로 합류한다. 둘째, 전원이 나가도 남아야 하면 fsync로 디스크까지 쓰고 기다리고, 아니면 커널이 나중에 디스크에 쓴다"><defs><marker id="syscall-adv-write-forks-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="135" y="5" width="130" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="200" y="20.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">이미지 서버의 쓰기 하나</text>
+<path d="M200 30 L200 42" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-write-forks-aink)"/>
+<path d="M200 45 L306 72 L200 99 L94 72 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="76" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">곧바로 파일에서 봐야 하나?</text>
+<text x="8" y="44" text-anchor="start" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">이미지 서버 → 커널</text>
+<text x="392" y="44" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">예: 로그</text>
+<path d="M200 217 L306 244 L200 271 L94 244 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="248" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">전원이 나가도 남아야 하나?</text>
+<text x="8" y="216" text-anchor="start" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">커널 → 디스크</text>
+<text x="392" y="216" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">예: 업로드 사진</text>
+<path d="M94 72 L68 72 L68 110" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-write-forks-aink)"/>
+<path d="M306 72 L328 72 L328 110" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-write-forks-aink)"/>
+<text x="80" y="66" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">예</text>
+<text x="320" y="66" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">아니오</text>
+<rect x="6" y="111" width="124" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="68" y="127.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">줄마다 플러시</text>
+<rect x="262" y="111" width="132" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="328" y="127.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">차거나 주기마다 플러시</text>
+<path d="M68 138 L68 165 L132 165" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-write-forks-aink)"/>
+<path d="M328 138 L328 165 L268 165" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-write-forks-aink)"/>
+<path d="M94 244 L68 244 L68 282" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-write-forks-aink)"/>
+<path d="M306 244 L328 244 L328 282" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-write-forks-aink)"/>
+<text x="80" y="238" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">예</text>
+<text x="320" y="238" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">아니오</text>
+<rect x="6" y="283" width="124" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="68" y="299.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">fsync 부르고 기다림</text>
+<rect x="262" y="283" width="132" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="328" y="299.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">커널이 나중에 기록</text>
+<path d="M68 310 L68 337 L132 337" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-write-forks-aink)"/>
+<path d="M328 310 L328 337 L268 337" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-write-forks-aink)"/>
+<rect x="135" y="152" width="130" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="200" y="168.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">페이지 캐시</text>
+<path d="M200 179 L200 215" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-write-forks-aink)"/>
+<rect x="135" y="324" width="130" height="26" rx="4" class="cf-pn cs-ink" fill="#f1f2f6" stroke="#1b1a3a" stroke-width="1.8"/>
+<text x="200" y="340.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">디스크</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 214" role="img" aria-label="은행 창구를 옆에서 본 장면. 칸막이 왼쪽의 손님(프로그램)이 창구 구멍으로 신청서(시스템 콜)를 내밀고, 칸막이 오른쪽의 직원(커널)이 받아 뒤편 금고인 디스크와 네트워크에 다녀온다. 손님이 칸막이를 넘어 금고로 바로 가는 길은 막혀 있다. 왼쪽 바닥은 사용자 모드, 오른쪽 바닥은 커널 모드다"><defs><marker id="syscall-concept-window-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="6" y="176" width="158" height="28" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="85" y="194" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">사용자 모드</text>
+<rect x="180" y="176" width="214" height="28" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="287" y="194" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">커널 모드</text>
+<rect x="165" y="24" width="14" height="80" rx="2" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<rect x="165" y="138" width="14" height="66" rx="2" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<rect x="158" y="136" width="28" height="7" rx="2" class="cf-ink" fill="#1b1a3a" stroke-width="1.5"/>
+<text x="172" y="17" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">칸막이</text>
+<text x="46" y="84" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">프로그램</text>
+<circle cx="46" cy="104" r="11.9" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M25.6 151.6 Q25.6 121 46 121 Q66.4 121 66.4 151.6 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 130 L82 126" class="cs-rc" fill="none" stroke="#92400e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="82" y="107" width="60" height="32" rx="2" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="112" y="121" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">신청서</text>
+<text x="112" y="134" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">시스템 콜</text>
+<path d="M145 123 L212 123" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-window-asc)"/>
+<text x="236" y="84" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">커널</text>
+<circle cx="236" cy="104" r="11.9" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M215.6 151.6 Q215.6 121 236 121 Q256.4 121 256.4 151.6 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="318" y="34" width="70" height="56" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="2"/>
+<circle cx="353" cy="55" r="11" class="cf-pn cs-ink" fill="#f1f2f6" stroke="#1b1a3a" stroke-width="1.5"/>
+<path d="M353 44 L353 66" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M342 55 L364 55" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="353" y="83" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">디스크</text>
+<rect x="318" y="102" width="70" height="56" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="2"/>
+<circle cx="353" cy="123" r="11" class="cf-pn cs-ink" fill="#f1f2f6" stroke="#1b1a3a" stroke-width="1.5"/>
+<path d="M353 112 L353 134" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M342 123 L364 123" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="353" y="151" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">네트워크</text>
+<path d="M258 112 L312 72" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-window-asc)" marker-start="url(#syscall-concept-window-asc)"/>
+<path d="M260 126 L312 130" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-window-asc)" marker-start="url(#syscall-concept-window-asc)"/>
+<path d="M46 70 L46 48 L156 48" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M154 42 L166 54" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M154 54 L166 42" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="96" y="40" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">넘어갈 수 없음</text>
+</svg>
