@@ -82,6 +82,16 @@ class TopicBriefTest {
     }
 
     @Test
+    @DisplayName("그림 줄의 mermaid 이름은 손그림 종류로 바꿔 싣는다 — 프롬프트는 mermaid로 그리지 못하게 한다")
+    void diagramKindIsSentAsFigureKind() {
+        assertThat(TopicBrief.parse(FULL + "그림: A → B(sequenceDiagram)").forBeginner()).contains("그림: A → B(순서도)");
+        assertThat(TopicBrief.parse(FULL + "그림: 준비 → 실행(stateDiagram-v2)").forConcept())
+                .contains("그림: 준비 → 실행(상태도)");
+        assertThat(TopicBrief.parse(FULL + "그림: 통과·차단 갈림길(flowchart)").forBeginner())
+                .contains("그림: 통과·차단 갈림길\n");
+    }
+
+    @Test
     @DisplayName("뒤 편 주제는 심화편에만 실린다 — 질문 목록이 없는 심화편이 뒤 주제로 넓어지지 않게")
     void laterTopicsGoToAdvancedOnly() {
         TopicBrief brief = TopicBrief.parse(FULL).withLaterTopics(java.util.List.of("B+트리 인덱스의 생김새", "트랜잭션"));
