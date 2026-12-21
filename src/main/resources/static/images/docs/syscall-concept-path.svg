@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 398" role="img" aria-label="파일 읽기가 지나가는 네 단계. 1단계 프로그램이 시스템 콜로 파일을 읽어 달라고 부탁한다(사용자 모드). 2단계 커널이 부탁을 받아 권한을 확인한다(커널 모드). 3단계 커널이 디스크에서 파일 내용을 읽어 온다(커널 모드). 4단계 커널이 결과를 프로그램에 건네고 CPU가 사용자 모드로 돌아온다"><defs><marker id="syscall-concept-path-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="syscall-concept-path-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="3" y="4" width="394" height="92" rx="4" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<circle cx="17" cy="19" r="9" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="17" y="23" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="32" y="23" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">파일을 읽어 달라고 부탁한다</text>
+<rect x="17" y="38" width="62" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<text x="48" y="54.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">프로그램</text>
+<rect x="117" y="38" width="62" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="148" y="54.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">시스템 콜</text>
+<rect x="217" y="38" width="62" height="26" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="248" y="54.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">커널</text>
+<rect x="317" y="38" width="62" height="26" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="348" y="54.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">디스크</text>
+<path d="M81 51 L115 51" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-path-asc)"/>
+<rect x="10" y="72" width="380" height="18" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="200" y="85" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">사용자 모드</text>
+<rect x="3" y="102" width="394" height="92" rx="4" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<circle cx="17" cy="117" r="9" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="17" y="121" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="32" y="121" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">읽어도 되는지 권한을 확인한다</text>
+<rect x="17" y="136" width="62" height="26" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="48" y="152.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">프로그램</text>
+<rect x="117" y="136" width="62" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="148" y="152.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">시스템 콜</text>
+<rect x="217" y="136" width="62" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="248" y="152.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">커널</text>
+<rect x="317" y="136" width="62" height="26" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="348" y="152.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">디스크</text>
+<path d="M181 149 L215 149" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-path-asc)"/>
+<rect x="10" y="170" width="380" height="18" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="200" y="183" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">커널 모드</text>
+<rect x="3" y="200" width="394" height="92" rx="4" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<circle cx="17" cy="215" r="9" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="17" y="219" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="32" y="219" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">디스크에서 파일 내용을 읽어 온다</text>
+<rect x="17" y="234" width="62" height="26" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="48" y="250.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">프로그램</text>
+<rect x="117" y="234" width="62" height="26" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="148" y="250.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">시스템 콜</text>
+<rect x="217" y="234" width="62" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="248" y="250.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">커널</text>
+<rect x="317" y="234" width="62" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<text x="348" y="250.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">디스크</text>
+<path d="M281 241 L315 241" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-path-asc)"/>
+<path d="M315 253 L281 253" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-path-asc)"/>
+<rect x="10" y="268" width="380" height="18" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="200" y="281" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">커널 모드</text>
+<rect x="3" y="298" width="394" height="92" rx="4" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<circle cx="17" cy="313" r="9" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="17" y="317" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="32" y="317" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">결과를 건네고 돌아온다</text>
+<rect x="17" y="332" width="62" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<text x="48" y="348.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">프로그램</text>
+<rect x="117" y="332" width="62" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="148" y="348.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">시스템 콜</text>
+<rect x="217" y="332" width="62" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="248" y="348.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">커널</text>
+<rect x="317" y="332" width="62" height="26" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="348" y="348.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">디스크</text>
+<path d="M215 345 L181 345" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-path-asc)"/>
+<path d="M115 345 L81 345" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-path-asc)"/>
+<rect x="10" y="366" width="186" height="18" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="103" y="379" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">다시 사용자 모드</text>
+<rect x="222" y="366" width="168" height="18" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="306" y="379" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">커널 모드</text>
+<path d="M219 375 L199 375" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-path-aink)"/>
+</svg>

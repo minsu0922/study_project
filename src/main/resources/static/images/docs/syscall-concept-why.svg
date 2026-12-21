@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 252" role="img" aria-label="두 장면 비교. 창구가 없을 때는 프로그램 A·B·C의 화살표가 제각각 디스크로 꽂히고 B의 화살표가 A의 파일에 닿아 덮어쓴다. 창구가 있을 때는 세 화살표가 시스템 콜 창구 하나로 모이고, 커널이 확인한 뒤 디스크로 한 줄로 이어진다"><defs><marker id="syscall-concept-why-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="syscall-concept-why-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="syscall-concept-why-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="4" y="26" width="192" height="222" rx="4" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<text x="100" y="17" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">창구가 없을 때</text>
+<rect x="11" y="39" width="54" height="26" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="38" y="55.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-rc" fill="#92400e">프로그램 A</text>
+<rect x="73" y="39" width="54" height="26" rx="4" class="cf-pp cs-bd" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<text x="100" y="55.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-bd" fill="#dc2626">프로그램 B</text>
+<rect x="135" y="39" width="54" height="26" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="162" y="55.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-rc" fill="#92400e">프로그램 C</text>
+<rect x="16" y="186" width="168" height="52" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<rect x="21" y="193" width="46" height="20" rx="4" class="cf-pn cs-bd" fill="#f1f2f6" stroke="#dc2626" stroke-width="1.5"/>
+<text x="44" y="206.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-bd" fill="#dc2626">A의 파일</text>
+<rect x="77" y="193" width="46" height="20" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="100" y="206.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-ink" fill="#1b1a3a">B의 파일</text>
+<rect x="133" y="193" width="46" height="20" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="156" y="206.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-ink" fill="#1b1a3a">C의 파일</text>
+<text x="100" y="231" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">디스크</text>
+<rect x="204" y="26" width="192" height="222" rx="4" class="cf-pn" fill="#f1f2f6" stroke-width="1.5"/>
+<text x="300" y="17" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">창구가 있을 때</text>
+<rect x="211" y="39" width="54" height="26" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="238" y="55.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-rc" fill="#92400e">프로그램 A</text>
+<rect x="273" y="39" width="54" height="26" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="300" y="55.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-rc" fill="#92400e">프로그램 B</text>
+<rect x="335" y="39" width="54" height="26" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="362" y="55.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-rc" fill="#92400e">프로그램 C</text>
+<rect x="216" y="186" width="168" height="52" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<rect x="221" y="193" width="46" height="20" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="244" y="206.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-ink" fill="#1b1a3a">A의 파일</text>
+<rect x="277" y="193" width="46" height="20" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="300" y="206.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-ink" fill="#1b1a3a">B의 파일</text>
+<rect x="333" y="193" width="46" height="20" rx="4" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="356" y="206.24" text-anchor="middle" font-size="9" font-weight="700" class="cf-ink" fill="#1b1a3a">C의 파일</text>
+<text x="300" y="231" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">디스크</text>
+<path d="M32 66 L34 190" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-why-amut)"/>
+<path d="M100 66 L58 190" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-why-abd)"/>
+<path d="M162 66 L158 190" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-why-amut)"/>
+<text x="98" y="128" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">파일 덮어씀</text>
+<path d="M238 66 L273.96 92" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-why-asc)"/>
+<path d="M300 66 L300 92" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-why-asc)"/>
+<path d="M362 66 L326.04 92" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-why-asc)"/>
+<rect x="248" y="94" width="104" height="24" rx="4" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="300" y="109.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">시스템 콜 창구</text>
+<path d="M300 119 L300 133" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-why-asc)"/>
+<rect x="248" y="135" width="104" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="300" y="151.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">커널이 확인</text>
+<path d="M300 162 L300 184" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-concept-why-asc)"/>
+</svg>

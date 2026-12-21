@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 352" role="img" aria-label="이미지 서버가 사진 4KB를 읽는 순서도. 1 번호와 인자를 레지스터에 적는다. 2 트랩 명령으로 시스템 콜 입구에 들어가며 하던 자리를 저장하고 커널 모드로 바뀐다. 3 커널이 시스템 콜 표에서 번호를 찾고 권한을 확인한다. 4 디스크에서 4,096바이트를 가져와 이미지 서버의 버퍼에 복사한다. 5 반환값 4096을 들고 사용자 모드로 돌아온다. 2에서 5까지 이미지 서버의 코드는 멈춰 있다"><defs><marker id="syscall-read-trip-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="syscall-read-trip-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="14" y="5" width="84" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="56" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">이미지 서버</text>
+<path d="M56 32 L56 346" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="126" y="5" width="84" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="168" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">시스템 콜 입구</text>
+<path d="M168 32 L168 346" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="237" y="5" width="62" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="268" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">커널</text>
+<path d="M268 32 L268 346" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="327" y="5" width="62" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="358" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">디스크</text>
+<path d="M358 32 L358 346" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="16" cy="52" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="16" y="55.8" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<rect x="68" y="42" width="146" height="34" rx="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.2"/>
+<text x="75" y="55" text-anchor="start" font-size="9" class="cf-ink" fill="#1b1a3a">레지스터: 파일 읽기 번호,</text>
+<text x="75" y="69" text-anchor="start" font-size="9" class="cf-ink" fill="#1b1a3a">사진 파일, 4,096, 버퍼 위치</text>
+<rect x="47" y="98" width="18" height="212" rx="3" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1.2"/>
+<text x="41" y="200" text-anchor="end" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">코드</text>
+<text x="41" y="214" text-anchor="end" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">멈춤</text>
+<circle cx="16" cy="98" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="16" y="101.8" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<path d="M66 98 L164 98" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-read-trip-asc)"/>
+<text x="114" y="92" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">트랩 명령</text>
+<rect x="178" y="86" width="214" height="24" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.4"/>
+<text x="285" y="102" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">하던 자리 저장, 사용자 → 커널 모드</text>
+<path d="M170 122 L264 138" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-read-trip-asc)"/>
+<circle cx="16" cy="146" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="16" y="149.8" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<rect x="277" y="126" width="112" height="36" rx="4" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="333" y="141" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">표에서 번호 찾기</text>
+<text x="333" y="155" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">권한 확인</text>
+<circle cx="16" cy="182" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="16" y="185.8" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<path d="M270 182 L354 182" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-read-trip-asc)"/>
+<text x="312" y="177" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">읽기</text>
+<path d="M356 208 L272 208" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-read-trip-asc)"/>
+<text x="312" y="203" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">4,096바이트</text>
+<path d="M266 236 L70 236" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-read-trip-asc)"/>
+<text x="168" y="230" text-anchor="middle" font-size="10" class="cf-ink" fill="#1b1a3a">이미지 서버의 버퍼에 복사</text>
+<circle cx="16" cy="310" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="16" y="313.8" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">5</text>
+<path d="M266 262 L172 282" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-read-trip-asc)"/>
+<rect x="178" y="288" width="214" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.4"/>
+<text x="285" y="304" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">자리 되살림, 커널 → 사용자 모드</text>
+<path d="M166 310 L70 310" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-read-trip-arc)"/>
+<text x="116" y="304" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">반환값 4096</text>
+<text x="68" y="336" text-anchor="start" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">다음 줄 실행</text>
+</svg>

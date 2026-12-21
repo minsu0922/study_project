@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 236" role="img" aria-label="행사 날 1초 1,000건일 때 1초 시스템 콜 횟수 막대. 사진 read 256,000번, 버퍼 없는 로그 write 768,000번, 8KB 쓰기 버퍼를 씌운 로그 write 약 1,250번. 버퍼를 씌우면 로그 막대가 약 600분의 1로 줄어 바닥에 붙는다"><defs><marker id="syscall-adv-event-calls-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<text x="200" y="16" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-mut" fill="#5a5975">행사 날 1초 1,000건일 때, 1초 시스템 콜 횟수</text>
+<path d="M16 190 L384 190" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="46" y="143" width="60" height="47" rx="1" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.8"/>
+<text x="76" y="136" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">256,000번</text>
+<text x="76" y="208" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">사진 read</text>
+<text x="76" y="224" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">4KB씩 읽기</text>
+<rect x="170" y="49" width="60" height="141" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<text x="200" y="42" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">768,000번</text>
+<text x="200" y="208" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">로그 write</text>
+<text x="200" y="224" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">버퍼 없음</text>
+<rect x="294" y="188.5" width="60" height="1.5" rx="1" class="cf-sc" fill="#4f46e5" stroke-width="1.8"/>
+<text x="324" y="181.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">약 1,250번</text>
+<text x="324" y="208" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">로그 write</text>
+<text x="324" y="224" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">8KB 쓰기 버퍼</text>
+<path d="M238 62 Q302 70 322 164" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#syscall-adv-event-calls-aink)"/>
+<text x="306" y="84" text-anchor="start" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">약 600분의 1</text>
+</svg>
