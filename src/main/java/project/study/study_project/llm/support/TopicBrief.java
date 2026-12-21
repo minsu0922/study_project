@@ -157,7 +157,7 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
         append(sb, QUESTIONS_LABEL, questions);
         append(sb, OUT_OF_SCOPE_LABEL, outOfScope);
         append(sb, FACTS_LABEL, facts);
-        append(sb, DIAGRAM_LABEL, diagram);
+        append(sb, DIAGRAM_LABEL, withFigureKind(diagram));
         return sb.toString();
     }
 
@@ -183,9 +183,20 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
         append(sb, CONCEPTS_LABEL, conceptConcepts != null ? conceptConcepts : concepts);
         append(sb, OUT_OF_SCOPE_LABEL, conceptOutOfScope != null ? conceptOutOfScope : outOfScope);
         append(sb, FACTS_LABEL, facts);
-        append(sb, DIAGRAM_LABEL, conceptDiagram != null ? conceptDiagram : diagram);
+        append(sb, DIAGRAM_LABEL, withFigureKind(conceptDiagram != null ? conceptDiagram : diagram));
         append(sb, DIRECT_CHECK_LABEL, directCheck);
         return sb.toString();
+    }
+
+    /**
+     * 그림 줄에 적힌 mermaid 이름을 프롬프트 [그림]의 손그림 종류로 바꾼다. 메모와 관리 화면은 mermaid 이름을 그대로 쓴다.
+     * flowchart는 장면·갈림길·배치에 두루 붙어 있어, 이름을 떼고 모델이 설명을 보고 고르게 한다.
+     */
+    private static String withFigureKind(String diagram) {
+        return diagram == null ? null : diagram
+                .replace("(sequenceDiagram)", "(순서도)")
+                .replace("(stateDiagram-v2)", "(상태도)")
+                .replace("(flowchart)", "").strip();
     }
 
     private static void append(StringBuilder sb, String label, String value) {
