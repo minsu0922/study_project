@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 274" role="img" aria-label="프로그램 A와 B가 똑같이 주소 1000번에 쓴다. A는 A의 페이지 테이블을 거쳐 실제 메모리 7번 조각에 10을, B는 B의 페이지 테이블을 거쳐 3번 조각에 20을 쓴다"><defs><marker id="os-vmem-concept-paths-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-vmem-concept-paths-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="300" y="26" width="88" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<text x="306" y="40.6" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">0번</text>
+<rect x="300" y="48" width="88" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<text x="306" y="62.6" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">1번</text>
+<rect x="300" y="70" width="88" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<text x="306" y="84.6" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">2번</text>
+<rect x="300" y="92" width="88" height="22" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="306" y="106.6" text-anchor="start" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">3번</text>
+<text x="382" y="107" text-anchor="end" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">20</text>
+<rect x="300" y="114" width="88" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<text x="306" y="128.6" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">4번</text>
+<rect x="300" y="136" width="88" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<text x="306" y="150.6" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">5번</text>
+<rect x="300" y="158" width="88" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<text x="306" y="172.6" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">6번</text>
+<rect x="300" y="180" width="88" height="22" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="2"/>
+<text x="306" y="194.6" text-anchor="start" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">7번</text>
+<text x="382" y="195" text-anchor="end" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">10</text>
+<rect x="300" y="202" width="88" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<text x="306" y="216.6" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">8번</text>
+<rect x="300" y="224" width="88" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<text x="306" y="238.6" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">9번</text>
+<text x="344" y="17" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">실제 메모리 조각</text>
+<text x="56" y="17" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">프로그램</text>
+<text x="196" y="17" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">페이지 테이블</text>
+<rect x="8" y="55" width="96" height="46" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="56" y="74.85" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">B</text>
+<text x="56" y="88.71" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">1000번에 20</text>
+<path d="M106 78 L144 78" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-concept-paths-asc)"/>
+<rect x="148" y="52" width="96" height="52" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="196" y="74.85" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">B의 표</text>
+<text x="196" y="88.71" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">→ 3번 조각</text>
+<path d="M246 78 L296 103" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-concept-paths-asc)"/>
+<rect x="8" y="167" width="96" height="46" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="56" y="186.85" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<text x="56" y="200.71" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">1000번에 10</text>
+<path d="M106 190 L144 190" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-concept-paths-arc)"/>
+<rect x="148" y="164" width="96" height="52" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="196" y="186.85" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">A의 표</text>
+<text x="196" y="200.71" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">→ 7번 조각</text>
+<path d="M246 190 L296 191" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-concept-paths-arc)"/>
+<text x="126" y="138" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">주소는 같고 거치는 표가 다르다</text>
+</svg>

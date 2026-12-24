@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 250" role="img" aria-label="편집기가 없는 페이지를 쓸 때의 두 길. 빈칸이 있으면 읽어 오기 한 번으로 디스크를 1번 쓰고 약 100마이크로초 걸린다. 빈칸이 없으면 내보내기와 읽어 오기로 디스크를 2번 쓰고 약 200마이크로초 걸린다"><defs><marker id="os-swap-cost-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="os-swap-cost-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-swap-cost-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="90" y="5" width="220" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="21.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">편집기가 없는 페이지를 쓴다</text>
+<path d="M130 32 L90 52" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-cost-aink)"/>
+<path d="M270 32 L310 52" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-cost-aink)"/>
+<rect x="25" y="53" width="130" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="90" y="69.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">빈칸이 있다</text>
+<path d="M90 79 L90 107" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-cost-asc)"/>
+<rect x="15" y="109" width="150" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="90" y="125.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">필요한 페이지 읽기</text>
+<path d="M90 135 L90 174" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="90" y="188" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">디스크 1번, 약 100µs</text>
+<rect x="245" y="53" width="130" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="310" y="69.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">빈칸이 없다</text>
+<path d="M310 79 L310 89" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-cost-arc)"/>
+<rect x="235" y="91" width="150" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="310" y="107.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">오래된 탭 내보내기</text>
+<path d="M310 117 L310 127" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-cost-arc)"/>
+<rect x="235" y="129" width="150" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="310" y="145.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">필요한 페이지 읽기</text>
+<path d="M310 155 L310 174" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="310" y="188" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">디스크 2번, 약 200µs</text>
+<path d="M90 195 L90 228 L136 228" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-cost-asc)"/>
+<path d="M310 195 L310 228 L264 228" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-cost-arc)"/>
+<rect x="138" y="215" width="124" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="231.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">이어서 실행</text>
+</svg>

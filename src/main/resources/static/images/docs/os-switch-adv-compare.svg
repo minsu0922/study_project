@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 236" role="img" aria-label="같은 8코어 서버 비교. 스레드 200개는 1초에 190장, 요청 하나 약 1초다. 2,000개는 1초에 165장, 요청 하나 약 12초다. CPU 사용률은 둘 다 100%다"><defs></defs>
+<rect x="4" y="4" width="193" height="196" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="100" y="24" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 200개</text>
+<text x="18" y="48" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">CPU 사용률</text>
+<rect x="17" y="54" width="166" height="18" rx="1" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="100" y="66.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">100%</text>
+<text x="18" y="94" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">1초에 처리한 사진</text>
+<rect x="18" y="100" width="133" height="18" rx="1" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="84.5" y="112.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">190장</text>
+<text x="18" y="140" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">요청 하나가 끝나는 시간</text>
+<rect x="18" y="147" width="12" height="18" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="186" text-anchor="start" font-size="13" font-weight="700" class="cf-sc" fill="#4f46e5">약 1초</text>
+<rect x="203" y="4" width="193" height="196" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="299" y="24" text-anchor="middle" font-size="12" font-weight="700" class="cf-bd" fill="#dc2626">스레드 2,000개</text>
+<text x="217" y="48" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">CPU 사용률</text>
+<rect x="216" y="54" width="166" height="18" rx="1" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="299" y="66.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">100%</text>
+<text x="217" y="94" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">1초에 처리한 사진</text>
+<rect x="217" y="100" width="115.5" height="18" rx="1" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="274.75" y="112.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">165장</text>
+<text x="217" y="140" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">요청 하나가 끝나는 시간</text>
+<rect x="217" y="147" width="144" height="18" rx="1" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="217" y="147" width="144" height="18" rx="1" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="217" y="186" text-anchor="start" font-size="13" font-weight="700" class="cf-bd" fill="#dc2626">약 12초</text>
+<text x="200" y="222" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">사용률은 같은데 결과가 다르다</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 254" role="img" aria-label="잔액 10만 원에서 두 스레드가 1만 원씩 더하는 비교. 위는 열쇠가 없어 둘이 함께 임계 구역에 들어가 잔액이 11만 원이 된다. 아래는 한 스레드가 안에서 고치는 동안 다른 스레드가 문 앞에서 기다려 12만 원이 된다"><defs><marker id="os-lock-concept-balance-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker></defs>
+<rect x="4" y="4" width="392" height="120" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="22" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">열쇠가 없으면</text>
+<rect x="130" y="30" width="130" height="76" rx="4" class="cf-pp cs-bd" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+<text x="195" y="120" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">임계 구역</text>
+<text x="300" y="54" text-anchor="start" font-size="10" class="cf-mut" fill="#5a5975">잔액 10만 원에서</text>
+<text x="300" y="78" text-anchor="start" font-size="15" font-weight="700" class="cf-bd" fill="#dc2626">11만 원</text>
+<circle cx="168" cy="50" r="7.7" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M154.8 80.8 Q154.8 61 168 61 Q181.2 61 181.2 80.8 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="168" y="97" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">A +1만</text>
+<circle cx="222" cy="50" r="7.7" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M208.8 80.8 Q208.8 61 222 61 Q235.2 61 235.2 80.8 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="222" y="97" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">B +1만</text>
+<path d="M60 68 L124 68" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-concept-balance-abd)"/>
+<text x="66" y="60" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">둘 다 들어감</text>
+<rect x="4" y="130" width="392" height="120" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="148" text-anchor="start" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">열쇠가 있으면</text>
+<rect x="130" y="156" width="130" height="76" rx="4" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="195" y="246" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">임계 구역</text>
+<text x="300" y="180" text-anchor="start" font-size="10" class="cf-mut" fill="#5a5975">잔액 10만 원에서</text>
+<text x="300" y="204" text-anchor="start" font-size="15" font-weight="700" class="cf-sc" fill="#4f46e5">12만 원</text>
+<circle cx="195" cy="176" r="7.7" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M181.8 206.8 Q181.8 187 195 187 Q208.2 187 208.2 206.8 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="195" y="223" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">A +1만</text>
+<rect x="126" y="170" width="6" height="50" rx="1" class="cf-sc" fill="#4f46e5" stroke-width="0"/>
+<circle cx="88" cy="176" r="7.7" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M74.8 206.8 Q74.8 187 88 187 Q101.2 187 101.2 206.8 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="88" y="223" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">B 기다림</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 236" role="img" aria-label="이벤트 루프 한 바퀴의 시간표. 평소에는 0.1ms짜리 처리 20개가 2ms 안에 끝나고 다음 바퀴가 돈다. 붙잡히면 300ms짜리 처리 하나가 끼어 한 바퀴가 302ms가 되고, 그 사이 도착한 메시지는 모두 기다린다"><defs><marker id="os-mux-adv-lap-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="os-mux-adv-lap-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker></defs>
+<text x="12" y="20" text-anchor="start" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">평소: 한 바퀴 2ms</text>
+<rect x="12" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="19" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="26" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="33" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="40" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="47" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="54" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="61" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="68" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="75" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="82" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="89" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="96" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="103" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="110" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="117" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="124" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="131" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="138" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="145" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="152" y="30" width="26" height="30" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="165" y="48.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">대기</text>
+<rect x="178" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="185" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="192" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="199" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="206" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="213" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="220" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="227" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="234" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="241" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="248" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="255" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="262" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="269" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="276" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="283" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="290" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="297" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="304" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="311" y="30" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<text x="82" y="76" text-anchor="middle" font-size="10" class="cf-ink" fill="#1b1a3a">처리 20개</text>
+<text x="248" y="76" text-anchor="middle" font-size="10" class="cf-ink" fill="#1b1a3a">다음 바퀴</text>
+<path d="M322 45 L386 45" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-lap-amut)"/>
+<text x="12" y="112" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">붙잡힘: 한 바퀴 302ms</text>
+<rect x="12" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="19" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="26" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="33" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="40" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="47" y="122" width="224" height="30" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="47" y="122" width="224" height="30" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="159" y="140.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">검색 쿼리를 기다림 300ms</text>
+<rect x="271" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="278" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="285" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="292" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="299" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="306" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="313" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="320" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="327" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="334" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="341" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="348" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="355" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<rect x="362" y="122" width="7" height="30" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1"/>
+<text x="320" y="168" text-anchor="middle" font-size="10" class="cf-ink" fill="#1b1a3a">밀린 처리들</text>
+<path d="M66 176 L66 156" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-lap-arc)"/>
+<path d="M97 176 L97 156" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-lap-arc)"/>
+<path d="M128 176 L128 156" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-lap-arc)"/>
+<path d="M159 176 L159 156" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-lap-arc)"/>
+<path d="M190 176 L190 156" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-lap-arc)"/>
+<path d="M221 176 L221 156" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-lap-arc)"/>
+<path d="M252 176 L252 156" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-lap-arc)"/>
+<text x="159" y="192" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">이 사이 도착한 메시지는 모두 대기</text>
+<text x="12" y="224" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">칸의 폭은 실제 비율이 아니다. 긴 칸은 짧은 칸의 3,000배다</text>
+</svg>

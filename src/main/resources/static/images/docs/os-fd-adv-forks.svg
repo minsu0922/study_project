@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 278" role="img" aria-label="번호가 상한에 가까울 때의 갈림길. 새벽에 줄어들면 손님이 많은 것이니 상한을 올린다. 줄지 않으면 새는 것이니 상대 주소별로 세어 닫지 않는 코드를 고친다. 새는 서버의 상한을 올리면 며칠 늦출 뿐이다"><defs><marker id="os-fd-adv-forks-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="100" y="5" width="200" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="200" y="20.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">번호가 상한에 가깝다</text>
+<path d="M200 30 L200 44" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-forks-aink)"/>
+<path d="M200 46 L315 76 L200 106 L85 76 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="73" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">손님이 빠진 새벽에</text>
+<text x="200" y="86.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">줄어드나?</text>
+<path d="M85 76 L48 76 L48 120" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-forks-aink)"/>
+<text x="59" y="104" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">줄어든다</text>
+<rect x="6" y="122" width="188" height="30" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="100" y="140.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">손님이 많은 것이다</text>
+<path d="M100 152 L100 166" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-forks-aink)"/>
+<rect x="6" y="168" width="188" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="100" y="188.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">상한을 올린다</text>
+<path d="M315 76 L352 76 L352 120" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-forks-aink)"/>
+<text x="341" y="104" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">줄지 않는다</text>
+<rect x="206" y="122" width="188" height="30" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="206" y="122" width="188" height="30" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="300" y="140.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">번호가 새는 것이다</text>
+<path d="M300 152 L300 166" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-forks-aink)"/>
+<rect x="206" y="168" width="188" height="34" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="300" y="188.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">상대 주소별로 센다</text>
+<path d="M300 202 L300 216" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-forks-aink)"/>
+<rect x="206" y="218" width="188" height="40" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="300" y="241.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">닫지 않는 코드를 고친다</text>
+<text x="100" y="240" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">새는 서버에 이렇게 하면</text>
+<text x="100" y="253.86" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">며칠 늦출 뿐이다</text>
+</svg>

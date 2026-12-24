@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 214" role="img" aria-label="물품 보관소. 왼쪽 손님(프로그램)이 번호표 3과 4를 들고 있다. 가운데 창구 직원(커널)이 받아, 3번은 선반의 가방(파일)으로, 4번은 우산(네트워크 연결)으로 이어 준다"><defs><marker id="os-fd-concept-tags-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-fd-concept-tags-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<circle cx="36" cy="80" r="11.2" class="cf-ink" fill="#1b1a3a" stroke-width="1.5"/>
+<path d="M16.8 124.8 Q16.8 96 36 96 Q55.2 96 55.2 124.8 Z" class="cf-ink" fill="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="36" y="148" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">손님</text>
+<text x="36" y="161.86" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">= 프로그램</text>
+<rect x="74" y="53" width="36" height="34" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="2"/>
+<text x="92" y="75.76" text-anchor="middle" font-size="16" font-weight="700" class="cf-rc" fill="#92400e">3</text>
+<path d="M112 70 L166 70" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="74" y="107" width="36" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="92" y="129.76" text-anchor="middle" font-size="16" font-weight="700" class="cf-sc" fill="#4f46e5">4</text>
+<path d="M112 124 L166 124" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="168" y="44" width="66" height="108" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<circle cx="201" cy="78" r="9.8" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M184.2 117.2 Q184.2 92 201 92 Q217.8 92 217.8 117.2 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="201" y="136" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">창구</text>
+<text x="201" y="172" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">직원 = 커널</text>
+<rect x="296" y="26" width="96" height="142" rx="2" class="cf-pn cs-ink" fill="#f1f2f6" stroke="#1b1a3a" stroke-width="1.8"/>
+<path d="M296 97 L392 97" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M236 70 L314 58" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-concept-tags-arc)"/>
+<path d="M236 124 L314 124" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-concept-tags-asc)"/>
+<rect x="327" y="46" width="34" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<path d="M336 45 Q344 30 352 45" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="344" y="87" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">가방 = 파일</text>
+<path d="M324 131 Q344 99 364 131 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M344 131 L344 146 Q347 152 351 146" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="344" y="163" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">우산 = 연결</text>
+<text x="92" y="48" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">번호표</text>
+<text x="344" y="184" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">선반</text>
+<text x="200" y="204" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">손님은 번호만 말하고, 물건이 어디 있는지는 직원만 안다</text>
+</svg>

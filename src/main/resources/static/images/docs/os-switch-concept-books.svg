@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 282" role="img" aria-label="책을 바꿔 드는 네 장면. 1 사람(CPU)이 소설을 읽는다. 2 소설에 책갈피를 끼우고 덮는다. 3 역사책을 책갈피가 있는 쪽에서 편다. 4 앞 내용을 떠올리느라 아직 읽지 못한다"><defs></defs>
+<rect x="4" y="4" width="194" height="134" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="31" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">소설을 읽는다</text>
+<circle cx="34" cy="76" r="8.4" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M19.6 109.6 Q19.6 88 34 88 Q48.4 88 48.4 109.6 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="34" y="132" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">CPU</text>
+<rect x="12" y="111" width="178" height="7" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1"/>
+<path d="M100 82 Q84.5 72 69 77 L69 107 Q84.5 102 100 112 Z" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 82 Q115.5 72 131 77 L131 107 Q115.5 102 100 112 Z" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M75 88 L94 90" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M106 90 L125 88" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M75 94.5217 L94 96.5217" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M106 96.5217 L125 94.5217" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M75 101.043 L94 103.043" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M106 103.043 L125 101.043" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="100" y="68" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">소설</text>
+<rect x="143" y="80" width="42" height="28" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="164" y="98" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">역사</text>
+<path d="M174 72 L180 72 L180 84 L177 81 L174 84 Z" class="cf-bd" fill="#dc2626" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="203" y="4" width="194" height="134" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="217" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="217" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="230" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">책갈피를 끼우고 덮는다</text>
+<circle cx="233" cy="76" r="8.4" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M218.6 109.6 Q218.6 88 233 88 Q247.4 88 247.4 109.6 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="233" y="132" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">CPU</text>
+<rect x="211" y="111" width="178" height="7" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1"/>
+<rect x="270" y="80" width="42" height="28" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="291" y="98" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">소설</text>
+<path d="M301 72 L307 72 L307 84 L304 81 L301 84 Z" class="cf-bd" fill="#dc2626" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="332" y="80" width="42" height="28" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="353" y="98" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">역사</text>
+<path d="M363 72 L369 72 L369 84 L366 81 L363 84 Z" class="cf-bd" fill="#dc2626" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="322" y="60" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">책갈피</text>
+<path d="M311 63 L306 69" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="4" y="143" width="194" height="134" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="157" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="160.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="31" y="161" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">역사책을 편다</text>
+<circle cx="34" cy="215" r="8.4" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M19.6 248.6 Q19.6 227 34 227 Q48.4 227 48.4 248.6 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="34" y="271" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">CPU</text>
+<rect x="12" y="250" width="178" height="7" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1"/>
+<path d="M100 221 Q84.5 211 69 216 L69 246 Q84.5 241 100 251 Z" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 221 Q115.5 211 131 216 L131 246 Q115.5 241 100 251 Z" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M75 227 L94 229" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M106 229 L125 227" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M75 233.522 L94 235.522" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M106 235.522 L125 233.522" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M75 240.043 L94 242.043" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M106 242.043 L125 240.043" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="100" y="207" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">역사</text>
+<rect x="143" y="219" width="42" height="28" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="164" y="237" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">소설</text>
+<path d="M174 211 L180 211 L180 223 L177 220 L174 223 Z" class="cf-bd" fill="#dc2626" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="203" y="143" width="194" height="134" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="217" cy="157" r="8" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<text x="217" y="160.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="230" y="161" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">앞 내용을 떠올린다</text>
+<circle cx="233" cy="215" r="8.4" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M218.6 248.6 Q218.6 227 233 227 Q247.4 227 247.4 248.6 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="233" y="271" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">CPU</text>
+<rect x="211" y="250" width="178" height="7" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1"/>
+<path d="M299 221 Q283.5 211 268 216 L268 246 Q283.5 241 299 251 Z" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M299 221 Q314.5 211 330 216 L330 246 Q314.5 241 299 251 Z" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M274 227 L293 229" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M305 229 L324 227" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M274 233.522 L293 235.522" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M305 235.522 L324 233.522" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M274 240.043 L293 242.043" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M305 242.043 L324 240.043" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="299" y="207" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">역사</text>
+<rect x="342" y="219" width="42" height="28" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="363" y="237" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">소설</text>
+<path d="M373 211 L379 211 L379 223 L376 220 L373 223 Z" class="cf-bd" fill="#dc2626" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="255" cy="190" r="11" class="cf-pp cs-bd" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<text x="255" y="195" text-anchor="middle" font-size="14" font-weight="700" class="cf-bd" fill="#dc2626">?</text>
+</svg>

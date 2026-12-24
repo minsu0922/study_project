@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 280" role="img" aria-label="바깥 호출 둘을 부르는 순서 고르기. 뒤의 호출이 앞의 결과를 쓰면 차례로 이어 붙이고, 걸리는 시간은 둘을 더한 만큼이다. 쓰지 않으면 함께 시작해 끝에서 모으고, 가장 느린 것 하나만큼 걸린다"><defs><marker id="os-block-adv-forks-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="os-block-adv-forks-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="100" y="5" width="200" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="200" y="20.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">바깥 호출 둘</text>
+<path d="M200 30 L200 44" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-block-adv-forks-aink)"/>
+<path d="M200 46 L315 76 L200 106 L85 76 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="73" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">뒤의 호출이 앞의</text>
+<text x="200" y="86.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">결과를 쓰나?</text>
+<path d="M85 76 L48 76 L48 120" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-block-adv-forks-aink)"/>
+<text x="59" y="104" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">쓴다</text>
+<rect x="6" y="122" width="188" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="100" y="139.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">이어 붙인다</text>
+<path d="M315 76 L352 76 L352 120" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-block-adv-forks-aink)"/>
+<text x="341" y="104" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">쓰지 않는다</text>
+<rect x="206" y="122" width="188" height="28" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="300" y="139.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">함께 시작하고 끝에서 모은다</text>
+<rect x="23" y="182" width="62" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="54" y="199.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">호출 1</text>
+<rect x="115" y="182" width="62" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="146" y="199.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">호출 2</text>
+<path d="M86 196 L113 196" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-block-adv-forks-aink)"/>
+<rect x="241" y="165" width="62" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="272" y="181.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">호출 1</text>
+<rect x="241" y="201" width="62" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="272" y="217.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">호출 2</text>
+<rect x="335" y="182" width="50" height="28" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="360" y="199.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">모으기</text>
+<path d="M218 196 L239 180" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-block-adv-forks-asc)"/>
+<path d="M218 196 L239 212" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-block-adv-forks-asc)"/>
+<path d="M304 178 L333 190" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-block-adv-forks-asc)"/>
+<path d="M304 214 L333 202" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-block-adv-forks-asc)"/>
+<text x="100" y="252" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">걸리는 시간 = 둘을 더한 만큼</text>
+<text x="300" y="252" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">걸리는 시간 = 느린 것 하나</text>
+</svg>

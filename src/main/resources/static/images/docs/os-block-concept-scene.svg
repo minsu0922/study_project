@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 222" role="img" aria-label="비빔밥이 나오는 10분 동안의 두 손님. 왼쪽 손님은 카운터 앞에 서서 기다린다. 오른쪽 손님은 진동벨을 옆에 두고 자리에 앉아 노트북으로 다른 일을 한다. 주방은 똑같이 10분이 걸린다"><defs></defs>
+<rect x="4" y="4" width="193" height="214" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="100" y="22" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">카운터 앞에 서서</text>
+<rect x="14" y="34" width="173" height="44" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="24" y="50" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">주방</text>
+<rect x="83" y="58" width="34" height="20" rx="5" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<path d="M80 58 L120 58" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M83 64 L78 64" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M117 64 L122 64" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M93 54 Q97 51 93 48 Q89 45 93 42" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 54 Q104 51 100 48 Q96 45 100 42" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M107 54 Q111 51 107 48 Q103 45 107 42" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="142" cy="56" r="9" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<path d="M142 50.6 L142 56 L146.5 57.8" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="155" y="60" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">10분</text>
+<rect x="14" y="82" width="173" height="9" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1.2"/>
+<rect x="203" y="4" width="193" height="214" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="299" y="22" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">진동벨을 들고 자리에서</text>
+<rect x="213" y="34" width="173" height="44" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="223" y="50" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">주방</text>
+<rect x="282" y="58" width="34" height="20" rx="5" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<path d="M279 58 L319 58" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M282 64 L277 64" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M316 64 L321 64" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M292 54 Q296 51 292 48 Q288 45 292 42" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M299 54 Q303 51 299 48 Q295 45 299 42" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M306 54 Q310 51 306 48 Q302 45 306 42" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="341" cy="56" r="9" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<path d="M341 50.6 L341 56 L345.5 57.8" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="354" y="60" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">10분</text>
+<rect x="213" y="82" width="173" height="9" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1.2"/>
+<circle cx="100" cy="116" r="11.9" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M79.6 163.6 Q79.6 133 100 133 Q120.4 133 120.4 163.6 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="100" y="190" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">서서 기다림</text>
+<text x="100" y="207" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">10분 동안 아무것도 못 한다</text>
+<circle cx="268" cy="120" r="10.5" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M250 162 Q250 135 268 135 Q286 135 286 162 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="290" y="148" width="38" height="5" rx="1" class="cf-ink" fill="#1b1a3a" stroke-width="0"/>
+<path d="M322 148 L334 122" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="240" y="162" width="130" height="7" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1.2"/>
+<circle cx="354" cy="150" r="8" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<path d="M342 144 Q338 150 342 156" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M366 144 Q370 150 366 156" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="354" y="134" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">진동벨</text>
+<text x="299" y="190" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">다른 일을 함</text>
+<text x="299" y="207" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">벨이 울리면 받으러 간다</text>
+</svg>

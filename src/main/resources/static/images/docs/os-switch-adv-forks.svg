@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 266" role="img" aria-label="일의 성격에 따라 갈리는 풀 크기. 기다리는 시간이 거의 없어 계산 40ms, 대기 0ms면 스레드 8개 안팎이다. 기다리는 시간이 길어 계산 5ms, 대기 95ms면 160개 안팎이다"><defs><marker id="os-switch-adv-forks-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="100" y="5" width="200" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="200" y="20.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">요청 하나의 시간을 잰다</text>
+<path d="M200 30 L200 44" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-adv-forks-aink)"/>
+<path d="M200 46 L315 76 L200 106 L85 76 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="73" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">기다리는 시간의</text>
+<text x="200" y="86.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">비율이 큰가?</text>
+<path d="M85 76 L48 76 L48 120" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-adv-forks-aink)"/>
+<text x="59" y="104" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">작다</text>
+<rect x="6" y="122" width="188" height="30" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="100" y="140.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">계산 40ms, 대기 0ms</text>
+<path d="M100 152 L100 166" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-adv-forks-aink)"/>
+<rect x="6" y="168" width="188" height="28" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="100" y="185.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">8 × 40 ÷ 40</text>
+<path d="M100 196 L100 210" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-adv-forks-aink)"/>
+<rect x="6" y="212" width="188" height="34" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="100" y="232.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">스레드 8개 안팎</text>
+<path d="M315 76 L352 76 L352 120" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-adv-forks-aink)"/>
+<text x="341" y="104" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">크다</text>
+<rect x="206" y="122" width="188" height="30" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="300" y="140.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">계산 5ms, 대기 95ms</text>
+<path d="M300 152 L300 166" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-adv-forks-aink)"/>
+<rect x="206" y="168" width="188" height="28" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="300" y="185.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">8 × 100 ÷ 5</text>
+<path d="M300 196 L300 210" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-adv-forks-aink)"/>
+<rect x="206" y="212" width="188" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="300" y="232.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 160개 안팎</text>
+</svg>

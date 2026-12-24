@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 196" role="img" aria-label="메모리 8GB를 나눠 본 막대. 운영체제와 로그 수집기 1GB, 자바 힙 상한 4GB, 자바 힙 밖 1.2GB, 여유 1.8GB다. 여유에 배치 3GB를 얹으면 1.2GB가 넘친다"><defs></defs>
+<rect x="14" y="98" width="39" height="40" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="33.5" y="121.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-mut" fill="#5a5975">1</text>
+<rect x="53" y="98" width="156" height="40" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="131" y="121.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">자바 힙 상한 4GB</text>
+<rect x="209" y="98" width="46.8" height="40" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="232.4" y="121.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">1.2</text>
+<rect x="255.8" y="98" width="70.2" height="40" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="290.9" y="121.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">여유 1.8</text>
+<rect x="255.8" y="45" width="70.2" height="34" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="290.9" y="65.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">배치 3GB</text>
+<rect x="326" y="45" width="46.8" height="34" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="326" y="45" width="46.8" height="34" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="2.2" fill-opacity="0.13"/>
+<text x="349.4" y="66.14" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-bd" fill="#dc2626">1.2</text>
+<path d="M326 28 L326 146" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="320" y="34" text-anchor="end" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">서버 메모리 8GB</text>
+<text x="332" y="34" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">넘침</text>
+<text x="14" y="160" text-anchor="start" font-size="9.5" class="cf-ink" fill="#1b1a3a">운영체제와</text>
+<text x="14" y="172.54" text-anchor="start" font-size="9.5" class="cf-ink" fill="#1b1a3a">로그 수집기 1GB</text>
+<text x="232.4" y="160" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">자바 힙 밖 1.2GB</text>
+<path d="M232.4 140 L232.4 149" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M33.5 140 L33.5 149" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

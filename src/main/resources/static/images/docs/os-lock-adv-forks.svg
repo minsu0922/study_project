@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 296" role="img" aria-label="코드 한 줄을 락 안에 둘지 가르는 질문 둘. 함께 쓰는 값을 읽거나 고치지 않으면 락 밖에 둔다. 읽거나 고치고 걸리는 시간을 내가 정할 수 있으면 락 안에 둔다. 정할 수 없으면 값을 복사해 두고 락 밖에서 처리한다"><defs><marker id="os-lock-adv-forks-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="45" y="5" width="170" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="130" y="20.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">코드 한 줄</text>
+<path d="M130 30 L130 44" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-adv-forks-aink)"/>
+<path d="M130 46 L238 74 L130 102 L22 74 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130" y="71" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">함께 쓰는 값을</text>
+<text x="130" y="84.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">읽거나 고치나?</text>
+<path d="M22 74 L16 74 L16 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-adv-forks-aink)"/>
+<text x="22" y="120" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">아니오</text>
+<path d="M239 74 L270 74 L270 118" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-adv-forks-aink)"/>
+<text x="262" y="66" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">예</text>
+<path d="M270 122 L378 150 L270 178 L162 150 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="270" y="147" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">걸리는 시간을</text>
+<text x="270" y="160.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">내가 정할 수 있나?</text>
+<path d="M161 150 L152 150 L152 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-adv-forks-aink)"/>
+<text x="158" y="196" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">예</text>
+<path d="M379 150 L386 150 L386 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-adv-forks-aink)"/>
+<text x="380" y="196" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">아니오</text>
+<rect x="4" y="228" width="124" height="60" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="66" y="261.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">락 밖</text>
+<rect x="138" y="228" width="124" height="60" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="200" y="261.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">락 안</text>
+<rect x="272" y="228" width="124" height="60" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="334" y="255" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">값을 복사해 두고</text>
+<text x="334" y="268.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">락 밖에서 처리</text>
+</svg>

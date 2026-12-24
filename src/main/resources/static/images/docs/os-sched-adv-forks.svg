@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 296" role="img" aria-label="배치를 둘 자리 고르기. API와 같은 서버가 아니어도 되면 다른 서버로 나눈다. 같은 서버여야 하고 급하지 않으면 스레드 수를 줄이고 우선순위를 낮춘다. 급하면 손님이 적은 시간으로 옮긴다"><defs><marker id="os-sched-adv-forks-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="45" y="5" width="170" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="130" y="20.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">계산하는 배치 작업</text>
+<path d="M130 30 L130 44" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-adv-forks-aink)"/>
+<path d="M130 46 L238 74 L130 102 L22 74 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130" y="71" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">API와 같은</text>
+<text x="130" y="84.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">서버여야 하나?</text>
+<path d="M22 74 L16 74 L16 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-adv-forks-aink)"/>
+<text x="22" y="120" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">아니오</text>
+<path d="M239 74 L270 74 L270 118" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-adv-forks-aink)"/>
+<text x="262" y="66" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">예</text>
+<path d="M270 122 L378 150 L270 178 L162 150 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="270" y="153.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">지금 급한가?</text>
+<path d="M161 150 L152 150 L152 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-adv-forks-aink)"/>
+<text x="158" y="196" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">아니오</text>
+<path d="M379 150 L386 150 L386 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-adv-forks-aink)"/>
+<text x="380" y="196" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">예</text>
+<rect x="4" y="228" width="124" height="60" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="66" y="255" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">다른 서버로</text>
+<text x="66" y="268.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">나눈다</text>
+<rect x="138" y="228" width="124" height="60" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="200" y="255" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">스레드를 줄이고</text>
+<text x="200" y="268.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">우선순위를 낮춘다</text>
+<rect x="272" y="228" width="124" height="60" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="334" y="255" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">손님이 적은</text>
+<text x="334" y="268.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">시간으로 옮긴다</text>
+</svg>

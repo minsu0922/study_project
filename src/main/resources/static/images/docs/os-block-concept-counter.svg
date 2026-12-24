@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 262" role="img" aria-label="위아래 비교. 위는 카운터 앞 자리 열 개에 손님이 모두 서 있어, 주방이 한가한데도 새 손님이 문 밖에서 주문하지 못한다. 아래는 손님들이 진동벨을 들고 앉아 있어 새 손님이 바로 주문한다"><defs></defs>
+<rect x="4" y="4" width="392" height="124" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="22" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">모두 서서 기다리면</text>
+<rect x="108" y="33" width="240" height="22" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="228" y="47.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">주방은 한가하다</text>
+<rect x="108" y="57" width="240" height="6" rx="1" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1"/>
+<rect x="4" y="134" width="392" height="124" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="152" text-anchor="start" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">진동벨을 주면</text>
+<rect x="108" y="163" width="240" height="22" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="228" y="177.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">주방</text>
+<rect x="108" y="187" width="240" height="6" rx="1" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1"/>
+<circle cx="120" cy="74" r="5.25" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M111 95 Q111 81.5 120 81.5 Q129 81.5 129 95 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="144" cy="74" r="5.25" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M135 95 Q135 81.5 144 81.5 Q153 81.5 153 95 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="168" cy="74" r="5.25" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M159 95 Q159 81.5 168 81.5 Q177 81.5 177 95 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="192" cy="74" r="5.25" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M183 95 Q183 81.5 192 81.5 Q201 81.5 201 95 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="216" cy="74" r="5.25" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M207 95 Q207 81.5 216 81.5 Q225 81.5 225 95 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="240" cy="74" r="5.25" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M231 95 Q231 81.5 240 81.5 Q249 81.5 249 95 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="264" cy="74" r="5.25" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M255 95 Q255 81.5 264 81.5 Q273 81.5 273 95 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="288" cy="74" r="5.25" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M279 95 Q279 81.5 288 81.5 Q297 81.5 297 95 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="312" cy="74" r="5.25" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M303 95 Q303 81.5 312 81.5 Q321 81.5 321 95 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="336" cy="74" r="5.25" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M327 95 Q327 81.5 336 81.5 Q345 81.5 345 95 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="228" y="118" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">카운터 앞 자리 10개가 꽉 찼다</text>
+<circle cx="40" cy="70" r="7" class="cf-ink" fill="#1b1a3a" stroke-width="1.5"/>
+<path d="M28 98 Q28 80 40 80 Q52 80 52 98 Z" class="cf-ink" fill="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="118" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">새 손님</text>
+<path d="M58 84 L88 84" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84 78 L96 90" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84 90 L96 78" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="146" cy="204" r="6.65" class="cf-ink" fill="#1b1a3a" stroke-width="1.5"/>
+<path d="M134.6 230.6 Q134.6 213.5 146 213.5 Q157.4 213.5 157.4 230.6 Z" class="cf-ink" fill="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="162" y="218" text-anchor="start" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">새 손님이 바로 주문한다</text>
+<circle cx="17" cy="206" r="5.25" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M8 227 Q8 213.5 17 213.5 Q26 213.5 26 227 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="31" cy="223" r="3.5" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<circle cx="51" cy="206" r="5.25" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M42 227 Q42 213.5 51 213.5 Q60 213.5 60 227 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="65" cy="223" r="3.5" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<circle cx="85" cy="206" r="5.25" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M76 227 Q76 213.5 85 213.5 Q94 213.5 94 227 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="99" cy="223" r="3.5" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<circle cx="307" cy="206" r="5.25" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M298 227 Q298 213.5 307 213.5 Q316 213.5 316 227 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="321" cy="223" r="3.5" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<circle cx="341" cy="206" r="5.25" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M332 227 Q332 213.5 341 213.5 Q350 213.5 350 227 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="355" cy="223" r="3.5" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<circle cx="375" cy="206" r="5.25" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M366 227 Q366 213.5 375 213.5 Q384 213.5 384 227 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="389" cy="223" r="3.5" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="200" y="250" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">손님들은 진동벨을 들고 앉아 있다</text>
+</svg>

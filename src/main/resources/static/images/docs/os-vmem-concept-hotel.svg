@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 244" role="img" aria-label="호텔 프런트. 김 씨와 이 씨가 모두 301호라고 말한다. 직원은 손님마다 다른 장부를 보고 김 씨의 301호는 동관 7번 방, 이 씨의 301호는 서관 3번 방으로 짐을 보낸다"><defs><marker id="os-vmem-concept-hotel-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-vmem-concept-hotel-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<circle cx="28" cy="46" r="8.75" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M13 81 Q13 58.5 28 58.5 Q43 58.5 43 81 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="96" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">김 씨</text>
+<rect x="50" y="32" width="58" height="24" rx="10" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<text x="79" y="48" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">301호</text>
+<rect x="148" y="26" width="100" height="64" rx="3" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="2"/>
+<path d="M156 26 L156 90" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="202" y="44" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">김 씨 장부</text>
+<text x="202" y="64" text-anchor="middle" font-size="10" class="cf-ink" fill="#1b1a3a">301호 →</text>
+<text x="202" y="79" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">동관 7번</text>
+<path d="M110 50 L144 54" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-concept-hotel-arc)"/>
+<path d="M251 58 L300 58" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-concept-hotel-arc)"/>
+<rect x="304" y="24" width="84" height="68" rx="2" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<rect x="318" y="50" width="22" height="42" rx="1" class="cf-pn cs-ink" fill="#f1f2f6" stroke="#1b1a3a" stroke-width="1.4"/>
+<circle cx="336" cy="72" r="1.8" class="cf-ink" fill="#1b1a3a" stroke-width="1.5"/>
+<text x="346" y="41" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">동관 7번</text>
+<text x="365" y="76" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">진짜</text>
+<text x="365" y="88.54" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">방</text>
+<circle cx="28" cy="160" r="8.75" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M13 195 Q13 172.5 28 172.5 Q43 172.5 43 195 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="210" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">이 씨</text>
+<rect x="50" y="146" width="58" height="24" rx="10" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="79" y="162" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">301호</text>
+<rect x="148" y="140" width="100" height="64" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<path d="M156 140 L156 204" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="202" y="158" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">이 씨 장부</text>
+<text x="202" y="178" text-anchor="middle" font-size="10" class="cf-ink" fill="#1b1a3a">301호 →</text>
+<text x="202" y="193" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">서관 3번</text>
+<path d="M110 164 L144 168" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-concept-hotel-asc)"/>
+<path d="M251 172 L300 172" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-concept-hotel-asc)"/>
+<rect x="304" y="138" width="84" height="68" rx="2" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<rect x="318" y="164" width="22" height="42" rx="1" class="cf-pn cs-ink" fill="#f1f2f6" stroke="#1b1a3a" stroke-width="1.4"/>
+<circle cx="336" cy="186" r="1.8" class="cf-ink" fill="#1b1a3a" stroke-width="1.5"/>
+<text x="346" y="155" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">서관 3번</text>
+<text x="365" y="190" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">진짜</text>
+<text x="365" y="202.54" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">방</text>
+<circle cx="102" cy="106" r="7" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M90 134 Q90 116 102 116 Q114 116 114 134 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="150" y="120" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">프런트 직원이 장부를 본다</text>
+</svg>

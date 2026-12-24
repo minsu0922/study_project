@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 226" role="img" aria-label="예외 하나가 맡긴 방법에 따라 세 갈래로 갈린다. new Thread는 스레드가 끝나고 다시 생기지 않는다. 풀의 execute는 스레드가 끝나고 풀이 새 스레드로 채운다. 풀의 submit은 스레드는 살고 예외가 Future 안에 담긴다"><defs><marker id="os-thread-adv-forks-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="8" y="88" width="80" height="50" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="48" y="110" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">맡긴 일에서</text>
+<text x="48" y="123.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">예외 하나</text>
+<path d="M90 113 L104 113 L104 40 L122 40" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-forks-aink)"/>
+<rect x="124" y="23" width="88" height="34" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="168" y="43.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">new Thread</text>
+<path d="M214 40 L238 40" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-forks-aink)"/>
+<rect x="241" y="16" width="152" height="48" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="241" y="16" width="152" height="48" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="317" y="37" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">스레드가 끝난다</text>
+<text x="317" y="50.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">다시 생기지 않는다</text>
+<path d="M90 113 L122 113" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-forks-aink)"/>
+<rect x="124" y="96" width="88" height="34" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="168" y="116.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">풀의 execute</text>
+<path d="M214 113 L238 113" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-forks-aink)"/>
+<rect x="241" y="89" width="152" height="48" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="317" y="110" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">스레드가 끝난다</text>
+<text x="317" y="123.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">풀이 새 스레드로 채운다</text>
+<path d="M90 113 L104 113 L104 186 L122 186" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-forks-aink)"/>
+<rect x="124" y="169" width="88" height="34" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="168" y="189.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">풀의 submit</text>
+<path d="M214 186 L238 186" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-forks-aink)"/>
+<rect x="241" y="162" width="152" height="48" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="317" y="183" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">스레드는 산다</text>
+<text x="317" y="196.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">예외는 Future 안에 담긴다</text>
+</svg>

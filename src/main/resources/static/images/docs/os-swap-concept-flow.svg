@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 272" role="img" aria-label="없는 페이지를 쓰려 할 때의 갈림길. 빈칸이 있으면 바로 불러와 이어서 실행한다. 없으면 한동안 안 쓴 페이지를 내보낸 뒤 불러온다. 내보낸 것을 바로 다시 찾으면 처음으로 되돌아가는 스래싱이 된다"><defs><marker id="os-swap-concept-flow-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="os-swap-concept-flow-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="42" y="6" width="176" height="28" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="130" y="23.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">쓰려는 페이지가 없다</text>
+<path d="M130 35 L130 50" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-concept-flow-aink)"/>
+<path d="M130 52 L205 78 L130 104 L55 78 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130" y="81.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">빈칸이 있나?</text>
+<path d="M130 105 L130 166" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-concept-flow-aink)"/>
+<text x="122" y="130" text-anchor="end" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">있다</text>
+<path d="M206 78 L300 78 L300 104" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-concept-flow-aink)"/>
+<text x="212" y="70" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">없다</text>
+<rect x="230" y="106" width="140" height="40" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="230" y="106" width="140" height="40" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="300" y="122.85" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">안 쓴 페이지를</text>
+<text x="300" y="136.71" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">내보낸다</text>
+<path d="M300 148 L300 184 L212 184" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-concept-flow-aink)"/>
+<rect x="50" y="168" width="160" height="32" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="130" y="187.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">필요한 페이지를 불러온다</text>
+<path d="M130 202 L130 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-concept-flow-aink)"/>
+<rect x="50" y="228" width="160" height="32" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="130" y="247.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">이어서 실행한다</text>
+<path d="M371 126 L386 126 L386 20 L221 20" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4" marker-end="url(#os-swap-concept-flow-abd)"/>
+<text x="300" y="40" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">내보낸 것을 바로</text>
+<text x="300" y="53.86" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">다시 찾으면 스래싱</text>
+</svg>

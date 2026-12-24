@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 282" role="img" aria-label="통장 하나를 쓰는 부부의 네 장면. 1 남편이 잔액 10만 원을 본다. 2 아내도 10만 원을 본다. 3 남편이 5만 원을 더해 15만 원이라 적는다. 4 아내가 그 위에 15만 원이라 적어 5만 원이 사라진다"><defs><marker id="os-race-concept-couple-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="os-race-concept-couple-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-race-concept-couple-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="4" y="4" width="194" height="134" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="31" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">남편이 10만 원을 본다</text>
+<circle cx="32" cy="72" r="8.05" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M18.2 104.2 Q18.2 83.5 32 83.5 Q45.8 83.5 45.8 104.2 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="120" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">남편</text>
+<rect x="11" y="36" width="42" height="20" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="32" y="49.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">10만</text>
+<circle cx="170" cy="72" r="8.05" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M156.2 104.2 Q156.2 83.5 170 83.5 Q183.8 83.5 183.8 104.2 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="170" y="120" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">아내</text>
+<rect x="70" y="58" width="62" height="50" rx="3" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<path d="M77 58 L77 108" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="104" y="76" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">통장</text>
+<text x="104" y="96" text-anchor="middle" font-size="13" font-weight="700" class="cf-ink" fill="#1b1a3a">10만</text>
+<path d="M67 83 L49 83" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-concept-couple-arc)"/>
+<rect x="203" y="4" width="194" height="134" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="217" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="217" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="230" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">아내도 10만 원을 본다</text>
+<circle cx="231" cy="72" r="8.05" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M217.2 104.2 Q217.2 83.5 231 83.5 Q244.8 83.5 244.8 104.2 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="231" y="120" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">남편</text>
+<rect x="210" y="36" width="42" height="20" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="231" y="49.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">10만</text>
+<circle cx="369" cy="72" r="8.05" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M355.2 104.2 Q355.2 83.5 369 83.5 Q382.8 83.5 382.8 104.2 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="369" y="120" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">아내</text>
+<rect x="348" y="36" width="42" height="20" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="369" y="49.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">10만</text>
+<rect x="269" y="58" width="62" height="50" rx="3" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<path d="M276 58 L276 108" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="303" y="76" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">통장</text>
+<text x="303" y="96" text-anchor="middle" font-size="13" font-weight="700" class="cf-ink" fill="#1b1a3a">10만</text>
+<path d="M334 83 L352 83" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-concept-couple-asc)"/>
+<rect x="4" y="143" width="194" height="134" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="157" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="160.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="31" y="161" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">남편이 15만 원이라 적는다</text>
+<circle cx="32" cy="211" r="8.05" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M18.2 243.2 Q18.2 222.5 32 222.5 Q45.8 222.5 45.8 243.2 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="259" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">남편</text>
+<rect x="11" y="175" width="42" height="20" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="32" y="188.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">15만</text>
+<circle cx="170" cy="211" r="8.05" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M156.2 243.2 Q156.2 222.5 170 222.5 Q183.8 222.5 183.8 243.2 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="170" y="259" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">아내</text>
+<rect x="149" y="175" width="42" height="20" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="170" y="188.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">10만</text>
+<rect x="70" y="197" width="62" height="50" rx="3" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<path d="M77 197 L77 247" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="104" y="215" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">통장</text>
+<text x="104" y="235" text-anchor="middle" font-size="13" font-weight="700" class="cf-ink" fill="#1b1a3a">15만</text>
+<path d="M49 222 L67 222" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-concept-couple-arc)"/>
+<rect x="203" y="143" width="194" height="134" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="217" cy="157" r="8" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<text x="217" y="160.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="230" y="161" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">아내도 15만 원이라 적는다</text>
+<circle cx="231" cy="211" r="8.05" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M217.2 243.2 Q217.2 222.5 231 222.5 Q244.8 222.5 244.8 243.2 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="231" y="259" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">남편</text>
+<rect x="210" y="175" width="42" height="20" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="231" y="188.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">15만</text>
+<circle cx="369" cy="211" r="8.05" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M355.2 243.2 Q355.2 222.5 369 222.5 Q382.8 222.5 382.8 243.2 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="369" y="259" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">아내</text>
+<rect x="348" y="175" width="42" height="20" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="369" y="188.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">15만</text>
+<rect x="269" y="197" width="62" height="50" rx="3" class="cf-pp cs-bd" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+<path d="M276 197 L276 247" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="303" y="215" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">통장</text>
+<text x="303" y="235" text-anchor="middle" font-size="13" font-weight="700" class="cf-bd" fill="#dc2626">15만</text>
+<path d="M352 222 L334 222" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-concept-couple-abd)"/>
+<text x="300" y="268" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">5만 원이 사라졌다</text>
+</svg>

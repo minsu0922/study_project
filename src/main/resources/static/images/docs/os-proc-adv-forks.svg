@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 296" role="img" aria-label="사진 변환을 맡기는 세 갈래 길. 같은 언어의 라이브러리로 되면 서버 안에서 처리해 기동이 0번이다. 안 되고 요청이 잦으면 띄워 둔 작업자에게 맡겨 기동이 처음 한 번이다. 드물면 그때 띄워 요청마다 기동한다"><defs><marker id="os-proc-adv-forks-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="45" y="5" width="170" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="130" y="20.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">사진 변환을 맡긴다</text>
+<path d="M130 30 L130 44" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-proc-adv-forks-aink)"/>
+<path d="M130 46 L238 74 L130 102 L22 74 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130" y="71" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">같은 언어의</text>
+<text x="130" y="84.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">라이브러리로 되나?</text>
+<path d="M22 74 L16 74 L16 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-proc-adv-forks-aink)"/>
+<text x="22" y="120" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">예</text>
+<path d="M239 74 L270 74 L270 118" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-proc-adv-forks-aink)"/>
+<text x="262" y="66" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">아니오</text>
+<path d="M270 122 L378 150 L270 178 L162 150 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="270" y="153.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">요청이 잦은가?</text>
+<path d="M161 150 L152 150 L152 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-proc-adv-forks-aink)"/>
+<text x="158" y="196" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">예</text>
+<path d="M379 150 L386 150 L386 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-proc-adv-forks-aink)"/>
+<text x="380" y="196" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">아니오</text>
+<rect x="4" y="228" width="124" height="60" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="66" y="255" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">서버 안에서 처리</text>
+<text x="66" y="268.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">기동 0번</text>
+<rect x="138" y="228" width="124" height="60" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="200" y="255" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">띄워 둔 작업자</text>
+<text x="200" y="268.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">기동 처음 한 번</text>
+<rect x="272" y="228" width="124" height="60" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="334" y="255" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">그때 띄우기</text>
+<text x="334" y="268.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">기동 요청마다</text>
+</svg>

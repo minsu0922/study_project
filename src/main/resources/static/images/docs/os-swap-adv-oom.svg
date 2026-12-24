@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 392" role="img" aria-label="메모리 8GB 서버의 네 장면. 자바 서버 5.2GB, 배치 2GB, 운영체제와 나머지 0.8GB로 꽉 찼다. 1 배치가 한 칸을 더 달라고 한다. 2 커널이 빈칸이 없음을 확인한다. 3 커널이 점수가 가장 높은 자바 서버를 고른다. 4 자바 서버 자리가 비고 배치는 계속 돈다"><defs></defs>
+<rect x="4" y="4" width="392" height="92" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="31" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">배치가 한 칸을 더 달라고 한다</text>
+<rect x="20" y="35" width="36" height="34" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="38" y="55.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">0.8</text>
+<rect x="56" y="35" width="234" height="34" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="173" y="55.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">자바 서버 5.2GB</text>
+<rect x="290" y="35" width="90" height="34" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="335" y="55.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">배치 2GB</text>
+<text x="335" y="86" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">한 칸만 더</text>
+<text x="20" y="86" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">0.8GB는 운영체제와 나머지</text>
+<rect x="4" y="101" width="392" height="92" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="115" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="118.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="31" y="119" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">커널이 빈칸을 찾지만 없다</text>
+<rect x="20" y="132" width="36" height="34" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="38" y="152.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">0.8</text>
+<rect x="56" y="132" width="234" height="34" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="173" y="152.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">자바 서버 5.2GB</text>
+<rect x="290" y="132" width="90" height="34" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="335" y="152.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">배치 2GB</text>
+<text x="200" y="183" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">8GB가 모두 찼다</text>
+<rect x="4" y="198" width="392" height="92" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="212" r="8" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<text x="18" y="215.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="31" y="216" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">커널이 점수가 가장 높은 쪽을 고른다</text>
+<rect x="20" y="229" width="36" height="34" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="38" y="249.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">0.8</text>
+<rect x="56" y="229" width="234" height="34" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="56" y="229" width="234" height="34" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="2.4" fill-opacity="0.13"/>
+<text x="173" y="249.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">자바 서버 5.2GB</text>
+<rect x="290" y="229" width="90" height="34" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="335" y="249.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">배치 2GB</text>
+<text x="173" y="280" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">점수 가장 높음</text>
+<text x="335" y="280" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">점수 낮음</text>
+<rect x="4" y="295" width="392" height="92" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="309" r="8" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<text x="18" y="312.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="31" y="313" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">자바 서버가 사라지고 배치는 계속 돈다</text>
+<rect x="20" y="326" width="36" height="34" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="38" y="346.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">0.8</text>
+<rect x="56" y="326" width="234" height="34" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="173" y="346.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-mut" fill="#5a5975">빈자리 5.2GB</text>
+<rect x="290" y="326" width="90" height="34" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="335" y="346.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">배치 2GB</text>
+<text x="173" y="377" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">SIGKILL: 로그 한 줄 없이 끝난다</text>
+<text x="335" y="377" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">계속 돈다</text>
+</svg>

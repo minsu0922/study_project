@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 210" role="img" aria-label="좌우 두 장면. 왼쪽 카페 화장실은 열쇠가 하나라 안에 한 사람이 있고 문 앞에서 두 사람이 기다린다. 오른쪽 주차장은 세 칸에 차 세 대가 있고 전광판의 빈칸이 0이라 네 번째 차가 입구에서 기다린다"><defs><marker id="os-lock-concept-scene-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker></defs>
+<rect x="4" y="4" width="193" height="202" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<rect x="203" y="4" width="193" height="202" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="100" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">카페 화장실</text>
+<text x="299" y="24" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">주차장</text>
+<rect x="20" y="42" width="88" height="100" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="2"/>
+<circle cx="64" cy="74" r="9.1" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M48.4 110.4 Q48.4 87 64 87 Q79.6 87 79.6 110.4 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="134" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">안에 한 사람</text>
+<rect x="106" y="78" width="5" height="62" rx="1" class="cf-ink" fill="#1b1a3a" stroke-width="0"/>
+<circle cx="126" cy="60" r="5.5" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="2.4"/>
+<path d="M132 60 L147 60" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M140 60 L140 65" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M146 60 L146 65" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="140" y="48" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">열쇠 1개</text>
+<circle cx="138" cy="96" r="7.7" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M124.8 126.8 Q124.8 107 138 107 Q151.2 107 151.2 126.8 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="172" cy="96" r="7.7" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M158.8 126.8 Q158.8 107 172 107 Q185.2 107 185.2 126.8 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="155" y="142" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">문 앞에서 기다림</text>
+<text x="100" y="178" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">들고 간 사람이</text>
+<text x="100" y="191.86" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">열쇠를 돌려준다</text>
+<rect x="216" y="42" width="54" height="52" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<path d="M223 78 L223 69 L231 68 L236 59 L251 59 L257 68 L263 70 L263 78 Z" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="233" cy="79" r="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.6"/>
+<circle cx="253" cy="79" r="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.6"/>
+<text x="244" y="75" text-anchor="middle" font-size="9" font-weight="700" class="cf-rc" fill="#92400e">1</text>
+<rect x="272" y="42" width="54" height="52" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<path d="M279 78 L279 69 L287 68 L292 59 L307 59 L313 68 L319 70 L319 78 Z" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="289" cy="79" r="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.6"/>
+<circle cx="309" cy="79" r="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.6"/>
+<text x="300" y="75" text-anchor="middle" font-size="9" font-weight="700" class="cf-rc" fill="#92400e">2</text>
+<rect x="328" y="42" width="54" height="52" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<path d="M335 78 L335 69 L343 68 L348 59 L363 59 L369 68 L375 70 L375 78 Z" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="345" cy="79" r="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.6"/>
+<circle cx="365" cy="79" r="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.6"/>
+<text x="356" y="75" text-anchor="middle" font-size="9" font-weight="700" class="cf-rc" fill="#92400e">3</text>
+<rect x="218" y="110" width="74" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="255" y="131" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-sc" fill="#4f46e5">빈칸 0</text>
+<path d="M324 134 L324 125 L332 124 L337 115 L352 115 L358 124 L364 126 L364 134 Z" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="334" cy="135" r="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.6"/>
+<circle cx="354" cy="135" r="4" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.6"/>
+<text x="345" y="131" text-anchor="middle" font-size="9" font-weight="700" class="cf-rc" fill="#92400e">4</text>
+<text x="344" y="152" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">입구에서 기다림</text>
+<path d="M320 126 L298 126" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#os-lock-concept-scene-amut)"/>
+<text x="299" y="178" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">누가 나갔든</text>
+<text x="299" y="191.86" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">빈칸의 수만 센다</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 226" role="img" aria-label="확인과 행동을 합치는 자리 고르기. 함께 고치는 값이 서버 한 대의 메모리에 있으면 putIfAbsent 같은 원자적 메서드 하나로 합친다. 여러 서버가 함께 보는 DB에 있으면 조건부 갱신이나 유니크 제약으로 합친다"><defs><marker id="os-race-adv-forks-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="100" y="5" width="200" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="200" y="20.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">확인하고 행동하는 코드</text>
+<path d="M200 30 L200 44" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-forks-aink)"/>
+<path d="M200 46 L315 76 L200 106 L85 76 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="73" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">함께 고치는 값이</text>
+<text x="200" y="86.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">어디에 있나?</text>
+<path d="M85 76 L48 76 L48 120" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-forks-aink)"/>
+<text x="59" y="104" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">서버 한 대의 메모리</text>
+<rect x="6" y="122" width="188" height="34" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="100" y="142.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">원자적 메서드 하나로</text>
+<path d="M100 156 L100 170" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-forks-aink)"/>
+<rect x="6" y="172" width="188" height="34" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="100" y="192.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">putIfAbsent(키, 값)</text>
+<path d="M315 76 L352 76 L352 120" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-forks-aink)"/>
+<text x="341" y="104" text-anchor="end" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">여러 서버가 보는 DB</text>
+<rect x="206" y="122" width="188" height="34" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="300" y="142.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">조건부 갱신, 유니크 제약으로</text>
+<path d="M300 156 L300 170" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-forks-aink)"/>
+<rect x="206" y="172" width="188" height="34" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="300" y="192.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">UPDATE … WHERE quantity &gt;= 1</text>
+</svg>

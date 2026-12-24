@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 276" role="img" aria-label="배포 뒤 RSS 막대. 10분에 1GB, 1시간에 3GB, 3시간에 5.2GB, 5시간에 7.3GB로 커져 서버 메모리 8GB 선에 다가간다. 힙 상한 10GB 선은 서버 메모리보다 위에 있다. 담당자는 10분 뒤에 재고 판단했다"><defs></defs>
+<text x="12" y="14" text-anchor="start" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">자바 API 서버의 RSS</text>
+<path d="M12 36 L388 36" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="388" y="30" text-anchor="end" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">힙 상한 10GB</text>
+<path d="M12 74 L388 74" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="16" y="68" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">서버 메모리 8GB</text>
+<rect x="31" y="207" width="58" height="19" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="60" y="201" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">1GB</text>
+<text x="60" y="242" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">10분</text>
+<rect x="125" y="169" width="58" height="57" rx="1" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.8"/>
+<text x="154" y="242" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">1시간</text>
+<text x="154" y="186" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">3GB</text>
+<rect x="219" y="127.2" width="58" height="98.8" rx="1" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.8"/>
+<text x="248" y="242" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">3시간</text>
+<text x="248" y="144.2" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">5.2GB</text>
+<rect x="313" y="87.3" width="58" height="138.7" rx="1" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="313" y="87.3" width="58" height="138.7" rx="1" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.8" fill-opacity="0.13"/>
+<text x="342" y="242" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">5시간</text>
+<text x="342" y="104.3" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-bd" fill="#dc2626">7.3GB</text>
+<text x="60" y="172" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">이때 재고</text>
+<text x="60" y="185.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">판단했다</text>
+<path d="M12 226 L388 226" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="262" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">배포한 뒤 지난 시간</text>
+</svg>

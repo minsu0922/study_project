@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 250" role="img" aria-label="위아래 비교. 위는 저장하지 않고 스레드 A에서 B로 넘어갔다 돌아오니 합계 12,345가 사라져 처음부터 다시 더한다. 아래는 넘어가기 전에 카드에 12,345를 적어 두어 돌아와서 12,346부터 이어 간다"><defs><marker id="os-switch-concept-save-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="os-switch-concept-save-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="4" y="4" width="392" height="118" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="22" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">그냥 넘어가면</text>
+<rect x="14" y="36" width="104" height="40" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="66" y="53" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">스레드 A</text>
+<text x="66" y="66.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">합계 12,345</text>
+<rect x="156" y="36" width="88" height="40" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="53" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">스레드 B</text>
+<text x="200" y="66.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">자기 계산</text>
+<rect x="282" y="36" width="104" height="40" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="282" y="36" width="104" height="40" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="334" y="53" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">스레드 A</text>
+<text x="334" y="66.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">합계 ?</text>
+<path d="M120 56 L153 56" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-concept-save-aink)"/>
+<path d="M246 56 L279 56" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-concept-save-aink)"/>
+<text x="334" y="104" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">처음부터 다시</text>
+<rect x="4" y="128" width="392" height="118" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="146" text-anchor="start" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">저장하고 넘어가면</text>
+<rect x="14" y="160" width="104" height="40" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="66" y="177" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">스레드 A</text>
+<text x="66" y="190.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">합계 12,345</text>
+<rect x="156" y="160" width="88" height="40" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="177" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">스레드 B</text>
+<text x="200" y="190.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">자기 계산</text>
+<rect x="282" y="160" width="104" height="40" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="334" y="177" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 A</text>
+<text x="334" y="190.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">합계 12,345</text>
+<path d="M120 180 L153 180" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-concept-save-aink)"/>
+<path d="M246 180 L279 180" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-concept-save-aink)"/>
+<rect x="152" y="211" width="96" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="200" y="227.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">카드에 12,345</text>
+<path d="M66 202 L66 224 L149 224" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#os-switch-concept-save-asc)"/>
+<path d="M250 224 L300 224 L300 203" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#os-switch-concept-save-asc)"/>
+<text x="108" y="218" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">저장</text>
+<text x="270" y="218" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">복원</text>
+<text x="350" y="228" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">12,346부터</text>
+</svg>
