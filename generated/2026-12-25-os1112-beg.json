@@ -1,0 +1,211 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-25",
+  "generatedAt" : "2026-12-24T16:38:28.873086400Z",
+  "domain" : "OS",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "cpu-scheduling-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "CPU를 쓰려고 기다리는 프로그램 가운데 다음에 누구를 돌릴지 커널이 고르는 일을 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 코어는 하나인데 기다리는 프로그램이 여럿이면 누군가 차례를 정해야 한다.\n음악 재생기와 문서 편집기가 코어 하나를 기다린다: 한순간에는 하나만 돌 수 있다.\n커널이 음악 재생기를 고른다: 음악 재생기가 받은 시간만큼 코어를 쓴다 → 문서 편집기는 기다린다.\n시간이 끝나 커널이 다시 고른다: 이번에는 문서 편집기가 돈다.\n그래서 커널이 다음 차례를 고르는 이 일을 CPU 스케줄링이라 한다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "CPU 코어",
+      "correct" : false,
+      "rationale" : "CPU 코어는 명령을 하나씩 실행하는 부품이다. 차례를 정하는 일이 아니라 차례를 받아 쓰는 대상이다.",
+      "matchText" : ""
+    }, {
+      "text" : "타임 슬라이스",
+      "correct" : false,
+      "rationale" : "타임 슬라이스는 한 번에 이어서 쓸 수 있는 시간의 길이다. 누구를 고르는지가 아니라 얼마나 쓰는지를 가리킨다.",
+      "matchText" : ""
+    }, {
+      "text" : "시분할",
+      "correct" : false,
+      "rationale" : "시분할은 CPU 시간을 잘게 나눠 돌아가며 쓰는 방식이다. 시간을 나누는 방식과 다음 차례를 고르는 일을 헷갈린 것이다.",
+      "matchText" : ""
+    }, {
+      "text" : "CPU 스케줄링",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **CPU 스케줄링(CPU scheduling, CPU 차례 정하기)** — CPU를 쓰려고 기다리는 프로그램 가운데 다음에 누구를 돌릴지 커널이 고르는 일이다.",
+    "title" : "다음에 CPU를 쓸 프로그램을 고르는 일",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "CPU 스케줄링에 기대할 수 없는 일은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 차례를 나눠 줄 뿐, CPU가 하는 일의 총량은 그대로다.\n10분 걸리는 동영상 변환을 혼자 돌린다: CPU 시간을 모두 받아 10분에 끝난다.\n변환과 음악을 함께 돌린다: 커널이 음악에도 차례를 준다 → 음악이 끊기지 않는다.\n변환이 끝난 시각을 본다: 음악에 내준 시간만큼 늦어져 10분을 조금 넘긴다.\n그래서 스케줄링은 1초에 처리하는 양을 늘려 주지 않는다. 그 양은 코어의 수와 빠르기가 정한다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "한 프로그램이 CPU를 독차지하지 못하게 한다",
+      "correct" : false,
+      "rationale" : "시간을 나눠 주어 혼자 차지하지 못하게 하는 것도 스케줄링이 하는 일이다.",
+      "matchText" : ""
+    }, {
+      "text" : "CPU가 1초에 처리하는 일의 양을 늘린다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "디스크를 기다리는 프로그램은 차례에서 뺀다",
+      "correct" : false,
+      "rationale" : "할 일이 없는 프로그램을 빼고 지금 일할 수 있는 쪽에 CPU를 주는 것도 스케줄링의 몫이다.",
+      "matchText" : ""
+    }, {
+      "text" : "기다리는 프로그램 중 다음 차례를 고른다",
+      "correct" : false,
+      "rationale" : "차례를 고르는 것이 바로 CPU 스케줄링이 맡은 일이다. 기대해도 되는 일에 든다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 하지 않는 일 | CPU가 1초에 하는 일의 양을 늘리지 않으며, 그 양은 코어의 수와 빠르기가 정한다. |",
+    "title" : "CPU 스케줄링이 하지 않는 일",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "음악 재생기 다음에 문서 편집기가 코어를 쓰게 될 때 일어나는 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "1|2|4|3",
+    "explanation" : "규칙: 앞 프로그램이 어디까지 했는지 적어 둬야 다음 프로그램에 CPU를 넘길 수 있다.\n커널이 음악 재생기를 고른다: 음악 재생기가 코어 위에 올라간다.\n받은 시간 조각이 끝난다: 음악 재생기는 아직 할 일이 남아 있다.\n커널이 진행 상황을 적고 CPU를 거둔다: 적기 전에 넘기면 음악 재생기는 다음 차례에 멈춘 자리를 찾지 못한다.\n문서 편집기를 골라 CPU를 준다: 편집기가 돈다 → 음악 재생기는 다음 차례를 기다린다.\n그래서 고르기, 쓰기, 적고 거두기, 다음 고르기 순서로 돈다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "커널이 기다리는 프로그램 가운데 음악 재생기를 고른다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "음악 재생기가 받은 시간 조각만큼 CPU를 쓴다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "커널이 문서 편집기를 골라 CPU를 넘긴다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "커널이 음악 재생기의 진행 상황을 적고 CPU를 거둔다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "3. 커널이 음악 재생기가 어디까지 했는지 적어 두고 CPU를 거둔다.",
+    "title" : "두 프로그램이 코어 하나를 번갈아 쓰는 순서",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "프로세스의 상태 가운데 준비(ready)에 대한 설명으로 옳은 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 준비는 할 일이 있는데 코어만 없는 상태다.\n음악 재생기에 소리가 곧 떨어진다는 알림이 온다: 소리를 만들 일이 생겼다 → 대기에서 준비로 바뀐다.\n코어는 문서 편집기가 쓰고 있다: 음악 재생기는 줄에 서서 기다린다 → 준비 상태에 머문다.\n커널이 음악 재생기를 고른다: 코어를 받는다 → 실행 상태가 된다.\n그래서 코어만 받으면 바로 일할 수 있는 상태가 준비다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "지금 코어 위에 올라가 자기 명령을 처리하고 있다",
+      "correct" : false,
+      "rationale" : "코어 위에서 명령을 처리하는 것은 실행 상태다. 준비는 아직 코어를 받지 못한 상태다.",
+      "matchText" : ""
+    }, {
+      "text" : "코어만 받으면 일할 수 있어 차례를 기다린다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "할 일을 모두 마쳐서 메모리에서 내려가기를 기다린다",
+      "correct" : false,
+      "rationale" : "준비 상태의 프로세스는 할 일이 남아 있다. 차례를 기다리는 것과 끝난 것을 헷갈린 것이다.",
+      "matchText" : ""
+    }, {
+      "text" : "디스크 읽기를 기다려 코어를 받아도 할 일이 없다",
+      "correct" : false,
+      "rationale" : "코어를 줘도 할 일이 없는 것은 대기 상태다. 무엇을 기다리는지가 다르다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 준비(ready) | 코어만 받으면 바로 일할 수 있어 차례를 기다린다. | 손을 들고 선생님을 기다리는 학생 |",
+    "title" : "준비 상태의 뜻",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "아직 할 일이 남은 프로세스에게서 커널이 코어를 거둬 다른 프로세스에 넘기는 일을 부르는 용어는?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 커널은 프로그램이 원하지 않아도 코어를 거둘 수 있다.\n문서 편집기가 끝나지 않는 반복에 빠진다: 스스로 코어를 내놓지 않는다.\n4ms가 지나 시계가 울린다: 커널이 깨어난다 → 편집기의 진행 상황을 적고 코어를 거둔다.\n커널이 음악 재생기에 코어를 준다: 편집기는 할 일이 남은 채 줄로 돌아간다 → 음악은 끊기지 않는다.\n그래서 일이 남은 프로세스에게서 코어를 거두는 일을 선점이라 한다.\n(입문편의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "타이머 인터럽트",
+      "correct" : false,
+      "rationale" : "타이머 인터럽트는 시간이 됐다고 커널을 깨우는 신호다. 신호를 받은 커널이 코어를 거두는 일은 따로 이름이 있다.",
+      "matchText" : ""
+    }, {
+      "text" : "준비 큐",
+      "correct" : false,
+      "rationale" : "준비 큐는 차례를 기다리는 프로세스가 선 줄이다. 줄의 이름과 코어를 거두는 일을 헷갈린 것이다.",
+      "matchText" : ""
+    }, {
+      "text" : "선점",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "대기",
+      "correct" : false,
+      "rationale" : "대기는 입력이나 디스크를 기다리느라 코어가 필요 없는 상태다. 스스로 놓은 것이지 빼앗긴 것이 아니다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **선점(preemption, CPU 빼앗기)** — 아직 할 일이 남은 프로세스에게서 커널이 코어를 거둬 다른 프로세스에 넘기는 일이다.",
+    "title" : "일이 남은 프로세스에게서 코어를 거두는 일",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MATCHING",
+    "question" : "CPU 스케줄링에 나오는 용어와 그 뜻을 알맞게 이어라.",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 신호와 줄과 상태는 저마다 차례를 돌리는 데 다른 몫을 한다.\n문서 편집기가 코어를 쓴다: 편집기는 실행 상태다.\n4ms가 지나 타이머 인터럽트가 울린다: 커널이 깨어나 편집기를 준비 큐로 보낸다.\n커널이 준비 큐에서 음악 재생기를 고른다: 음악 재생기가 실행 상태가 된다.\n음악 재생기가 소리를 다 만든다: 다음 알림까지 할 일이 없다 → 스스로 대기로 간다.\n그래서 신호는 타이머 인터럽트, 줄은 준비 큐, 코어 위는 실행, 기다림은 대기다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "준비 큐",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "코어만 받으면 되는 프로세스가 선 줄"
+    }, {
+      "text" : "대기",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "입력을 기다려 코어가 필요 없는 상태"
+    }, {
+      "text" : "타이머 인터럽트",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "정해진 시간마다 커널을 깨우는 시계 신호"
+    }, {
+      "text" : "실행",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "지금 코어 위에서 명령을 처리하는 상태"
+    } ],
+    "sourceQuote" : "| 준비 큐(ready queue) | 준비 상태인 프로세스가 선 줄 | 응답이 늦는 이유를 찾을 때 |",
+    "title" : "스케줄링에 등장하는 용어의 뜻",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "OX",
+    "question" : "기다리던 디스크 읽기가 끝난 프로세스는 먼저 준비 상태가 되고, 커널이 골라 줄 때 실행된다.",
+    "exhibit" : "",
+    "answer" : "O",
+    "explanation" : "규칙: 대기에서 실행으로 곧장 가는 길은 없다.\n문서 편집기가 파일을 읽으려고 대기한다: 그동안 코어는 음악 재생기가 쓴다.\n디스크 읽기가 끝난다: 편집기는 할 일이 생겼지만 코어는 비어 있지 않다 → 준비 상태로 바뀌어 줄을 선다.\n음악 재생기의 시간이 끝난다: 커널이 줄에서 편집기를 고른다 → 이제 실행된다.\n그래서 대기가 끝나면 준비를 거쳐 실행되므로 옳은 설명이다.\n(입문편의 '준비·실행·대기를 돌며 차례를 받는 과정' 절을 다시 읽어 보라)",
+    "choices" : [ ],
+    "sourceQuote" : "1. 소리가 곧 떨어진다는 알림이 오면 음악 재생기가 대기에서 준비로 바뀌어 준비 큐에 선다.",
+    "title" : "대기가 끝난 프로세스가 가는 상태",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

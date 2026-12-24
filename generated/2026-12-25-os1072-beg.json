@@ -1,0 +1,211 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-25",
+  "generatedAt" : "2026-12-24T16:38:28.978204500Z",
+  "domain" : "OS",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "mutex-and-semaphore-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "한 번에 한 스레드만 들이고, 잠근 스레드가 직접 풀어야 하는 장치를 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 열쇠가 하나면 한 번에 한 사람만 들어간다.\n스레드 A가 문을 잠그고 들어간다: 열쇠는 A가 쥐고 있다.\n스레드 B가 들어가려 한다: 남은 열쇠가 없다 → 문 앞에서 기다린다.\nA가 일을 마치고 직접 문을 연다: B가 깨어나 열쇠를 받는다 → B가 들어간다.\n그래서 하나만 들이고 잠근 스레드가 푸는 이 장치가 뮤텍스다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "경쟁 상태",
+      "correct" : false,
+      "rationale" : "경쟁 상태는 끼어드는 순서에 따라 결과가 달라지는 상태다. 장치가 막으려는 문제이지 장치가 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "세마포어",
+      "correct" : false,
+      "rationale" : "세마포어는 정해 둔 수까지 들이고, 어느 스레드든 자리를 내놓을 수 있다. 하나만 들이는 열쇠가 아니라 빈칸을 세는 주차장이다.",
+      "matchText" : ""
+    }, {
+      "text" : "임계 구역",
+      "correct" : false,
+      "rationale" : "임계 구역은 한 번에 하나만 들어가야 하는 코드 구간이다. 지켜야 할 구간과 지키는 장치를 헷갈린 것이다.",
+      "matchText" : ""
+    }, {
+      "text" : "뮤텍스",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **뮤텍스(mutex, 하나만 들이는 락)** — 한 번에 한 스레드만 들이고, 잠근 스레드가 직접 풀어야 하는 장치다.",
+    "title" : "하나만 들이고 잠근 쪽이 푸는 장치",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "자리가 셋인 세마포어를 둘 때, 세마포어가 막아 주지 않는 일은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 세마포어는 들어온 수만 세고, 들어온 뒤의 일은 보지 않는다.\n자리가 셋인 세마포어 안에 스레드 셋이 들어간다: 남은 자리는 0이다.\n셋이 모두 잔액 10만 원을 읽는다: 세마포어는 이 일을 막지 않는다.\n저마다 만 원을 더해 쓴다: 모두 11만 원을 쓴다 → 13만 원이어야 할 잔액이 11만 원이 된다.\n그래서 들어간 스레드끼리 같은 값을 고치는 일은 막아 주지 않는다. 이럴 때는 하나만 들이는 뮤텍스를 쓴다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "안에 든 스레드들이 같은 값을 고쳐 부딪히는 일",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "빈자리가 없는데도 새로 온 스레드가 안으로 들어가는 일",
+      "correct" : false,
+      "rationale" : "남은 자리가 없으면 기다리게 한다. 빈칸을 세는 것이 세마포어의 역할이다.",
+      "matchText" : ""
+    }, {
+      "text" : "바깥 서비스에 약속한 세 건보다 많이 요청을 보내는 일",
+      "correct" : false,
+      "rationale" : "나가는 길에 자리가 셋인 세마포어를 두면 셋까지만 나간다. 막아 주는 일에 든다.",
+      "matchText" : ""
+    }, {
+      "text" : "네 스레드가 한꺼번에 와서 넷이 모두 함께 들어가는 일",
+      "correct" : false,
+      "rationale" : "자리가 셋이면 셋까지만 들인다. 넷째를 기다리게 하는 것이 세마포어가 하는 일이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 하지 않는 일 | 기다리는 스레드를 빨리 끝나게 해 주지는 않는다 | 들어간 스레드끼리 부딪히는 일은 막지 않는다 |",
+    "title" : "세마포어가 막아 주지 않는 일",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "자리가 셋인 세마포어에 스레드 넷이 한꺼번에 왔다. 일어나는 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "2|4|3|1",
+    "explanation" : "규칙: 빈자리가 생겨야 기다리던 스레드가 들어간다.\n스레드 넷이 도착한다: 빈자리는 3이다.\n셋이 들어간다: 빈자리가 0이 된다 → 넷째는 기다린다.\n안에 있던 하나가 나온다: 빈자리가 1이 된다. 누가 나왔는지는 따지지 않는다.\n넷째가 깨어나 들어간다: 빈자리가 오르기 전에 들이면 넷이 함께 들어간 셈이 되어 정한 수를 넘는다.\n그래서 요청, 셋 들이기, 빈자리 올리기, 넷째 들이기 순서다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "기다리던 스레드가 깨어나 들어간다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "네 스레드가 들어가게 해 달라고 한다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "안에 있던 하나가 나와 빈자리 수가 하나 오른다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "셋이 들어가고 하나는 입구에서 기다린다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "3. 안에 있던 스레드가 일을 마치고 나온다. 뮤텍스는 열쇠를 돌려받고, 세마포어는 빈자리 수를 하나 올린다.",
+    "title" : "세마포어가 네 스레드를 들이는 순서",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "값을 확인하고 바꾸는 일을 끼어들 틈 없이 한 번에 끝내는 CPU 명령을 부르는 용어는?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 문을 잠그는 일 자체에 틈이 없어야 락이 제 몫을 한다.\n\"사용 중\" 칸이 0이다: 스레드 A와 B가 함께 들어가려 한다.\n보고 나서 바꾸는 두 걸음이라면: 둘 다 0을 보고 1을 적는다 → 함께 들어간다.\n확인과 변경을 한 번에 끝내는 명령을 쓴다: A가 0을 1로 바꾸는 데 성공한다 → B는 실패했다는 답을 받고 기다린다.\n그래서 이 틈을 없애는 CPU 명령이 원자적 명령이다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "원자적 명령",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "퍼밋",
+      "correct" : false,
+      "rationale" : "퍼밋은 세마포어가 세는 남은 자리 하나다. 값을 바꾸는 방법이 아니라 세는 대상이다.",
+      "matchText" : ""
+    }, {
+      "text" : "소유",
+      "correct" : false,
+      "rationale" : "소유는 락을 잠근 스레드가 주인으로 기록되는 일이다. 누구의 락인지를 가릴 뿐 틈을 막는 명령이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "대기 줄",
+      "correct" : false,
+      "rationale" : "대기 줄은 락을 얻지 못한 스레드가 잠들어 기다리는 곳이다. 명령이 아니라 기다리는 자리다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **원자적 명령(atomic instruction)** — 값을 확인하고 바꾸는 일을 끼어들 틈 없이 한 번에 끝내는 CPU 명령이다.",
+    "title" : "확인과 변경을 한 번에 끝내는 CPU 명령",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "세마포어에서 말하는 퍼밋(permit)에 대한 설명으로 옳은 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 세마포어는 남은 자리를 퍼밋의 수로 센다.\n퍼밋이 3개인 세마포어가 있다: 스레드 하나가 들어가며 하나를 가져간다 → 2개가 남는다.\n둘이 더 들어간다: 퍼밋이 0이 된다 → 다음 스레드는 기다린다.\n안에 있던 하나가 나오며 돌려놓는다: 퍼밋이 1이 된다 → 기다리던 스레드가 가져가 들어간다.\n그래서 퍼밋은 가져가고 돌려놓는 자리 하나다.\n(입문편의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "들어갈 때 가져가고 나올 때 돌려놓는 자리 하나",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "락을 잠근 스레드가 누구인지 적어 두는 주인 기록 한 칸",
+      "correct" : false,
+      "rationale" : "주인을 기록하는 것은 소유다. 세마포어는 누가 퍼밋을 가져갔는지 적지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "들어가지 못한 스레드가 잠들어서 차례를 기다리는 줄",
+      "correct" : false,
+      "rationale" : "기다리는 곳은 대기 줄이다. 퍼밋이 없을 때 스레드가 가는 곳이지 퍼밋 자체가 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "확인과 변경을 틈 없이 한 번에 끝내 주는 CPU 명령",
+      "correct" : false,
+      "rationale" : "그것은 원자적 명령이다. 퍼밋의 수를 안전하게 바꿀 때 쓰는 수단이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **퍼밋(permit, 입장권)** — 세마포어가 세는 남은 자리 하나다. 들어갈 때 하나 가져가고 나올 때 하나 돌려놓는다.",
+    "title" : "퍼밋의 뜻",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MATCHING",
+    "question" : "락을 이루는 구성 요소와 하는 일을 알맞게 이어라.",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 락은 표시하는 칸, 틈 없는 변경, 기다리는 곳, 깨우는 일을 묶은 장치다.\n상태 값이 0이다: 문이 열려 있다는 뜻이다.\nA가 원자적 명령으로 0을 1로 바꾼다: 성공한다 → A가 들어간다.\nB도 바꾸려다 실패한다: 대기 줄에서 잠든다 → CPU를 쓰지 않는다.\nA가 나온다: 커널이 B를 깨워 준비 상태로 돌린다 → B가 차례가 되면 들어간다.\n그래서 네 구성 요소가 저마다 다른 일을 맡는다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "상태 값",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "잠겼는지, 몇 자리 남았는지를 담는다"
+    }, {
+      "text" : "원자적 명령",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "한 스레드만 값을 바꾸도록 한다"
+    }, {
+      "text" : "대기 줄",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "못 들어간 스레드가 잠들어 있는다"
+    }, {
+      "text" : "깨우기",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "잠든 스레드를 준비 상태로 돌린다"
+    } ],
+    "sourceQuote" : "| 대기 줄 | 들어가지 못한 스레드가 잠들어 기다리는 곳이다. | 문 앞 의자 |",
+    "title" : "락을 이루는 구성 요소의 역할",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "OX",
+    "question" : "세마포어의 퍼밋은 가져간 스레드가 아닌 다른 스레드가 돌려놓아도 된다.",
+    "exhibit" : "",
+    "answer" : "O",
+    "explanation" : "규칙: 세마포어에는 주인이 없고 남은 수만 있다.\n스레드 1이 퍼밋을 가져간다: 남은 수가 3에서 2가 된다 → 누가 가져갔는지는 적히지 않는다.\n스레드 2가 일을 이어받아 마치고 퍼밋을 돌려놓는다: 남은 수가 다시 3이 된다 → 세마포어는 문제 삼지 않는다.\n이 성질을 신호로도 쓴다: 한 스레드가 \"일이 준비됐다\"며 퍼밋을 올리고, 다른 스레드가 가져가 일을 시작한다.\n그래서 다른 스레드가 돌려놓아도 되므로 옳은 설명이다.\n(입문편의 '2. 세마포어 — 남은 자리를 세는 입구' 절을 다시 읽어 보라)",
+    "choices" : [ ],
+    "sourceQuote" : "세마포어는 누가 퍼밋을 가져갔는지 적지 않는다. 수만 센다. 그래서 가져간 스레드와 돌려놓는 스레드가 달라도 된다.",
+    "title" : "세마포어의 퍼밋을 돌려놓는 스레드",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

@@ -1,0 +1,211 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-25",
+  "generatedAt" : "2026-12-24T16:38:28.917372Z",
+  "domain" : "OS",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "context-switching-cost-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "CPU가 한 스레드의 상태를 저장하고 다른 스레드의 상태를 되살려 실행을 넘기는 일을 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 멈춘 스레드의 상태를 저장해 두어야 다음에 그 자리부터 이어 갈 수 있다.\n스레드 A가 합계를 12,345까지 더했다: 이때 A의 차례가 끝난다.\n커널이 A의 상태를 메모리에 저장한다: 12,345와 실행하던 위치가 남는다.\n커널이 B의 상태를 CPU에 되살린다: B가 지난번 멈춘 자리부터 이어서 돈다.\n다시 A의 차례가 온다: 저장해 둔 12,345를 되살린다 → 12,346부터 이어 간다.\n그래서 상태를 저장하고 되살리며 실행을 넘기는 일이 컨텍스트 스위칭이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "컨텍스트",
+      "correct" : false,
+      "rationale" : "컨텍스트는 스레드가 어디까지 했는지를 담은 기록이다. 저장되고 되살아나는 대상이지 바꾸는 일의 이름이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "CPU 스케줄링",
+      "correct" : false,
+      "rationale" : "CPU 스케줄링은 다음에 누구를 돌릴지 고르는 일이다. 고르는 일과 실제로 바꿔 드는 일을 헷갈린 것이다.",
+      "matchText" : ""
+    }, {
+      "text" : "컨텍스트 스위칭",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "CPU 캐시",
+      "correct" : false,
+      "rationale" : "CPU 캐시는 방금 쓴 데이터를 담아 두는 CPU 가까이의 저장소다. 바꾸는 일이 아니라 데이터를 두는 곳이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **컨텍스트 스위칭(context switching, 문맥 교환)** — CPU가 한 스레드의 컨텍스트를 저장하고 다른 스레드의 컨텍스트를 되살려 실행을 넘기는 일이다.",
+    "title" : "스레드를 바꿔 실행을 넘기는 일",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "컨텍스트 스위칭이 맡지 않는 일은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 저장하는 것은 하던 일의 상태이고, 캐시의 데이터는 저장하지 않는다.\n스레드 A가 사진을 줄인다: 사진 데이터가 CPU 캐시(방금 쓴 데이터를 담아 두는 작은 저장소)에 담긴다.\nB로 바뀐다: 커널은 A의 계산 값과 실행 위치만 메모리에 저장한다 → 캐시는 그대로 둔다.\nB가 자기 사진을 읽는다: 캐시에 B의 데이터가 들어온다 → A의 데이터가 밀려난다.\nA가 돌아온다: 계산은 이어지지만 사진은 메모리에서 다시 가져온다 → 한동안 느리다.\n그래서 캐시의 데이터를 되돌려 주는 일은 하지 않는다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "CPU 하나를 여러 스레드가 번갈아 쓰게 한다",
+      "correct" : false,
+      "rationale" : "바꿔 들 수 있어서 CPU 하나로도 여러 스레드가 돈다. 맡지 않는 일이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "다음 스레드가 멈췄던 자리부터 이어 가게 한다",
+      "correct" : false,
+      "rationale" : "저장해 둔 상태를 되살려 이어 가게 하는 것이 컨텍스트 스위칭의 핵심 역할이다.",
+      "matchText" : ""
+    }, {
+      "text" : "CPU 캐시의 데이터를 저장했다 되돌려 준다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "멈춘 스레드가 하던 계산의 값을 저장해 둔다",
+      "correct" : false,
+      "rationale" : "계산하던 값은 컨텍스트에 든다. 이것을 저장하지 않으면 이어 갈 수 없으므로 맡은 일이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 하지 않는 일 | CPU 캐시에 있던 데이터를 저장했다가 되돌려 주지 않으며, 돌아온 스레드가 쓰면서 다시 채운다. |",
+    "title" : "컨텍스트 스위칭이 해 주지 않는 일",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "스레드 A를 돌리던 CPU가 스레드 B로 넘어갈 때 일어나는 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "1|3|2|4",
+    "explanation" : "규칙: 새 상태를 올리기 전에 옛 상태를 저장해야 값을 잃지 않는다.\nA가 12,345까지 더한 순간 멈춘다: 값은 아직 CPU 안에 있다.\n커널이 A의 컨텍스트를 저장한다: 12,345가 메모리에 옮겨진다.\n커널이 B의 컨텍스트를 CPU에 올린다: 저장보다 이 일을 앞에 두면 12,345 위에 B의 값이 덮여 사라진다.\nB가 이어서 돈다: 지난번 멈춘 자리의 명령부터 실행된다.\n그래서 멈추기, 저장, 되살리기, 실행 순서가 된다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "CPU가 스레드 A를 멈추고 커널로 넘어간다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "커널이 B의 컨텍스트를 CPU에 되살린다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "커널이 A의 컨텍스트를 메모리에 저장한다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "B가 멈췄던 자리부터 이어서 실행된다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "3. 커널이 지난번에 저장해 둔 B의 컨텍스트를 CPU에 되살린다.",
+    "title" : "스레드 A에서 B로 한 번 바뀌는 순서",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "캐시 미스(cache miss)에 대한 설명으로 옳은 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: CPU는 캐시에 없는 값을 메모리까지 가서 가져온다.\n코어가 사진의 한 점을 계산하려 한다: 그 값이 캐시에 있으면 바로 쓴다.\n값이 캐시에 없다: 메모리까지 다녀온다 → 명령 하나를 처리하는 시간의 100배쯤 걸린다.\n가져온 값을 캐시에 담아 둔다: 다음에 같은 값을 찾으면 메모리까지 가지 않는다.\n그래서 캐시에 없어 메모리까지 다녀오는 일이 캐시 미스다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "찾는 데이터가 캐시에 없어 메모리까지 다녀오는 일",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "캐시에 든 값을 레지스터로 옮겨서 계산에 쓰는 일",
+      "correct" : false,
+      "rationale" : "찾는 값이 캐시에 있어 바로 가져다 쓴 경우다. 메모리까지 다녀오지 않으므로 반대의 일이다.",
+      "matchText" : ""
+    }, {
+      "text" : "스레드의 상태를 저장하지 못해 계산을 잃는 일",
+      "correct" : false,
+      "rationale" : "스레드의 상태는 커널이 메모리에 저장한다. 캐시에 데이터가 없는 것과 계산을 잃는 것은 다르다.",
+      "matchText" : ""
+    }, {
+      "text" : "캐시에 담아 둔 데이터가 전원이 꺼져 사라지는 일",
+      "correct" : false,
+      "rationale" : "전원과는 상관없다. 캐시에 찾는 데이터가 없으면 도는 중에도 언제든 일어난다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **캐시 미스(cache miss)** — 찾는 데이터가 캐시에 없어 메모리까지 다녀와야 하는 일이다.",
+    "title" : "캐시 미스의 뜻",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "코어가 지금 계산하는 값과 다음에 실행할 명령의 위치를 담는, 코어마다 한 벌뿐인 작은 칸은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 코어는 값을 레지스터로 가져와야 계산할 수 있다.\n메모리에 3과 5가 있다: 코어는 메모리의 값을 바로 더하지 못한다.\n두 값을 레지스터로 가져와 더한다: 레지스터에 8이 놓인다.\n이 순간 스레드를 멈춘다: 8과 다음 명령의 위치가 레지스터에 남아 있다 → 이 값을 저장해 두면 나중에 이어 갈 수 있다.\n그래서 지금 계산하는 값과 실행 위치를 담는 칸은 레지스터다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "메모리",
+      "correct" : false,
+      "rationale" : "메모리는 프로그램의 모든 데이터가 있는 큰 공간이다. CPU는 여기 있는 값을 바로 더하지 못하고 안으로 가져와야 한다.",
+      "matchText" : ""
+    }, {
+      "text" : "CPU 캐시",
+      "correct" : false,
+      "rationale" : "CPU 캐시는 방금 쓴 데이터를 담아 두는 저장소다. 메모리에 원본이 있고 크기도 몇 MB로 훨씬 크다.",
+      "matchText" : ""
+    }, {
+      "text" : "레지스터",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "스레드",
+      "correct" : false,
+      "rationale" : "스레드는 일을 차례차례 해 나가는 실행 흐름이다. 값을 담는 칸이 아니라 그 칸을 쓰는 쪽이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 레지스터 | 지금 계산하는 값이 놓이며, 코어마다 수십 칸뿐이다. | 지금 눈으로 읽고 있는 문장 |",
+    "title" : "계산하는 값을 담는 코어 안의 칸",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MATCHING",
+    "question" : "컨텍스트 스위칭에 나오는 용어와 그 설명을 알맞게 이어라.",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: CPU는 가까운 곳부터 차례로 값을 찾는다.\n코어가 사진의 한 점을 계산한다: 지금 더하는 값은 레지스터에 있다.\n바로 옆 점의 값이 필요하다: 방금 함께 가져와 CPU 캐시에 담겨 있다 → 빠르게 쓴다.\n멀리 떨어진 점의 값이 필요하다: 캐시에 없다 → 캐시 미스가 나서 메모리까지 다녀온다.\n메모리에서 가져온다: 모든 데이터가 있는 곳이라 반드시 찾지만 시간이 오래 걸린다.\n그래서 가까운 순서로 레지스터, CPU 캐시, 메모리이고, 가까이 없을 때 나는 일이 캐시 미스다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "메모리",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "모든 데이터가 있지만 훨씬 느린 곳"
+    }, {
+      "text" : "캐시 미스",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "찾는 값이 가까이 없어 멀리 다녀옴"
+    }, {
+      "text" : "CPU 캐시",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "방금 쓴 데이터가 담긴 몇 MB 저장소"
+    }, {
+      "text" : "레지스터",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "지금 계산하는 값이 놓이는 수십 칸"
+    } ],
+    "sourceQuote" : "| CPU 캐시 | 방금 쓴 데이터가 담기며, 크기는 보통 몇 MB에서 수십 MB다. | 머릿속에 남아 있는 앞 내용 |",
+    "title" : "CPU가 값을 찾는 곳과 일을 넘기는 용어",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "OX",
+    "question" : "스레드가 바뀐 직후에는 CPU 캐시에 새 스레드의 데이터가 이미 채워져 있어 바로 제 속도가 난다.",
+    "exhibit" : "",
+    "answer" : "X",
+    "explanation" : "규칙: 스레드를 바꿔도 캐시에는 앞 스레드의 데이터가 남아 있다.\n스레드 A가 사진을 줄인다: 캐시에 A의 사진이 들어 있다.\nB로 바뀐다: B의 레지스터(계산하던 값을 담는 칸)만 되살아난다 → 캐시는 여전히 A의 사진이다.\nB가 자기 사진을 찾는다: 캐시에 없어 메모리까지 다녀온다 → 한동안 느리다.\nB의 사진이 차츰 채워진다: 그제야 제 속도가 난다.\n그래서 바뀐 직후에는 새 스레드의 데이터가 캐시에 없으므로 틀린 설명이다.\n(입문편의 '스레드 A에서 B로 한 번 넘어가는 과정' 절을 다시 읽어 보라)",
+    "choices" : [ ],
+    "sourceQuote" : "4. B가 멈췄던 점부터 계산을 이어 간다. 캐시에는 A의 사진이 들어 있어, B가 찾는 값마다 캐시 미스가 난다.",
+    "title" : "전환 뒤 한동안 느린 이유",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}
