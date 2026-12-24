@@ -1,0 +1,211 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-25",
+  "generatedAt" : "2026-12-24T16:38:29.153407100Z",
+  "domain" : "OS",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "blocking-and-asynchronous-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "부탁한 일이 끝날 때까지 부탁한 쪽이 그 자리에 멈춰 있는 방식을 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 답이 올 때까지 멈춰 있는지가 이름을 가른다.\n스레드가 \"답을 읽어 줘\"라고 부탁한다: 답이 아직 오지 않았다.\n스레드가 잠든다: 0.1초 동안 다른 일을 하지 못한다.\n답이 도착한다: 스레드가 깨어나 다음 일을 이어 간다.\n바로 돌아왔다고 해 본다: 0.1초 동안 다른 일을 했을 것이다 → 이쪽은 논블로킹이다.\n그래서 그 자리에 멈춰 기다리는 이 방식이 블로킹이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "블로킹",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "비동기",
+      "correct" : false,
+      "rationale" : "비동기는 끝나면 알려 주기로 하고 맡겨 두는 방식이다. 멈추는지가 아니라 끝난 것을 누가 챙기는지를 말한다.",
+      "matchText" : ""
+    }, {
+      "text" : "스래싱",
+      "correct" : false,
+      "rationale" : "스래싱은 메모리가 모자라 페이지를 옮기기만 하는 상태다. 답을 기다리는 방식을 부르는 말이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "논블로킹",
+      "correct" : false,
+      "rationale" : "논블로킹은 일이 끝나지 않았어도 바로 돌아와 다음 일을 하는 방식이다. 멈춰 있지 않는다는 점이 거꾸로다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **블로킹(blocking, 멈춰서 기다리기)** — 부탁한 일이 끝날 때까지 부탁한 쪽이 그 자리에 멈춰 있는 방식이다.",
+    "title" : "부탁한 자리에서 멈춰 기다리는 방식",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "블로킹을 논블로킹으로 바꾸어도 달라지지 않는 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 기다리는 방식은 부탁한 쪽의 일이고, 상대의 빠르기와는 상관없다.\n서버가 DB에 물어본다: DB는 답을 만드는 데 0.1초가 걸린다.\n블로킹으로 기다린다: 스레드가 0.1초 동안 멈춘다 → 0.1초 뒤에 답을 받는다.\n논블로킹으로 바꾼다: 스레드가 그동안 다른 일을 한다 → 답은 여전히 0.1초 뒤에 온다.\n그래서 상대가 일하는 시간은 달라지지 않는다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "기다리는 동안 스레드가 할 수 있는 다른 일",
+      "correct" : false,
+      "rationale" : "논블로킹이면 바로 돌아와 다른 일을 한다. 블로킹일 때는 하지 못한다.",
+      "matchText" : ""
+    }, {
+      "text" : "부탁한 스레드가 그 자리에 멈춰 있는지 여부",
+      "correct" : false,
+      "rationale" : "멈추느냐 바로 돌아오느냐가 두 방식을 가르는 기준이다. 바꾸면 이것이 달라진다.",
+      "matchText" : ""
+    }, {
+      "text" : "부탁받은 상대가 일을 끝내는 데 걸리는 시간",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "답이 없을 때 호출한 자리로 돌아오는 시점",
+      "correct" : false,
+      "rationale" : "블로킹은 답이 온 뒤에, 논블로킹은 바로 돌아온다. 돌아오는 때가 달라진다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 하지 않는 일 | 부탁받은 쪽의 일을 빠르게 하지 않으며, 10분 걸리는 요리는 어느 쪽이든 10분이다. |",
+    "title" : "기다리는 방식을 바꿔도 달라지지 않는 것",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "스레드가 블로킹 방식으로 네트워크 너머의 답을 받는다. 일어나는 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "4|3|1|2",
+    "explanation" : "규칙: 블로킹이면 답이 올 때까지 스레드가 잠들어 있는다.\n스레드가 읽어 달라고 한다: 커널이 도착한 답이 있는지 본다.\n아직 없다: 스레드가 잠든다 → CPU는 다른 스레드가 쓴다.\n답이 도착한다: 커널이 스레드를 깨운다. 답이 오기 전에 깨우면 받을 것이 없어 다시 잠든다.\n답을 받는다: 멈췄던 자리에서 다음 일로 넘어간다.\n그래서 부탁하고, 잠들고, 깨어나고, 이어 가는 순서다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "답이 도착해 스레드가 깨어난다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "스레드가 답을 받아 다음 일을 한다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "답이 아직 없어 스레드가 잠든다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "스레드가 커널에 답을 읽어 달라고 한다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "1. 스레드가 커널에 \"답을 읽어 줘\"라고 부탁한다.",
+    "title" : "블로킹으로 답을 받는 순서",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "기다리는 방식을 동기와 비동기로 나눌 때 기준이 되는 물음은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 부탁한 쪽이 직접 확인하면 동기, 알려 주기로 했으면 비동기다.\n손님이 1분마다 카운터에 가서 다 됐는지 묻는다: 손님이 직접 챙긴다 → 동기다.\n손님이 진동벨을 받는다: 다 되면 가게가 알려 준다 → 비동기다.\n두 손님 모두 자리에 앉아 있을 수 있다: 멈춰 서 있는지는 다른 물음이다.\n그래서 동기와 비동기는 결과가 나온 것을 누가 챙기는지로 나뉜다.\n(입문편의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "결과가 없을 때 바로 돌아오는가",
+      "correct" : false,
+      "rationale" : "이 물음은 블로킹과 논블로킹을 가른다. 호출이 언제 돌아오는지를 묻는 것이다.",
+      "matchText" : ""
+    }, {
+      "text" : "결과가 나온 것을 누가 챙기는가",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "결과를 내는 데 얼마나 걸리는가",
+      "correct" : false,
+      "rationale" : "걸리는 시간은 상대가 일하는 빠르기다. 기다리는 방식을 나누는 기준이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "결과를 어느 메모리에 담아 두는가",
+      "correct" : false,
+      "rationale" : "결과를 담는 자리는 두 방식에서 다를 까닭이 없다. 누가 확인하는지가 갈린다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 동기와 비동기 | 결과가 나온 것을 누가 챙기나 | 부탁한 쪽이면 동기 | 알려 주기로 했으면 비동기 |",
+    "title" : "동기와 비동기를 가르는 물음",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "결과가 나왔는지 일정한 간격으로 되풀이해 확인하는 일을 부르는 용어는?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 알림이 없으면 스스로 되풀이해 물어야 한다.\n논블로킹으로 읽어 달라고 한다: \"아직\"이라는 답을 받고 돌아온다.\n10ms 뒤에 다시 묻는다: 또 \"아직\"이다.\n10ms 뒤에 또 묻는다: 이번에는 답이 있다 → 받아서 다음 일을 한다.\n너무 자주 물으면 묻는 데 힘이 들고, 드물게 물으면 늦게 받는다.\n그래서 간격을 두고 되풀이해 확인하는 이 일이 폴링이다.\n(입문편의 '답이 오기까지 0.1초 동안 스레드가 하는 일' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "블로킹",
+      "correct" : false,
+      "rationale" : "블로킹은 결과가 올 때까지 멈춰 있는 방식이다. 되풀이해 묻지 않고 그 자리에서 기다린다.",
+      "matchText" : ""
+    }, {
+      "text" : "비동기",
+      "correct" : false,
+      "rationale" : "비동기는 결과가 나오면 알려 주기로 한 방식이다. 알림이 오니 되풀이해 물을 필요가 없다.",
+      "matchText" : ""
+    }, {
+      "text" : "선점",
+      "correct" : false,
+      "rationale" : "선점은 커널이 도는 스레드에게서 CPU를 거두는 일이다. 결과를 확인하는 일과는 상관없다.",
+      "matchText" : ""
+    }, {
+      "text" : "폴링",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **폴링(polling, 되풀이해 묻기)** — 결과가 나왔는지 일정한 간격으로 되풀이해 확인하는 일이다. 1분마다 카운터에 가는 손님이 폴링을 한다.",
+    "title" : "결과가 나왔는지 되풀이해 묻는 일",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MATCHING",
+    "question" : "기다리는 방식을 나타내는 말과 그 뜻을 알맞게 이어라.",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 앞의 둘은 언제 돌아오는지를, 뒤의 둘은 누가 챙기는지를 말한다.\n스레드가 빈 버퍼를 읽으려 한다: 답이 올 때까지 멈춘다 → 블로킹이다.\n\"아직\"이라는 답을 받고 돌아온다: 다른 일을 할 수 있다 → 논블로킹이다.\n스레드가 다시 가서 물어본다: 스스로 챙긴다 → 동기다.\n답이 오면 할 일을 맡겨 두고 알림을 받는다: 상대가 알려 준다 → 비동기다.\n그래서 돌아오는 때 둘, 챙기는 쪽 둘로 짝이 정해진다.\n(입문편의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "비동기",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "끝나면 알려 주기로 한다"
+    }, {
+      "text" : "논블로킹",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "결과가 없어도 호출이 돌아온다"
+    }, {
+      "text" : "동기",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "부탁한 쪽이 끝났는지 챙긴다"
+    }, {
+      "text" : "블로킹",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "결과가 없으면 호출이 안 돌아온다"
+    } ],
+    "sourceQuote" : "블로킹과 논블로킹은 부탁한 호출이 언제 돌아오느냐로, 동기와 비동기는 결과가 나온 것을 누가 챙기느냐로 기다리는 방식을 나눈 말이다.",
+    "title" : "기다리는 방식을 부르는 네 낱말",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "OX",
+    "question" : "블로킹 호출에서 답을 기다리는 스레드는 그동안 다른 요청을 맡을 수 없다.",
+    "exhibit" : "",
+    "answer" : "O",
+    "explanation" : "규칙: 멈춰 있는 스레드는 CPU를 놓아주지만 자리는 차지한다.\n스레드가 쿼리를 보내고 답을 기다린다: 0.1초 동안 그 줄에 멈춰 있다.\n그동안 CPU는 다른 스레드가 쓴다: 이 스레드는 CPU를 쓰지 않는다.\n새 요청이 온다: 멈춘 스레드는 받을 수 없다 → 비어 있는 다른 스레드가 맡아야 한다.\n스레드 200개가 모두 기다린다: 새 요청을 맡을 스레드가 없다.\n그래서 기다리는 스레드는 다른 요청을 맡지 못하므로 옳은 설명이다.\n(입문편의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
+    "choices" : [ ],
+    "sourceQuote" : "> **기다리는 스레드는 CPU를 쓰지 않지만, 다른 요청을 맡을 수도 없다.**",
+    "title" : "답을 기다리는 스레드가 하는 일",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}
