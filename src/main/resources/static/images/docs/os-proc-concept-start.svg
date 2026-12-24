@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 424" role="img" aria-label="더블클릭에서 창이 뜨기까지 네 단계. 1 메모리에 번호 4312가 붙은 빈 상자가 생긴다. 2 상자 안에 전용 칸이 마련된다. 3 디스크의 명령과 데이터가 칸으로 복사된다. 4 CPU가 첫 명령부터 실행하고 화면에 창이 뜬다"><defs><marker id="os-proc-concept-start-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-proc-concept-start-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="4" y="4" width="392" height="100" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="31" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">새 프로세스를 만들고 번호를 붙인다</text>
+<rect x="18" y="38" width="88" height="48" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="62" y="54" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">실행 파일</text>
+<text x="62" y="70" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">명령, 데이터</text>
+<text x="62" y="99" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">디스크</text>
+<rect x="152" y="35" width="104" height="54" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="204" y="66" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">번호 4312</text>
+<text x="204" y="99" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">메모리</text>
+<rect x="318" y="38" width="66" height="44" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.6"/>
+<text x="351" y="99" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">화면</text>
+<rect x="4" y="109" width="392" height="100" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="123" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="126.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="31" y="127" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">그 프로세스만 쓸 메모리를 마련한다</text>
+<rect x="18" y="143" width="88" height="48" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="62" y="159" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">실행 파일</text>
+<text x="62" y="175" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">명령, 데이터</text>
+<text x="62" y="204" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">디스크</text>
+<rect x="152" y="140" width="104" height="54" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="162" y="146.5" width="84" height="19" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="162" y="169.5" width="84" height="19" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="204" y="204" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">메모리 (번호 4312)</text>
+<rect x="318" y="143" width="66" height="44" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.6"/>
+<text x="351" y="204" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">화면</text>
+<rect x="4" y="214" width="392" height="100" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="228" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="231.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="31" y="232" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">명령과 데이터를 메모리에 올린다</text>
+<rect x="18" y="248" width="88" height="48" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="62" y="264" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">실행 파일</text>
+<text x="62" y="280" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">명령, 데이터</text>
+<text x="62" y="309" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">디스크</text>
+<rect x="152" y="245" width="104" height="54" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="162" y="251.5" width="84" height="19" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="204" y="264.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">명령</text>
+<rect x="162" y="274.5" width="84" height="19" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="204" y="287.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">데이터</text>
+<text x="204" y="309" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">메모리 (번호 4312)</text>
+<path d="M108 272 L149 272" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-proc-concept-start-asc)"/>
+<rect x="318" y="248" width="66" height="44" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.6"/>
+<text x="351" y="309" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">화면</text>
+<rect x="4" y="319" width="392" height="100" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="333" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="336.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="31" y="337" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">CPU가 첫 명령부터 실행하고 창이 뜬다</text>
+<rect x="18" y="353" width="88" height="48" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="62" y="369" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">실행 파일</text>
+<text x="62" y="385" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">명령, 데이터</text>
+<text x="62" y="414" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">디스크</text>
+<rect x="152" y="350" width="104" height="54" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="162" y="356.5" width="84" height="19" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="204" y="369.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">명령</text>
+<rect x="162" y="379.5" width="84" height="19" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="204" y="392.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">데이터</text>
+<text x="204" y="414" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">메모리 (번호 4312)</text>
+<rect x="318" y="353" width="66" height="44" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="351" y="414" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">화면</text>
+<rect x="326" y="359" width="50" height="32" rx="4" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+<path d="M326 374 L376 374" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="332" y="370" text-anchor="start" font-size="9" font-weight="700" class="cf-sc" fill="#4f46e5">메모장</text>
+<rect x="270" y="356" width="36" height="20" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="288" y="369.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">CPU</text>
+<path d="M269 366 L249 366" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-proc-concept-start-arc)"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 356" role="img" aria-label="스레드 A와 B가 뮤텍스 하나를 두고 움직이는 순서도. 1 A가 잠근다. 2 B는 잠그지 못하고 잠든다. 3 A가 100,000을 읽고 110,000을 쓴다. 4 A가 풀고 커널이 B를 깨운다. 5 B가 잠그고 110,000을 읽어 120,000을 쓴다. B는 자는 동안 CPU를 쓰지 않는다"><defs><marker id="os-lock-seq-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="os-lock-seq-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="os-lock-seq-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-lock-seq-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="34" y="5" width="84" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="76" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">스레드 A</text>
+<path d="M76 32 L76 348" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="162" y="5" width="84" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="204" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">뮤텍스</text>
+<path d="M204 32 L204 348" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="292" y="5" width="84" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="334" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 B</text>
+<path d="M334 32 L334 348" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="194" y="58" width="20" height="170" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<rect x="194" y="250" width="20" height="88" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="14" cy="62" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="65.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<path d="M80 62 L190 62" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-seq-arc)"/>
+<text x="134" y="56" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">잠금 성공</text>
+<circle cx="14" cy="98" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="101.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<path d="M330 98 L218 98" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-seq-abd)"/>
+<text x="274" y="92" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">잠금 실패</text>
+<rect x="324" y="108" width="20" height="122" rx="2" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="320" y="142" text-anchor="end" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">잠듦</text>
+<text x="320" y="158" text-anchor="end" font-size="10" class="cf-ink" fill="#1b1a3a">CPU를 쓰지</text>
+<text x="320" y="171.2" text-anchor="end" font-size="10" class="cf-ink" fill="#1b1a3a">않고 기다림</text>
+<circle cx="14" cy="146" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="149.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<rect x="30" y="126" width="104" height="40" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="82" y="143" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">100,000 읽고</text>
+<text x="82" y="156.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">110,000 쓰기</text>
+<circle cx="14" cy="228" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="231.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<path d="M80 228 L190 228" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-seq-arc)"/>
+<text x="134" y="222" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">풀기</text>
+<path d="M214 230 L326 230" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-seq-aink)"/>
+<text x="266" y="224" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">커널이 깨움</text>
+<circle cx="14" cy="262" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="265.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">5</text>
+<path d="M330 262 L218 262" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-seq-asc)"/>
+<text x="274" y="256" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">잠금 성공</text>
+<rect x="282" y="284" width="104" height="40" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="334" y="301" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">110,000 읽고</text>
+<text x="334" y="314.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">120,000 쓰기</text>
+</svg>

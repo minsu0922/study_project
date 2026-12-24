@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 230" role="img" aria-label="1초에 처리하는 사진 수 막대. 요청마다 띄우면 40장으로 이벤트 날 들어온 60장 점선에 못 미치고, 작업자를 다시 쓰면 100장으로 점선을 넘는다"><defs></defs>
+<text x="200" y="16" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-mut" fill="#5a5975">코어 4개 서버가 1초에 처리하는 사진</text>
+<rect x="82" y="126" width="76" height="58" rx="1" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="82" y="126" width="76" height="58" rx="1" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.8" fill-opacity="0.13"/>
+<text x="120" y="120" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-bd" fill="#dc2626">40장</text>
+<text x="120" y="200" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">요청마다 띄우기</text>
+<text x="120" y="214" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">한 장에 100ms</text>
+<rect x="232" y="39" width="76" height="145" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="270" y="200" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">작업자 다시 쓰기</text>
+<text x="270" y="214" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">한 장에 40ms</text>
+<text x="270" y="60" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">100장</text>
+<path d="M30 184 L370 184" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 97 L370 97" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="34" y="90" text-anchor="start" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">이벤트 날 들어온 60장</text>
+</svg>

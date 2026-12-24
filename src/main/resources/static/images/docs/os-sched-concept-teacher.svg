@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 292" role="img" aria-label="둥글게 놓인 책상 다섯 개에 음악, 문서, 브라우저, 메신저, 백신이라는 학생이 앉아 있다. 가운데 선생님(CPU 코어) 한 명이 지금은 음악 책상 곁에 1분 동안 서 있고, 책상을 차례로 돈다"><defs><marker id="os-sched-concept-teacher-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker></defs>
+<circle cx="200" cy="20" r="6.65" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M188.6 46.6 Q188.6 29.5 200 29.5 Q211.4 29.5 211.4 46.6 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="163" y="48" width="74" height="24" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="200" y="63.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">음악</text>
+<circle cx="334" cy="96" r="6.65" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M322.6 122.6 Q322.6 105.5 334 105.5 Q345.4 105.5 345.4 122.6 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="297" y="124" width="74" height="24" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="334" y="139.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">문서</text>
+<circle cx="284" cy="210" r="6.65" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M272.6 236.6 Q272.6 219.5 284 219.5 Q295.4 219.5 295.4 236.6 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="247" y="238" width="74" height="24" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="284" y="253.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">브라우저</text>
+<circle cx="116" cy="210" r="6.65" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M104.6 236.6 Q104.6 219.5 116 219.5 Q127.4 219.5 127.4 236.6 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="79" y="238" width="74" height="24" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="116" y="253.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">메신저</text>
+<circle cx="66" cy="96" r="6.65" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M54.6 122.6 Q54.6 105.5 66 105.5 Q77.4 105.5 77.4 122.6 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="29" y="124" width="74" height="24" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="66" y="139.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">백신</text>
+<circle cx="200" cy="104" r="10.5" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M182 146 Q182 119 200 119 Q218 119 218 146 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="164" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">선생님 = CPU 코어</text>
+<circle cx="236" cy="108" r="11" class="cf-pp cs-rc" fill="#ffffff" stroke="#92400e" stroke-width="1.5"/>
+<path d="M236 101.4 L236 108 L241.5 110.2" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="251" y="112" text-anchor="start" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">1분</text>
+<path d="M244 50 Q290 58 318 92" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#os-sched-concept-teacher-amut)"/>
+<path d="M340 156 Q340 186 312 212" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#os-sched-concept-teacher-amut)"/>
+<path d="M240 264 Q200 280 160 264" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#os-sched-concept-teacher-amut)"/>
+<path d="M88 212 Q60 186 60 156" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#os-sched-concept-teacher-amut)"/>
+<path d="M82 92 Q110 58 156 50" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#os-sched-concept-teacher-amut)"/>
+</svg>

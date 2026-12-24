@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 262" role="img" aria-label="둥근 고리의 네 자리. 고르기, 실행, 적어 두기, 다음 고르기를 되풀이한다. 가운데는 코어 1개이고, 실행 자리에는 음악, 문서, 음악이 차례로 들어온다"><defs><marker id="os-sched-concept-cycle-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="os-sched-concept-cycle-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<circle cx="146" cy="130" r="86" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="2"/>
+<text x="146" y="127" text-anchor="middle" font-size="13" font-weight="700" class="cf-ink" fill="#1b1a3a">코어 1개</text>
+<text x="146" y="143" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">한순간에 하나만</text>
+<rect x="104" y="14" width="84" height="32" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<circle cx="117" cy="30" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="117" y="33.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="155" y="34" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">고르기</text>
+<rect x="202" y="114" width="84" height="32" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<circle cx="215" cy="130" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="215" y="133.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="253" y="134" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">실행</text>
+<rect x="104" y="214" width="84" height="32" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<circle cx="117" cy="230" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="117" y="233.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="155" y="234" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">적어 두기</text>
+<rect x="6" y="114" width="84" height="32" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<circle cx="19" cy="130" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="19" y="133.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="57" y="134" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">다음 고르기</text>
+<path d="M192 38 Q226 60 236 110" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-concept-cycle-asc)"/>
+<path d="M236 150 Q226 200 192 222" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-concept-cycle-asc)"/>
+<path d="M100 222 Q66 200 56 150" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-concept-cycle-asc)"/>
+<path d="M56 110 Q66 60 100 38" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-concept-cycle-asc)"/>
+<path d="M289 130 L310 130" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<rect x="315" y="76" width="70" height="28" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="350" y="93.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">음악</text>
+<rect x="315" y="116" width="70" height="28" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="350" y="133.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">문서</text>
+<path d="M350 105 L350 114" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-concept-cycle-amut)"/>
+<rect x="315" y="156" width="70" height="28" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="350" y="173.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">음악</text>
+<path d="M350 145 L350 154" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-concept-cycle-amut)"/>
+<text x="350" y="64" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">실행에 들어온 차례</text>
+</svg>

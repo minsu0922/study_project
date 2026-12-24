@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 236" role="img" aria-label="위아래 시간표. 위는 동영상 변환이 10분을 통째로 차지해 음악과 문서가 10분 뒤에야 시작한다. 아래는 변환, 음악, 문서가 짧은 조각으로 번갈아 나와 모두 조금씩 나아간다"><defs><marker id="os-sched-concept-wait-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="os-sched-concept-wait-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker></defs>
+<rect x="4" y="4" width="392" height="108" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="22" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">끝까지 맡기면</text>
+<rect x="17" y="35" width="250" height="34" rx="1" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="17" y="35" width="250" height="34" rx="1" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="142" y="55.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">동영상 변환 10분</text>
+<rect x="271" y="35" width="50" height="34" rx="1" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="296" y="55.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">음악</text>
+<rect x="325" y="35" width="50" height="34" rx="1" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="350" y="55.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">문서</text>
+<path d="M270 98 L270 74" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-concept-wait-abd)"/>
+<text x="262" y="98" text-anchor="end" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">음악과 문서는 10분 뒤에야 시작</text>
+<rect x="4" y="118" width="392" height="114" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="136" text-anchor="start" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">나눠 맡기면</text>
+<rect x="18" y="149" width="28" height="34" rx="1" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.2"/>
+<text x="32" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">변환</text>
+<rect x="48" y="149" width="28" height="34" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="62" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">음악</text>
+<rect x="78" y="149" width="28" height="34" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="92" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">문서</text>
+<rect x="108" y="149" width="28" height="34" rx="1" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.2"/>
+<text x="122" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">변환</text>
+<rect x="138" y="149" width="28" height="34" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="152" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">음악</text>
+<rect x="168" y="149" width="28" height="34" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="182" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">문서</text>
+<rect x="198" y="149" width="28" height="34" rx="1" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.2"/>
+<text x="212" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">변환</text>
+<rect x="228" y="149" width="28" height="34" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="242" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">음악</text>
+<rect x="258" y="149" width="28" height="34" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="272" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">문서</text>
+<rect x="288" y="149" width="28" height="34" rx="1" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.2"/>
+<text x="302" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">변환</text>
+<rect x="318" y="149" width="28" height="34" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="332" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">음악</text>
+<rect x="348" y="149" width="28" height="34" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="362" y="169.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">문서</text>
+<path d="M18 200 L380 200" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-concept-wait-amut)"/>
+<text x="18" y="220" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">시간</text>
+<text x="200" y="220" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">모두 조금씩 나아간다</text>
+</svg>

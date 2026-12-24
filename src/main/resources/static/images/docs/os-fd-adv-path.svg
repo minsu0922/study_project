@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 316" role="img" aria-label="사진을 내려받는 코드의 두 길. 응답을 받고 크기를 확인한 뒤, 작은 사진은 저장하고 닫아 번호가 돌아온다. 큰 사진은 예외로 메서드를 나가 번호가 남는다. 고친 코드는 try 블록이 크기 확인부터 닫기까지를 감싼다"><defs><marker id="os-fd-adv-path-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="os-fd-adv-path-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="os-fd-adv-path-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="75" y="6" width="150" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="150" y="23.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">응답 받기 (번호 1개)</text>
+<path d="M150 35 L150 70" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-path-aink)"/>
+<rect x="8" y="50" width="290" height="190" rx="8" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="18" y="66" text-anchor="start" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">고친 뒤: try 블록</text>
+<path d="M150 73 L225 98 L150 123 L75 98 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="150" y="101.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">사진이 큰가?</text>
+<path d="M75 98 L62 98 L62 146" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-path-aink)"/>
+<text x="56" y="122" text-anchor="end" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">작다</text>
+<rect x="22" y="147" width="104" height="30" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="74" y="165.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">저장</text>
+<path d="M74 178 L74 202" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-path-aink)"/>
+<rect x="22" y="203" width="104" height="30" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="74" y="221.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">닫기</text>
+<path d="M74 234 L74 268" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-path-asc)"/>
+<rect x="14" y="269" width="120" height="30" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="74" y="287.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">번호가 돌아온다</text>
+<path d="M225 98 L240 98 L240 146" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-path-abd)"/>
+<text x="246" y="122" text-anchor="start" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">크다</text>
+<rect x="172" y="147" width="112" height="30" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="172" y="147" width="112" height="30" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="228" y="165.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">예외를 던진다</text>
+<path d="M285 162 L344 162 L344 262" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-path-abd)"/>
+<text x="350" y="146" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">고치기 전:</text>
+<text x="350" y="158.54" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">닫지 않고 나감</text>
+<rect x="268" y="264" width="124" height="40" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="268" y="264" width="124" height="40" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="330" y="280.85" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">번호가 남는다</text>
+<text x="330" y="294.71" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">100번이면 100개</text>
+<path d="M228 178 L228 218 L129 218" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-fd-adv-path-asc)"/>
+<text x="180" y="212" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">고친 뒤</text>
+</svg>

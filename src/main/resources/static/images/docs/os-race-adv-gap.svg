@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 336" role="img" aria-label="재고 1개를 두고 요청 둘이 겹치는 순서도. 요청 A가 재고 1개를 확인하고 결제 30ms를 거쳐 재고를 0으로 줄이기까지 35ms의 틈이 있다. 그 틈에 요청 B도 1개를 확인하고 결제한 뒤 재고를 -1로 줄인다. 주문이 2건 저장된다"><defs><marker id="os-race-adv-gap-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="os-race-adv-gap-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-race-adv-gap-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="6" y="62" width="388" height="146" rx="4" class="cf-bd" fill="#dc2626" stroke-width="0" fill-opacity="0.08"/>
+<rect x="20" y="5" width="84" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="62" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">요청 A</text>
+<path d="M62 32 L62 296" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="158" y="5" width="84" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">재고 (DB)</text>
+<path d="M200 32 L200 296" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="296" y="5" width="84" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="338" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">요청 B</text>
+<path d="M338 32 L338 296" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="14" y="50" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">틈 35ms</text>
+<path d="M12 64 L12 206" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-gap-abd)" marker-start="url(#os-race-adv-gap-abd)"/>
+<rect x="180" y="41" width="40" height="18" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="53.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">1개</text>
+<path d="M66 78 L196 78" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-gap-arc)"/>
+<text x="130" y="72" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">확인: 1개 남음</text>
+<path d="M334 108 L204 108" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-gap-abd)"/>
+<text x="270" y="102" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">확인: 1개 남음</text>
+<rect x="29" y="117" width="66" height="58" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="62" y="143" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">결제</text>
+<text x="62" y="156.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">30ms</text>
+<rect x="305" y="149" width="66" height="58" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="338" y="175" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">결제</text>
+<text x="338" y="188.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">30ms</text>
+<text x="270" y="124" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">틈 안에 들어왔다</text>
+<path d="M66 206 L178 206" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-gap-arc)"/>
+<text x="124" y="200" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">재고 줄이기</text>
+<rect x="180" y="196" width="40" height="20" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="209.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">0개</text>
+<path d="M334 240 L222 240" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-gap-abd)"/>
+<text x="276" y="234" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">또 줄이기</text>
+<rect x="180" y="230" width="40" height="20" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="180" y="230" width="40" height="20" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="200" y="243.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">-1개</text>
+<path d="M66 272 L196 272" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-gap-arc)"/>
+<text x="130" y="266" text-anchor="middle" font-size="10" class="cf-rc" fill="#92400e">주문 저장</text>
+<path d="M334 288 L204 288" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-adv-gap-asc)"/>
+<text x="270" y="282" text-anchor="middle" font-size="10" class="cf-sc" fill="#4f46e5">주문 저장</text>
+<text x="200" y="322" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-bd" fill="#dc2626">재고 1개에 주문 2건</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 152" role="img" aria-label="스레드 A에서 B로 넘어가는 시간을 한 줄로 그린 막대. A 실행 뒤에 아주 좁은 저장과 복원(책갈피)이 있고, 그 뒤에 캐시가 비어 느린 B 실행(떠올리기)이 더 넓게 이어진 다음 B가 제 속도로 돈다"><defs><marker id="os-switch-concept-bar-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="os-switch-concept-bar-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="os-switch-concept-bar-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker></defs>
+<rect x="10" y="55" width="124" height="42" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="72" y="79.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">A 실행</text>
+<rect x="134" y="55" width="18" height="42" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="134" y="55" width="18" height="42" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<rect x="152" y="55" width="104" height="42" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="204" y="79.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-mut" fill="#5a5975">B 느린 실행</text>
+<rect x="256" y="55" width="132" height="42" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="322" y="79.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">B 제 속도로 실행</text>
+<text x="143" y="24" text-anchor="middle" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">책갈피</text>
+<text x="143" y="38" text-anchor="middle" font-size="9.5" class="cf-bd" fill="#dc2626">저장과 복원</text>
+<path d="M143 42 L143 53" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-concept-bar-abd)"/>
+<text x="214" y="24" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">떠올리기</text>
+<text x="214" y="38" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">캐시 다시 채우기</text>
+<path d="M214 42 L214 53" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-concept-bar-aink)"/>
+<path d="M10 114 L388 114" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-concept-bar-amut)"/>
+<text x="10" y="132" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">시간</text>
+<path d="M134 122 L256 122" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-concept-bar-aink)" marker-start="url(#os-switch-concept-bar-aink)"/>
+<text x="195" y="138" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">바꾸느라 손해 본 시간</text>
+</svg>

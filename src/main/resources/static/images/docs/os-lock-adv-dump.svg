@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 236" role="img" aria-label="스레드 덤프의 모습. 락 하나를 쥔 http-04는 문 안에서 바깥 알림 서비스의 답을 500ms 동안 기다린다. 문 밖에는 http-05부터 http-17까지 BLOCKED 상태로 줄을 서 있다"><defs><marker id="os-lock-adv-dump-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker></defs>
+<rect x="150" y="40" width="108" height="124" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="2"/>
+<text x="204" y="32" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">락 0x…b2c3d8</text>
+<rect x="146" y="74" width="7" height="66" rx="1" class="cf-ink" fill="#1b1a3a" stroke-width="0"/>
+<circle cx="204" cy="76" r="9.8" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M187.2 115.2 Q187.2 90 204 90 Q220.8 90 220.8 115.2 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="204" y="132" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">http-04</text>
+<text x="204" y="148" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">답 기다리는 중</text>
+<circle cx="122" cy="82" r="7" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M110 110 Q110 92 122 92 Q134 92 134 110 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="92" cy="82" r="7" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M80 110 Q80 92 92 92 Q104 92 104 110 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="82" r="7" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M50 110 Q50 92 62 92 Q74 92 74 110 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="22" cy="82" r="7" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M10 110 Q10 92 22 92 Q34 92 34 110 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="100" text-anchor="middle" font-size="13" font-weight="700" class="cf-mut" fill="#5a5975">…</text>
+<text x="122" y="128" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">05</text>
+<text x="92" y="128" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">06</text>
+<text x="62" y="128" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">07</text>
+<text x="22" y="128" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">17</text>
+<text x="72" y="148" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">BLOCKED</text>
+<text x="72" y="164" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">http-05 ~ http-17</text>
+<rect x="313" y="74" width="78" height="48" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="352" y="95" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">바깥 알림</text>
+<text x="352" y="108.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">서비스</text>
+<path d="M228 98 L310 98" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-adv-dump-abd)"/>
+<text x="284" y="86" text-anchor="middle" font-size="12.5" font-weight="700" class="cf-bd" fill="#dc2626">500ms</text>
+<text x="200" y="196" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">기다리는 쪽이 아니라 락을 쥔 쪽을 본다</text>
+<text x="200" y="214" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">http-04가 답을 받기 전에는 아무도 들어가지 못한다</text>
+</svg>

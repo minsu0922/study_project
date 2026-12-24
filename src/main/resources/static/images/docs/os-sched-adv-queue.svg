@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 224" role="img" aria-label="요청 스레드 하나의 시간표 둘. DB 대기, 실행 대기, 처리 0.5ms가 되풀이된다. 배치가 없으면 실행 대기가 거의 없고, 배치가 돌면 DB 답을 받을 때마다 실행 대기가 넓게 끼어든다. 쿼리 10번이면 줄도 10번이다"><defs></defs>
+<text x="14" y="26" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">배치가 없을 때</text>
+<rect x="14" y="34" width="36" height="32" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.1"/>
+<rect x="50" y="34" width="2" height="32" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="50" y="34" width="2" height="32" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.1" fill-opacity="0.13"/>
+<rect x="52" y="34" width="14" height="32" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="66" y="34" width="36" height="32" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.1"/>
+<rect x="102" y="34" width="2" height="32" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="102" y="34" width="2" height="32" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.1" fill-opacity="0.13"/>
+<rect x="104" y="34" width="14" height="32" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="118" y="34" width="36" height="32" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.1"/>
+<rect x="154" y="34" width="2" height="32" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="154" y="34" width="2" height="32" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.1" fill-opacity="0.13"/>
+<rect x="156" y="34" width="14" height="32" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="178" y="54" text-anchor="start" font-size="13" font-weight="700" class="cf-mut" fill="#5a5975">…</text>
+<text x="14" y="104" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">배치 스레드 32개가 돌 때</text>
+<rect x="14" y="112" width="36" height="32" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.1"/>
+<rect x="50" y="112" width="66" height="32" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="50" y="112" width="66" height="32" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.1" fill-opacity="0.13"/>
+<rect x="116" y="112" width="14" height="32" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="130" y="112" width="36" height="32" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.1"/>
+<rect x="166" y="112" width="66" height="32" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="166" y="112" width="66" height="32" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.1" fill-opacity="0.13"/>
+<rect x="232" y="112" width="14" height="32" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="246" y="112" width="36" height="32" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.1"/>
+<rect x="282" y="112" width="66" height="32" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="282" y="112" width="66" height="32" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.1" fill-opacity="0.13"/>
+<rect x="348" y="112" width="14" height="32" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="370" y="132" text-anchor="start" font-size="13" font-weight="700" class="cf-mut" fill="#5a5975">…</text>
+<text x="14" y="164" text-anchor="start" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">DB 답이 올 때마다 줄을 다시 선다. 쿼리 10번이면 줄도 10번</text>
+<rect x="14" y="181" width="14" height="14" rx="1" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.1"/>
+<text x="33" y="192" text-anchor="start" font-size="10" class="cf-ink" fill="#1b1a3a">DB 대기</text>
+<rect x="100" y="181" width="14" height="14" rx="1" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="100" y="181" width="14" height="14" rx="1" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.1" fill-opacity="0.13"/>
+<text x="119" y="192" text-anchor="start" font-size="10" class="cf-ink" fill="#1b1a3a">실행 대기</text>
+<rect x="194" y="181" width="14" height="14" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="213" y="192" text-anchor="start" font-size="10" class="cf-ink" fill="#1b1a3a">처리 0.5ms</text>
+<text x="14" y="214" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">칸의 폭은 실제 비율이 아니라 순서를 보이려고 그렸다</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 324" role="img" aria-label="처리할 일 하나를 루프에 둘지 가르는 질문. 남의 답을 기다리는 일이면 논블로킹 방법이 있을 때 루프에서, 없을 때 작업자 풀에서 한다. 기다리지 않는 일이면 1ms 안에 끝날 때 루프에서, 아니면 작업자 풀에서 한다"><defs><marker id="os-mux-adv-forks-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="os-mux-adv-forks-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="125" y="5" width="150" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="200" y="20.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">처리할 일 하나</text>
+<path d="M200 30 L200 44" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-forks-aink)"/>
+<path d="M200 46 L295 74 L200 102 L105 74 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="77.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">남의 답을 기다리나?</text>
+<path d="M105 74 L94 74 L94 126" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-forks-aink)"/>
+<text x="100" y="66" text-anchor="end" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">예</text>
+<path d="M295 74 L306 74 L306 126" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-forks-aink)"/>
+<text x="300" y="66" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">아니오</text>
+<path d="M94 128 L182 156 L94 184 L6 156 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="94" y="153" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">논블로킹 방법이</text>
+<text x="94" y="166.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">있나?</text>
+<path d="M306 128 L394 156 L306 184 L218 156 Z" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="306" y="159.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">1ms 안에 끝나나?</text>
+<rect x="20" y="268" width="180" height="40" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="110" y="292.14" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">루프에서 처리</text>
+<rect x="210" y="268" width="180" height="40" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="300" y="292.14" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">작업자 풀로 넘김</text>
+<path d="M60 174 L60 266" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-forks-aink)"/>
+<text x="54" y="222" text-anchor="end" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">있다</text>
+<path d="M94 185 L94 232 L250 232 L250 266" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-forks-asc)"/>
+<text x="100" y="214" text-anchor="start" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">없다</text>
+<path d="M306 185 L306 206 L160 206 L160 266" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-forks-aink)"/>
+<text x="298" y="200" text-anchor="end" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">예</text>
+<path d="M350 171 L350 266" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-forks-asc)"/>
+<text x="356" y="222" text-anchor="start" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">아니오</text>
+</svg>

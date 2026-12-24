@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 262" role="img" aria-label="준비, 실행, 대기 세 상태를 도는 두 프로그램. 준비에서 실행으로는 커널이 고른다. 문서 편집기는 4ms가 다 되면 선점되어 준비로 돌아간다. 음악 재생기는 소리를 다 만들고 대기로 갔다가 알림이 오면 준비로 돌아간다"><defs><marker id="os-sched-states-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-sched-states-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<circle cx="70" cy="84" r="34" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="2"/>
+<text x="70" y="89" text-anchor="middle" font-size="13" font-weight="700" class="cf-ink" fill="#1b1a3a">준비</text>
+<circle cx="330" cy="84" r="34" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="2"/>
+<text x="330" y="89" text-anchor="middle" font-size="13" font-weight="700" class="cf-ink" fill="#1b1a3a">실행</text>
+<circle cx="200" cy="200" r="34" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="2"/>
+<text x="200" y="205" text-anchor="middle" font-size="13" font-weight="700" class="cf-ink" fill="#1b1a3a">대기</text>
+<path d="M108 66 L292 66" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-states-asc)"/>
+<path d="M108 76 L292 76" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-states-arc)"/>
+<text x="200" y="57" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">커널이 고름</text>
+<path d="M292 100 L108 100" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-states-arc)"/>
+<text x="200" y="116" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">4ms가 다 됨 (선점)</text>
+<path d="M312 118 L239 184" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-states-asc)"/>
+<text x="290" y="162" text-anchor="start" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">소리를 다 만들고</text>
+<text x="290" y="175.2" text-anchor="start" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">스스로 비킴</text>
+<path d="M161 184 L88 118" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-sched-states-asc)"/>
+<text x="108" y="162" text-anchor="end" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">소리가 곧</text>
+<text x="108" y="175.2" text-anchor="end" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">떨어진다는 알림</text>
+<path d="M92 16 L118 16" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="124" y="20" text-anchor="start" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">음악 재생기</text>
+<path d="M212 16 L238 16" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="244" y="20" text-anchor="start" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">문서 편집기</text>
+</svg>

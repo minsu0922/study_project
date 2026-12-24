@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 208" role="img" aria-label="답이 오기까지 스레드 하나가 한 일을 그린 두 줄. 위 블로킹은 부탁한 뒤 답이 올 때까지 회색 띠처럼 잠들어 있다. 아래 논블로킹은 바로 돌아와 다른 일 두 가지를 한다. 답이 도착하는 때는 같다"><defs><marker id="os-block-concept-lanes-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker></defs>
+<text x="10" y="26" text-anchor="start" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">블로킹</text>
+<rect x="10" y="36" width="52" height="32" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="36" y="55.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">부탁</text>
+<rect x="298" y="36" width="72" height="32" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="334" y="55.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">답 처리</text>
+<text x="10" y="106" text-anchor="start" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">논블로킹</text>
+<rect x="10" y="116" width="52" height="32" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="36" y="135.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">부탁</text>
+<rect x="298" y="116" width="72" height="32" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="334" y="135.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">답 처리</text>
+<rect x="62" y="36" width="236" height="32" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="180" y="55.96" text-anchor="middle" font-size="11" font-weight="700" class="cf-mut" fill="#5a5975">잠듦</text>
+<rect x="62" y="116" width="118" height="32" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="121" y="135.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">다른 일 1</text>
+<rect x="180" y="116" width="118" height="32" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="239" y="135.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">다른 일 2</text>
+<path d="M298 14 L298 170" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="298" y="184" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">답이 도착하는 때는 같다</text>
+<text x="68" y="164" text-anchor="start" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">바로 돌아온다</text>
+<path d="M10 192 L180 192" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-block-concept-lanes-amut)"/>
+<text x="188" y="200" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">시간</text>
+</svg>

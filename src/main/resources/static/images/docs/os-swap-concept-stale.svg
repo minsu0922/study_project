@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 262" role="img" aria-label="위아래 비교. 위는 메모리 여덟 칸이 모두 차고 그중 세 칸을 어제 연 탭이 차지해 계산기가 들어가지 못한다. 아래는 어제 연 탭을 디스크로 옮겨 계산기가 빈칸에 들어간다"><defs><marker id="os-swap-concept-stale-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker></defs>
+<rect x="4" y="4" width="392" height="122" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="22" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">옮기지 못하면</text>
+<rect x="108" y="33" width="40" height="36" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="128" y="48.15" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">지금</text>
+<text x="128" y="60.69" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">탭</text>
+<rect x="148" y="33" width="40" height="36" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="168" y="54.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">문서</text>
+<rect x="188" y="33" width="40" height="36" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="188" y="33" width="40" height="36" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="208" y="48.15" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">어제</text>
+<text x="208" y="60.69" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">탭</text>
+<rect x="228" y="33" width="40" height="36" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="248" y="48.15" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">지금</text>
+<text x="248" y="60.69" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">탭</text>
+<rect x="108" y="69" width="40" height="36" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="128" y="90.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">문서</text>
+<rect x="148" y="69" width="40" height="36" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="148" y="69" width="40" height="36" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="168" y="84.15" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">어제</text>
+<text x="168" y="96.69" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">탭</text>
+<rect x="188" y="69" width="40" height="36" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="208" y="84.15" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">지금</text>
+<text x="208" y="96.69" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">탭</text>
+<rect x="228" y="69" width="40" height="36" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="228" y="69" width="40" height="36" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="248" y="84.15" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">어제</text>
+<text x="248" y="96.69" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">탭</text>
+<text x="188" y="118" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">메모리</text>
+<rect x="15" y="54" width="62" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="46" y="71.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">계산기</text>
+<path d="M79 68 L100 68" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94 63 L104 73" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94 73 L104 63" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="276" y="64" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">한 번도 안 보는</text>
+<text x="276" y="77.2" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">탭이 자리를 막는다</text>
+<rect x="4" y="132" width="392" height="124" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="150" text-anchor="start" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">비켜 주면</text>
+<rect x="108" y="161" width="40" height="36" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="128" y="176.15" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">지금</text>
+<text x="128" y="188.69" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">탭</text>
+<rect x="148" y="161" width="40" height="36" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="168" y="182.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">문서</text>
+<rect x="188" y="161" width="40" height="36" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="208" y="182.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">계산기</text>
+<rect x="228" y="161" width="40" height="36" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="248" y="176.15" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">지금</text>
+<text x="248" y="188.69" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">탭</text>
+<rect x="108" y="197" width="40" height="36" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="128" y="218.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">문서</text>
+<rect x="148" y="197" width="40" height="36" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<rect x="188" y="197" width="40" height="36" rx="0" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="208" y="212.15" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">지금</text>
+<text x="208" y="224.69" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">탭</text>
+<rect x="228" y="197" width="40" height="36" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="188" y="246" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">메모리</text>
+<text x="46" y="183" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">계산기가</text>
+<text x="46" y="196.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">들어간다</text>
+<rect x="312" y="164" width="76" height="64" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="350" y="186.4" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">어제 탭</text>
+<text x="350" y="199.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">어제 탭</text>
+<text x="350" y="212.8" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">어제 탭</text>
+<text x="350" y="246" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">디스크</text>
+<path d="M271 196 L308 196" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-concept-stale-arc)"/>
+</svg>

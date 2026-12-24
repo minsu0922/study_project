@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 304" role="img" aria-label="만 원이 사라지는 순서도. 1 스레드 A가 잔액 100,000을 읽는다. 2 스레드 B도 100,000을 읽는다. 3 A가 110,000을 쓴다. 4 낡은 값을 쥔 B도 110,000을 쓴다. 메모리에는 120,000이 아니라 110,000이 남는다"><defs><marker id="os-race-seq-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="os-race-seq-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-race-seq-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="16" y="5" width="92" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="62" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">스레드 A</text>
+<path d="M62 32 L62 266" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="154" y="5" width="92" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">잔액 (메모리)</text>
+<path d="M200 32 L200 266" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="292" y="5" width="92" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="338" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 B</text>
+<path d="M338 32 L338 266" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="330" y="129" width="16" height="110" rx="2" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="330" y="129" width="16" height="110" rx="2" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<rect x="167" y="42" width="66" height="20" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="55.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">100,000</text>
+<circle cx="14" cy="84" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="87.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<path d="M166 84 L66 84" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-seq-arc)"/>
+<text x="116" y="78" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">읽기 100,000</text>
+<circle cx="14" cy="126" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="129.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<path d="M204 126 L328 126" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-seq-asc)"/>
+<text x="266" y="120" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">읽기 100,000</text>
+<circle cx="14" cy="170" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="173.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<path d="M66 170 L164 170" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-seq-arc)"/>
+<text x="114" y="164" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">쓰기 110,000</text>
+<rect x="167" y="160" width="66" height="20" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="173.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">110,000</text>
+<circle cx="14" cy="236" r="8" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<text x="14" y="239.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<path d="M328 236 L236 236" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-race-seq-abd)"/>
+<text x="282" y="230" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">쓰기 110,000</text>
+<rect x="167" y="226" width="66" height="20" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="167" y="226" width="66" height="20" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="200" y="239.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">110,000</text>
+<text x="350" y="176" text-anchor="start" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">낡은 값</text>
+<text x="350" y="188.54" text-anchor="start" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">100,000을</text>
+<text x="350" y="201.08" text-anchor="start" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">쥐고 있다</text>
+<text x="200" y="290" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">두 번 더했는데 한 번만 늘었다. 120,000이어야 한다</text>
+</svg>

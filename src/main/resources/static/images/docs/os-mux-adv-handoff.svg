@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 336" role="img" aria-label="쿼리를 넘긴 뒤의 순서도. 이벤트 루프가 검색을 작업자 스레드에 맡기고 곧바로 다른 손님의 메시지를 이어서 처리한다. 작업자는 DB에 쿼리를 보내 300ms를 기다린다. 결과를 받아 루프의 줄에 답을 넣으면 루프가 손님에게 보낸다"><defs><marker id="os-mux-adv-handoff-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="os-mux-adv-handoff-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-mux-adv-handoff-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="26" y="5" width="92" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="72" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">이벤트 루프</text>
+<path d="M72 32 L72 326" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="180" y="5" width="92" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="226" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">작업자 스레드</text>
+<path d="M226 32 L226 326" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="306" y="5" width="92" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="352" y="21.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">DB</text>
+<path d="M352 32 L352 326" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="14" cy="62" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="65.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<path d="M76 62 L220 62" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-handoff-asc)"/>
+<text x="148" y="56" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">검색 맡김</text>
+<circle cx="14" cy="92" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="95.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<path d="M238 92 L348 92" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-handoff-arc)"/>
+<text x="292" y="86" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">쿼리</text>
+<rect x="215" y="96" width="22" height="128" rx="2" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="2"/>
+<text x="244" y="156" text-anchor="start" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">300ms</text>
+<text x="244" y="170.52" text-anchor="start" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">기다림</text>
+<rect x="30" y="85.5" width="84" height="21" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="72" y="99.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">메시지 처리</text>
+<rect x="30" y="110.5" width="84" height="21" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="72" y="124.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">메시지 처리</text>
+<rect x="30" y="135.5" width="84" height="21" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="72" y="149.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">메시지 처리</text>
+<rect x="30" y="160.5" width="84" height="21" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="72" y="174.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">메시지 처리</text>
+<rect x="30" y="185.5" width="84" height="21" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="72" y="199.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">메시지 처리</text>
+<rect x="30" y="210.5" width="84" height="21" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="72" y="224.42" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">메시지 처리</text>
+<text x="122" y="152" text-anchor="start" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">루프는 멈추지</text>
+<text x="122" y="165.86" text-anchor="start" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">않는다</text>
+<path d="M348 222 L241 222" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-handoff-aink)"/>
+<text x="292" y="216" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">결과</text>
+<circle cx="14" cy="256" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="259.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<path d="M222 256 L78 256" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-mux-adv-handoff-arc)"/>
+<text x="150" y="250" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">보낼 답을 줄에 넣음</text>
+<circle cx="14" cy="296" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="14" y="299.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<rect x="30" y="282" width="124" height="28" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="92" y="299.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">루프가 손님에게 보냄</text>
+</svg>

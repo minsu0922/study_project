@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 392" role="img" aria-label="주문 서버의 네 장면. 1 요청 스레드 셋이 큐에 넣고 메일 스레드가 꺼내며 큐는 3건이다. 2 메일 스레드에서 예외가 난다. 3 메일 스레드가 스택과 함께 사라지고 빈자리만 남는다. 4 요청 스레드는 계속 넣어 큐가 1,200건으로 길어진다"><defs><marker id="os-thread-adv-crash-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-thread-adv-crash-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="4" y="4" width="392" height="92" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="31" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">요청 스레드가 넣고 메일 스레드가 꺼낸다</text>
+<circle cx="30" cy="44" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M20.4 66.4 Q20.4 52 30 52 Q39.6 52 39.6 66.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="55" cy="44" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M45.4 66.4 Q45.4 52 55 52 Q64.6 52 64.6 66.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="44" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M70.4 66.4 Q70.4 52 80 52 Q89.6 52 89.6 66.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="55" y="84" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">요청 스레드 셋</text>
+<rect x="140" y="42" width="28" height="26" rx="0" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="168" y="42" width="28" height="26" rx="0" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="196" y="42" width="28" height="26" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="224" y="42" width="28" height="26" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="252" y="42" width="28" height="26" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="211" y="84" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">힙의 큐 3건</text>
+<path d="M100 55 L134 55" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-crash-arc)"/>
+<path d="M284 55 L336 55" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-crash-asc)"/>
+<circle cx="358" cy="42" r="7" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M346 70 Q346 52 358 52 Q370 52 370 70 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="358" y="84" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">메일 스레드</text>
+<rect x="4" y="101" width="392" height="92" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="115" r="8" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<text x="18" y="118.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="31" y="119" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">메일 스레드에서 예외가 난다</text>
+<circle cx="30" cy="141" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M20.4 163.4 Q20.4 149 30 149 Q39.6 149 39.6 163.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="55" cy="141" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M45.4 163.4 Q45.4 149 55 149 Q64.6 149 64.6 163.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="141" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M70.4 163.4 Q70.4 149 80 149 Q89.6 149 89.6 163.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="55" y="181" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">요청 스레드 셋</text>
+<rect x="140" y="139" width="28" height="26" rx="0" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="168" y="139" width="28" height="26" rx="0" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="196" y="139" width="28" height="26" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="224" y="139" width="28" height="26" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="252" y="139" width="28" height="26" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="211" y="181" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">힙의 큐 3건</text>
+<path d="M100 152 L134 152" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-crash-arc)"/>
+<circle cx="358" cy="139" r="7" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M346 167 Q346 149 358 149 Q370 149 370 167 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="358" y="181" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">메일 스레드</text>
+<rect x="292" y="140" width="40" height="22" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="292" y="140" width="40" height="22" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="312" y="154.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">예외</text>
+<rect x="4" y="198" width="392" height="92" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="212" r="8" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<text x="18" y="215.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="31" y="216" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">메일 스레드가 스택과 함께 사라진다</text>
+<circle cx="30" cy="238" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M20.4 260.4 Q20.4 246 30 246 Q39.6 246 39.6 260.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="55" cy="238" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M45.4 260.4 Q45.4 246 55 246 Q64.6 246 64.6 260.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="238" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M70.4 260.4 Q70.4 246 80 246 Q89.6 246 89.6 260.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="55" y="278" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">요청 스레드 셋</text>
+<rect x="140" y="236" width="28" height="26" rx="0" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="168" y="236" width="28" height="26" rx="0" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="196" y="236" width="28" height="26" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="224" y="236" width="28" height="26" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<rect x="252" y="236" width="28" height="26" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="211" y="278" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">힙의 큐 3건</text>
+<path d="M100 249 L134 249" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-crash-arc)"/>
+<rect x="320" y="227" width="52" height="38" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="346" y="250" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">빈자리</text>
+<text x="346" y="278" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">메일 스레드 없음</text>
+<rect x="4" y="295" width="392" height="92" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="309" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="312.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="31" y="313" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">요청 스레드는 계속 넣어 큐가 길어진다</text>
+<circle cx="30" cy="335" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M20.4 357.4 Q20.4 343 30 343 Q39.6 343 39.6 357.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="55" cy="335" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M45.4 357.4 Q45.4 343 55 343 Q64.6 343 64.6 357.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="335" r="5.6" class="cf-rc" fill="#92400e" stroke-width="1.5"/>
+<path d="M70.4 357.4 Q70.4 343 80 343 Q89.6 343 89.6 357.4 Z" class="cf-rc" fill="#92400e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="55" y="375" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">요청 스레드 셋</text>
+<rect x="140" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="151" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="162" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="173" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="184" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="195" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="206" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="217" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="228" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="239" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="250" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="261" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<rect x="272" y="333" width="11" height="26" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.15"/>
+<text x="211" y="375" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">힙의 큐 1,200건</text>
+<path d="M100 346 L134 346" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-thread-adv-crash-arc)"/>
+<rect x="320" y="324" width="52" height="38" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="346" y="347" text-anchor="middle" font-size="10" class="cf-mut" fill="#5a5975">빈자리</text>
+<text x="346" y="375" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">메일 스레드 없음</text>
+</svg>

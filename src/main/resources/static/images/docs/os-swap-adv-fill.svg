@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 270" role="img" aria-label="새벽 2시 앞뒤로 쌓은 메모리 막대. 01:59에는 운영체제 0.8GB와 자바 서버 5.2GB로 6GB다. 배치가 02:03에 1.2GB, 02:07에 2.0GB를 써서 8GB 선에 닿는다. 02:08에는 자바 서버가 사라지고 배치만 남는다"><defs></defs>
+<rect x="29" y="200.4" width="62" height="17.6" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="60" y="212.62" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">0.8</text>
+<rect x="29" y="86" width="62" height="114.4" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="60" y="140.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">자바 서버</text>
+<text x="60" y="153.4" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">5.2</text>
+<text x="60" y="235" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">01:59</text>
+<rect x="115" y="200.4" width="62" height="17.6" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="146" y="212.62" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">0.8</text>
+<rect x="115" y="86" width="62" height="114.4" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="146" y="140.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">자바 서버</text>
+<text x="146" y="153.4" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">5.2</text>
+<rect x="115" y="59.6" width="62" height="26.4" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="146" y="76.4" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">배치 1.2</text>
+<text x="146" y="235" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">02:03</text>
+<rect x="201" y="200.4" width="62" height="17.6" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="232" y="212.62" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">0.8</text>
+<rect x="201" y="86" width="62" height="114.4" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="232" y="140.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">자바 서버</text>
+<text x="232" y="153.4" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">5.2</text>
+<rect x="201" y="42" width="62" height="44" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="232" y="67.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">배치 2.0</text>
+<text x="232" y="235" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">02:07</text>
+<rect x="287" y="200.4" width="62" height="17.6" rx="0" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.5"/>
+<text x="318" y="212.62" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">0.8</text>
+<rect x="287" y="86" width="62" height="114.4" rx="0" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="287" y="86" width="62" height="114.4" rx="0" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" fill-opacity="0.13"/>
+<text x="318" y="140.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">자바 서버</text>
+<text x="318" y="153.4" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">사라짐</text>
+<rect x="287" y="42" width="62" height="44" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="318" y="67.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">배치 2.0</text>
+<text x="318" y="235" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">02:08</text>
+<path d="M14 218 L390 218" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M14 42 L390 42" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="14" y="34" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">서버 메모리 8GB</text>
+<text x="200" y="258" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">단위 GB. 맨 아래 칸은 운영체제와 나머지</text>
+</svg>

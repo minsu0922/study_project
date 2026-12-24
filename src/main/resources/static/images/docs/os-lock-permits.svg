@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 306" role="img" aria-label="퍼밋이 세 장인 세마포어의 네 장면. 1 스레드 1, 2, 3이 들어가 남은 퍼밋이 0이다. 2 스레드 4는 입구에서 잠든다. 3 스레드 2가 나오며 퍼밋을 돌려놓아 1이 된다. 4 스레드 4가 들어가 다시 0이 된다"><defs><marker id="os-lock-permits-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="4" y="4" width="194" height="146" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="31" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">셋이 퍼밋을 하나씩 가져간다</text>
+<rect x="43" y="58" width="38" height="60" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="62" y="78" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">퍼밋</text>
+<text x="62" y="105" text-anchor="middle" font-size="20" font-weight="700" class="cf-sc" fill="#4f46e5">0</text>
+<rect x="88" y="42" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="104" cy="54" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="104" y="58" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">1</text>
+<text x="184" y="58" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<rect x="88" y="76" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="104" cy="88" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="104" y="92" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">2</text>
+<text x="184" y="92" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<rect x="88" y="110" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="104" cy="122" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="104" y="126" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">3</text>
+<text x="184" y="126" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<rect x="203" y="4" width="194" height="146" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="217" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="217" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="230" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">넷째는 입구에서 잠든다</text>
+<rect x="242" y="58" width="38" height="60" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="261" y="78" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">퍼밋</text>
+<text x="261" y="105" text-anchor="middle" font-size="20" font-weight="700" class="cf-sc" fill="#4f46e5">0</text>
+<rect x="287" y="42" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="303" cy="54" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="303" y="58" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">1</text>
+<text x="383" y="58" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<rect x="287" y="76" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="303" cy="88" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="303" y="92" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">2</text>
+<text x="383" y="92" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<rect x="287" y="110" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="303" cy="122" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="303" y="126" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">3</text>
+<text x="383" y="126" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<circle cx="225" cy="88" r="9" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1.6"/>
+<text x="225" y="92" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">4</text>
+<text x="225" y="112" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">잠듦</text>
+<rect x="4" y="155" width="194" height="146" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="169" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="172.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="31" y="173" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">2번이 퍼밋을 돌려놓는다</text>
+<rect x="43" y="209" width="38" height="60" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="62" y="229" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">퍼밋</text>
+<text x="62" y="256" text-anchor="middle" font-size="20" font-weight="700" class="cf-sc" fill="#4f46e5">1</text>
+<rect x="88" y="193" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="104" cy="205" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="104" y="209" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">1</text>
+<text x="184" y="209" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<rect x="88" y="227" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="184" y="243" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">빈 길</text>
+<rect x="88" y="261" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="104" cy="273" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="104" y="277" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">3</text>
+<text x="184" y="277" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<circle cx="26" cy="239" r="9" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1.6"/>
+<text x="26" y="243" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">4</text>
+<text x="26" y="263" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">잠듦</text>
+<circle cx="26" cy="203" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="26" y="207" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">2</text>
+<text x="42" y="202" text-anchor="start" font-size="9.5" font-weight="700" class="cf-rc" fill="#92400e">끝남</text>
+<rect x="203" y="155" width="194" height="146" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="217" cy="169" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="217" y="172.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="230" y="173" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">4번이 들어가 결제를 보낸다</text>
+<rect x="242" y="209" width="38" height="60" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="261" y="229" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">퍼밋</text>
+<text x="261" y="256" text-anchor="middle" font-size="20" font-weight="700" class="cf-sc" fill="#4f46e5">0</text>
+<rect x="287" y="193" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="303" cy="205" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="303" y="209" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">1</text>
+<text x="383" y="209" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<rect x="287" y="227" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="303" cy="239" r="9" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="303" y="243" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">4</text>
+<text x="383" y="243" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<rect x="287" y="261" width="102" height="24" rx="2" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<circle cx="303" cy="273" r="9" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="303" y="277" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">3</text>
+<text x="383" y="277" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">결제 회사로</text>
+<path d="M215 239 L238 239" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-permits-asc)"/>
+</svg>

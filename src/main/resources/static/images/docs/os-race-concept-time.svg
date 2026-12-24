@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 258" role="img" aria-label="위아래 시간표. 위는 남편이 보기, 더하기, 적기를 마친 뒤 아내가 같은 세 걸음을 밟아 잔액이 20만 원이 된다. 아래는 두 사람의 세 걸음이 겹쳐 15만 원이 된다"><defs></defs>
+<rect x="4" y="4" width="392" height="110" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="22" text-anchor="start" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">따로 오면</text>
+<text x="14" y="50" text-anchor="start" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">남편</text>
+<rect x="47" y="33" width="42" height="26" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.3"/>
+<text x="68" y="49.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">보기</text>
+<rect x="90" y="33" width="42" height="26" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.3"/>
+<text x="111" y="49.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">더하기</text>
+<rect x="133" y="33" width="42" height="26" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.3"/>
+<text x="154" y="49.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">적기</text>
+<text x="14" y="86" text-anchor="start" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">아내</text>
+<rect x="176" y="69" width="42" height="26" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="197" y="85.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">보기</text>
+<rect x="219" y="69" width="42" height="26" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="240" y="85.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">더하기</text>
+<rect x="262" y="69" width="42" height="26" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="283" y="85.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">적기</text>
+<text x="352" y="58" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">잔액</text>
+<text x="352" y="76" text-anchor="middle" font-size="13" font-weight="700" class="cf-sc" fill="#4f46e5">20만 원</text>
+<rect x="4" y="120" width="392" height="110" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="138" text-anchor="start" font-size="11" font-weight="700" class="cf-bd" fill="#dc2626">겹치면</text>
+<text x="14" y="166" text-anchor="start" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">남편</text>
+<rect x="47" y="149" width="42" height="26" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.3"/>
+<text x="68" y="165.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">보기</text>
+<rect x="90" y="149" width="42" height="26" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.3"/>
+<text x="111" y="165.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">더하기</text>
+<rect x="133" y="149" width="42" height="26" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.3"/>
+<text x="154" y="165.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">적기</text>
+<text x="14" y="202" text-anchor="start" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">아내</text>
+<rect x="90" y="185" width="42" height="26" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="111" y="201.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">보기</text>
+<rect x="133" y="185" width="42" height="26" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="154" y="201.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">더하기</text>
+<rect x="176" y="185" width="42" height="26" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="197" y="201.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">적기</text>
+<text x="352" y="174" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">잔액</text>
+<text x="352" y="192" text-anchor="middle" font-size="13" font-weight="700" class="cf-bd" fill="#dc2626">15만 원</text>
+<text x="200" y="249" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">같은 일을 했는데 결과가 다르다</text>
+</svg>

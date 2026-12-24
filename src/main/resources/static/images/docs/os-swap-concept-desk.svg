@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 286" role="img" aria-label="책 세 권만 펼 수 있는 책상(메모리)과 책장(디스크)의 네 장면. 1 책상에 A, B, C가 있다. 2 D가 필요한데 책상에 없다. 3 오래 안 본 A를 꽂고 D를 편다. 4 곧바로 A가 다시 필요해 책장으로 간다"><defs><marker id="os-swap-concept-desk-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="os-swap-concept-desk-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-swap-concept-desk-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="4" y="4" width="194" height="136" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="31" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">책상에 세 권을 폈다</text>
+<rect x="16" y="76" width="28" height="32" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="30" y="96.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="48" y="76" width="28" height="32" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="62" y="96.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">B</text>
+<rect x="80" y="76" width="28" height="32" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="94" y="96.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">C</text>
+<rect x="12" y="110" width="100" height="6" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1"/>
+<text x="62" y="132" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">책상 = 메모리</text>
+<rect x="136" y="38" width="54" height="78" rx="2" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<path d="M136 77 L190 77" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="163" y="132" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">책장 = 디스크</text>
+<rect x="142" y="44" width="18" height="28" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.4"/>
+<text x="151" y="61.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">D</text>
+<rect x="166" y="44" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="175" y="61.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">E</text>
+<rect x="142" y="83" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="151" y="100.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">F</text>
+<rect x="166" y="83" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="175" y="100.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">G</text>
+<rect x="203" y="4" width="194" height="136" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="217" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="217" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="230" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">D가 필요한데 없다</text>
+<rect x="215" y="76" width="28" height="32" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="229" y="96.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="247" y="76" width="28" height="32" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="261" y="96.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">B</text>
+<rect x="279" y="76" width="28" height="32" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="293" y="96.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">C</text>
+<rect x="211" y="110" width="100" height="6" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1"/>
+<text x="261" y="132" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">책상 = 메모리</text>
+<rect x="335" y="38" width="54" height="78" rx="2" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<path d="M335 77 L389 77" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="362" y="132" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">책장 = 디스크</text>
+<rect x="341" y="44" width="18" height="28" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.4"/>
+<text x="350" y="61.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">D</text>
+<rect x="365" y="44" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="374" y="61.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">E</text>
+<rect x="341" y="83" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="350" y="100.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">F</text>
+<rect x="365" y="83" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="374" y="100.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">G</text>
+<text x="261" y="60" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">D는 책장에</text>
+<rect x="4" y="145" width="194" height="136" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="159" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="162.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="31" y="163" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">A를 꽂고 D를 편다</text>
+<rect x="16" y="217" width="28" height="32" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="30" y="237.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">D</text>
+<rect x="48" y="217" width="28" height="32" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="62" y="237.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">B</text>
+<rect x="80" y="217" width="28" height="32" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="94" y="237.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">C</text>
+<rect x="12" y="251" width="100" height="6" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1"/>
+<text x="62" y="273" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">책상 = 메모리</text>
+<rect x="136" y="179" width="54" height="78" rx="2" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<path d="M136 218 L190 218" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="163" y="273" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">책장 = 디스크</text>
+<rect x="142" y="185" width="18" height="28" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.4"/>
+<text x="151" y="202.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="166" y="185" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="175" y="202.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">E</text>
+<rect x="142" y="224" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="151" y="241.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">F</text>
+<rect x="166" y="224" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="175" y="241.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">G</text>
+<path d="M34 213 L34 187 L132 187" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-concept-desk-arc)"/>
+<path d="M134 205 L50 205 L42 214" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-concept-desk-asc)"/>
+<text x="82" y="183" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<text x="88" y="201" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">D</text>
+<rect x="203" y="145" width="194" height="136" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="217" cy="159" r="8" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<text x="217" y="162.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="230" y="163" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">곧바로 A가 또 필요하다</text>
+<rect x="215" y="217" width="28" height="32" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="229" y="237.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">D</text>
+<rect x="247" y="217" width="28" height="32" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="261" y="237.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">B</text>
+<rect x="279" y="217" width="28" height="32" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="293" y="237.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">C</text>
+<rect x="211" y="251" width="100" height="6" rx="2" class="cf-ln cs-mut" fill="#dfe0ea" stroke="#5a5975" stroke-width="1"/>
+<text x="261" y="273" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">책상 = 메모리</text>
+<rect x="335" y="179" width="54" height="78" rx="2" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8"/>
+<path d="M335 218 L389 218" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="362" y="273" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">책장 = 디스크</text>
+<rect x="341" y="185" width="18" height="28" rx="1" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="341" y="185" width="18" height="28" rx="1" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.4" fill-opacity="0.13"/>
+<text x="350" y="202.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">A</text>
+<rect x="365" y="185" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="374" y="202.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">E</text>
+<rect x="341" y="224" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="350" y="241.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">F</text>
+<rect x="365" y="224" width="18" height="28" rx="1" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.4"/>
+<text x="374" y="241.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">G</text>
+<circle cx="301" cy="189" r="4.9" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<path d="M292.6 208.6 Q292.6 196 301 196 Q309.4 196 309.4 208.6 Z" class="cf-bd" fill="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M312 199 L332 199" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-swap-concept-desk-abd)"/>
+<text x="251" y="203" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">책장으로</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 340" role="img" aria-label="코어 안의 레지스터와 캐시, 메모리의 기록 A와 기록 B를 네 단계로 그렸다. 1 레지스터와 캐시가 모두 A의 값이다. 2 레지스터 값이 기록 A로 내려간다. 3 기록 B의 값이 레지스터로 올라오지만 캐시는 아직 A의 사진이다. 4 캐시가 조금씩 B의 사진으로 바뀌며 캐시 미스가 난다"><defs><marker id="os-switch-core-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="os-switch-core-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="4" y="4" width="194" height="163" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="31" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">A가 돌고 있다</text>
+<rect x="12" y="34" width="178" height="68" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="20" y="48" text-anchor="start" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">코어</text>
+<rect x="20" y="57" width="64" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="52" y="72.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A의 값</text>
+<text x="52" y="95" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">레지스터</text>
+<rect x="94.5" y="57" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="105" y="72.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="115.5" y="57" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="126" y="72.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="136.5" y="57" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="147" y="72.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="157.5" y="57" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="168" y="72.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<text x="136" y="95" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">캐시: 사진</text>
+<rect x="21" y="127" width="62" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="52" y="141.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">기록 A</text>
+<rect x="97" y="127" width="62" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="128" y="141.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">기록 B</text>
+<text x="192" y="142" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">메모리</text>
+<rect x="203" y="4" width="194" height="163" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="217" cy="18" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="217" y="21.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="230" y="22" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">레지스터를 기록 A에 저장</text>
+<rect x="211" y="34" width="178" height="68" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="219" y="48" text-anchor="start" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">코어</text>
+<rect x="219" y="57" width="64" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="251" y="72.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A의 값</text>
+<text x="251" y="95" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">레지스터</text>
+<rect x="293.5" y="57" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="304" y="72.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="314.5" y="57" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="325" y="72.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="335.5" y="57" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="346" y="72.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="356.5" y="57" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.2"/>
+<text x="367" y="72.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<text x="335" y="95" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">캐시: 사진</text>
+<rect x="220" y="127" width="62" height="22" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="251" y="141.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">기록 A</text>
+<rect x="296" y="127" width="62" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="327" y="141.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">기록 B</text>
+<text x="391" y="142" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">메모리</text>
+<path d="M243 104 L243 125" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-core-arc)"/>
+<text x="391" y="118" text-anchor="end" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">캐시는 저장 안 함</text>
+<rect x="4" y="172" width="194" height="163" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="186" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="189.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="31" y="190" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">기록 B를 레지스터에 복원</text>
+<rect x="12" y="202" width="178" height="68" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="20" y="216" text-anchor="start" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">코어</text>
+<rect x="20" y="225" width="64" height="24" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="52" y="240.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">B의 값</text>
+<text x="52" y="263" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">레지스터</text>
+<rect x="94.5" y="225" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<text x="105" y="240.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="115.5" y="225" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<text x="126" y="240.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="136.5" y="225" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<text x="147" y="240.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="157.5" y="225" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<text x="168" y="240.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<text x="136" y="263" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">캐시: 사진</text>
+<rect x="21" y="295" width="62" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="52" y="309.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">기록 A</text>
+<rect x="97" y="295" width="62" height="22" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="128" y="309.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">기록 B</text>
+<text x="192" y="310" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">메모리</text>
+<path d="M112 294 L70 272" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-switch-core-asc)"/>
+<text x="192" y="286" text-anchor="end" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">캐시는 그대로</text>
+<rect x="203" y="172" width="194" height="163" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="217" cy="186" r="8" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<text x="217" y="189.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="230" y="190" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">캐시가 조금씩 B로 바뀐다</text>
+<rect x="211" y="202" width="178" height="68" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="219" y="216" text-anchor="start" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">코어</text>
+<rect x="219" y="225" width="64" height="24" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="251" y="240.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">B의 값</text>
+<text x="251" y="263" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">레지스터</text>
+<rect x="293.5" y="225" width="21" height="24" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="304" y="240.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">B</text>
+<rect x="314.5" y="225" width="21" height="24" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="325" y="240.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">B</text>
+<rect x="335.5" y="225" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<text x="346" y="240.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<rect x="356.5" y="225" width="21" height="24" rx="0" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+<text x="367" y="240.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">A</text>
+<text x="335" y="263" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">캐시: 사진</text>
+<rect x="220" y="295" width="62" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="251" y="309.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">기록 A</text>
+<rect x="296" y="295" width="62" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="327" y="309.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">기록 B</text>
+<text x="391" y="310" text-anchor="end" font-size="9.5" class="cf-mut" fill="#5a5975">메모리</text>
+<text x="391" y="286" text-anchor="end" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">없는 값마다 캐시 미스</text>
+</svg>

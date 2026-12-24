@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 246" role="img" aria-label="네 스레드가 지나가는 시간표. 위의 뮤텍스는 스레드 1, 2, 3, 4가 한 줄로 차례차례 지나가 네 칸이 걸린다. 아래의 자리 셋인 세마포어는 1, 2, 3이 나란히 지나가고 4가 뒤를 이어 두 칸이 걸린다"><defs><marker id="os-lock-concept-lanes-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker></defs>
+<rect x="4" y="4" width="392" height="84" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="24" text-anchor="start" font-size="11.5" font-weight="700" class="cf-rc" fill="#92400e">뮤텍스</text>
+<text x="14" y="60" text-anchor="start" font-size="10.5" class="cf-ink" fill="#1b1a3a">하나씩</text>
+<rect x="86" y="42" width="72" height="28" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="122" y="59.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">스레드 1</text>
+<rect x="160" y="42" width="72" height="28" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="196" y="59.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">스레드 2</text>
+<rect x="234" y="42" width="72" height="28" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="270" y="59.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">스레드 3</text>
+<rect x="308" y="42" width="72" height="28" rx="1" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="344" y="59.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">스레드 4</text>
+<rect x="4" y="94" width="392" height="118" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="114" text-anchor="start" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">세마포어</text>
+<text x="14" y="130" text-anchor="start" font-size="9.5" class="cf-mut" fill="#5a5975">자리 3</text>
+<text x="14" y="160" text-anchor="start" font-size="10.5" class="cf-ink" fill="#1b1a3a">셋씩</text>
+<rect x="86" y="108" width="72" height="28" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="122" y="125.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 1</text>
+<rect x="86" y="140" width="72" height="28" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="122" y="157.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 2</text>
+<rect x="86" y="172" width="72" height="28" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="122" y="189.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 3</text>
+<rect x="160" y="108" width="72" height="28" rx="1" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="196" y="125.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">스레드 4</text>
+<path d="M85 212 L85 218" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M159 212 L159 218" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233 212 L233 218" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M307 212 L307 218" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M381 212 L381 218" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M85 215 L394 215" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-lock-concept-lanes-amut)"/>
+<text x="122" y="234" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">1칸</text>
+<text x="196" y="234" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">2칸</text>
+<text x="270" y="234" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">3칸</text>
+<text x="344" y="234" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">4칸</text>
+</svg>

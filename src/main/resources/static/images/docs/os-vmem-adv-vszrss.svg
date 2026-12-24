@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 300" role="img" aria-label="왼쪽은 가상 메모리의 힙 10GB 상자로 맨 아래 1GB만 채워지고 9GB는 비어 있다. 오른쪽 실제 메모리에는 채워진 1GB만 여기저기 흩어진 프레임으로 이어진다. 빈 주소에서는 이어지는 화살표가 없다"><defs><marker id="os-vmem-adv-vszrss-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<text x="84" y="18" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">가상 메모리</text>
+<text x="312" y="18" text-anchor="middle" font-size="11" font-weight="700" class="cf-ink" fill="#1b1a3a">실제 메모리</text>
+<rect x="22" y="27" width="124" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="22" y="49" width="124" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="22" y="71" width="124" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="22" y="93" width="124" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="22" y="115" width="124" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="22" y="137" width="124" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="22" y="159" width="124" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="22" y="181" width="124" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="22" y="203" width="124" height="22" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="30.6924" y="108.55" width="106.615" height="12.6" rx="2" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<text x="84" y="118" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-mut" fill="#5a5975">아직 안 쓴 주소 9GB</text>
+<rect x="51.075" y="125.45" width="65.85" height="11.4" rx="2" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<text x="84" y="134" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">프레임이 없다</text>
+<rect x="22" y="227" width="31" height="28" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="53" y="227" width="31" height="28" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="84" y="227" width="31" height="28" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="115" y="227" width="31" height="28" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="84" y="270" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">쓴 주소 1GB</text>
+<rect x="228" y="27.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="270" y="27.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="312" y="27.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="354" y="27.5" width="42" height="27" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<rect x="228" y="54.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="270" y="54.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="312" y="54.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="354" y="54.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="228" y="81.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="270" y="81.5" width="42" height="27" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<rect x="312" y="81.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="354" y="81.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="228" y="108.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="270" y="108.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="312" y="108.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="354" y="108.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="228" y="135.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="270" y="135.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="312" y="135.5" width="42" height="27" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<rect x="354" y="135.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="228" y="162.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="270" y="162.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="312" y="162.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="354" y="162.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="228" y="189.5" width="42" height="27" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<rect x="270" y="189.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="312" y="189.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="354" y="189.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="228" y="216.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="270" y="216.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="312" y="216.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<rect x="354" y="216.5" width="42" height="27" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1"/>
+<path d="M130.5 234 L361 45" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-adv-vszrss-asc)"/>
+<path d="M68.5 234 L277 99" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-adv-vszrss-asc)"/>
+<path d="M99.5 234 L319 153" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-adv-vszrss-asc)"/>
+<path d="M37.5 234 L235 207" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#os-vmem-adv-vszrss-asc)"/>
+<text x="84" y="290" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">VSZ = 주소 전체</text>
+<text x="312" y="290" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">RSS = 채운 프레임만</text>
+</svg>
