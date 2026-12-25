@@ -155,6 +155,7 @@ public final class DocumentDraftValidator {
         checkHtmlTags(body, checks);
         checkLiteralAdjectives(body, checks);
         checkSectionOpeners(structure, checks);
+        checkTemplateSentences(body, checks);
         checkReferences(body, structure, checks);
         checkTopicBoxPresent(body, checks);
         checkImageFiles(body, checks);
@@ -783,13 +784,13 @@ public final class DocumentDraftValidator {
      * 기준이니 {@code raw}를 본다.
      */
     /**
-     * 절의 첫 줄이 <b>목록·표·코드·소제목</b>인지 — 그러면 다리 문장이 없는 것이다.
+     * 절의 첫 줄이 <b>목록·표·코드·소제목</b>인지 — 그러면 여는 문장이 없는 것이다.
      */
     private static final Pattern NOT_A_SENTENCE_OPENER =
             Pattern.compile("^(\\*\\*|#{3,}\\s|-\\s|\\*\\s|\\||```|\\d+\\.\\s|>\\s)");
 
     /**
-     * 다리 문장을 요구하지 <b>않는</b> 절 — 원래 목록이거나 표인 자리다.
+     * 여는 문장을 요구하지 <b>않는</b> 절 — 원래 목록이거나 표인 자리다.
      *
      * <p>「핵심 요약」과 각 편의 그다음 절은 글의 첫머리라 받을 앞 절이 없고,
      * 「용어 한눈에」는 표 자체가 내용이다. 여기에까지 문장을 요구하면 <b>프롬프트대로 잘 쓴
@@ -799,8 +800,9 @@ public final class DocumentDraftValidator {
     private static final Set<String> BRIDGE_EXEMPT_SECTIONS = Set.of(
             "핵심 요약", "바탕이 되는 개념", "이 글을 읽기 전에", "용어 한눈에");
 
-    /** 개념편 절은 "선행 개념 — 한 줄" 꼴이라 앞부분으로 가린다. 프롬프트가 두 절을 예외로 둔다 */
-    private static final List<String> BRIDGE_EXEMPT_PREFIXES = List.of("선행 개념", "참고 자료");
+    /** 개념편 절은 "선행 개념 — 한 줄" 꼴이라 앞부분으로 가린다. 프롬프트가 이 절들을 예외로 둔다 */
+    private static final List<String> BRIDGE_EXEMPT_PREFIXES = List.of(
+            "선행 개념", "역할과 한계", "이해 점검", "이어지는 질문", "참고 자료");
 
     private record Section(String raw, String masked) {
     }
@@ -908,6 +910,9 @@ public final class DocumentDraftValidator {
     /**
      * 각 {@code ## } 절이 <b>문장 하나로 시작하는지</b> — 2026-09-16.
      *
+     * <p>앞 절과 잇는 문장을 요구했더니 "~가 궁금해진다"가 절마다 되풀이됐다(SR #253).
+     * 지금은 본론 문장이면 되고, 틀 문장은 {@link #checkTemplateSentences}가 따로 알린다.
+     *
      * <h2>왜 이걸 세는가</h2>
      *
      * <p>사용자 지적은 "절과 절 사이가 툭툭 끊긴다. 절 여섯 개가 한 글이 아니라 여섯 개의
@@ -956,9 +961,37 @@ public final class DocumentDraftValidator {
                 continue;
             }
             checks.add(DraftCheck.warning(
-                    "'## %s'가 목록·표로 곧장 시작합니다. 문장으로 시작해 앞 절과 이어 주세요 — "
-                            .formatted(heading)
-                            + "앞에서 밝혀진 것 때문에 지금 무엇이 문제가 되는지를 한 문장으로."));
+                    "'## %s'가 목록·표로 곧장 시작합니다. 본론을 말하는 문장으로 시작해 주세요."
+                            .formatted(heading)));
+        }
+    }
+
+    /** 그림 바로 앞의 "아래는 ~를 그린 것이다", 바로 뒤의 "~를 보면 된다". 그림 옆이 아니면 뜻이 있는 문장일 수 있다 */
+    private static final Pattern FIGURE_GUIDE = Pattern.compile(
+            "(?m)^((?:아래|다음)[^\\n]*(?:것이다|그림이다)\\.|[^\\n]*(?:그림으로 놓으면|그리면) (?:아래와 같다|다음과 같다|이렇다)\\.)\\n\\s*\\n(?=!\\[|```mermaid)"
+                    + "|^(?:!\\[[^\\n]*|```)\\n\\s*\\n([^\\n]*보면 된다\\.)$");
+
+    /** 절 첫 문단이 예고나 물음이다. 이해 점검의 질문은 ### 소제목이라 걸리지 않는다 */
+    private static final Pattern TEMPLATE_OPENER = Pattern.compile(
+            "(?m)^##\\s[^\\n]*\\n\\s*\\n(여기까지 읽었다면[^\\n]*|(?![#>|\\-])[^\\n]*(?:궁금해진다\\.|차례다\\.|[까가]\\?)[^\\n]*)$");
+
+    /** 프롬프트와 윤문이 놓친 틀 문장을 검수자에게 알린다(SR #253). 읽기의 문제라 승인은 막지 않는다. */
+    private static void checkTemplateSentences(String body, List<DraftCheck> checks) {
+        List<String> found = new ArrayList<>();
+        Matcher guide = FIGURE_GUIDE.matcher(body);
+        while (guide.find()) {
+            found.add(guide.group(1) != null ? guide.group(1) : guide.group(2));
+        }
+        Matcher opener = TEMPLATE_OPENER.matcher(body);
+        while (opener.find()) {
+            found.add(opener.group(1));
+        }
+        if (body.contains("비유로 말하면")) {
+            found.add("비유로 말하면");
+        }
+        if (!found.isEmpty()) {
+            checks.add(DraftCheck.warning("틀에 박힌 문장이 %d곳 있습니다. 빼거나 본론으로 바꿔 주세요: %s"
+                    .formatted(found.size(), String.join(" / ", found))));
         }
     }
 

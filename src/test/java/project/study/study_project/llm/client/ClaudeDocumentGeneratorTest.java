@@ -1078,16 +1078,18 @@ class ClaudeDocumentGeneratorTest {
      * 예고·되풀이에 그대로 걸린다. 두 규칙이 서로를 무효로 만드는 자리라 못 박아 둔다.
      */
     @Test
-    @DisplayName("절을 문장으로 시작하라는 지시가 두 편에 모두 실린다 — 목록이 곧장 시작하면 다리가 들어설 칸이 없다")
-    void bothPromptsRequireABridgeSentencePerSection() {
-        for (String prompt : List.of(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT,
-                ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT)) {
+    @DisplayName("절을 본론 문장으로 열라는 지시가 세 편에 모두 실린다 — 잇는 문장을 시켰더니 예고가 절마다 되풀이됐다(SR #253)")
+    void promptsOpenSectionsWithTheMainPoint() {
+        for (String prompt : List.of(ClaudeDocumentGenerator.CONCEPT_SYSTEM_PROMPT,
+                ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT, ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT)) {
             assertThat(prompt)
                     .as("자리를 요구하지 않으면 굵은 항목이 절 첫 줄부터 시작한다")
-                    .contains("[절과 절을 잇는다]")
-                    .contains("목록·표·코드가 아니라 문장 하나로 시작한다")
-                    .as("요약을 시키면 [덜어낼 것]의 예고·되풀이와 정면으로 부딪친다")
-                    .contains("앞 절을 요약하지 마라");
+                    .contains("[절을 여는 문장]")
+                    .contains("본론을 말하는 문장으로 시작한다")
+                    .contains("앞 절을 요약하거나, 다음에 할 일을 예고하거나, 물음을 던지며 열지 마라")
+                    .as("그림마다 안내 문장이 붙어 같은 말이 되풀이됐다(SR #253)")
+                    .contains("그림 앞뒤에 안내 문장을 붙이지 마라")
+                    .doesNotContain("바로 뒤에 어디를 봐야 하는지 한 줄");
         }
     }
 
