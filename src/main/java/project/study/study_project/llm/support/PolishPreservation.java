@@ -84,8 +84,8 @@ public final class PolishPreservation {
         // 순서와 횟수는 보지 않는다. 문장을 끊으며 주어로 한 번 더 쓰는 일이 잦고(`HEAD`는 …), 빠지거나 생긴 글자만 사고다
         compareList(out, "백틱 안 글자", distinct(all(INLINE_CODE, proseBefore)), distinct(all(INLINE_CODE, proseAfter)));
 
-        int possibleBefore = count(proseBefore, "수 있") + count(proseBefore, "수도 있");
-        int possibleAfter = count(proseAfter, "수 있") + count(proseAfter, "수도 있");
+        int possibleBefore = possibilities(proseBefore);
+        int possibleAfter = possibilities(proseAfter);
         if (possibleAfter < possibleBefore * (1 - POSSIBILITY_MAX_DROP)) {
             out.add("가능 표현(수 있다)이 너무 많이 줄었습니다: %d → %d".formatted(possibleBefore, possibleAfter));
         }
@@ -98,6 +98,11 @@ public final class PolishPreservation {
             }
         }
         return out;
+    }
+
+    /** "~라는 것을 알 수 있다"는 가능성이 아니라 군말이라 세지 않는다. 세면 이 말을 뺀 덩어리가 원고로 돌아간다 */
+    private static int possibilities(String s) {
+        return count(s, "수 있") + count(s, "수도 있") - count(s, "알 수 있");
     }
 
     private static String firstLine(String s) {

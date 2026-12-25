@@ -1155,16 +1155,16 @@ class ClaudeDocumentGeneratorTest {
     void answerStyleRulesLiveInThePolishPrompt() {
         assertThat(ClaudeDocumentPolisher.SYSTEM_PROMPT)
                 .as("번역투 — 문서에 13건 나왔다")
-                .contains("\"~에 대해/~에 대한\"")
+                .contains("\"~에 대해\"")
                 .as("형식명사 — 문서에 31건 나왔다(~하는 것 21, 것이다 10)")
-                .contains("\"~하는 것\"")
+                .contains("\"~하는 것이다\"")
                 .as("가능 표현 남발 — 문서에 16건 나왔다")
                 .contains("\"~할 수 있다\" 남발")
                 .as("줄표는 문장 끝에서만 — 문장 가운데를 끊는 정의가 문장을 가장 길게 만든다")
-                .contains("줄표는 문장 끝에서만 쓴다");
+                .contains("줄표로 문장 가운데를 끊지 않는다");
         for (String prompt : List.of(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT,
                 ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT)) {
-            assertThat(prompt).doesNotContain("\"~에 대해/~에 대한\"").doesNotContain("\"~할 수 있다\" 남발");
+            assertThat(prompt).doesNotContain("\"~에 대해\"").doesNotContain("\"~할 수 있다\" 남발");
         }
     }
 
@@ -1275,8 +1275,8 @@ class ClaudeDocumentGeneratorTest {
     void bothPromptsFixHowItemsRender() {
         assertThat(ClaudeDocumentPolisher.SYSTEM_PROMPT)
                 .as("줄바꿈 다듬기는 교정 교열이 맡는다(2026-11-18)")
-                .contains("굵은 글씨 한 줄 바로 아래에 본문을 붙여 쓰지 마라")
-                .contains("한 문단에는 이야기 하나만 담는다");
+                .contains("굵은 글씨 한 줄 바로 아래에 본문을 붙여 쓰지 않는다")
+                .contains("한 문단에는 이야기 하나만 담고");
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
                 .contains("[강조와 줄바꿈]")
                 .as("항목 이름을 소제목으로 다는 일은 구조라 생성에 남는다")

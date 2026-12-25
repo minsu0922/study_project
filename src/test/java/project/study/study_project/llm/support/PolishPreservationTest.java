@@ -210,4 +210,12 @@ class PolishPreservationTest {
     void conditionWordsAreFifteen() {
         assertThat(PolishPreservation.CONDITION_WORDS).hasSize(15).doesNotContain("경우");
     }
+
+    @Test
+    @DisplayName("\"알 수 있다\"를 빼는 것은 통과하고, 가능성을 단정으로 바꾸는 것은 막는다")
+    void droppingYouCanSeeIsNotLosingPossibility() {
+        assertThat(PolishPreservation.contentDifferences("횟수만 달라진다는 것을 알 수 있다.", "횟수만 달라진다.")).isEmpty();
+        assertThat(PolishPreservation.contentDifferences("오래된 값을 돌려줄 수 있다.", "오래된 값을 돌려준다."))
+                .singleElement().asString().contains("가능 표현");
+    }
 }
