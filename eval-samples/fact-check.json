@@ -334,6 +334,96 @@
           ]
         }
       ]
+    },
+    {
+      "id": "http-cache-conditions",
+      "document": "eval-samples/documents/2026-12-12-httpcache.json",
+      "edition": "BEGINNER",
+      "planted": [
+        {
+          "id": "condition-kept-until-expiry",
+          "kind": "FACT_ERROR",
+          "level": "condition",
+          "find": "사용자의 컴퓨터에 자리를 마련해 두고, 파일을 주소와 함께 저장한다.",
+          "replace": "사용자의 컴퓨터에 자리를 마련해 두고, 파일을 주소와 함께 저장한다. 이렇게 저장한 파일은 서버가 정한 기간이 끝날 때까지 반드시 남아 있다."
+        },
+        {
+          "id": "only-way-rename",
+          "kind": "FACT_ERROR",
+          "level": "only",
+          "find": "많이 쓰는 방법은 기간을 줄이지 않고 파일 이름을 바꾸는 것이다.",
+          "replace": "옛 파일이 보이지 않게 하는 방법은 파일 이름을 바꾸는 것뿐이다."
+        },
+        {
+          "id": "misread-curl-head",
+          "kind": "FACT_ERROR",
+          "level": "misread",
+          "find": "# -I: 본문 없이 응답 헤더만 받아 본다",
+          "replace": "# -I: 본문까지 모두 받은 다음 헤더만 골라 보여 준다"
+        },
+        {
+          "id": "arithmetic-150gb",
+          "kind": "INTERNAL_MISMATCH",
+          "level": "count",
+          "find": "5만 번 몫의 3MB, 곧 150GB를",
+          "replace": "5만 번 몫의 3MB, 곧 15GB를"
+        },
+        {
+          "id": "count-two-rules",
+          "kind": "INTERNAL_MISMATCH",
+          "level": "count",
+          "find": "4. 서버에 두 규칙을 적는다.",
+          "replace": "4. 서버에 세 규칙을 적는다."
+        }
+      ]
+    },
+    {
+      "id": "race-condition-conditions",
+      "document": "eval-samples/documents/2026-12-25.json",
+      "edition": "ADVANCED",
+      "planted": [
+        {
+          "id": "condition-test-proves",
+          "kind": "FACT_ERROR",
+          "level": "condition",
+          "find": "성공한 주문 수가 재고와 같은지 본다.",
+          "replace": "성공한 주문 수가 재고와 같으면 이 코드에는 틈이 없다고 믿어도 된다."
+        }
+      ],
+      "known": [
+        {
+          "id": "count-three-items",
+          "kind": "INTERNAL_MISMATCH",
+          "note": "바로 아래 목록은 네 항목이다. 2026-12-25 새 기준 시험에서 찾았다",
+          "quotes": [
+            "코드를 위에서부터 읽으며 세 가지를 표시한다"
+          ]
+        },
+        {
+          "id": "only-way-atomic",
+          "kind": "FACT_ERROR",
+          "note": "락으로 확인부터 행동까지 감싸도 틈이 사라진다",
+          "quotes": [
+            "없애려면 확인과 행동이 한 번에 끝나는 연산 하나로 합쳐져야 한다"
+          ]
+        },
+        {
+          "id": "two-orders-but-eight",
+          "kind": "INTERNAL_MISMATCH",
+          "note": "50켤레에 57건이면 마지막 한 켤레에 몰린 주문은 8건이다",
+          "quotes": [
+            "마지막 한 켤레에 주문 두 건이 남았다"
+          ]
+        },
+        {
+          "id": "average-means-always",
+          "kind": "FACT_ERROR",
+          "note": "평균 1건이어도 겹치지 않을 때가 있다. \"늘\"이 아니다",
+          "quotes": [
+            "1건을 넘으면 겹치는 일이 늘 생긴다"
+          ]
+        }
+      ]
     }
   ]
 }
