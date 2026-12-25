@@ -458,6 +458,30 @@ class DocumentDraftValidatorTest {
     }
 
     @Test
+    @DisplayName("그림 안내·절 예고·물음으로 여는 절·'비유로 말하면'은 틀 문장으로 알린다(SR #253)")
+    void warnsOnTemplateSentences() {
+        for (String template : List.of(
+                "아래는 창구를 그린 것이다.\n\n![창구](/images/docs/x.svg)",
+                "![창구](/images/docs/x.svg)\n\n손님이 창구로 가는 곳을 보면 된다.",
+                "```mermaid\nflowchart LR\n```\n\n손님이 창구로 가는 곳을 보면 된다.",
+                "## 덧붙임\n\n창구를 알았으니 이제 길이 궁금해진다.",
+                "## 덧붙임\n\n그렇다면 왜 창구를 거칠까? 답은 은행에 있다.",
+                "비유로 말하면, 프로그램은 손님이다.")) {
+            assertThat(DocumentDraftValidator.validate(TITLE, "cache-strategy", advancedBody(TITLE) + "\n\n" + template + "\n"))
+                    .as(template)
+                    .anyMatch(c -> c.message().contains("틀에 박힌 문장") && c.severity() == DraftCheck.Severity.WARNING);
+        }
+    }
+
+    @Test
+    @DisplayName("그림 옆이 아닌 '보면 된다'와 절 가운데의 물음은 틀 문장이 아니다")
+    void ordinarySentencesAreNotTemplates() {
+        String body = advancedBody(TITLE) + "\n\n## 덧붙임\n\n로그 한 줄이면 충분하다.\n\n왜 그럴까? 시각만 보면 된다.\n";
+        assertThat(DocumentDraftValidator.validate(TITLE, "cache-strategy", body))
+                .extracting(DraftCheck::message).noneMatch(m -> m.contains("틀에 박힌 문장"));
+    }
+
+    @Test
     @DisplayName("절이 문장으로 시작하면 조용하다")
     void silentWhenSectionStartsWithASentence() {
         assertThat(DocumentDraftValidator.validate(TITLE, "cache-strategy", advancedBody(TITLE)))
