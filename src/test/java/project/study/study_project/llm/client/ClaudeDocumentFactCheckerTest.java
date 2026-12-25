@@ -79,4 +79,12 @@ class ClaudeDocumentFactCheckerTest {
         assertThat(ClaudeDocumentFactChecker.SYSTEM_PROMPT)
                 .contains("FACT_ERROR", "INTERNAL_MISMATCH", "글자 그대로 복사", "빈 목록");
     }
+
+    @Test
+    @DisplayName("조건 빠진 단정은 찾되, 문서 어디에든 조건이 있으면 넘어가게 한다 — 헛경보도 승인을 막는다")
+    void promptAsksForOverclaimsWithGuard() {
+        assertThat(ClaudeDocumentFactChecker.SYSTEM_PROMPT)
+                .contains("조건이 빠진 보장", "하나뿐이라는 단정", "실제 항목 수를 센다")
+                .contains("문서 어디에도 그 조건이 없다", "문장이 지금 그대로 참이면 적지 않는다");
+    }
 }
