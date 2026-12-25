@@ -7,7 +7,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static project.study.study_project.llm.support.PolishPreservation.differences;
 
 /**
- * 윤문 전후 대조 — 하나라도 다르면 배치가 그 편의 원본을 쓴다(설계 2026-11-18 "보존 대조").
+ * 교정 교열 전후 대조 — 하나라도 다르면 배치가 그 편의 원본을 쓴다(설계 2026-11-18 "보존 대조").
  */
 class PolishPreservationTest {
 
@@ -74,7 +74,7 @@ class PolishPreservationTest {
     @Test
     @DisplayName("앞에 안내문을 붙인 응답은 첫 줄 대조에서 걸린다")
     void prefacedResponseFails() {
-        assertThat(differences(ORIGINAL, "다음은 윤문본입니다.\n\n" + ORIGINAL))
+        assertThat(differences(ORIGINAL, "다음은 교정본입니다.\n\n" + ORIGINAL))
                 .anySatisfy(d -> assertThat(d).contains("첫 줄"));
     }
 
@@ -164,7 +164,7 @@ class PolishPreservationTest {
     }
 
     @Test
-    @DisplayName("끊은 문장의 주어로 백틱 글자를 한 번 더 쓰는 것은 통과한다 — 2026-11-19 `HEAD` 59→60개로 윤문본이 버려졌다")
+    @DisplayName("끊은 문장의 주어로 백틱 글자를 한 번 더 쓰는 것은 통과한다 — 2026-11-19 `HEAD` 59→60개로 교정본이 버려졌다")
     void repeatedInlineCodeAsSubjectPasses() {
         String polished = HEDGED.replace("가까이 두는 `저장소`다.", "가까이 두는 `저장소`다. `저장소`는 작다.");
         assertThat(differences(HEDGED, polished)).noneSatisfy(d -> assertThat(d).contains("백틱"));

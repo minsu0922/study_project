@@ -343,14 +343,14 @@ final class BatchOptions {
     }
 
     /**
-     * 문서 윤문 단계를 켤지({@code llm.generation.polish-enabled}). {@code batch-enabled}와 달리 키가 없으면 끈다.
+     * 문서 교정 교열 단계를 켤지({@code llm.generation.polish-enabled}). {@code batch-enabled}와 달리 키가 없으면 끈다.
      * 평가(evalPolish)로 효과를 보기 전에 저절로 켜지면 요금과 문서가 함께 바뀐다.
      */
     static boolean polishEnabled(Map<String, Object> generation) {
         return Boolean.TRUE.equals(generation.get("polish-enabled"));
     }
 
-    /** 독자 점검 단계를 켤지({@code llm.generation.reader-check-enabled}). 윤문과 같이 키가 없으면 끈다. */
+    /** 독자 점검 단계를 켤지({@code llm.generation.reader-check-enabled}). 교정 교열과 같이 키가 없으면 끈다. */
     static boolean readerCheckEnabled(Map<String, Object> generation) {
         return Boolean.TRUE.equals(generation.get("reader-check-enabled"));
     }

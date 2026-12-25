@@ -6,7 +6,7 @@ import project.study.study_project.llm.client.ReaderFinding;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** 제안으로 고치면 안 되는 자리 — 윤문의 「건드리지 않는 것」과 같다. */
+/** 제안으로 고치면 안 되는 자리 — 교정 교열의 「건드리지 않는 것」과 같다. */
 class SuggestionZonesTest {
 
     private static final String MD = """

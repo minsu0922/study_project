@@ -3,7 +3,7 @@ package project.study.study_project.llm.support;
 import project.study.study_project.llm.client.ReaderFinding;
 
 /**
- * 독자 점검 제안으로 고치면 안 되는 자리 — 윤문 프롬프트의 「건드리지 않는 것」과 같다.
+ * 독자 점검 제안으로 고치면 안 되는 자리 — 교정 교열 프롬프트의 「건드리지 않는 것」과 같다.
  * 제목·코드·그림·인용 상자·표·용어 정의 줄 앞부분은 형식이나 사람이 쓴 글이라, 제안 수락으로 바꾸면
  * 검수자가 모르는 사이 형식이 깨진다.
  */

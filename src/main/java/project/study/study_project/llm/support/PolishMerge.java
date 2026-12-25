@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * 윤문본을 본문 덩어리마다 받거나 원고로 두려고 문서를 나누고 다시 잇는다.
+ * 교정본을 본문 덩어리마다 받거나 원고로 두려고 문서를 나누고 다시 잇는다.
  *
- * <p>경계는 윤문이 바꾸면 안 되는 줄이다: 소제목, 코드 블록, 인용 상자(「글의 주제」·결론 상자).
- * 이 줄들이 원고와 같으면 그 사이 본문 덩어리끼리 짝이 정해진다. 윤문이 문단을 나누거나
+ * <p>경계는 교정 교열이 바꾸면 안 되는 줄이다: 소제목, 코드 블록, 인용 상자(「글의 주제」·결론 상자).
+ * 이 줄들이 원고와 같으면 그 사이 본문 덩어리끼리 짝이 정해진다. 교정 교열이 문단을 나누거나
  * 합쳐도 경계 줄은 움직이지 않아서, 문단 개수로 짝을 맞추는 방법보다 어긋나지 않는다.
  */
 public final class PolishMerge {
@@ -121,7 +121,7 @@ public final class PolishMerge {
         return lines.stream().filter(l -> l.stripLeading().startsWith(head)).count();
     }
 
-    /** {@code use[i]}가 참인 덩어리는 윤문본, 거짓인 덩어리는 원고로 잇는다. 경계 줄은 원고 것을 쓴다 */
+    /** {@code use[i]}가 참인 덩어리는 교정본, 거짓인 덩어리는 원고로 잇는다. 경계 줄은 원고 것을 쓴다 */
     public static String assemble(Parts original, Parts polished, boolean[] use) {
         List<String> lines = new ArrayList<>();
         for (int i = 0; i < original.prose().size(); i++) {

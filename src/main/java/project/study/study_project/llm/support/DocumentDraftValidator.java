@@ -975,7 +975,7 @@ public final class DocumentDraftValidator {
     private static final Pattern TEMPLATE_OPENER = Pattern.compile(
             "(?m)^##\\s[^\\n]*\\n\\s*\\n(여기까지 읽었다면[^\\n]*|(?![#>|\\-])[^\\n]*(?:궁금해진다\\.|차례다\\.|[까가]\\?)[^\\n]*)$");
 
-    /** 프롬프트와 윤문이 놓친 틀 문장을 검수자에게 알린다(SR #253). 읽기의 문제라 승인은 막지 않는다. */
+    /** 프롬프트와 교정 교열이 놓친 틀 문장을 검수자에게 알린다(SR #253). 읽기의 문제라 승인은 막지 않는다. */
     private static void checkTemplateSentences(String body, List<DraftCheck> checks) {
         List<String> found = new ArrayList<>();
         Matcher guide = FIGURE_GUIDE.matcher(body);
@@ -1030,7 +1030,7 @@ public final class DocumentDraftValidator {
                     + "|뜨거운\\s+(?:키|데이터|행|파티션)"
                     + "|상한\\s+(?:데이터|값|캐시|읽기))");
 
-    /** 윤문이 놓친 직역 꾸밈말을 검수자에게 알린다(2026-11-25). 코드 속 문자열은 보지 않는다. */
+    /** 교정 교열이 놓친 직역 꾸밈말을 검수자에게 알린다(2026-11-25). 코드 속 문자열은 보지 않는다. */
     private static void checkLiteralAdjectives(String body, List<DraftCheck> checks) {
         String prose = INLINE_CODE.matcher(FENCED_CODE.matcher(body).replaceAll("")).replaceAll("");
         Matcher m = LITERAL_ADJECTIVE.matcher(prose);

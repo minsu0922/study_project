@@ -9,16 +9,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 윤문 전후에 내용이 그대로인지 코드로 대조한다(설계 docs/ai-content/15-llm-concept-documents.md 8절).
+ * 교정 교열 전후에 내용이 그대로인지 코드로 대조한다(설계 docs/ai-content/15-llm-concept-documents.md 8절).
  *
- * <p>윤문은 문장만 고치는 단계라, 여기 항목이 달라진 본문 덩어리는 원고로 둔다({@link PolishMerge}).
+ * <p>교정 교열은 문장만 고치는 단계라, 여기 항목이 달라진 본문 덩어리는 원고로 둔다({@link PolishMerge}).
  * 사실 검수는 "틀린 말"만 잡고 "빠진 말"은 못 잡아서 이 대조가 따로 있다.
  */
 public final class PolishPreservation {
 
     /**
      * 빠지면 참이지만 과장된 문장이 되는 정도 부사(사용자 확정 2026-11-18). "경우"는 넣지 않는다 —
-     * 글쓰기 규칙이 "~하는 경우"를 "~하면"으로 바꾸게 해서, 넣으면 윤문이 자주 원본으로 돌아간다.
+     * 글쓰기 규칙이 "~하는 경우"를 "~하면"으로 바꾸게 해서, 넣으면 교정 교열이 자주 원본으로 돌아간다.
      */
     public static final List<String> CONDITION_WORDS = List.of(
             "기본적으로", "대부분", "대개", "보통", "주로", "흔히", "일반적으로", "거의",
@@ -26,7 +26,7 @@ public final class PolishPreservation {
 
     /**
      * 가능 표현("수 있"·"수도 있")이 이 비율보다 많이 줄면 원본을 쓴다(사용자 확정 2026-11-18, 예시 값 30%).
-     * 윤문이 남발을 덜어내는 것은 허용하되, 가능성을 단정으로 바꿔 사실을 과장하는 것은 막는다.
+     * 교정 교열이 남발을 덜어내는 것은 허용하되, 가능성을 단정으로 바꿔 사실을 과장하는 것은 막는다.
      */
     static final double POSSIBILITY_MAX_DROP = 0.3;
 

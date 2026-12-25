@@ -14,7 +14,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** 문서 윤문 호출기 — 실제 API 대신 가짜 전송기로 요청 모양과 응답 처리를 본다. */
+/** 문서 교정 교열 호출기 — 실제 API 대신 가짜 전송기로 요청 모양과 응답 처리를 본다. */
 class ClaudeDocumentPolisherTest {
 
     private static final String BODY = "# 이름 풀이\n\n## 무엇인가\n\n리졸버는 대신 묻는 서버다.\n";
@@ -71,7 +71,7 @@ class ClaudeDocumentPolisherTest {
     }
 
     @Test
-    @DisplayName("요청은 64,000토큰이고 사고를 켜지 않으며 윤문 프롬프트를 싣는다")
+    @DisplayName("요청은 64,000토큰이고 사고를 켜지 않으며 교정 교열 프롬프트를 싣는다")
     void requestShape() {
         Fake fake = install(reply(BODY, false));
 
@@ -125,29 +125,29 @@ class ClaudeDocumentPolisherTest {
     }
 
     @Test
-    @DisplayName("비용 요약에 어느 편의 윤문인지 남긴다")
+    @DisplayName("비용 요약에 어느 편의 교정 교열인지 남긴다")
     void ledgerLabelNamesEdition() {
         install(reply(BODY, false));
 
         new ClaudeDocumentPolisher("claude-opus-5-5").polish("이름 풀이", BODY, DocumentEdition.ADVANCED);
 
         assertThat(ClaudeCalls.ledger()).singleElement()
-                .satisfies(u -> assertThat(u.label()).isEqualTo("문서 윤문(" + DocumentEdition.ADVANCED.getDisplayName() + ")"));
+                .satisfies(u -> assertThat(u.label()).isEqualTo("문서 교정 교열(" + DocumentEdition.ADVANCED.getDisplayName() + ")"));
     }
 
     @Test
-    @DisplayName("윤문 프롬프트가 다섯 묶음 기준과 건드리지 않을 목록을 싣는다")
+    @DisplayName("교정 교열 프롬프트가 다섯 묶음 기준과 건드리지 않을 목록을 싣는다")
     void promptCarriesTheFiveBundles() {
         assertThat(ClaudeDocumentPolisher.SYSTEM_PROMPT)
                 .contains("내용은 그대로, 문장만 고친다")
                 .as("A 번역투·흐린 말").contains("\"~에 대해/~에 대한\"").contains("\"~하는 것\"").contains("\"~할 수 있다\" 남발")
                 .as("전역 문체 기준에서 옮긴 세 줄(2026-11-19)")
                 .contains("\"~하는 경우\", \"~로 인해\", \"~에 의해\"").contains("대명사 \"이는\"").contains("일상 외래어")
-                .as("고친 문장이 \"~보자\", \"~하자\"로 끝났다(2026-11-19 HTTP 시험 윤문). 고친 문장은 평서문으로 끝낸다")
+                .as("고친 문장이 \"~보자\", \"~하자\"로 끝났다(2026-11-19 HTTP 시험 교정 교열). 고친 문장은 평서문으로 끝낸다")
                 .contains("청유형·명령형").contains("평서문으로 직접 쓴다").doesNotContain("한다고 하자\"처럼")
-                .as("알림말을 지워 비유가 실제 장면처럼 읽혔다(2026-11-19 TCP·HTTP 시험 윤문). 알림말은 지우지 않는다")
+                .as("알림말을 지워 비유가 실제 장면처럼 읽혔다(2026-11-19 TCP·HTTP 시험 교정 교열). 알림말은 지우지 않는다")
                 .contains("비유 문장은 비유임이 드러나야 한다").doesNotContain("비유 문장을 바로 쓴다")
-                .as("알림말을 문장 앞으로만 옮겨 \"~로 치면\"이 장면 앞에 붙었다(2026-11-19 쿠키 시험 윤문)")
+                .as("알림말을 문장 앞으로만 옮겨 \"~로 치면\"이 장면 앞에 붙었다(2026-11-19 쿠키 시험 교정 교열)")
                 .contains("알림말은 문장 앞에 와도, 끝에 와도 된다").contains("원고에 이미 알림말이 있으면 바꾸지 않는다")
                 .contains("\"~로 치면\"은 대상을 비유 속 자리에 짝지을 때만").contains("같은 알림말은 두 번까지")
                 .contains("이미 비유를 연 문단").doesNotContain("앞쪽 알림말로 옮긴다")
@@ -158,7 +158,7 @@ class ClaudeDocumentPolisherTest {
                 .as("B 군더더기").contains("정리하면").contains("신기할 일도 아니다").contains("이제 ~를 살펴보자")
                 .as("C 같은 틀 반복").contains("점을 보면 된다").contains("A가 아니라 B")
                 .as("D 문장 길이").contains("한 문장은 60자까지다")
-                .as("문단 쪼개기가 지나쳤다(2026-11-18 DNS 시험 윤문). 한 문장짜리 문단을 막는다")
+                .as("문단 쪼개기가 지나쳤다(2026-11-18 DNS 시험 교정 교열). 한 문장짜리 문단을 막는다")
                 .contains("원고에 없던 한 문장 문단을 새로 만들지 마라")
                 .as("원고의 한 문장 문단은 형식이 정한 자리일 수 있다(2026-11-19 프롬프트 대조)")
                 .contains("원고에 있던 한 문장 문단은 그대로 둔다")

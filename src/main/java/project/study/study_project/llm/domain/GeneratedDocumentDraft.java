@@ -102,7 +102,7 @@ public class GeneratedDocumentDraft {
     @Column(name = "reader_findings_json")
     private String readerFindingsJson;
 
-    /** 그 편의 윤문 결과 {@code PolishResults.Edition} JSON(V50). 윤문을 안 돌렸으면 {@code null}. 승인을 막지 않는다. */
+    /** 그 편의 교정 교열 결과 {@code PolishResults.Edition} JSON(V50). 교정 교열을 안 돌렸으면 {@code null}. 승인을 막지 않는다. */
     @JdbcTypeCode(SqlTypes.LONGVARCHAR)
     @Column(name = "polish_result_json")
     private String polishResultJson;
@@ -143,7 +143,7 @@ public class GeneratedDocumentDraft {
         this.topicId = topicId;
     }
 
-    /** 흡수할 때 배치 파일의 그 편 윤문 결과를 담는다. */
+    /** 흡수할 때 배치 파일의 그 편 교정 교열 결과를 담는다. */
     public void recordPolishResult(String polishResultJson) {
         this.polishResultJson = polishResultJson;
     }

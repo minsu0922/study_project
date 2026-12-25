@@ -201,7 +201,7 @@ public class DocumentImportService {
         return mine == null ? null : objectMapper.writeValueAsString(mine.stream().map(DraftReaderFinding::of).toList());
     }
 
-    /** 윤문 결과도 편별이다. 칸이 없거나 그 편 결과가 없으면 {@code null}(윤문 안 돌림) */
+    /** 교정 교열 결과도 편별이다. 칸이 없거나 그 편 결과가 없으면 {@code null}(교정 교열 안 돌림) */
     private String polishResultJsonOf(GeneratedDocumentFile parsed, DocumentEdition edition) throws IOException {
         if (parsed.polishResults() == null) {
             return null;

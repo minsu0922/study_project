@@ -7,7 +7,7 @@ import java.util.Arrays;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** 윤문본을 본문 덩어리마다 받으려고 문서를 경계 줄로 나누고 다시 잇는다(2026-11-26). */
+/** 교정본을 본문 덩어리마다 받으려고 문서를 경계 줄로 나누고 다시 잇는다(2026-11-26). */
 class PolishMergeTest {
 
     private static final String DOC = """
@@ -54,7 +54,7 @@ class PolishMergeTest {
     }
 
     @Test
-    @DisplayName("덩어리마다 윤문본과 원고를 골라 잇는다")
+    @DisplayName("덩어리마다 교정본과 원고를 골라 잇는다")
     void assemblesChosenProse() {
         String polished = DOC.replace("답을 300초 동안 저장한다.", "받은 답을 300초 동안 저장한다.")
                 .replace("| 리졸버 | 대신 묻는 서버 |", "| 리졸버 | 대신 물어 주는 서버 |");

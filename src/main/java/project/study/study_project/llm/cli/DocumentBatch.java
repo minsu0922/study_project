@@ -213,7 +213,7 @@ final class DocumentBatch {
             BatchReports.announce("> 개념편(%,d자) %s".formatted(concept.contentMd().length(), concept.slug()));
         }
 
-        // 윤문(설계 2026-11-18). 원본을 먼저 저장해 두었으므로 여기서 job이 죽어도 생성 요금은 남는다
+        // 교정 교열(설계 2026-11-18). 원본을 먼저 저장해 두었으므로 여기서 job이 죽어도 생성 요금은 남는다
         if (polishEnabled) {
             file = polishAndApply(outFile, file, model, brief);
             concept = file.conceptDocument();
@@ -221,7 +221,7 @@ final class DocumentBatch {
             advanced = file.advancedDocument();
         }
 
-        // 문제 쪽의 수확량 점검에 해당하는 자리다. 윤문 뒤에 두어 실제로 나가는 본문을 검사한다.
+        // 문제 쪽의 수확량 점검에 해당하는 자리다. 교정 교열 뒤에 두어 실제로 나가는 본문을 검사한다.
         // 검증이 <며칠 뒤 승인 화면에서만> 돌면 그 사이 이 문서로 사흘 치 문제가 만들어진다.
         if (concept != null) {
             BatchReports.reportDraftChecks(concept, date, brief.conceptTopicBox());
@@ -289,7 +289,7 @@ final class DocumentBatch {
     /**
      * 이미 입문편·심화편이 나간 주제에 개념편만 만든다(설계 2026-12-03 6.1 10번).
      * 대기열 차례를 쓰지 않고 사용 기록도 남기지 않는다. 개념편 제목·slug는 나간 입문편 것을 받는다.
-     * 윤문·사실 검수·독자 점검은 날짜 배치와 같은 설정을 따른다.
+     * 교정 교열·사실 검수·독자 점검은 날짜 배치와 같은 설정을 따른다.
      */
     static void generateConceptOnly(Map<String, String> opts, String model, DomainSettings settings,
                                     boolean polishEnabled, boolean readerCheckEnabled) throws Exception {
@@ -439,7 +439,7 @@ final class DocumentBatch {
         BatchReports.announce("✅ **%s %s 1편** — %s → `%s`%n%n> %s(%,d자) %s"
                 .formatted(date, name, picked.domain(), outFile, name, made.contentMd().length(), made.slug()));
 
-        // 윤문·검수는 새로 만든 편만 돈다. 옮겨 실은 편은 이미 검수를 마치고 나간 글이다
+        // 교정 교열·검수는 새로 만든 편만 돈다. 옮겨 실은 편은 이미 검수를 마치고 나간 글이다
         boolean isBeginner = edition == DocumentEdition.BEGINNER;
         if (polishEnabled) {
             BothEditions.Three<PolishOutcome> outcomes = PolishStep.polishAll(new ClaudeDocumentPolisher(model),
@@ -494,7 +494,7 @@ final class DocumentBatch {
         return found;
     }
 
-    /** 있는 편을 모두 윤문하고 채택한 본문을 파일에 싣는다. 요약 줄은 편마다 하나 */
+    /** 있는 편을 모두 교정 교열하고 채택한 본문을 파일에 싣는다. 요약 줄은 편마다 하나 */
     private static GeneratedDocumentFile polishAndApply(Path outFile, GeneratedDocumentFile file, String model,
                                                         TopicBrief brief) {
         BothEditions.Three<PolishOutcome> outcomes = PolishStep.polishAll(new ClaudeDocumentPolisher(model),
@@ -681,8 +681,8 @@ final class DocumentBatch {
     }
 
     /**
-     * 윤문 결과로 문서 파일을 바꿔 쓴다. 원본 칸에는 채택된 편의 원고만 넣는다.
-     * 두 편 다 원고로 둬도 결과 칸({@code polishResults})은 싣는다 — 검수함이 "윤문 안 됨"과 사유를 보여 준다.
+     * 교정 교열 결과로 문서 파일을 바꿔 쓴다. 원본 칸에는 채택된 편의 원고만 넣는다.
+     * 두 편 다 원고로 둬도 결과 칸({@code polishResults})은 싣는다 — 검수함이 "교정 교열 안 됨"과 사유를 보여 준다.
      * 쓰기에 실패하면 알리고 원고 파일을 그대로 쓴다 — 문제 배치가 그 파일을 읽는다.
      *
      * @return 이후 단계가 이어 쓸 파일 내용(사실 검수 지적이 이 위에 붙는다)
@@ -705,7 +705,7 @@ final class DocumentBatch {
                 new PolishResults(resultOf(b), resultOf(a), resultOf(c)));
         String error = replaceFile(outFile, polished);
         if (error != null) {
-            BatchReports.announce("⚠️ 윤문본을 파일에 싣지 못해 원고를 그대로 씁니다 (%s)".formatted(error));
+            BatchReports.announce("⚠️ 교정본을 파일에 싣지 못해 원고를 그대로 씁니다 (%s)".formatted(error));
             return file;
         }
         return polished;

@@ -78,7 +78,7 @@ class DocumentFactFindingsTest {
     }
 
     @Test
-    @DisplayName("윤문본과 원본을 함께 실은 파일이 엄격한 읽기로 왕복한다")
+    @DisplayName("교정본과 원본을 함께 실은 파일이 엄격한 읽기로 왕복한다")
     void polishedFileRoundTripsStrictly(@TempDir Path tmp) throws Exception {
         GeneratedDocumentFile polished = file().withPolished(
                 item("test-slug", "# 입문편\n\n## 무엇인가\n고친 정의.\n"), null,
@@ -114,7 +114,7 @@ class DocumentFactFindingsTest {
     }
 
     @Test
-    @DisplayName("윤문한 파일에 사실 검수 지적을 붙여도 원본 칸이 남는다")
+    @DisplayName("교정 교열한 파일에 사실 검수 지적을 붙여도 원본 칸이 남는다")
     void findingsKeepOriginals() {
         GeneratedDocumentFile polished = file().withPolished(
                 item("test-slug", "고친 본문"), null, item("test-slug", "원고"), null, null);
@@ -144,7 +144,7 @@ class DocumentFactFindingsTest {
     }
 
     @Test
-    @DisplayName("독자 점검을 실은 파일이 엄격한 읽기로 왕복하고, 사실 검수·윤문을 붙여도 칸이 남는다")
+    @DisplayName("독자 점검을 실은 파일이 엄격한 읽기로 왕복하고, 사실 검수·교정 교열을 붙여도 칸이 남는다")
     void readerFindingsRoundTripAndSurviveOtherSteps(@TempDir Path tmp) throws Exception {
         var reader = new project.study.study_project.llm.dto.ReaderFindings(List.of(READER), null);
         GeneratedDocumentFile file = file().withReaderFindings(reader);
@@ -162,9 +162,9 @@ class DocumentFactFindingsTest {
 
     private static BothEditions.Pair<PolishOutcome> outcomes(boolean beginnerApplied, boolean advancedApplied) {
         return new BothEditions.Pair<>(
-                beginnerApplied ? new PolishOutcome(item("test-slug", "입문 윤문"), true, null)
+                beginnerApplied ? new PolishOutcome(item("test-slug", "입문 교정 교열"), true, null)
                         : new PolishOutcome(item("test-slug", "입문 원고"), false, "수치가 다릅니다"),
-                advancedApplied ? new PolishOutcome(item("test-slug-advanced", "심화 윤문"), true, null)
+                advancedApplied ? new PolishOutcome(item("test-slug-advanced", "심화 교정 교열"), true, null)
                         : new PolishOutcome(item("test-slug-advanced", "심화 원고"), false, "수치가 다릅니다"));
     }
 
@@ -175,7 +175,7 @@ class DocumentFactFindingsTest {
     }
 
     @Test
-    @DisplayName("윤문본을 채택하면 파일 본문 칸에 윤문본, 원본 칸에 원고가 실린다")
+    @DisplayName("교정본을 채택하면 파일 본문 칸에 교정본, 원본 칸에 원고가 실린다")
     void appliedPolishIsWrittenWithOriginals(@TempDir Path tmp) throws Exception {
         Path out = write(tmp, twoEditions());
 
@@ -183,15 +183,15 @@ class DocumentFactFindingsTest {
 
         GeneratedDocumentFile read = readStrict(out);
         assertThat(read).isEqualTo(result);
-        assertThat(read.document().contentMd()).isEqualTo("입문 윤문");
+        assertThat(read.document().contentMd()).isEqualTo("입문 교정 교열");
         assertThat(read.originalDocument().contentMd()).isEqualTo("입문 원고");
-        assertThat(read.advancedDocument().contentMd()).isEqualTo("심화 윤문");
+        assertThat(read.advancedDocument().contentMd()).isEqualTo("심화 교정 교열");
         assertThat(read.originalAdvancedDocument().contentMd()).isEqualTo("심화 원고");
         assertThat(Files.exists(out.resolveSibling(out.getFileName() + ".tmp"))).isFalse();
     }
 
     @Test
-    @DisplayName("두 편 다 원본 유지면 본문·원본 칸은 그대로 두고 윤문 결과만 싣는다 — 검수함이 사유를 보여 준다")
+    @DisplayName("두 편 다 원본 유지면 본문·원본 칸은 그대로 두고 교정 교열 결과만 싣는다 — 검수함이 사유를 보여 준다")
     void nothingAppliedWritesOnlyResults(@TempDir Path tmp) throws Exception {
         Path out = write(tmp, twoEditions());
 
@@ -205,11 +205,11 @@ class DocumentFactFindingsTest {
     }
 
     @Test
-    @DisplayName("원고로 둔 곳이 있는 윤문 결과가 엄격한 읽기로 왕복하고, 사실 검수를 붙여도 남는다")
+    @DisplayName("원고로 둔 곳이 있는 교정 교열 결과가 엄격한 읽기로 왕복하고, 사실 검수를 붙여도 남는다")
     void polishResultsRoundTripAndSurviveFindings(@TempDir Path tmp) throws Exception {
         Path out = write(tmp, twoEditions());
         var outcomes = new BothEditions.Pair<>(
-                new PolishOutcome(item("test-slug", "입문 윤문"), true, null, List.of("수치가 다릅니다 (「## 무엇인가」 아래)")),
+                new PolishOutcome(item("test-slug", "입문 교정 교열"), true, null, List.of("수치가 다릅니다 (「## 무엇인가」 아래)")),
                 (PolishOutcome) null);
 
         GeneratedDocumentFile polished = DocumentBatch.applyPolish(out, twoEditions(), outcomes);
@@ -221,7 +221,7 @@ class DocumentFactFindingsTest {
     }
 
     @Test
-    @DisplayName("윤문 결과 칸이 없는 옛 문서 파일도 엄격한 읽기로 읽히고, 그 칸은 null이다")
+    @DisplayName("교정 교열 결과 칸이 없는 옛 문서 파일도 엄격한 읽기로 읽히고, 그 칸은 null이다")
     void oldFileWithoutPolishResultsStillReads(@TempDir Path tmp) throws Exception {
         Path out = write(tmp, file());
 
@@ -237,13 +237,13 @@ class DocumentFactFindingsTest {
         DocumentBatch.applyPolish(out, twoEditions(), outcomes(true, false));
 
         GeneratedDocumentFile read = readStrict(out);
-        assertThat(read.document().contentMd()).isEqualTo("입문 윤문");
+        assertThat(read.document().contentMd()).isEqualTo("입문 교정 교열");
         assertThat(read.advancedDocument().contentMd()).isEqualTo("심화 원고");
         assertThat(read.originalAdvancedDocument()).isNull();
     }
 
     @Test
-    @DisplayName("윤문한 파일에 사실 검수 지적을 붙여도 원본 칸이 파일에 남는다")
+    @DisplayName("교정 교열한 파일에 사실 검수 지적을 붙여도 원본 칸이 파일에 남는다")
     void findingsAfterPolishKeepOriginalsOnDisk(@TempDir Path tmp) throws Exception {
         Path out = write(tmp, twoEditions());
         GeneratedDocumentFile polished = DocumentBatch.applyPolish(out, twoEditions(), outcomes(true, false));
