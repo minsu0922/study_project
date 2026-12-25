@@ -10,6 +10,7 @@ import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
 import project.study.study_project.llm.client.ClaudeCalls.BatchState;
 import project.study.study_project.llm.client.ClaudeCalls.Raw;
+import project.study.study_project.llm.support.PolishPreservation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -161,40 +162,33 @@ class ClaudeDocumentPolisherTest {
     }
 
     @Test
-    @DisplayName("교정 교열 프롬프트가 다섯 묶음 기준과 건드리지 않을 목록을 싣는다")
-    void promptCarriesTheFiveBundles() {
+    @DisplayName("교정 교열 프롬프트가 여섯 원칙과 건드리지 않을 목록을 싣는다")
+    void promptCarriesTheSixPrinciples() {
         assertThat(ClaudeDocumentPolisher.SYSTEM_PROMPT)
                 .contains("내용은 그대로, 문장만 고친다")
-                .as("A 번역투·흐린 말").contains("\"~에 대해/~에 대한\"").contains("\"~하는 것\"").contains("\"~할 수 있다\" 남발")
-                .as("전역 문체 기준에서 옮긴 세 줄(2026-11-19)")
-                .contains("\"~하는 경우\", \"~로 인해\", \"~에 의해\"").contains("대명사 \"이는\"").contains("일상 외래어")
-                .as("고친 문장이 \"~보자\", \"~하자\"로 끝났다(2026-11-19 HTTP 시험 교정 교열). 고친 문장은 평서문으로 끝낸다")
-                .contains("청유형·명령형").contains("평서문으로 직접 쓴다").doesNotContain("한다고 하자\"처럼")
-                .as("알림말을 지워 비유가 실제 장면처럼 읽혔다(2026-11-19 TCP·HTTP 시험 교정 교열). 알림말은 지우지 않는다")
-                .contains("비유 문장은 비유임이 드러나야 한다").doesNotContain("비유 문장을 바로 쓴다")
-                .as("알림말을 문장 앞으로만 옮겨 \"~로 치면\"이 장면 앞에 붙었다(2026-11-19 쿠키 시험 교정 교열)")
-                .contains("알림말은 문장 앞에 와도, 끝에 와도 된다").contains("원고에 이미 알림말이 있으면 바꾸지 않는다")
-                .contains("\"~로 치면\"은 대상을 비유 속 자리에 짝지을 때만").contains("같은 알림말은 두 번까지")
-                .contains("이미 비유를 연 문단").doesNotContain("앞쪽 알림말로 옮긴다")
-                .as("되풀이를 허용한 절과 대사의 길이를 분명히 한다(2026-11-19 프롬프트 대조)")
-                .contains("「핵심 요약」, 「용어 한눈에」, 「정리」, 「심화편 정리」, 「한 줄로 정리하면」").contains("큰따옴표 안의 대사는 끊지 않는다")
-                .as("지시서 말 \"무대\"가 본문에 새었다(2026-10-05, 2026-11-23 데드락 심화편). 서비스 이름으로 바꾼다")
-                .contains("\"무대\": 원고를 쓴 모델의 지시서에만 있는 말이다").contains("서비스를 부르는 이름으로 바꾼다")
-                .as("B 군더더기").contains("정리하면").contains("신기할 일도 아니다").contains("이제 ~를 살펴보자")
-                .as("C 같은 틀 반복").contains("점을 보면 된다").contains("A가 아니라 B")
-                .as("D 문장 길이").contains("한 문장은 60자까지다")
-                .as("문단 쪼개기가 지나쳤다(2026-11-18 DNS 시험 교정 교열). 한 문장짜리 문단을 막는다")
-                .contains("원고에 없던 한 문장 문단을 새로 만들지 마라")
-                .as("원고의 한 문장 문단은 형식이 정한 자리일 수 있다(2026-11-19 프롬프트 대조)")
-                .contains("원고에 있던 한 문장 문단은 그대로 둔다")
-                .as("다리 문장이 지워지면 정의 줄이 꼬리표 목록에 붙는다")
-                .contains("형식이 정한 안내 문장은 지우지 않는다")
-                .as("예고 예시가 정의 목록 앞 안내 문장과 같은 꼴이라 그 문장을 지웠다(2026-11-19 멱등성 심화편)")
-                .doesNotContain("용어 두 개만 먼저 정리한다").contains("용어 정의 목록 바로 앞의 안내 문장")
-                .as("고치면서 말을 덧붙였다(2026-11-18 사용자 지적). 원문에 없던 말을 더하지 않는다")
-                .contains("원문에 없던 말을 덧붙이지 마라")
-                .as("E 줄바꿈").contains("굵은 글씨 한 줄 바로 아래에 본문을 붙여 쓰지 마라")
-                .contains("한 문단에는 이야기 하나만 담는다").contains("줄표는 문장 끝에서만 쓴다")
-                .as("앞뒤에 말을 붙이면 보존 대조에서 원본으로 돌아간다").contains("본문만 내놓는다");
+                .as("단어 목록으로 적으면 그 단어만 잡는다. 예시는 기준을 보여 주는 용도다")
+                .contains("예시에 없는 표현도 같은 기준으로 고친다")
+                .contains("1. 전환 공식을 없앤다").contains("2. 되풀이되는 틀을 푼다").contains("3. 어휘와 문법을 바로잡는다")
+                .contains("4. 길이를 정보량에 맞춘다").contains("5. 문장 부호와 비유 표시를 정돈한다").contains("6. 보수적으로 고친다")
+                .as("말끝만 바꾸면 틀이 남았다(시스템 콜 심화편 비교)").contains("말끝만 바꾸면 틀이 남는다")
+                .as("용어를 바꿔 쓰면 독자가 다른 것으로 읽는다").contains("같은 대상을 부르는 말은 되풀이해도 그대로 둔다")
+                .as("내용 보태기는 사실 검수의 일이다").contains("원고에 없던 조건, 예외, 설명을 보태지 않는다")
+                .as("다리 문장이 지워지면 정의 줄이 꼬리표 목록에 붙는다").contains("용어 정의 목록 바로 앞의 안내 문장")
+                .as("알림말이 없으면 비유가 실제 장면처럼 읽힌다").contains("비유 문장은 비유임이 드러나야 한다")
+                .as("심화편 정리는 면접 대본이라 따옴표를 남긴다").contains("면접에서 말할 대사다")
+                .as("한 문장짜리 문단이 늘었다(2026-11-18)").contains("원고에 없던 한 문장 문단을 새로 만들지 않는다")
+                .as("고친 문장이 \"~보자\"로 끝났다(2026-11-19)").contains("청유형·명령형으로 바꾸지 않는다")
+                .as("소제목과 상자가 하나만 바뀌어도 편 전체를 버린다")
+                .contains("소제목이 어색해도 고치지 않는다").contains("이것도 하나만 바뀌면 글 전체를 버린다")
+                .as("앞뒤에 말을 붙이면 보존 대조에서 원본으로 돌아간다").contains("본문만 내놓는다").contains("변경 사유를 붙이지 않는다");
+    }
+
+    /** 코드가 되돌리는 말을 프롬프트가 알려 주지 않으면, 고친 덩어리가 이유 없이 버려진다. */
+    @Test
+    @DisplayName("코드가 대조하는 조건어와 줄 머리가 프롬프트에 모두 적혀 있다")
+    void promptListsEverythingTheCodeChecks() {
+        assertThat(ClaudeDocumentPolisher.SYSTEM_PROMPT)
+                .contains(PolishPreservation.CONDITION_WORDS)
+                .contains("실제와 다른 점:", "준비물:", "예시 값이다.");
     }
 }
