@@ -462,6 +462,7 @@ class DocumentDraftValidatorTest {
     void warnsOnTemplateSentences() {
         for (String template : List.of(
                 "아래는 창구를 그린 것이다.\n\n![창구](/images/docs/x.svg)",
+                "창구를 한 장면으로 그리면 아래와 같다.\n\n![창구](/images/docs/x.svg)",
                 "![창구](/images/docs/x.svg)\n\n손님이 창구로 가는 곳을 보면 된다.",
                 "```mermaid\nflowchart LR\n```\n\n손님이 창구로 가는 곳을 보면 된다.",
                 "## 덧붙임\n\n창구를 알았으니 이제 길이 궁금해진다.",
