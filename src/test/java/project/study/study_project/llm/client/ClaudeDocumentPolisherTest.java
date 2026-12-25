@@ -1,10 +1,13 @@
 package project.study.study_project.llm.client;
 
+import com.anthropic.errors.AnthropicIoException;
+import com.anthropic.errors.AnthropicServiceException;
 import com.anthropic.models.messages.MessageCreateParams;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import project.study.study_project.global.exception.BusinessException;
+import project.study.study_project.global.exception.ErrorCode;
 import project.study.study_project.llm.client.ClaudeCalls.BatchState;
 import project.study.study_project.llm.client.ClaudeCalls.Raw;
 
@@ -13,6 +16,9 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 /** 문서 교정 교열 호출기 — 실제 API 대신 가짜 전송기로 요청 모양과 응답 처리를 본다. */
 class ClaudeDocumentPolisherTest {
@@ -122,6 +128,25 @@ class ClaudeDocumentPolisherTest {
         assertThatThrownBy(() -> new ClaudeDocumentPolisher("claude-opus-5-5")
                 .polish("이름 풀이", BODY, DocumentEdition.BEGINNER))
                 .isInstanceOf(BusinessException.class);
+    }
+
+    @Test
+    @DisplayName("API 오류와 네트워크 오류는 배치가 원고를 쓰도록 한 가지 예외로 바꿔 던진다")
+    void apiFailuresBecomeBusinessException() {
+        AnthropicServiceException apiError = mock(AnthropicServiceException.class);
+        when(apiError.statusCode()).thenReturn(400);
+        when(apiError.getMessage()).thenReturn("bad request");
+
+        for (RuntimeException failure : List.of(apiError, new AnthropicIoException("connection reset"))) {
+            Fake failing = mock(Fake.class);
+            when(failing.send(any())).thenThrow(failure);
+            ClaudeCalls.useTransport(failing, ms -> { });
+
+            assertThatThrownBy(() -> new ClaudeDocumentPolisher("claude-opus-5-5")
+                    .polish("이름 풀이", BODY, DocumentEdition.BEGINNER))
+                    .isInstanceOfSatisfying(BusinessException.class,
+                            e -> assertThat(e.getErrorCode()).isEqualTo(ErrorCode.LLM_003));
+        }
     }
 
     @Test
