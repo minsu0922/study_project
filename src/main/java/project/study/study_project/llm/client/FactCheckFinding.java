@@ -25,13 +25,14 @@ public record FactCheckFinding(
         @JsonPropertyDescription("왜 틀렸는지. INTERNAL_MISMATCH면 어긋나는 상대 문장도 함께 적는다")
         String reason,
 
-        @JsonPropertyDescription("올바른 내용 한두 문장")
+        @JsonPropertyDescription("올바른 내용 한두 문장. 어긋난 두 곳 중 어느 쪽이 맞는지 모르면 두 곳을 맞춰야 한다고만 적는다")
         String correction,
 
         @JsonPropertyDescription("공식 문서로 확인했다면 그 페이지 URL. 검색 결과에서 실제로 본 주소만 적는다. 없으면 빈 문자열")
         String sourceUrl,
 
-        @JsonPropertyDescription("HIGH=틀렸다고 확신한다, LOW=의심되지만 확신하지 못한다")
+        @JsonPropertyDescription("HIGH=틀린 이유를 분명히 댈 수 있다, "
+                + "LOW=이유는 댈 수 있지만 버전이나 읽는 방식에 따라 맞을 수도 있다")
         Confidence confidence
 ) {
 
