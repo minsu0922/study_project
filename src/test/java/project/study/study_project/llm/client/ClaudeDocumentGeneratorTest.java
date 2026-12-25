@@ -1187,13 +1187,13 @@ class ClaudeDocumentGeneratorTest {
     void sentenceCapInPolishTableRuleInGeneration() {
         assertThat(ClaudeDocumentPolisher.SYSTEM_PROMPT)
                 .as("상한이 없으면 100자짜리 세 문장도 '한 문단 3문장' 규칙을 통과한다")
-                .contains("한 문장은 60자까지다");
+                .contains("한 문장은 공백을 넣어 60자 안팎으로 쓴다");
         for (String prompt : List.of(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT,
                 ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT)) {
             assertThat(prompt)
                     .as("상한만 걸고 갈 곳을 안 주면 모델은 쉼표로 이어 붙여 상한을 피한다")
                     .contains("둘 이상을 가르는 문장은 표로 옮겨라")
-                    .doesNotContain("한 문장은 60자까지다");
+                    .doesNotContain("한 문장은 공백을 넣어 60자 안팎으로 쓴다");
         }
     }
 
