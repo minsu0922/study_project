@@ -86,6 +86,7 @@ class ClaudeDocumentFactCheckerTest {
         assertThat(ClaudeDocumentFactChecker.SYSTEM_PROMPT)
                 .contains("조건이 빠진 보장", "하나뿐이라는 단정", "실제 항목 수를 센다")
                 .contains("문서 어디에도 그 조건이 없다", "문장이 지금 그대로 참이면 적지 않는다")
-                .contains("LOW로도 적지 않는다", "두 곳을 맞춰야 한다고만 쓴다");
+                .contains("LOW로도 적지 않는다", "두 곳을 맞춰야 한다고만 쓴다")
+                .contains("표에서는 칸 하나, 코드에서는 한 줄만", "코드와 설명도 포함");
     }
 }
