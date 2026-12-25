@@ -15,7 +15,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * 윤문본을 받아들일지 정한다(설계 2026-11-18 "윤문본 채택 기준"·"실패 처리").
+ * 교정본을 받아들일지 정한다(설계 2026-11-18 "교정본 채택 기준"·"실패 처리").
  * 보존 대조에 걸리거나 새 형식 경고를 낸 본문 덩어리는 원고로 두고 나머지는 받는다. job은 멈추지 않는다.
  */
 final class PolishStep {
@@ -23,7 +23,7 @@ final class PolishStep {
     private PolishStep() {
     }
 
-    /** 세 편을 동시에 윤문한다. 없는 편은 건너뛴다(개념편만 만든 날은 입문편도 없다) */
+    /** 세 편을 동시에 교정 교열한다. 없는 편은 건너뛴다(개념편만 만든 날은 입문편도 없다) */
     static BothEditions.Three<PolishOutcome> polishAll(DocumentPolisher polisher, GeneratedDocumentItem concept,
                                                        GeneratedDocumentItem beginner, GeneratedDocumentItem advanced,
                                                        TopicBrief brief) {
@@ -46,7 +46,7 @@ final class PolishStep {
     }
 
     /**
-     * 본문 덩어리마다 윤문본을 받거나 원고로 둔다(2026-11-26). 전에는 한 곳만 걸려도 편 전체를 버렸다.
+     * 본문 덩어리마다 교정본을 받거나 원고로 둔다(2026-11-26). 전에는 한 곳만 걸려도 편 전체를 버렸다.
      * 편 전체를 원본으로 두는 것은 호출 실패, 첫 줄이나 경계 줄(소제목·코드 블록·인용 상자)이 달라진 때뿐이다.
      *
      * @param expectedTopicBox 사람이 쓴 그 편 「글의 주제」. 있으면 상자가 바뀌었는지도 형식 검사가 본다
@@ -57,7 +57,7 @@ final class PolishStep {
         try {
             polished = polisher.polish(original.title(), before, ClaudeDocumentGenerator.editionOf(before));
         } catch (RuntimeException e) {
-            return keep(original, "윤문 호출 실패: " + e.getMessage());
+            return keep(original, "교정 교열 호출 실패: " + e.getMessage());
         }
 
         PolishMerge.Parts o = PolishMerge.split(before);
@@ -131,8 +131,8 @@ final class PolishStep {
     }
 
     /**
-     * 윤문본에만 있는 경고 문장. 원본에도 경고가 흔해 "통과"는 기준이 될 수 없어 새로 생긴 것만 본다.
-     * 숫자는 지우고 비교한다. 개수만 다른 같은 경고를 새 경고로 치면 거의 모든 윤문이 원본으로 돌아간다.
+     * 교정본에만 있는 경고 문장. 원본에도 경고가 흔해 "통과"는 기준이 될 수 없어 새로 생긴 것만 본다.
+     * 숫자는 지우고 비교한다. 개수만 다른 같은 경고를 새 경고로 치면 거의 모든 교정 교열이 원본으로 돌아간다.
      */
     static List<String> newWarnings(List<DraftCheck> before, List<DraftCheck> after) {
         Set<String> seen = before.stream().map(c -> withoutNumbers(c.message())).collect(Collectors.toSet());
@@ -151,9 +151,9 @@ final class PolishStep {
             return "↩️ %s 원본 유지 — %s".formatted(edition, outcome.reason());
         }
         if (outcome.kept().isEmpty()) {
-            return "✨ %s 윤문 적용".formatted(edition);
+            return "✨ %s 교정 교열 적용".formatted(edition);
         }
-        return "✨ %s 윤문 적용 — 원고로 둔 곳 %d곳: %s".formatted(edition, outcome.kept().size(), keptSummary(outcome));
+        return "✨ %s 교정 교열 적용 — 원고로 둔 곳 %d곳: %s".formatted(edition, outcome.kept().size(), keptSummary(outcome));
     }
 
     /** 원고로 둔 곳을 한 줄로. 요약 화면이 길어지지 않게 세 곳까지만 적는다 */

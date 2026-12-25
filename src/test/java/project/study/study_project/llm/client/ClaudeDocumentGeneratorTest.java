@@ -491,21 +491,21 @@ class ClaudeDocumentGeneratorTest {
     @DisplayName("비유 문장은 비유임을 알리는 말로 시작한다 — 알림말 없는 비유를 실제 장면으로 읽었다")
     void analogySentenceStartsWithMarker() {
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
-                .as("2026-11-19 TCP·HTTP 시험 윤문: \"수도관 앞에서는…\"이 실제 장면처럼 읽혔다")
+                .as("2026-11-19 TCP·HTTP 시험 교정 교열: \"수도관 앞에서는…\"이 실제 장면처럼 읽혔다")
                 .contains("비유 문장은 비유임을 드러낸다")
-                .as("알림말 고르기·횟수는 윤문이 맡는다. 생성은 \"되풀이 금지\", 윤문은 \"두 번까지\"로 어긋났었다(2026-11-26)")
-                .contains("다음 단계의 윤문이 맡는다").doesNotContain("같은 알림말을 되풀이하지 마라");
+                .as("알림말 고르기·횟수는 교정 교열이 맡는다. 생성은 \"되풀이 금지\", 교정 교열은 \"두 번까지\"로 어긋났었다(2026-11-26)")
+                .contains("다음 단계의 교정 교열이 맡는다").doesNotContain("같은 알림말을 되풀이하지 마라");
         assertThat(ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT)
                 .contains("비유 문장은 비유임을 드러낸다")
-                .contains("다음 단계의 윤문이 맡는다").doesNotContain("같은 알림말을 되풀이하지 마라");
+                .contains("다음 단계의 교정 교열이 맡는다").doesNotContain("같은 알림말을 되풀이하지 마라");
     }
 
     @Test
-    @DisplayName("빈말·예고 지우기는 윤문만 맡는다 — 두 프롬프트에 같은 규칙을 두지 않는다")
+    @DisplayName("빈말·예고 지우기는 교정 교열만 맡는다 — 두 프롬프트에 같은 규칙을 두지 않는다")
     void fillerAndPreviewBelongToPolish() {
         for (String prompt : new String[] {ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT, ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT}) {
             assertThat(prompt)
-                    .contains("번역투·빈말·예고·문장 길이·줄바꿈 같은 문장 다듬기는 다음 단계의 윤문이 맡는다")
+                    .contains("번역투·빈말·예고·문장 길이·줄바꿈 같은 문장 다듬기는 다음 단계의 교정 교열이 맡는다")
                     .doesNotContain("신기할 일도 아니다").doesNotContain("이제 ~를 살펴보자");
         }
     }
@@ -1149,9 +1149,9 @@ class ClaudeDocumentGeneratorTest {
      * 문장을 가장 길게 만든다(146자·137자 실물). 줄표 자체를 금지하지 않은 이유는 그것이
      * 이 문서들의 글맛이기 때문이다 — 자리만 문장 끝으로 옮긴다.
      */
-    /** 2026-11-18부터 이 규칙은 윤문 단계가 맡는다. 생성 쪽에 다시 넣으면 규칙이 두 곳으로 갈린다. */
+    /** 2026-11-18부터 이 규칙은 교정 교열 단계가 맡는다. 생성 쪽에 다시 넣으면 규칙이 두 곳으로 갈린다. */
     @Test
-    @DisplayName("답변용 문체 규칙이 윤문 프롬프트에 실리고 생성 프롬프트에서는 빠진다")
+    @DisplayName("답변용 문체 규칙이 교정 교열 프롬프트에 실리고 생성 프롬프트에서는 빠진다")
     void answerStyleRulesLiveInThePolishPrompt() {
         assertThat(ClaudeDocumentPolisher.SYSTEM_PROMPT)
                 .as("번역투 — 문서에 13건 나왔다")
@@ -1181,9 +1181,9 @@ class ClaudeDocumentGeneratorTest {
      * 준다 — 둘을 가르는 문장은 표로 옮기라고. 이 저장소가 여러 번 확인한 것이,
      * 금지만 하면 모델이 다른 곳으로 새고 갈 곳을 주면 지킨다는 것이다.
      */
-    /** 문장을 끊는 일은 윤문이, 표로 옮기는 일은 생성이 한다. 표는 구조라 윤문이 만들 수 없다(보존 대조). */
+    /** 문장을 끊는 일은 교정 교열이, 표로 옮기는 일은 생성이 한다. 표는 구조라 교정 교열이 만들 수 없다(보존 대조). */
     @Test
-    @DisplayName("문장 60자 상한은 윤문 프롬프트에, '둘을 가르면 표로'는 두 생성 프롬프트에 실린다")
+    @DisplayName("문장 60자 상한은 교정 교열 프롬프트에, '둘을 가르면 표로'는 두 생성 프롬프트에 실린다")
     void sentenceCapInPolishTableRuleInGeneration() {
         assertThat(ClaudeDocumentPolisher.SYSTEM_PROMPT)
                 .as("상한이 없으면 100자짜리 세 문장도 '한 문단 3문장' 규칙을 통과한다")
@@ -1274,7 +1274,7 @@ class ClaudeDocumentGeneratorTest {
     @DisplayName("항목은 소제목·꼬리표·상자로 쓴다 — 굵은 줄 아래 붙여 쓰면 화면에서 한 문단으로 뭉친다")
     void bothPromptsFixHowItemsRender() {
         assertThat(ClaudeDocumentPolisher.SYSTEM_PROMPT)
-                .as("줄바꿈 다듬기는 윤문이 맡는다(2026-11-18)")
+                .as("줄바꿈 다듬기는 교정 교열이 맡는다(2026-11-18)")
                 .contains("굵은 글씨 한 줄 바로 아래에 본문을 붙여 쓰지 마라")
                 .contains("한 문단에는 이야기 하나만 담는다");
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)

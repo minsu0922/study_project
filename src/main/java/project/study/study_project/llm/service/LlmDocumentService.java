@@ -323,7 +323,7 @@ public class LlmDocumentService {
                 readPolishResult(d), ProblemTypeHints.of(d.getContentMd()));
     }
 
-    /** 저장된 윤문 결과를 읽는다. 안 돌렸으면 {@code null}. 읽다 실패해도 {@code null} — 검수 화면은 열려야 한다 */
+    /** 저장된 교정 교열 결과를 읽는다. 안 돌렸으면 {@code null}. 읽다 실패해도 {@code null} — 검수 화면은 열려야 한다 */
     private PolishResults.Edition readPolishResult(GeneratedDocumentDraft d) {
         if (d.getPolishResultJson() == null) {
             return null;
@@ -331,7 +331,7 @@ public class LlmDocumentService {
         try {
             return objectMapper.readValue(d.getPolishResultJson(), PolishResults.Edition.class);
         } catch (JsonProcessingException e) {
-            log.warn("문서 초안 #{}의 윤문 결과를 읽지 못함: {}", d.getId(), e.getMessage());
+            log.warn("문서 초안 #{}의 교정 교열 결과를 읽지 못함: {}", d.getId(), e.getMessage());
             return null;
         }
     }

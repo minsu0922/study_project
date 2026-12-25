@@ -8,7 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
 
-/** Claude API 기반 문서 윤문기. 배치({@code DocumentBatch})와 평가 CLI가 직접 만든다. */
+/** Claude API 기반 문서 교정 교열기. 배치({@code DocumentBatch})와 평가 CLI가 직접 만든다. */
 @Slf4j
 public class ClaudeDocumentPolisher implements DocumentPolisher {
 
@@ -36,25 +36,25 @@ public class ClaudeDocumentPolisher implements DocumentPolisher {
 
         ClaudeCalls.Result<PolishedDocument> result;
         try {
-            result = ClaudeCalls.create("문서 윤문(" + edition.getDisplayName() + ")", params);
+            result = ClaudeCalls.create("문서 교정 교열(" + edition.getDisplayName() + ")", params);
         } catch (AnthropicServiceException e) {
-            log.warn("Claude API 호출 실패(문서 윤문 {}): status={}, message={}", edition, e.statusCode(), e.getMessage());
+            log.warn("Claude API 호출 실패(문서 교정 교열 {}): status={}, message={}", edition, e.statusCode(), e.getMessage());
             throw new BusinessException(ErrorCode.LLM_003, "Claude API 오류: " + e.getMessage());
         } catch (AnthropicIoException e) {
-            log.warn("Claude API 네트워크 오류(문서 윤문 {}): {}", edition, e.getMessage());
-            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 문서 윤문에 실패했어요.");
+            log.warn("Claude API 네트워크 오류(문서 교정 교열 {}): {}", edition, e.getMessage());
+            throw new BusinessException(ErrorCode.LLM_003, "네트워크 오류로 문서 교정 교열에 실패했어요.");
         }
         if (result.truncated()) {
-            throw new BusinessException(ErrorCode.LLM_003, "윤문 응답이 MAX_TOKENS에서 잘렸습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "교정 교열 응답이 MAX_TOKENS에서 잘렸습니다.");
         }
         String body = result.value() == null ? null : result.value().contentMd();
         if (body == null || body.isBlank()) {
-            throw new BusinessException(ErrorCode.LLM_003, "윤문 응답에 본문이 없어요.");
+            throw new BusinessException(ErrorCode.LLM_003, "교정 교열 응답에 본문이 없어요.");
         }
         return body;
     }
 
     static String buildPrompt(String title, String contentMd) {
-        return "아래 문서를 윤문하라.\n\n# 제목\n" + title + "\n\n# 본문\n" + contentMd;
+        return "아래 문서를 교정 교열하라.\n\n# 제목\n" + title + "\n\n# 본문\n" + contentMd;
     }
 }

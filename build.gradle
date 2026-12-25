@@ -334,11 +334,11 @@ tasks.register('evalProblemReview', JavaExec) {
     }
 }
 
-// 문서 윤문 전후 비교(설계 2026-11-18) — 표본 4편 × 2편이면 윤문 8회 + 사실 검수 16회. --skip-facts=true면 윤문 8회만.
+// 문서 교정 교열 전후 비교(설계 2026-11-18) — 표본 4편 × 2편이면 교정 교열 8회 + 사실 검수 16회. --skip-facts=true면 교정 교열 8회만.
 //   .\gradlew.bat evalPolish -PevalArgs="--label=first"
 tasks.register('evalPolish', JavaExec) {
     group = 'llm'
-    description = '표본 문서를 윤문해 채택률·형식 경고·사실 지적을 전후로 비교하고 eval/에 보고서를 남긴다'
+    description = '표본 문서를 교정 교열해 채택률·형식 경고·사실 지적을 전후로 비교하고 eval/에 보고서를 남긴다'
     mainClass = 'project.study.study_project.llm.cli.PolishEvalCli'
     classpath = sourceSets.main.runtimeClasspath
 

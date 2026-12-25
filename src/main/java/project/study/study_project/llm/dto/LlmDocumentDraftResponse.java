@@ -23,7 +23,7 @@ import java.util.List;
  * @param blocked       {@code checks}에 BLOCKING이 하나라도 있어 승인이 막힌 상태인지
  * @param factFindings  AI 사실 검수 지적. 검수를 안 돌렸으면 {@code null}, 돌렸는데 없으면 빈 목록
  * @param readerFindings 독자 점검 지적(V49). 안 돌렸으면 {@code null}. 승인을 막지 않는다
- * @param polishResult  그 편의 윤문 결과(V50). 윤문을 안 돌렸으면 {@code null}. 승인을 막지 않는다
+ * @param polishResult  그 편의 교정 교열 결과(V50). 교정 교열을 안 돌렸으면 {@code null}. 승인을 막지 않는다
  * @param problemTypeHints 이 본문으로 낼 수 있는 객관식 밖의 유형과 재료 절. 없으면 빈 목록
  */
 public record LlmDocumentDraftResponse(

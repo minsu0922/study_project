@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** 윤문본을 받아들일지 정한다 — 하나라도 걸리면 원본을 쓴다(설계 2026-11-18 "윤문본 채택 기준"). */
+/** 교정본을 받아들일지 정한다 — 하나라도 걸리면 원본을 쓴다(설계 2026-11-18 "교정본 채택 기준"). */
 class PolishStepTest {
 
     private static final String BOX = "주소창에 이름을 치면 쇼핑몰이 뜬다.\n\n이 글은 그 과정을 따라간다.";
@@ -41,7 +41,7 @@ class PolishStepTest {
     }
 
     @Test
-    @DisplayName("문장만 고친 윤문본은 채택하고, 제목·식별자·태그는 원본 것을 쓴다")
+    @DisplayName("문장만 고친 교정본은 채택하고, 제목·식별자·태그는 원본 것을 쓴다")
     void acceptsSentenceOnlyPolish() {
         String polished = BODY.replace("리졸버에 대해 설명하는 것이다.", "리졸버를 설명한다.");
 
@@ -54,17 +54,17 @@ class PolishStepTest {
     }
 
     @Test
-    @DisplayName("윤문 호출이 실패하면 원본을 쓴다")
+    @DisplayName("교정 교열 호출이 실패하면 원본을 쓴다")
     void keepsOriginalWhenCallFails() {
         DocumentPolisher failing = (t, c, e) -> {
-            throw new BusinessException(ErrorCode.LLM_003, "윤문 응답이 MAX_TOKENS에서 잘렸습니다.");
+            throw new BusinessException(ErrorCode.LLM_003, "교정 교열 응답이 MAX_TOKENS에서 잘렸습니다.");
         };
 
         PolishOutcome outcome = PolishStep.decide(failing, ORIGINAL, BOX);
 
         assertThat(outcome.applied()).isFalse();
         assertThat(outcome.chosen()).isSameAs(ORIGINAL);
-        assertThat(outcome.reason()).startsWith("윤문 호출 실패").contains("MAX_TOKENS");
+        assertThat(outcome.reason()).startsWith("교정 교열 호출 실패").contains("MAX_TOKENS");
     }
 
     @Test
@@ -113,7 +113,7 @@ class PolishStepTest {
             new GeneratedDocumentItem("이름 풀이", "name-resolution", TWO_SECTIONS, List.of("network"));
 
     @Test
-    @DisplayName("조건어가 빠진 덩어리만 원고로 두고 나머지 윤문은 받는다 — 전에는 한 곳 때문에 편 전체를 버렸다")
+    @DisplayName("조건어가 빠진 덩어리만 원고로 두고 나머지 교정 교열은 받는다 — 전에는 한 곳 때문에 편 전체를 버렸다")
     void keepsOnlyFailingProseBlock() {
         String polished = TWO_SECTIONS.replace("리졸버에 대해 설명하는 것이다.", "리졸버를 설명한다.")
                 .replace("대부분의 이름은 하루에 한 번도 바뀌지 않는 것이다.", "이름은 하루에 한 번도 바뀌지 않는다.");
@@ -145,7 +145,7 @@ class PolishStepTest {
     @Test
     @DisplayName("앞에 안내문을 붙인 응답은 편 전체를 원본으로 둔다 — 첫 덩어리로 받아들이면 안내문이 본문에 남는다")
     void keepsOriginalWhenResponseIsPrefaced() {
-        PolishOutcome outcome = PolishStep.decide(returning("다음은 윤문본입니다.\n\n" + TWO_SECTIONS), TWO, null);
+        PolishOutcome outcome = PolishStep.decide(returning("다음은 교정본입니다.\n\n" + TWO_SECTIONS), TWO, null);
 
         assertThat(outcome.applied()).isFalse();
         assertThat(outcome.reason()).startsWith("보존 대조 실패").contains("첫 줄");
@@ -156,7 +156,7 @@ class PolishStepTest {
     void summaryLineListsKeptBlocks() {
         PolishOutcome partial = new PolishOutcome(ORIGINAL, true, null, List.of("a", "b", "c", "d"));
 
-        assertThat(PolishStep.summaryLine("입문편", partial)).isEqualTo("✨ 입문편 윤문 적용 — 원고로 둔 곳 4곳: a; b; c 외 1곳");
+        assertThat(PolishStep.summaryLine("입문편", partial)).isEqualTo("✨ 입문편 교정 교열 적용 — 원고로 둔 곳 4곳: a; b; c 외 1곳");
     }
 
     @Test
@@ -171,7 +171,7 @@ class PolishStepTest {
     }
 
     @Test
-    @DisplayName("심화편이 없으면 입문편만 윤문한다")
+    @DisplayName("심화편이 없으면 입문편만 교정 교열한다")
     void polishesBeginnerOnlyWhenAdvancedMissing() {
         AtomicInteger calls = new AtomicInteger();
         DocumentPolisher counting = (t, c, e) -> {
@@ -191,7 +191,7 @@ class PolishStepTest {
     @DisplayName("요약 줄은 적용과 원본 유지를 가려 쓴다")
     void summaryLines() {
         assertThat(PolishStep.summaryLine("입문편", new PolishOutcome(ORIGINAL, true, null)))
-                .isEqualTo("✨ 입문편 윤문 적용");
+                .isEqualTo("✨ 입문편 교정 교열 적용");
         assertThat(PolishStep.summaryLine("심화편", new PolishOutcome(ORIGINAL, false, "수치가 다릅니다: [300]")))
                 .isEqualTo("↩️ 심화편 원본 유지 — 수치가 다릅니다: [300]");
     }

@@ -82,6 +82,16 @@ class LlmDocumentServiceTest {
     /* ── 승인 ────────────────────────────────────────────────── */
 
     @Test
+    @DisplayName("교정 교열 결과 칸이 깨져 있어도 검수 화면은 열린다")
+    void brokenPolishResultDoesNotBlockReview() {
+        GeneratedDocumentDraft draft = pendingDraft("캐시 전략", "cache-strategy", validContent("캐시 전략"));
+        draft.recordPolishResult("{깨진 JSON");
+        givenDraft(1L, draft);
+
+        assertThat(service.getDraft(1L).polishResult()).isNull();
+    }
+
+    @Test
     @DisplayName("승인하면 관리자 문서 등록 경로를 그대로 탄다 — 직접 저장하면 slug 검사·태그·캐시가 통째로 빠진다")
     void approveReusesAdminDocumentCreate() {
         GeneratedDocumentDraft draft = pendingDraft("캐시 전략", "cache-strategy", validContent("캐시 전략"));

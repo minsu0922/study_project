@@ -45,10 +45,10 @@ import java.util.List;
  *                         2026-09-03 이전 파일과 심화편 생성이 실패한 날에는 {@code null}
  * @param factFindings     두 편의 사실 검수 지적(docs/22 §6). 문제를 만드는 날 근거 문장과 대조한다.
  *                         2026-10-13 이전 파일과 검수가 두 편 다 실패한 날에는 {@code null}
- * @param originalDocument         윤문을 채택했을 때 윤문 전 입문편(2026-11-18). 윤문하지 않았거나 원본을 쓴 편은 {@code null}
- * @param originalAdvancedDocument 같은 뜻의 심화편 칸. 윤문 전후를 되짚을 기록은 이 두 칸뿐이다(한 커밋에 들어가 git에 안 남는다)
+ * @param originalDocument         교정 교열을 채택했을 때 교정 교열 전 입문편(2026-11-18). 교정 교열하지 않았거나 원본을 쓴 편은 {@code null}
+ * @param originalAdvancedDocument 같은 뜻의 심화편 칸. 교정 교열 전후를 되짚을 기록은 이 두 칸뿐이다(한 커밋에 들어가 git에 안 남는다)
  * @param readerFindings   편별 독자 점검 지적(2026-11-20). 독자 점검을 안 돌린 파일은 {@code null}
- * @param polishResults    편별 윤문 결과(2026-11-26). 윤문을 안 돌린 파일은 {@code null}
+ * @param polishResults    편별 교정 교열 결과(2026-11-26). 교정 교열을 안 돌린 파일은 {@code null}
  * @param topicId          이 글의 주제 id(topic_queue). 주제 없이 만든 파일은 {@code null}
  * @param conceptDocument  개념편(2026-12-03). 개념편 「글의 주제」가 없는 주제는 {@code null}
  */
@@ -67,7 +67,7 @@ public record GeneratedDocumentFile(
         // 안 돌린 날은 칸을 쓰지 않는다. null로라도 쓰면 이 칸을 모르는 옛 앱이 엄격한 읽기로 파일 흡수에 실패한다
         @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
         ReaderFindings readerFindings,
-        // 윤문을 안 돌린 날은 쓰지 않는다. 이유는 바로 위 칸과 같다
+        // 교정 교열을 안 돌린 날은 쓰지 않는다. 이유는 바로 위 칸과 같다
         @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
         PolishResults polishResults,
         // 없으면 쓰지 않는다. 이유는 위 두 칸과 같다
@@ -76,7 +76,7 @@ public record GeneratedDocumentFile(
         // 개념편(2026-12-03). 개념편은 선택이라 없는 날이 대부분이다 — 없으면 쓰지 않는다. 이유는 위 칸들과 같다
         @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
         GeneratedDocumentItem conceptDocument,
-        // 윤문을 채택한 날의 개념편 원고. 없으면 쓰지 않는다. 이유는 위 칸들과 같다
+        // 교정 교열을 채택한 날의 개념편 원고. 없으면 쓰지 않는다. 이유는 위 칸들과 같다
         @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
         GeneratedDocumentItem originalConceptDocument
 ) {
@@ -145,7 +145,7 @@ public record GeneratedDocumentFile(
                 originalDocument, originalAdvancedDocument, findings, polishResults, topicId, conceptDocument, originalConceptDocument);
     }
 
-    /** 윤문본을 본문 칸에, 윤문 전 원고를 원본 칸에 둔다. 채택하지 않은 편은 원본 칸에 {@code null}을 넘긴다. */
+    /** 교정본을 본문 칸에, 교정 교열 전 원고를 원본 칸에 둔다. 채택하지 않은 편은 원본 칸에 {@code null}을 넘긴다. */
     public GeneratedDocumentFile withPolished(GeneratedDocumentItem document, GeneratedDocumentItem advancedDocument,
                                               GeneratedDocumentItem originalDocument,
                                               GeneratedDocumentItem originalAdvancedDocument,
@@ -155,7 +155,7 @@ public record GeneratedDocumentFile(
                 conceptDocument, originalConceptDocument);
     }
 
-    /** 세 편 판. 개념편을 윤문하지 않은 날은 개념편 원고 칸에 {@code null}을 넘긴다 */
+    /** 세 편 판. 개념편을 교정 교열하지 않은 날은 개념편 원고 칸에 {@code null}을 넘긴다 */
     public GeneratedDocumentFile withPolished(GeneratedDocumentItem concept, GeneratedDocumentItem document,
                                               GeneratedDocumentItem advancedDocument,
                                               GeneratedDocumentItem originalConcept,

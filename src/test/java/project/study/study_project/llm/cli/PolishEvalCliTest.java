@@ -7,7 +7,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** 윤문 평가 보고서 — 켜기 전에 볼 세 숫자(채택률, 형식 경고, 사실 지적)가 보이는지. */
+/** 교정 교열 평가 보고서 — 켜기 전에 볼 세 숫자(채택률, 형식 경고, 사실 지적)가 보이는지. */
 class PolishEvalCliTest {
 
     private static final PolishEvalCli.Row APPLIED =

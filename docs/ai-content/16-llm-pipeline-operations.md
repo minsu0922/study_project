@@ -57,7 +57,7 @@ llm:
     batch-count: 5            # 폴백 — 아래 값이 없을 때만 쓴다
     batch-count-by-difficulty: BEGINNER=7,INTERMEDIATE=5,ADVANCED=3   # ③ 난이도별 생성 개수
     batch-domains: NETWORK,OS,DATABASE,DS_ALGORITHM,SYSTEM_DESIGN,SECURITY,LANGUAGE_RUNTIME,BACKEND_FRAMEWORK   # 원본 아님 — 새 설정 행 초기값·파일 없을 때 폴백([21](21-domain-settings.md))
-    polish-enabled: false     # 문서 윤문 단계
+    polish-enabled: false     # 문서 교정 교열 단계
     reader-check-enabled: false # 문서 독자 점검 단계
   import:
     enabled: true             # ④ 기동 시 들여오기 여부

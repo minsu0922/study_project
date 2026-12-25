@@ -21,12 +21,12 @@ import java.util.Objects;
 import java.util.stream.Stream;
 
 /**
- * 윤문을 켜기 전에 윤문 전후를 비교한다(설계 2026-11-18 "설정과 평가"). 실제 API를 부르므로
- * {@code evalPolish} 태스크로만 돈다. 표본 4편 × 2편이면 윤문 8회, 사실 검수 16회다.
+ * 교정 교열을 켜기 전에 교정 교열 전후를 비교한다(설계 2026-11-18 "설정과 평가"). 실제 API를 부르므로
+ * {@code evalPolish} 태스크로만 돈다. 표본 4편 × 2편이면 교정 교열 8회, 사실 검수 16회다.
  *
  * <pre>
  *   --samples=eval-samples/documents   표본 폴더
- *   --skip-facts=true                  사실 검수를 건너뛴다(윤문 8회만)
+ *   --skip-facts=true                  사실 검수를 건너뛴다(교정 교열 8회만)
  *   --model=claude-opus-5-5            생략하면 생성 모델
  *   --label=before                     보고서 파일 이름 꼬리표
  *   --out=eval                         보고서 폴더
@@ -57,7 +57,7 @@ public final class PolishEvalCli {
         try (Stream<Path> s = Files.list(Path.of(opts.getOrDefault("samples", DEFAULT_SAMPLES)))) {
             files = s.filter(p -> p.toString().endsWith(".json")).sorted().toList();
         }
-        System.out.printf("윤문 평가: 모델 %s, 표본 %d개 파일, 사실 검수 %s%n",
+        System.out.printf("교정 교열 평가: 모델 %s, 표본 %d개 파일, 사실 검수 %s%n",
                 model, files.size(), skipFacts ? "건너뜀" : "함");
 
         List<Row> rows = new ArrayList<>();
@@ -97,7 +97,7 @@ public final class PolishEvalCli {
     }
 
     static String render(List<Row> rows) {
-        StringBuilder sb = new StringBuilder("# 윤문 평가\n\n")
+        StringBuilder sb = new StringBuilder("# 교정 교열 평가\n\n")
                 .append("| 파일 | 편 | 결과 | 형식 경고 전 | 형식 경고 후 | 사실 지적 전 | 사실 지적 후 |\n")
                 .append("|---|---|---|---|---|---|---|\n");
         for (Row r : rows) {

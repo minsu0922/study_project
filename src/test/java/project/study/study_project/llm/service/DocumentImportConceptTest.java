@@ -96,7 +96,7 @@ class DocumentImportConceptTest {
         List<GeneratedDocumentDraft> drafts = savedDrafts();
         assertThat(drafts).extracting(GeneratedDocumentDraft::getSlug)
                 .containsExactly("deadlock-concept", "deadlock", "deadlock-advanced");
-        assertThat(drafts.get(0).getPolishResultJson()).as("개념편 윤문 결과는 개념편 칸에서").contains("\"applied\":true");
+        assertThat(drafts.get(0).getPolishResultJson()).as("개념편 교정 교열 결과는 개념편 칸에서").contains("\"applied\":true");
         assertThat(drafts.get(1).getPolishResultJson()).isNull();
     }
 

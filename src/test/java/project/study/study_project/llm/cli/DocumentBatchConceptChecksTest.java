@@ -20,7 +20,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** 윤문·사실 검수·독자 점검이 개념편까지 세 편을 도는지(설계 2026-12-03 6.1 12번). API는 부르지 않는다 */
+/** 교정 교열·사실 검수·독자 점검이 개념편까지 세 편을 도는지(설계 2026-12-03 6.1 12번). API는 부르지 않는다 */
 class DocumentBatchConceptChecksTest {
 
     private static final LocalDate DATE = LocalDate.of(2026, 12, 4);
@@ -88,17 +88,17 @@ class DocumentBatchConceptChecksTest {
     }
 
     @Test
-    void 개념편_윤문본과_원고와_결과를_개념편_칸에_싣는다() throws Exception {
+    void 개념편_교정본과_원고와_결과를_개념편_칸에_싣는다() throws Exception {
         Path out = write(threeEditions());
         var outcomes = new BothEditions.Three<>(
-                new PolishOutcome(item("deadlock-concept", "# 개념편\n\n개념 윤문.\n"), true, null),
+                new PolishOutcome(item("deadlock-concept", "# 개념편\n\n개념 교정 교열.\n"), true, null),
                 new PolishOutcome(item("deadlock", "# 입문편\n\n입문 원고.\n"), false, "수치가 다릅니다"),
                 null);
 
         DocumentBatch.applyPolish(out, threeEditions(), outcomes);
 
         GeneratedDocumentFile after = read(out);
-        assertThat(after.conceptDocument().contentMd()).contains("개념 윤문.");
+        assertThat(after.conceptDocument().contentMd()).contains("개념 교정 교열.");
         assertThat(after.originalConceptDocument().contentMd()).contains("개념 원고.");
         assertThat(after.originalDocument()).isNull();
         assertThat(after.polishResults().concept().applied()).isTrue();
@@ -113,7 +113,7 @@ class DocumentBatchConceptChecksTest {
         Path out = write(two);
 
         DocumentBatch.applyPolish(out, two, new BothEditions.Three<>(null,
-                new PolishOutcome(item("deadlock", "# 입문편\n\n입문 윤문.\n"), true, null), null));
+                new PolishOutcome(item("deadlock", "# 입문편\n\n입문 교정 교열.\n"), true, null), null));
 
         assertThat(Files.readString(out)).as("옛 앱이 엄격한 읽기로 흡수에 실패하지 않게")
                 .doesNotContain("conceptDocument").doesNotContain("originalConceptDocument").doesNotContain("\"concept\"");

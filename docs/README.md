@@ -59,7 +59,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | [12-daily-quiz](learning/12-daily-quiz.md) | 오늘의 퀴즈 — 데일리 세트 배합·지연 생성·스트릭 (로드맵 6) |
 | [13-llm-problem-generation](ai-content/13-llm-problem-generation.md) | 안내만 남음. 내용은 14로 옮겼다 |
 | [14-problem-generation-and-batch](ai-content/14-problem-generation-and-batch.md) | LLM 문제 생성과 일일 배치 — 생성 규격·초안 격리, GitHub Actions로 옮긴 이유, Batch API |
-| [15-llm-concept-documents](ai-content/15-llm-concept-documents.md) | 개념 문서 생성·검수 — 개념편·입문편·심화편 절 구조, 윤문, 독자 점검, 그 문서로 출제 |
+| [15-llm-concept-documents](ai-content/15-llm-concept-documents.md) | 개념 문서 생성·검수 — 개념편·입문편·심화편 절 구조, 교정 교열, 독자 점검, 그 문서로 출제 |
 | [16-llm-pipeline-operations](ai-content/16-llm-pipeline-operations.md) | **LLM 파이프라인 운영 매뉴얼** — 설정·실행·정지·점검·복구 |
 | [17-prompt-quality-and-eval](ai-content/17-prompt-quality-and-eval.md) | **프롬프트 품질 개선과 평가 하네스** — 난이도 재정의, 검증기, `evalPrompt` |
 | [18-problem-list-ui](screens/18-problem-list-ui.md) | 문제 목록 화면 — 제목 컬럼, 개인화 목록 API, 스펙과 갈린 결정 넷 |

@@ -168,7 +168,7 @@ class ClaudeCallsTest {
         assertThat(fake.calls).containsExactly("submit", "result", "send");
     }
 
-    /** 윤문은 본문 전체를 다시 쓰므로, 상한에서 잘린 응답을 성공으로 받으면 뒷부분이 사라진 문서가 나간다. */
+    /** 교정 교열은 본문 전체를 다시 쓰므로, 상한에서 잘린 응답을 성공으로 받으면 뒷부분이 사라진 문서가 나간다. */
     @Test
     @DisplayName("MAX_TOKENS에서 잘린 응답은 truncated로 알린다")
     void reportsTruncatedResponse() {
@@ -176,7 +176,7 @@ class ClaudeCallsTest {
         fake.sendResult = new Raw(JSON, 1000, 64_000, 0, false, "", true);
         ClaudeCalls.useTransport(fake, ms -> { });
 
-        assertThat(ClaudeCalls.create("문서 윤문(입문편)", params()).truncated()).isTrue();
+        assertThat(ClaudeCalls.create("문서 교정 교열(입문편)", params()).truncated()).isTrue();
     }
 
     @Test
