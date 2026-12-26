@@ -352,6 +352,19 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 
 ---
 
+## GET /api/interview-cards
+면접 질문 카드 뽑기(docs/learning/36). 비로그인도 쓴다. `domain`(선택), `size`(기본 10, 1~50으로 자름).
+```json
+[ { "slug": "x-advanced", "documentTitle": "…", "domain": "OS", "question": "…?", "answerMd": "…" } ]
+```
+- 카드는 저장하지 않는다. 공개 문서 본문의 「### Q.」 절을 요청 때마다 잘라 섞는다.
+- 답을 처음부터 함께 준다. 스스로 채점하는 카드라 숨길 정답이 없다.
+
+## GET /api/interview-cards/domains
+카드가 있는 분야와 장수. `[ { "domain": "NETWORK", "count": 93 } ]`
+
+---
+
 ## POST /api/quiz/submit  🔒
 답안 제출 → 즉시 채점 + 해설 반환. `Submission` 저장.
 
