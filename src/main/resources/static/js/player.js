@@ -39,6 +39,9 @@
  *   total:       세트 전체 문제 수(진행 표시와 <결과 점수>의 분모),
  *   offsetScore: 앞서 맞힌 문제 수 — 결과 점수의 앞자리에 더한다,
  *   retry:       false면 결과 화면에서 "같은 문제 다시 풀기"를 감춘다
+ *
+ *   exam:        { minutes } — 실전 모의고사(docs/learning/37). 푸는 동안 채점하지 않고 답만 모아 두며,
+ *                이전·다음으로 오간다. 제출하거나 시간이 다 되면 한꺼번에 채점해 결과 화면으로 간다
  * }
  */
 function startPlayer(mountEl, problems, opts = {}) {
@@ -61,6 +64,11 @@ function startPlayer(mountEl, problems, opts = {}) {
     matchLeft: null,
     // 서술형 — 받아 온 모범 답안. 있으면 "스스로 채점" 단계다(revealModelAnswer).
     essayModel: null,
+    // 실전 — 문제마다 고른 답 {selected, order, pairs}, 끝나는 시각, 분야별 [맞힌 수, 문제 수], 안 푼 문제
+    answers: [],
+    examEndAt: opts.exam ? Date.now() + opts.exam.minutes * 60000 : null,
+    examDomains: {},
+    unanswered: [],
   };
 
   // 퀴즈 API는 id, 복습 API는 problemId — 어느 쪽이 와도 동작하게 여기서 흡수한다.
@@ -70,6 +78,8 @@ function startPlayer(mountEl, problems, opts = {}) {
   prefetchRoomCounts(problems.map(pidOf));
 
   render();
+  if (mountEl._examTimer) clearInterval(mountEl._examTimer);
+  if (opts.exam) mountEl._examTimer = setInterval(tickExam, 1000);
 
   /* ── 키보드 지원 ──
    * 문서 전체에 리스너 하나만 건다. 이전 플레이어가 남긴 리스너가 겹치지 않게
@@ -111,6 +121,14 @@ function startPlayer(mountEl, problems, opts = {}) {
 
   function render() {
     const p = problems[state.idx];
+    if (opts.exam) {
+      // 돌아온 문제면 앞서 고른 답을 되살린다
+      const saved = state.answers[state.idx] || {};
+      state.selected = saved.selected ?? null;
+      state.order = [...(saved.order || [])];
+      state.pairs = [...(saved.pairs || [])];
+      state.matchLeft = null;
+    }
     /* 진행 숫자는 <이번에 푸는 묶음>이 아니라 부르는 쪽이 정한 기준으로 센다 — 2026-09-08.
      *
      * 오늘의 퀴즈는 <안 푼 문제만> 플레이어에 넘긴다(daily.html). 그래서 열 문제 중 하나를
@@ -153,6 +171,7 @@ function startPlayer(mountEl, problems, opts = {}) {
           ${difficultyBadge(p.difficulty)}
           <span class="badge gray">${escapeHtml(typeLabel(p.type))}</span>
           ${reviewBadge}${extraBadge}
+          ${opts.exam ? `<span class="badge exam-timer" id="examTimer" role="timer">${examTimeText()}</span>` : ""}
           <span class="count">${state.idx + 1 + offset} / ${total}</span>
         </div>
       </div>
@@ -164,7 +183,8 @@ function startPlayer(mountEl, problems, opts = {}) {
         <!-- 모든 유형이 [제출]을 거친다(2026-10-18). 객관식·OX도 보기를 누르면 고르기만 한다(selectOption).
              채점 뒤에는 이 자리가 [다음 문제]로 바뀐다. -->
         <div class="player-actions">
-          <button id="submitBtn" disabled>${p.type === "ESSAY" ? "모범 답안 보기" : "제출"}</button>
+          ${opts.exam ? examActionsHtml()
+            : `<button id="submitBtn" disabled>${p.type === "ESSAY" ? "모범 답안 보기" : "제출"}</button>`}
         </div>
         ${keyHint(shortcutHint(p.type))}
       </div>`;
@@ -193,6 +213,86 @@ function startPlayer(mountEl, problems, opts = {}) {
     }
     const submitBtn = mountEl.querySelector("#submitBtn");
     if (submitBtn) submitBtn.addEventListener("click", submit);
+    if (opts.exam) bindExam(p);
+  }
+
+  /* ── 실전 모의고사: 답 모으기 → 한꺼번에 채점 ── */
+
+  function examActionsHtml() {
+    const left = problems.length - state.answers.filter((a, i) => a?.selected && i !== state.idx).length
+      - (state.selected ? 1 : 0);
+    return `<button id="examPrev" class="btn-outline"${state.idx === 0 ? " disabled" : ""}>◀ 이전</button>
+      <button id="examNext" class="btn-outline"${state.idx === problems.length - 1 ? " disabled" : ""}>다음 ▶</button>
+      <button id="examSubmit">제출하기${left > 0 ? ` (안 푼 문제 ${left}개)` : ""}</button>`;
+  }
+
+  function bindExam(p) {
+    if (p.type === "SHORT_ANSWER" && state.selected) mountEl.querySelector("#shortInput").value = state.selected;
+    if (state.selected && (p.type === "MULTIPLE_CHOICE" || p.type === "OX")) selectOption(state.selected);
+    mountEl.querySelector("#examPrev").addEventListener("click", () => examGo(-1));
+    mountEl.querySelector("#examNext").addEventListener("click", () => examGo(1));
+    mountEl.querySelector("#examSubmit").addEventListener("click", examSubmitAll);
+  }
+
+  // 안 푼 문제 목록용 한 줄. 지문의 마지막 줄이 묻는 문장이다
+  function shortQuestion(q) {
+    const line = String(q ?? "").trim().split("\n").pop();
+    return line.length > 80 ? line.slice(0, 80) + "…" : line;
+  }
+
+  function examSave() {
+    state.answers[state.idx] = { selected: state.selected, order: [...state.order], pairs: [...state.pairs] };
+  }
+
+  function examGo(delta) {
+    examSave();
+    const to = state.idx + delta;
+    if (to < 0 || to >= problems.length) return;
+    state.idx = to;
+    render();
+    window.scrollTo({ top: 0 });
+  }
+
+  function examTimeText() {
+    const left = Math.max(0, Math.ceil((state.examEndAt - Date.now()) / 1000));
+    return `남은 시간 ${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
+  }
+
+  function tickExam() {
+    if (state.finished || state.submitting) return;
+    const el = mountEl.querySelector("#examTimer");
+    if (el) el.textContent = examTimeText();
+    if (Date.now() >= state.examEndAt) examSubmitAll();   // 시간이 다 되면 고른 답으로 낸다
+  }
+
+  async function examSubmitAll() {
+    if (state.submitting || state.finished) return;
+    state.submitting = true;
+    clearInterval(mountEl._examTimer);
+    examSave();
+    mountEl.querySelectorAll(".player-actions button").forEach(b => { b.disabled = true; });
+    mountEl.querySelector(".player-actions").insertAdjacentHTML("beforeend", `<span class="meta">채점하고 있어요…</span>`);
+    for (let i = 0; i < problems.length; i++) {
+      const p = problems[i];
+      const selected = state.answers[i]?.selected;
+      const d = state.examDomains[p.domain] ??= [0, 0];
+      d[1]++;
+      // 안 푼 문제는 낼 답이 없다. 채점 API는 빈 답을 받지 않으므로 기록도 남지 않는다
+      if (!selected) { state.unanswered.push(p); continue; }
+      state.selected = selected;
+      try {
+        const r = isLoggedIn()
+          ? await api("/api/quiz/submit", { method: "POST", body: JSON.stringify({ problemId: pidOf(p), userAnswer: selected }) })
+          : await api(`/api/quiz/${pidOf(p)}/check`, { method: "POST", body: JSON.stringify({ userAnswer: selected }) });
+        if (r.correct) d[0]++;
+        state.answered = false;
+        applyResult(p, r, true);
+      } catch (e) {
+        state.unanswered.push(p);   // 채점에 실패한 문제도 결과에서 따로 보여 다시 풀게 한다
+      }
+    }
+    state.submitting = false;
+    finish();
   }
 
   /**
@@ -466,6 +566,7 @@ function startPlayer(mountEl, problems, opts = {}) {
     // 서술형은 두 걸음이다: 모범 답안을 받고(여기), 스스로 매긴 결과를 낸다(gradeEssay).
     // 모범 답안을 이미 받았으면 다시 받지 않는다 — 그 뒤의 Enter는 맞음·틀림 버튼이 받는다.
     if (p.type === "ESSAY") { if (!state.essayModel) revealModelAnswer(p); return; }
+    if (opts.exam) { examGo(1); return; }   // 실전에서 Enter는 다음 문제
 
     state.submitting = true;
     // 버튼을 잠근다. Enter로 거듭 누르는 중복 제출은 state.submitting이 막는다.
@@ -506,7 +607,7 @@ function startPlayer(mountEl, problems, opts = {}) {
   }
 
   /** 채점 결과를 점수·복기 목록·화면에 반영한다. 서버가 채점한 것과 스스로 채점한 것이 같은 길로 온다. */
-  function applyResult(p, r) {
+  function applyResult(p, r, quiet = false) {
     state.answered = true;
     if (r.arrival) state.arrivals.push(r.arrival);
     if (r.correct) state.score++;
@@ -522,7 +623,7 @@ function startPlayer(mountEl, problems, opts = {}) {
       documentSlug: r.documentSlug ?? null,   // 결과 화면 복기에서도 개념 문서로 갈 수 있게(docs/15)
       pid: pidOf(p),                 // 결과 화면 복기에서 그 문제의 토론방으로 갈 수 있게
     });
-    showFeedback(p, r);
+    if (!quiet) showFeedback(p, r);
   }
 
   /* ── 서술형: 모범 답안 보기 → 스스로 채점 ──
@@ -822,6 +923,16 @@ function startPlayer(mountEl, problems, opts = {}) {
     // 오늘의 퀴즈에는 이 버튼이 어울리지 않는다: 그 세트는 이미 다 푼 것으로 서버에 기록됐고,
     // 다시 풀면 같은 문제의 제출 이력과 복습 사다리만 한 번 더 흔든다. 오늘 몫을 끝낸 사람이
     // 할 일은 다시 푸는 것이 아니라 <복습을 보거나 자유 퀴즈로 더 푸는 것>이다.
+    const examHtml = !opts.exam ? "" : `
+      <div class="card">
+        <h2>분야별 맞힌 수</h2>
+        <ul class="exam-domains">${Object.entries(state.examDomains).map(([dm, [ok, n]]) =>
+          `<li><span>${escapeHtml(domainLabel(dm))}</span><b>${ok} / ${n}</b></li>`).join("")}</ul>
+        ${state.unanswered.length ? `<p class="meta">답하지 않은 문제 ${state.unanswered.length}개는 오답으로 셌어요.
+          눌러서 다시 풀어 보세요.</p><ul>${state.unanswered.map(p =>
+          `<li><a href="/quiz.html?problemId=${pidOf(p)}">${escapeHtml(shortQuestion(p.question))}</a></li>`).join("")}</ul>` : ""}
+      </div>`;
+
     const retryHtml = opts.retry === false ? ""
       : `<button id="retryBtn" class="btn-outline">같은 문제 다시 풀기</button>`;
 
@@ -841,6 +952,7 @@ function startPlayer(mountEl, problems, opts = {}) {
           <button id="exitBtn">${escapeHtml(opts.exitLabel || "새 퀴즈 만들기")}</button>
         </div>
       </div>
+      ${examHtml}
       ${missHtml}`;
 
     // 다시 풀기 = 같은 문제로 플레이어 재시작(상태가 클로저라 통째로 초기화된다).

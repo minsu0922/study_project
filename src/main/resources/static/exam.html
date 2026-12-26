@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실전 모의고사 — csquiz</title>
+<script>
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="shell"></div>
+
+<main class="container">
+  <section id="setup">
+    <h1>실전 모의고사</h1>
+    <p class="meta" style="margin-top:-6px">20문제를 15분 안에 풀어요. 푸는 동안은 정답을 보여 주지 않고,
+      제출하거나 시간이 다 되면 한꺼번에 채점해요.</p>
+    <div id="loginNotice"></div>
+    <div class="card">
+      <div class="filters" style="margin-bottom:0">
+        <div class="field"><label for="fDomain">분야</label><select id="fDomain"></select></div>
+      </div>
+      <div style="text-align:center;margin-top:18px">
+        <button id="startBtn" class="btn-lg">시작하기 →</button>
+      </div>
+    </div>
+    <div id="message"></div>
+  </section>
+
+  <section id="player" hidden></section>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/report.js"></script>
+<script src="/js/bookmark.js"></script>
+<script src="/js/room-link.js"></script>
+<script src="/js/buu.js"></script>
+<script src="/js/train.js"></script>
+<script src="/js/arrival.js"></script>
+<script src="/js/player.js"></script>
+<script>
+/* 실전 모의고사(docs/learning/37) — 자유 퀴즈와 같은 문제 API·플레이어를 쓰고 exam 옵션만 켠다. */
+renderShell({ active: "problems", title: "실전 모의고사" });
+
+const EXAM_SIZE = 20;
+const EXAM_MINUTES = 15;
+const setupEl = document.getElementById("setup");
+const playerEl = document.getElementById("player");
+const msgEl = document.getElementById("message");
+
+if (!isLoggedIn()) {
+  document.getElementById("loginNotice").innerHTML =
+    `<div class="alert info">가입 없이 풀고 점수까지 볼 수 있어요. <b>기록과 복습</b>은 로그인해야 남아요.
+     <a href="/signup.html">가입하기</a></div>`;
+}
+
+domainsReady.then(() => fillSelect(document.getElementById("fDomain"), DOMAINS, "전체"));
+
+document.getElementById("startBtn").addEventListener("click", async () => {
+  msgEl.innerHTML = "";
+  // 서술형은 스스로 채점이라 시간 안에 몰아 푸는 시험에 맞지 않는다. 넉넉히 받아 거른다
+  const params = new URLSearchParams({ size: EXAM_SIZE * 2 });
+  const domain = document.getElementById("fDomain").value;
+  if (domain) params.set("domain", domain);
+  try {
+    const data = await api("/api/quiz?" + params);
+    const problems = data.problems.filter(p => p.type !== "ESSAY").slice(0, EXAM_SIZE);
+    if (problems.length === 0) {
+      msgEl.innerHTML = `<div class="alert info">이 분야에는 아직 문제가 없어요.</div>`;
+      return;
+    }
+    setupEl.hidden = true;
+    playerEl.hidden = false;
+    startPlayer(playerEl, problems, {
+      // 문제가 20개보다 적으면 시간도 줄인다. 문제당 45초
+      exam: { minutes: problems.length === EXAM_SIZE ? EXAM_MINUTES : Math.ceil(problems.length * 0.75) },
+      exitLabel: "새 모의고사",
+      onExit: () => {
+        playerEl.hidden = true;
+        playerEl.innerHTML = "";
+        setupEl.hidden = false;
+        window.scrollTo({ top: 0 });
+      },
+    });
+  } catch (e) {
+    showErrorAlert(msgEl, e, "문제를 불러오지 못했어요");
+  }
+});
+</script>
+</body>
+</html>
