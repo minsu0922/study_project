@@ -363,6 +363,14 @@ access 토큰 재발급. **refresh 토큰은 1회용**이라 쓰는 순간 새�
 ## GET /api/interview-cards/domains
 카드가 있는 분야와 장수. `[ { "domain": "NETWORK", "count": 93 } ]`
 
+## POST /api/me/interview-cards/grade  🔒
+카드 한 장의 알았다·몰랐다 기록. `{ "slug": "x-advanced", "question": "…?", "knew": false }`
+- 몰랐다면 복습 사다리 첫 칸에 오른다. 규칙은 docs/learning/36 「2단계」.
+- 실제 카드가 아니면 `DOC_003`(404).
+
+## GET /api/me/interview-cards/due  🔒
+오늘 복습할 카드, 오래 밀린 것부터 50장까지. 응답 모양은 `GET /api/interview-cards`와 같다.
+
 ---
 
 ## POST /api/quiz/submit  🔒

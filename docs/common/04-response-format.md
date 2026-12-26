@@ -104,6 +104,7 @@ public record FieldError(String field, String reason) {}
 | `QUIZ_004` | 400 | 문제 유형별 입력 규칙 위반 (관리자·AI 승인 공용) |
 | `DOC_001` | 404 | 문서(slug) 없음 |
 | `DOC_002` | 409 | slug 중복 |
+| `DOC_003` | 404 | 면접 질문 카드 없음 (문서가 바뀌어 질문이 사라짐) |
 | `LLM_001` | 404 | 생성 초안 없음 |
 | `LLM_002` | 409 | 이미 처리된 초안(승인/거절 두 번) |
 | `LLM_003` | 502 | Claude API 실패 |
