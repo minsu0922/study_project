@@ -1867,6 +1867,8 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
   min-height: 44px;
   font-size: var(--fs-3); font-weight: 500; cursor: pointer;
   transition: border-color .12s, background .12s;
+  /* 예외 이름처럼 긴 영어 단어가 휴대폰에서 오른쪽 "✓ 정답" 표시를 칸 밖으로 밀어낸다 */
+  overflow-wrap: anywhere;
 }
 /* :hover를 마우스가 있는 기기에만 건다.
  *
