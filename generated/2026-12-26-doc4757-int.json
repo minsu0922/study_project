@@ -103,12 +103,12 @@
     "skipReason" : ""
   }, {
     "type" : "MULTIPLE_CHOICE",
-    "question" : "테이블 칸 nickname과 엔티티 칸을 display_name, displayName으로 바꾼다. 앱은 응답의 nickname 키를 읽고, 서버는 응답 DTO MemberResponse의 from에서 값을 옮긴다. 앱을 고치지 않으려면 그대로 두어야 하는 것은?",
+    "question" : "상황: 테이블 칸 nickname을 display_name으로, 엔티티 칸을 displayName으로 바꾼다. 앱은 응답의 nickname 키를 읽는다.\n앱을 고치지 않으려면 서버에서 그대로 두어야 하는 것은?",
     "exhibit" : "",
     "answer" : "",
     "explanation" : "규칙: 앱이 읽는 이름은 응답 DTO의 칸 이름뿐이다.\n테이블과 엔티티 이름을 바꾼다: @Column과 엔티티 칸을 함께 고친다.\nfrom을 본다: 엔티티에서 getDisplayName()으로 꺼낸다.\nDTO 칸을 본다: nickname 그대로다 → 응답 키도 nickname이다.\n앱이 응답을 읽는다: 찾던 키가 있다 → 고칠 것이 없다.\n그래서 응답 DTO의 칸 이름을 그대로 둔다.\n(심화편의 '테이블 칸 이름과 API 키 이름이 만나는 한 줄' 절을 다시 읽어 보라)",
     "choices" : [ {
-      "text" : "from에서 값을 꺼내 오는 코드",
+      "text" : "DTO의 from에서 값을 꺼내는 코드",
       "correct" : false,
       "rationale" : "엔티티 쪽 이름이 바뀌었으니 getDisplayName()으로 고쳐야 컴파일된다.",
       "matchText" : ""
