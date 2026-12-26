@@ -50,7 +50,15 @@ class PromptsTest {
     void codeExplanationAsksForWalkthrough() {
         assertThat(ClaudeCodeProblemGenerator.SYSTEM_PROMPT)
                 .contains("1. 규칙:", "2. 실행 흐름:", "3. 정답 확인:")
-                .contains("\"N행 문장: 그때의 실제 값 → 일어나는 일 → 결과\"");
+                .contains("\"N행 문장: 그때의 실제 값 → 일어나는 일 → 결과\"")
+                .contains("첫 줄에 한 문장으로", "답을 가르는 걸음만", "rationale에만 적는다");
+    }
+
+    @Test
+    @DisplayName("코드 고치기 질문은 화면이 칸으로 그리는 조건·증상 줄로 나누라고 시킨다")
+    void codeFixQuestionAsksForRows() {
+        assertThat(ClaudeCodeProblemGenerator.SYSTEM_PROMPT)
+                .contains("조건: \"2\"를 출력해야 한다.", "증상: 지금은 \"1\"을 출력한다.");
     }
 
     @Test
