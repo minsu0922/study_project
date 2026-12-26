@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.134044100Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "jvm-stack-heap-memory-error-distinction-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "자바에서 new로 만든 객체가 담기고, 메서드가 끝나도 남아 있는 메모리는?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 오래 둘 객체는 힙에, 금방 버릴 값은 스택에 둔다.\n메서드가 new Member()를 실행한다: 상자를 창고에 넣는다 → 객체는 힙에 놓인다.\n변수 m에 위치를 적는다: 서류에 상자 자리를 적는다 → 위치는 스택에 있다.\n메서드가 끝난다: 서류는 치우지만 창고의 상자는 남는다.\n그래서 객체가 담기는 곳은 힙이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "지역 변수",
+      "correct" : false,
+      "rationale" : "지역 변수에는 객체의 위치만 적힌다. 서류에 적은 \"창고 3번 선반\"이지 창고가 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "스레드",
+      "correct" : false,
+      "rationale" : "스레드는 코드를 실행하는 줄기다. 스레드마다 스택이 하나씩 딸려 있을 뿐, 객체를 담는 곳은 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "힙",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "JVM 스택",
+      "correct" : false,
+      "rationale" : "스택에는 메서드의 지역 변수가 담긴다. 메서드가 끝나면 그 칸을 곧바로 치운다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **힙(heap, 객체를 넣어 두는 메모리)** — `new`로 만든 객체가 담기는 메모리다. 메서드가 끝나도 객체는 남고, 더는 아무도 가리키지 않는 객체만 JVM이 나중에 치운다.",
+    "title" : "new로 만든 객체가 담기는 곳",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "main이 부른 save()가 아래 두 줄을 실행하고 막 끝났다. 바로 이 순간의 메모리를 옳게 설명한 것은?",
+    "exhibit" : "int count = 3;\nMember m = new Member();",
+    "answer" : "",
+    "explanation" : "규칙: 메서드가 끝나면 스택 칸은 바로 치우고, 힙의 객체는 나중에 치운다.\nint count = 3을 실행한다: 3이 save()의 스택 칸에 담긴다.\nnew Member()를 실행한다: 객체는 힙에, 위치는 스택 칸의 m에 담긴다.\nsave()가 끝난다: 스택 칸이 통째로 사라진다 → count와 m이 함께 사라진다.\n힙을 본다: 객체는 아직 있다 → 가리키는 곳이 없으니 JVM이 나중에 치운다.\n그래서 두 변수만 사라지고 객체는 아직 힙에 있다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "count, m, Member 객체가 모두 같은 순간에 사라진다",
+      "correct" : false,
+      "rationale" : "객체는 힙에 있어 메서드가 끝난다고 바로 사라지지 않는다. 아무도 가리키지 않으면 JVM이 나중에 치운다.",
+      "matchText" : ""
+    }, {
+      "text" : "count만 사라지고, m과 Member 객체는 모두 힙에 남는다",
+      "correct" : false,
+      "rationale" : "m은 힙이 아니라 스택 칸에 있다. 객체의 위치를 적어 둔 변수라 count와 함께 사라진다.",
+      "matchText" : ""
+    }, {
+      "text" : "count와 m은 남아 있고, Member 객체만 힙에서 사라진다",
+      "correct" : false,
+      "rationale" : "거꾸로다. 두 변수는 save()의 스택 칸에 있어 메서드가 끝나는 즉시 사라진다.",
+      "matchText" : ""
+    }, {
+      "text" : "count와 m은 사라지고, Member 객체는 아직 힙에 있다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "4. 메서드가 끝나면 스택 칸을 치우고, 힙의 객체는 아무도 가리키지 않게 된 뒤에 JVM이 치운다.",
+    "title" : "메서드가 끝난 뒤 남는 것",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "프로그램이 회원 객체를 끝없이 만들어 목록에 담고, 목록에서 하나도 빼지 않는다. 메서드 호출은 깊어지지 않는다. 계속 돌렸을 때 날 오류와 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 오류 이름이 넘친 곳을 알려 준다.\n회원 객체를 하나 만든다: 힙에 상자가 하나 놓인다.\n목록에 담는다: 목록이 객체를 가리킨다 → JVM이 치우지 못한다.\n같은 일을 끝없이 되풀이한다: 상자만 늘고 빠지지 않는다 → 힙이 가득 찬다.\n새 객체를 하나 더 만든다: 놓을 자리가 없다 → OutOfMemoryError가 난다.\n그래서 힙이 가득 차서 나는 OutOfMemoryError다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "OutOfMemoryError, 힙이 가득 차서",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "StackOverflowError, 힙이 가득 차서",
+      "correct" : false,
+      "rationale" : "넘친 곳은 맞지만 이름이 다르다. StackOverflowError는 스택이 넘칠 때 난다.",
+      "matchText" : ""
+    }, {
+      "text" : "StackOverflowError, 스택이 가득 차서",
+      "correct" : false,
+      "rationale" : "메서드가 끝없이 자신을 부를 때의 오류다. 이 프로그램은 호출이 깊어지지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "OutOfMemoryError, 스택이 가득 차서",
+      "correct" : false,
+      "rationale" : "오류 이름은 맞지만 넘친 곳이 다르다. 객체는 스택이 아니라 힙에 쌓인다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "스택이 정해진 높이를 넘으면 `StackOverflowError`, 힙이 가득 차 새 객체를 담을 수 없으면 `OutOfMemoryError`가 난다.",
+    "title" : "객체가 쌓이기만 할 때 나는 오류",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.183908200Z",
+  "domain" : "CLOUD_INFRA",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "server-log-levels-concept",
+  "problems" : [ {
+    "type" : "MATCHING",
+    "question" : "로그 수준과 그 수준으로 남길 일을 알맞게 연결하라.",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 평범하면 INFO, 이상하면 WARN, 실패하면 ERROR, 개발용이면 DEBUG다.\n주문이 평소처럼 들어온다: 파란 \"보통\" 도장이다 → INFO.\n결제 응답이 평소보다 늦게 왔지만 끝났다: 노란 \"주의\" 도장이다 → WARN.\n결제가 끝내 실패했다: 빨간 \"사고\" 도장이다 → ERROR.\n장바구니 속 값을 하나하나 적는다: 개발할 때만 들여다본다 → DEBUG.\n그래서 진행, 살펴볼 일, 실패, 자세한 일이 차례로 짝이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "DEBUG",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "개발할 때만 보는 자세한 일을 적는다"
+    }, {
+      "text" : "WARN",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "멈추지는 않았지만 살펴볼 일을 적는다"
+    }, {
+      "text" : "INFO",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "평소처럼 진행된 일을 적는다"
+    }, {
+      "text" : "ERROR",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "하던 일이 실패한 것을 적는다"
+    } ],
+    "sourceQuote" : "흔히 쓰는 셋은 평범한 진행을 적는 `INFO`, 당장 멈추지 않았지만 살펴볼 일을 적는 `WARN`, 하던 일이 실패한 것을 적는 `ERROR`다.",
+    "title" : "기록의 무게를 나타내는 등급",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "로그 문턱을 WARN으로 올렸다. 서버가 아래 네 줄을 만들었을 때, 파일에 남는 줄 수는?",
+    "exhibit" : "INFO   주문을 받았다\nDEBUG  장바구니에 담긴 상품은 3개다\nWARN   결제 응답이 평소보다 늦다\nERROR  결제에 실패했다",
+    "answer" : "",
+    "explanation" : "규칙: 문턱과 같거나 더 무거운 줄만 남는다.\nINFO 줄을 견준다: WARN보다 가볍다 → 버린다.\nDEBUG 줄을 견준다: INFO보다도 가볍다 → 버린다.\nWARN 줄을 견준다: 문턱과 같다 → 남긴다.\nERROR 줄을 견준다: 문턱보다 무겁다 → 남긴다.\n그래서 남는 것은 WARN과 ERROR 두 줄이다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "3줄",
+      "correct" : false,
+      "rationale" : "문턱을 INFO로 두었을 때의 답이다. WARN으로 올리면 INFO 줄도 버려진다.",
+      "matchText" : ""
+    }, {
+      "text" : "1줄",
+      "correct" : false,
+      "rationale" : "ERROR만 세었다. 문턱과 같은 수준인 WARN 줄도 남는다.",
+      "matchText" : ""
+    }, {
+      "text" : "4줄",
+      "correct" : false,
+      "rationale" : "문턱이 없는 것처럼 모두 세었다. INFO와 DEBUG는 WARN보다 가벼워 버려진다.",
+      "matchText" : ""
+    }, {
+      "text" : "2줄",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "문턱을 `WARN`으로 올리면 `INFO` 줄도 버려져 기록이 확 줄어든다.",
+    "title" : "문턱을 WARN으로 올렸을 때 남는 줄",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "새벽에 포인트 적립이 실패했다. 아침에 로그를 열어 보니 이 일을 적은 줄이 하나도 없다. 로그 문턱은 가장 낮게 두었고 파일도 멀쩡하다. 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 서버는 개발자가 코드에 써 둔 자리에서만 로그를 남긴다.\n주문 코드에는 로그 줄이 있다: 이 코드를 지날 때마다 한 줄이 남는다.\n적립 코드에는 로그 줄이 없다: 실패해도 만들어지는 줄이 없다.\n문턱을 가장 낮춘다: 만들어진 줄을 덜 버릴 뿐이다 → 없는 줄은 생기지 않는다.\n그래서 적립 코드에 로그 줄이 없는 것이 까닭이다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "ERROR 줄은 읽고 나면 저절로 지워진다",
+      "correct" : false,
+      "rationale" : "로그는 읽는다고 지워지지 않는다. 이 줄은 처음부터 만들어지지 않았다.",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 실패를 스스로 고쳐서 지웠다",
+      "correct" : false,
+      "rationale" : "로그는 문제를 알려 줄 뿐 고치지 않는다. 고친 흔적이 있다면 그 일도 코드에 적어 두어야 남는다.",
+      "matchText" : ""
+    }, {
+      "text" : "적립 코드에 로그 줄을 써 두지 않았다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "새벽에는 서버가 로그를 남기지 않는다",
+      "correct" : false,
+      "rationale" : "서버는 시각을 가리지 않는다. 로그 줄이 있는 코드를 지나면 새벽에도 적는다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 하지 않는 일 | 로그는 코드에 로그 줄을 써 두지 않은 곳의 일을 남기지 않는다. 어디에 적을지는 개발자가 정한다. |",
+    "title" : "멈췄는데 로그에 아무 흔적이 없는 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

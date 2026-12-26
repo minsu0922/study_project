@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.115034100Z",
+  "domain" : "SYSTEM_DESIGN",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "how-a-request-is-routed-to-one-of-many-servers-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "같은 일을 하는 서버를 여러 대 두고 요청을 나눠 맡기는 방법을 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 한 대의 힘을 키우면 스케일 업, 대수를 늘리면 스케일 아웃이다.\n분식집에 줄이 길어진다: 부하가 늘었다.\n주방을 넓히고 더 센 화구를 들인다: 가게는 여전히 하나다 → 스케일 업.\n똑같은 가게를 옆에 하나 더 낸다: 가게가 둘이다 → 손님을 나눠 받는다.\n그래서 서버를 여러 대 두는 방법은 스케일 아웃이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "부하",
+      "correct" : false,
+      "rationale" : "부하는 서버가 떠안은 요청의 양이다. 늘어난 일의 양이지 그 일을 감당하는 방법이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "시간 초과",
+      "correct" : false,
+      "rationale" : "시간 초과는 요청이 줄을 서다 실패하는 결과다. 이를 막으려고 서버를 늘린다.",
+      "matchText" : ""
+    }, {
+      "text" : "스케일 아웃",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "스케일 업",
+      "correct" : false,
+      "rationale" : "스케일 업은 서버 한 대의 CPU와 메모리를 더 좋은 것으로 바꾸는 방법이다. 대수는 그대로다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **스케일 아웃(scale out, 서버를 늘리기)** — 같은 일을 하는 서버를 여러 대 두고 요청을 나눠 맡기는 방법이다.",
+    "title" : "같은 서버를 여러 대로 늘리는 방법",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "서버 한 대가 1초에 요청 100건을 처리한다. 1초에 1,000건이 들어온다. 이 서버와 같은 서버를 늘려서 감당하려면 모두 몇 대가 있어야 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 필요한 대수는 들어오는 요청을 한 대가 처리하는 양으로 나눈 값이다.\n한 대가 맡는 양: 1초에 100건이다.\n들어오는 양: 1초에 1,000건이다.\n나눈다: 1,000 ÷ 100 → 10대다.\n열 대에 고르게 보낸다: 서버마다 100건씩 맡아 밀리는 요청이 없다.\n그래서 모두 10대가 있어야 한다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "1대",
+      "correct" : false,
+      "rationale" : "한 대로는 100건만 처리하고 900건은 줄을 서다 실패한다. 한 대로 버티려면 그 한 대를 키우는 스케일 업이어야 한다.",
+      "matchText" : ""
+    }, {
+      "text" : "5대",
+      "correct" : false,
+      "rationale" : "다섯 대를 합치면 500건이다. 나머지 500건은 여전히 처리하지 못한다.",
+      "matchText" : ""
+    }, {
+      "text" : "10대",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "100대",
+      "correct" : false,
+      "rationale" : "한 대가 1초에 10건을 처리할 때의 답이다. 여기서는 한 대가 100건을 처리한다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "1,000건          | 1,000건                       | 10대",
+    "title" : "1초에 1,000건을 받을 서버 대수",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "가게 A는 큰 서버 한 대로, 가게 B는 작은 서버 열 대와 분배 장치로 손님을 받는다. 두 가게에서 서버가 한 대씩 멈췄다. 일어나는 일로 옳은 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 여러 대로 나눠 두면, 한 대가 멈춰도 나머지가 받는다.\nA의 서버가 멈춘다: 남은 서버가 0대다 → 모든 요청이 실패한다.\nB의 서버 하나가 멈춘다: 남은 서버가 9대다.\nB의 분배 장치가 남은 서버로 보낸다: 서버마다 맡는 양은 조금 늘지만 화면은 나온다.\n그래서 A는 멈추고 B는 이어진다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "A는 모두 멈추고, B는 남은 아홉 대가 받는다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "A는 스스로 다시 켜지고, B는 열 대가 모두 멈춘다",
+      "correct" : false,
+      "rationale" : "B의 서버들은 따로 돈다. 한 대가 멈춰도 나머지 아홉 대까지 멈추지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "A와 B 모두 손님이 아무 화면도 볼 수 없게 된다",
+      "correct" : false,
+      "rationale" : "B에는 아홉 대가 남아 있다. 분배 장치가 이 서버들로 요청을 보낸다.",
+      "matchText" : ""
+    }, {
+      "text" : "A와 B 모두 남은 서버가 요청을 이어서 받는다",
+      "correct" : false,
+      "rationale" : "A에는 남은 서버가 없다. 한 대뿐이라 그 한 대가 멈추면 받을 곳이 없다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 한 대가 멈추면(서비스가 이어지나) | 서비스 전체가 멈춘다 | 남은 서버들이 요청을 받는다 |",
+    "title" : "한 대가 멈춰도 서비스가 이어지는 쪽",
+    "questionKind" : "SITUATION",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

@@ -1,0 +1,231 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.210326600Z",
+  "domain" : "BACKEND_FRAMEWORK",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "spring-layered-architecture-controller-service-repository-dto-entity-concept",
+  "problems" : [ {
+    "type" : "MATCHING",
+    "question" : "계층 구조에서 쓰는 말과 그 뜻을 알맞게 연결하라.",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 받는 사람, 판단하는 사람, 꺼내 오는 사람을 나눈다.\n주문 요청에서 상품 번호를 읽는다: 홀 직원의 일이다 → 컨트롤러.\n재고가 모자라면 주문을 거절한다: 주방장의 판단이다 → 서비스.\n상품 번호로 상품 한 줄을 꺼내 온다: 창고 직원의 일이다 → 리포지토리.\n손님 앞에 놓을 것만 접시에 담는다: 보여 줄 값만 고른다 → DTO.\n그래서 받고 내기, 규칙 처리, 꺼내고 넣기, 골라 담기가 차례로 짝이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "컨트롤러",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "요청을 받고 응답을 낸다"
+    }, {
+      "text" : "리포지토리",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "데이터베이스에서 꺼내고 넣는다"
+    }, {
+      "text" : "서비스",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "업무 규칙대로 일을 처리한다"
+    }, {
+      "text" : "DTO",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "밖과 주고받을 값만 골라 담는다"
+    } ],
+    "sourceQuote" : "컨트롤러는 요청을 받고 응답을 내고, 서비스는 업무 규칙대로 일을 처리하고, 리포지토리는 데이터베이스에서 데이터를 꺼내고 넣는다.",
+    "title" : "세 층과 DTO가 맡은 일",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "우수 회원에게 10%를 깎아 주어야 하는데 5%만 깎이고 있다. 요청은 제대로 읽혔고, 데이터베이스에서 꺼낸 회원 등급도 맞다. 세 층으로 나눈 코드에서 먼저 열어 볼 곳은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 고칠 곳은 틀린 일을 맡은 층이다.\n요청 읽기를 본다: 제대로 읽혔다 → 컨트롤러는 아니다.\n등급 조회를 본다: 맞는 등급이 나왔다 → 리포지토리도 아니다.\n등급에 따라 얼마를 깎을지 본다: 업무 규칙이다 → 서비스에 있다.\n그래서 먼저 열어 볼 곳은 서비스다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "컨트롤러",
+      "correct" : false,
+      "rationale" : "컨트롤러는 요청을 읽고 응답을 낸다. 요청이 제대로 읽혔다고 했으니 여기는 멀쩡하다.",
+      "matchText" : ""
+    }, {
+      "text" : "데이터베이스",
+      "correct" : false,
+      "rationale" : "데이터베이스에 저장된 등급은 맞다. 얼마를 깎을지 정하는 규칙은 코드에 있다.",
+      "matchText" : ""
+    }, {
+      "text" : "리포지토리",
+      "correct" : false,
+      "rationale" : "리포지토리는 데이터를 꺼내 온다. 꺼낸 회원 등급이 맞으므로 여기도 할 일을 했다.",
+      "matchText" : ""
+    }, {
+      "text" : "서비스",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "할인 규칙이 틀리면 서비스만, 조회가 틀리면 리포지토리만 연다.",
+    "title" : "할인이 잘못 매겨질 때 열어 볼 곳",
+    "questionKind" : "SITUATION",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "회원 표에는 이름, 이메일, 비밀번호가 있다. 화면에는 이름과 이메일만 보여 준다. 서비스가 응답으로 내보낼 값을 담는 객체로 알맞은 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 밖으로 보낼 값만 고른 객체에 담아야, 나머지가 새지 않는다.\n리포지토리가 회원 한 줄을 꺼낸다: 엔티티에 비밀번호까지 들어 있다.\n서비스가 이름과 이메일만 DTO에 옮긴다: 비밀번호는 옮기지 않는다.\n컨트롤러가 DTO를 응답으로 낸다: 화면에는 이름과 이메일만 간다.\n나중에 표에 주소 칸이 늘어난다: DTO는 그대로다 → 응답도 그대로다.\n그래서 보여 줄 칸만 가진 DTO가 알맞다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "이름과 이메일 칸만 가진 DTO",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "데이터를 꺼내 온 리포지토리",
+      "correct" : false,
+      "rationale" : "리포지토리는 데이터를 꺼내고 넣는 층이다. 밖으로 보낼 값을 담는 그릇이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "표의 모든 칸을 가진 엔티티",
+      "correct" : false,
+      "rationale" : "엔티티에는 비밀번호 칸도 있다. 서비스와 리포지토리 안에서만 쓰는 창고 장부다.",
+      "matchText" : ""
+    }, {
+      "text" : "비밀번호 칸까지 옮겨 담은 DTO",
+      "correct" : false,
+      "rationale" : "DTO라도 비밀번호를 담으면 그대로 밖으로 나간다. 보여 줄 칸만 골라 담아야 한다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "비밀번호처럼 밖에 내보이면 안 되는 값은 담지 않는다.",
+    "title" : "회원 정보를 응답으로 보낼 때 담는 곳",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "앱이 /members/7로 「내 정보」를 요청했다. 서버에서 일어나는 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "4|2|1|3",
+    "explanation" : "규칙: 위층에서 아래층으로 내려갔다가, 결과를 들고 되올라온다.\n컨트롤러가 형식을 본다: 7은 양수다 → 서비스를 부른다.\n서비스가 리포지토리를 부른다: 엔티티를 돌려받는다.\n서비스가 규칙을 따진다: 탈퇴한 회원이 아니다 → DTO로 옮긴다.\n컨트롤러가 DTO를 받는다: 응답으로 내보낸다.\n그래서 형식 검사, 조회, 규칙 확인과 옮겨 담기, 응답 순서다.\n(입문편의 '「내 정보」 요청을 세 층이 나눠 처리하는 순서' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "서비스가 탈퇴 여부를 보고 DTO에 옮긴다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "리포지토리가 회원 줄을 엔티티에 담아 준다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "컨트롤러가 DTO를 응답으로 내보낸다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "컨트롤러가 주소에서 7을 꺼내 양수인지 본다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "3. 서비스가 엔티티에서 이름과 이메일만 골라 DTO에 옮겨 담는다.",
+    "title" : "「내 정보」 요청이 세 층을 지나는 순서",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  }, {
+    "type" : "MATCHING",
+    "question" : "쇼핑몰 서버의 코드와 그 코드를 둘 자리를 알맞게 연결하라.",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 요청만 보면 되는가, 규칙인가, 꺼내기인가로 자리를 정한다.\n번호가 양수인지 본다: 요청만 보고 안다 → 컨트롤러.\n할인율을 고른다: 어느 화면에서 불러도 같아야 하는 규칙이다 → 서비스.\n회원 줄을 꺼낸다: 데이터베이스를 읽는 일이다 → 리포지토리.\n화면에 보낼 칸을 적는다: 값을 나르는 모양이다 → 응답 DTO.\n그래서 형식, 규칙, 꺼내기, 보낼 모양이 차례로 짝이다.\n(입문편의 '「내 정보」 요청을 세 층이 나눠 처리하는 순서' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "요청에 실린 회원 번호가 양수인지 본다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "컨트롤러 층"
+    }, {
+      "text" : "화면에 보낼 이름과 이메일 칸을 적어 둔다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "응답 DTO"
+    }, {
+      "text" : "회원 등급에 맞는 할인율을 골라 셈한다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "서비스 층"
+    }, {
+      "text" : "번호로 회원 테이블의 한 줄을 꺼낸다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "리포지토리"
+    } ],
+    "sourceQuote" : "| 할인 계산(등급별 할인율 적용) | 서비스 | 어느 화면에서 불러도 같은 규칙이 적용되어야 한다. |",
+    "title" : "코드를 둘 자리",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "탈퇴한 회원의 정보는 앱 화면에서도 관리자 화면에서도 보여 주지 않기로 했다. 탈퇴 여부를 확인하는 코드를 둘 곳으로 가장 알맞은 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 들어줘도 되는지 묻는 검사는 서비스에 한 번만 적는다.\n무엇을 묻는지 본다: 요청의 모양이 아니라 보여 줘도 되는지다 → 규칙이다.\n무엇을 봐야 아는지 본다: 데이터베이스에서 꺼낸 탈퇴 여부 값이다.\n두 화면이 어디서 만나는지 본다: 둘 다 같은 서비스 메서드를 부른다 → 한 번만 적으면 된다.\n그래서 함께 부르는 서비스 메서드가 알맞다.\n(입문편의 '「내 정보」 요청을 세 층이 나눠 처리하는 순서' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "회원 줄을 꺼내 오는 리포지토리 메서드",
+      "correct" : false,
+      "rationale" : "리포지토리는 꺼내 달라는 것을 꺼낸다. 보여 줘도 되는지 따지는 판단은 두지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "응답에 보낼 칸만 담아 두는 DTO 클래스",
+      "correct" : false,
+      "rationale" : "DTO는 이름과 이메일을 담아 옮기는 그릇이다. 탈퇴 여부는 DTO를 만들기 전에 확인한다.",
+      "matchText" : ""
+    }, {
+      "text" : "두 화면이 함께 부르는 서비스 메서드",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "앱 화면의 요청을 받는 컨트롤러 메서드",
+      "correct" : false,
+      "rationale" : "관리자 화면은 다른 컨트롤러를 지난다. 같은 확인을 두 곳에 적어야 하고, 하나를 빠뜨리기 쉽다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 묻는 것 | 요청이 제대로 생겼는가 | 이 요청을 들어줘도 되는가 |",
+    "title" : "탈퇴한 회원인지 확인하는 코드의 자리",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "「내 정보」 화면은 이름과 이메일만 보여 준다. 그런데 응답을 열어 보니 암호화된 비밀번호까지 들어 있다. 컨트롤러 코드가 아래와 같을 때 까닭은?",
+    "exhibit" : "@GetMapping(\"/members/{id}\")\npublic Member myInfo(@PathVariable Long id) {\n    return memberRepository.findById(id).orElseThrow();\n}",
+    "answer" : "",
+    "explanation" : "규칙: 스프링은 돌려준 객체의 읽을 수 있는 칸을 모두 옮겨 적는다.\nfindById가 회원 줄을 꺼낸다: 엔티티에 비밀번호까지 다섯 칸이 있다.\n컨트롤러가 엔티티를 그대로 돌려준다: 칸을 고르는 자리가 없다.\n스프링이 칸을 글자로 옮긴다: 비밀번호 칸도 옮긴다 → 응답에 실린다.\n이름과 이메일만 가진 DTO로 옮겼다면: 옮겨 적을 비밀번호 칸이 없다.\n그래서 엔티티를 그대로 돌려준 것이 까닭이다.\n(입문편의 '엔티티가 DTO로 바뀌는 자리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "데이터베이스가 비밀번호를 암호화하지 않았다",
+      "correct" : false,
+      "rationale" : "암호화된 문자열이 나갔다. 암호화했더라도 응답에 실릴 까닭은 없다.",
+      "matchText" : ""
+    }, {
+      "text" : "findById가 이름과 이메일 칸을 찾지 못했다",
+      "correct" : false,
+      "rationale" : "findById는 회원 한 줄을 제대로 꺼냈다. 그 줄에 비밀번호 칸도 들어 있다.",
+      "matchText" : ""
+    }, {
+      "text" : "앱이 요청을 보낼 때 비밀번호도 달라고 적었다",
+      "correct" : false,
+      "rationale" : "요청에는 회원 번호뿐이다. 무엇을 내보낼지는 서버 코드가 돌려준 객체가 정한다.",
+      "matchText" : ""
+    }, {
+      "text" : "엔티티를 DTO로 옮기지 않고 그대로 돌려주었다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "스프링은 컨트롤러가 돌려준 객체에서 값을 읽을 수 있는 칸을 모두 글자로 옮겨 적는다.",
+    "title" : "화면에 없는 비밀번호가 응답에 실린 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:07.984002100Z",
+  "domain" : "CLOUD_INFRA",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "client-server-request-response-with-ip-address-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "휴대폰 앱이 새 글 목록을 달라고 먼저 말을 걸고, 건너편 프로그램이 기다렸다가 글을 내준다. 이때 휴대폰 앱이 맡은 역할의 이름은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 먼저 부탁하는 쪽이 클라이언트, 기다렸다 답하는 쪽이 서버다.\n앱을 연다: 앱이 \"새 글 목록을 주세요\"라는 요청을 만든다 → 먼저 말을 거는 쪽이다.\n요청이 건너편에 닿는다: 기다리던 프로그램이 글을 꺼내 응답한다 → 답하는 쪽이다.\n주문서와 답장에 견주면: 주문서를 부친 사람이 앱이고, 소식지를 보내 준 출판사가 서버다.\n그래서 휴대폰 앱이 맡은 역할은 클라이언트다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "서버",
+      "correct" : false,
+      "rationale" : "서버는 기다렸다가 데이터를 내주는 쪽이다. 먼저 말을 거는 쪽과 답하는 쪽을 바꿔 생각한 것이다.",
+      "matchText" : ""
+    }, {
+      "text" : "데이터베이스",
+      "correct" : false,
+      "rationale" : "데이터베이스는 글을 보관하고, 서버의 부탁을 받아 꺼내 준다. 휴대폰과 직접 말을 주고받지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "클라이언트",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "공유기",
+      "correct" : false,
+      "rationale" : "공유기는 요청이 지나가는 길목의 장비다. 글을 달라고 부탁하지도, 내주지도 않는다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "클라이언트는 데이터를 달라고 먼저 말을 거는 프로그램이고, 서버는 그 말을 기다렸다가 데이터를 내주는 프로그램이다.",
+    "title" : "먼저 말을 거는 쪽의 이름",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "커뮤니티 앱을 열었을 때 새 글이 화면에 뜨기까지 일어나는 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "4|2|3|1",
+    "explanation" : "규칙: 서버는 요청을 받아야 글을 꺼내고, 앱은 응답을 받아야 글을 그린다.\n앱이 봉투에 주소를 적는다: 주소가 없으면 길목 장비가 어디로 넘길지 모른다 → 주소 적기가 먼저다.\n요청이 길을 지난다: 서버에 닿기 전에는 서버가 무엇을 꺼낼지 모른다.\n서버가 새 글을 꺼낸다: 꺼낸 글을 응답에 담는다 → 이때부터 돌려보낼 것이 생긴다.\n응답이 돌아온다: 앱이 받은 글을 화면에 그린다.\n그래서 주소 적기, 서버에 닿기, 글 꺼내기, 돌아와 그리기 순서다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "응답이 휴대폰의 IP 주소로 돌아가고 앱이 글을 그린다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "요청이 공유기와 인터넷의 길목 장비를 지나 서버에 닿는다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 데이터베이스에서 새 글을 꺼내 응답을 만든다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "앱이 요청을 만들고 받는 곳에 서버의 IP 주소를 적는다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "1. 앱(클라이언트)이 \"새 글 목록을 주세요\"라는 요청을 만들고 받는 곳에 서버의 IP 주소를 적는다.",
+    "title" : "새 글이 화면에 뜨기까지",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "커뮤니티 앱을 켜 둔 채 와이파이를 껐다. 다른 통신 수단은 없다. 화면을 새로 고쳐도 새 글이 뜨지 않는 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 새 글은 서버에 있으므로, 서버까지 가는 길이 끊기면 받지 못한다.\n와이파이가 켜져 있을 때: 앱이 요청을 내보낸다 → 서버가 새 글을 담아 응답한다.\n와이파이를 끈다: 앱이 요청을 만들어도 내보낼 길이 없다 → 서버는 아무것도 받지 못한다.\n화면을 새로 고친다: 돌아올 응답이 없다 → 전에 받아 둔 글만 남는다.\n그래서 요청을 내보낼 길이 끊긴 것이 까닭이다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "앱이 와이파이와 함께 저절로 꺼졌기 때문이다",
+      "correct" : false,
+      "rationale" : "앱은 켜져 있고 전에 받아 둔 글도 보인다. 꺼진 것은 앱이 아니라 서버까지 가는 길이다.",
+      "matchText" : ""
+    }, {
+      "text" : "앱이 요청을 내보낼 길이 끊겼기 때문이다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 데이터베이스의 새 글을 지웠기 때문이다",
+      "correct" : false,
+      "rationale" : "휴대폰의 와이파이를 꺼도 서버의 글은 그대로 있다. 다른 사람은 새 글을 계속 본다.",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 휴대폰의 접속을 골라서 막았기 때문이다",
+      "correct" : false,
+      "rationale" : "요청이 휴대폰을 떠나지 못해 서버는 요청이 있었는지도 모른다. 막을 기회조차 없었다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "와이파이를 끄면 휴대폰은 요청을 내보낼 길을 잃는다.",
+    "title" : "와이파이를 끄면 새 글이 안 뜨는 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

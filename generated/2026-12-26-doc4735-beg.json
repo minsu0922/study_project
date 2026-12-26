@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.050644400Z",
+  "domain" : "CLOUD_INFRA",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "cloud-virtual-server-time-based-billing-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "실제 컴퓨터 한 대를 소프트웨어로 나눠, 따로 떨어진 컴퓨터처럼 켜고 끄며 쓰게 만든 것을 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 실제 컴퓨터는 한 대인데, 빌린 사람마다 자기 컴퓨터처럼 쓴다.\n데이터센터에 실제 컴퓨터 한 대가 있다: 스터디카페의 넓은 공간에 해당한다.\n소프트웨어로 여러 몫으로 나눈다: 칸막이로 좌석을 나눈다 → 몫마다 파일과 프로그램이 따로다.\n빌린 사람이 자기 몫만 켜고 끈다: 옆 칸은 그대로 돈다.\n그래서 이렇게 나눈 한 몫이 가상 서버다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "가상 서버",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "데이터센터",
+      "correct" : false,
+      "rationale" : "데이터센터는 실제 컴퓨터가 줄지어 있는 건물이다. 컴퓨터를 나눈 한 칸이 아니라 컴퓨터가 놓인 장소다.",
+      "matchText" : ""
+    }, {
+      "text" : "종량제 요금",
+      "correct" : false,
+      "rationale" : "종량제 요금은 쓴 만큼 돈을 내는 방식이다. 빌리는 물건이 아니라 값을 치르는 방법이다.",
+      "matchText" : ""
+    }, {
+      "text" : "클라우드",
+      "correct" : false,
+      "rationale" : "클라우드는 컴퓨터를 모아 두고 인터넷으로 빌려주는 방식 전체다. 스터디카페 전체이지 좌석 한 칸이 아니다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **가상 서버(virtual server, 인스턴스)** — 실제 컴퓨터 한 대를 소프트웨어로 나눠, 따로 떨어진 컴퓨터 여러 대처럼 쓰게 만든 것이다.",
+    "title" : "실제 컴퓨터를 나눠 쓰는 한 칸",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "시간당 요금이 100원인 가상 서버가 있다. 하루 10시간씩 한 달에 8일만 켜고, 나머지 시간에는 꺼 둔다. 켜 둔 시간으로 붙는 한 달 요금은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 종량제 요금은 켜 둔 시간에 시간당 요금을 곱한 값이다.\n하루에 켜 둔 시간: 10시간이다. 끈 14시간은 세지 않는다.\n한 달에 켜 둔 시간: 10시간 × 8일 → 80시간이다.\n요금: 80시간 × 100원 → 8,000원이다.\n내내 켜 두었다면: 720시간 × 100원 → 72,000원으로 아홉 배다.\n그래서 켜 둔 시간으로 붙는 요금은 8,000원이다.\n(개념편의 '직접 확인' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "8,000원",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "30,000원",
+      "correct" : false,
+      "rationale" : "30일을 모두 연다고 보고 10 × 30 × 100원으로 셈한 값이다. 켜지 않은 22일에는 사용 시간이 쌓이지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "19,200원",
+      "correct" : false,
+      "rationale" : "여는 날에 24시간 내내 켠다고 보고 24 × 8 × 100원으로 셈한 값이다. 이 가게는 하루 10시간만 켠다.",
+      "matchText" : ""
+    }, {
+      "text" : "72,000원",
+      "correct" : false,
+      "rationale" : "한 달 내내 켜 둔 24 × 30 × 100원이다. 밤낮 쉬지 않는 쇼핑몰의 요금이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "주말 예약 사이트   | 10시간 ①      | 8일           | 80시간 ②        | 100원 ③     | 8,000원 ④",
+    "title" : "하루 10시간만 켜는 가게의 한 달 요금",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "가상 서버를 빌려 내가 만든 프로그램을 올렸다. 클라우드 회사가 맡지 않아 내가 직접 해야 하는 일은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 회사는 빌려준 컴퓨터를 맡고, 그 안에 올린 것은 빌린 사람이 맡는다.\n부품이 고장 난다: 회사 건물 안의 일이다 → 회사가 고친다.\n전기가 흔들린다: 이것도 회사 건물 안의 일이다 → 회사가 챙긴다.\n내 프로그램이 오류를 낸다: 좌석에 앉아 푸는 문제집이 틀린 셈이다 → 카페 주인이 고쳐 주지 않는다.\n그래서 프로그램 오류를 고치는 일은 빌린 사람이 한다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "실제 컴퓨터에 전기가 끊기지 않게 하는 일",
+      "correct" : false,
+      "rationale" : "전기 관리는 건물을 가진 클라우드 회사의 몫이다. 집에 컴퓨터를 두면 내가 맡던 일이다.",
+      "matchText" : ""
+    }, {
+      "text" : "실제 컴퓨터의 고장 난 부품을 바꾸는 일",
+      "correct" : false,
+      "rationale" : "부품은 데이터센터에 있는 회사 물건이다. 고장 나면 회사가 갈아 끼운다.",
+      "matchText" : ""
+    }, {
+      "text" : "올려 둔 프로그램에서 난 오류를 고치는 일",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "컴퓨터를 모아 둔 건물을 관리하는 일",
+      "correct" : false,
+      "rationale" : "건물 관리도 회사가 맡는다. 빌린 사람은 건물이 어디 있는지 몰라도 쓴다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 하지 않는 일 | 클라우드 회사는 가상 서버 안에 올린 내 프로그램을 대신 고쳐 주지 않는다. 프로그램은 빌린 사람이 맡는다. |",
+    "title" : "클라우드 회사가 대신 해 주지 않는 일",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

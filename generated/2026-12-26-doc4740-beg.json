@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.093312400Z",
+  "domain" : "CLOUD_INFRA",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "failed-deploy-health-check-rollback-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "새로 올린 판이 비정상이라, 바로 전에 잘 돌던 판의 이미지로 컨테이너를 다시 띄웠다. 이 일을 부르는 말은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 옛 판의 이미지가 저장소에 남아 있어서 되돌릴 수 있다.\n3번 판이 잘 돌고 있다: 저장소에 3번 태그로 이미지가 남아 있다.\n4번 판을 올린다: 헬스체크에 잇달아 대답하지 못한다 → 비정상이다.\n3번 태그로 컨테이너를 다시 띄운다: 손님이 다시 정상 화면을 본다.\n그래서 이전 판으로 되돌리는 이 일이 롤백이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "헬스체크",
+      "correct" : false,
+      "rationale" : "헬스체크는 프로그램이 대답하는지 묻는 확인이다. 비정상을 알려 줄 뿐 옛 판으로 되돌리지는 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "태그",
+      "correct" : false,
+      "rationale" : "태그는 어느 판인지 가리키는 이름표다. 되돌릴 때 쓰지만 되돌리는 일 자체는 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "지속적 배포",
+      "correct" : false,
+      "rationale" : "지속적 배포는 테스트를 통과한 새 판을 서버까지 내보내는 방식이다. 되돌리는 일과 방향이 반대다.",
+      "matchText" : ""
+    }, {
+      "text" : "롤백",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **롤백(rollback, 이전 판으로 되돌리기)** — 새로 올린 판이 비정상이면, 바로 전에 잘 돌던 판으로 서버를 되돌리는 일이다.",
+    "title" : "잘 돌던 판으로 되돌리는 일",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "헬스체크가 30초마다 묻고, 잇달아 세 번 대답이 없으면 비정상으로 바꾼다. 시작 때 정상이던 컨테이너의 결과가 아래와 같다면, 비정상으로 바뀌는 시각은?",
+    "exhibit" : "00:30 없음 → 01:00 대답함 → 01:30 없음\n→ 02:00 없음 → 02:30 없음",
+    "answer" : "",
+    "explanation" : "규칙: 한 번이라도 대답하면 실패를 세는 숫자는 0으로 돌아간다.\n00:30에 대답이 없다: 잇단 실패가 1이 된다.\n01:00에 대답한다: 0으로 돌아간다.\n01:30과 02:00에 대답이 없다: 1, 2로 오른다 → 아직 정상이다.\n02:30에도 대답이 없다: 3이 된다 → 비정상으로 바뀐다.\n그래서 비정상으로 바뀌는 시각은 02:30이다.\n(개념편의 '직접 확인' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "00:30",
+      "correct" : false,
+      "rationale" : "대답이 한 번 없었을 뿐이다. 잠깐 느린 것일 수 있어 바로 비정상으로 보지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "01:30",
+      "correct" : false,
+      "rationale" : "01:00에 대답했으므로 이때가 다시 첫 번째 실패다. 잇달아 세 번이 되려면 두 번 더 이어져야 한다.",
+      "matchText" : ""
+    }, {
+      "text" : "02:30",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "02:00",
+      "correct" : false,
+      "rationale" : "이때까지 이어진 실패는 두 번이다. 00:30의 실패까지 더하면 셋이지만, 01:00에 대답해서 다시 0부터 센다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "02:30    | 대답 없음 | 3          | 비정상 ④",
+    "title" : "세 번째 실패에서 바뀌는 상태",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "새 컨테이너가 \"실행 중\"으로 보이는데 손님은 계속 오류 화면을 만난다. \"실행 중\"이라는 표시만 믿으면 안 되는 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 켜진 것과 제대로 답하는 것은 다르다.\n새 컨테이너를 띄운다: 프로그램이 켜진다 → 표시는 \"실행 중\"이다.\n프로그램이 데이터베이스에 연결하지 못한다: 그래도 꺼지지는 않는다 → 표시가 그대로다.\n손님의 요청이 온다: 답을 만들지 못해 오류를 돌려준다.\n헬스체크 주소로 물어본다: 대답이 없거나 다르다 → 비정상이 드러난다.\n그래서 \"실행 중\"은 켜졌다는 뜻일 뿐이고, 답하는지는 따로 물어야 안다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "손님이 한 명도 들어오지 않았다는 뜻이다",
+      "correct" : false,
+      "rationale" : "손님은 들어와서 오류를 만나고 있다. \"실행 중\"은 손님 수를 알려 주는 표시가 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "데이터베이스 연결까지 마쳤다는 뜻이다",
+      "correct" : false,
+      "rationale" : "켜진 뒤에도 데이터베이스에 연결하지 못할 수 있다. 그래서 요청마다 오류가 난다.",
+      "matchText" : ""
+    }, {
+      "text" : "옛 판으로 이미 되돌아갔다는 뜻이다",
+      "correct" : false,
+      "rationale" : "되돌리는 일은 사람이나 배포 도구가 따로 해야 한다. \"실행 중\"은 지금 판이 켜져 있다는 표시다.",
+      "matchText" : ""
+    }, {
+      "text" : "켜졌을 뿐 제대로 답하는지는 모른다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "배포 작업이 \"새 컨테이너 실행\"까지 끝났다는 것은 프로그램이 켜졌다는 뜻일 뿐이다.",
+    "title" : "실행 중인데 손님은 오류를 보는 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

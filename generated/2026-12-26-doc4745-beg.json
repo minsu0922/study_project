@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.127537Z",
+  "domain" : "SECURITY",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "how-server-recognizes-logged-in-user-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "로그인한 사람을 알아보는 세션 방식과 토큰 방식의 차이로 옳은 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 누구인지를 서버가 적어 두면 세션, 브라우저가 들고 다니면 토큰이다.\n놀이공원이 번호표 17번을 준다: 직원이 사무실 명단에서 17번을 찾는다 → 세션이다.\n놀이공원이 \"자유이용권, 오늘 하루\"가 찍힌 밴드를 채운다: 직원이 밴드를 읽는다 → 토큰이다.\n명단이 불에 탄다면: 17번 손님은 알아볼 길이 없지만, 밴드 손님은 그대로 들어간다.\n그래서 기억하는 곳이 서버냐 브라우저냐가 둘을 가른다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "세션은 브라우저가 내용을 들고 다니고, 토큰은 서버에 기록을 둔다",
+      "correct" : false,
+      "rationale" : "둘을 바꿔 말했다. 세션에서 브라우저가 갖는 것은 번호뿐이고, 내용은 서버의 명단에 있다.",
+      "matchText" : ""
+    }, {
+      "text" : "세션은 쿠키가 필요 없고, 토큰은 서버의 기록을 찾아야만 알아본다",
+      "correct" : false,
+      "rationale" : "세션 ID는 쿠키로 맡긴다. 서버가 기록을 찾아야 하는 쪽은 토큰이 아니라 세션이다.",
+      "matchText" : ""
+    }, {
+      "text" : "세션은 서버에 기록을 두고, 토큰은 내용을 브라우저가 들고 다닌다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "세션은 로그인할 때만 쓰고, 토큰은 로그아웃할 때만 쓰는 증표다",
+      "correct" : false,
+      "rationale" : "둘 다 로그인한 뒤의 요청마다 내미는 증표다. 쓰는 때가 아니라 기억하는 곳이 다르다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 기억하는 곳(누구인지 어디에 적나) | 서버 쪽 기록 | 브라우저가 들고 다니는 토큰 |",
+    "title" : "세션과 토큰이 갈리는 자리",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "세션 방식에서 로그인한 사람을 다음 요청에서 알아보기까지의 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "1|3|4|2",
+    "explanation" : "규칙: 서버가 번호를 먼저 줘야, 브라우저가 그 번호를 내밀 수 있다.\n로그인한다: 서버가 이 사람이 17번이라고 명단에 적는다.\n번호를 쿠키로 맡긴다: 브라우저가 17번을 갖게 된다.\n주문 목록을 달라고 한다: 요청에 17번이 함께 실려 온다.\n서버가 명단에서 17번을 찾는다: 누구인지 안다 → 그 사람의 주문을 보여 준다.\n그래서 로그인, 번호 맡기기, 번호 내밀기, 기록 찾기 순서다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "사용자가 아이디와 비밀번호로 로그인한다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 세션 ID로 기록을 찾아 누구인지 안다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 기록을 만들고 세션 ID를 쿠키로 보낸다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "브라우저가 다음 요청에 세션 ID를 함께 보낸다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "1. 사용자가 로그인하면 서버가 세션 기록을 만들고 세션 ID를 쿠키로 브라우저에 보낸다.",
+    "title" : "세션으로 알아보는 순서",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "로그인한 뒤 아무 증표도 주고받지 않는 웹사이트를 만들었다. 화면을 넘길 때마다 비밀번호를 다시 쳐야 했다. 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: HTTP 요청은 저마다 따로라, 증표가 없으면 서버는 누구인지 모른다.\n로그인 요청이 온다: 비밀번호가 맞다 → 성공이라고 답한다.\n주문 목록 요청이 온다: 누가 보냈는지 적힌 것이 없다 → 서버는 처음 보는 요청으로 여긴다.\n세션 ID나 토큰을 함께 보냈다면: 서버가 증표를 보고 같은 사람인지 안다.\n그래서 서버가 앞 요청을 보낸 사람을 기억하지 않는 것이 까닭이다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "브라우저가 비밀번호를 화면마다 바꿔 버린다",
+      "correct" : false,
+      "rationale" : "비밀번호는 그대로다. 같은 비밀번호를 거듭 쳐야 하는 까닭은 서버가 앞 일을 모르기 때문이다.",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 앞 요청을 보낸 사람을 기억하지 않는다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "로그인 기록이 너무 많아 서버가 찾지 못한다",
+      "correct" : false,
+      "rationale" : "이 웹사이트는 기록도 증표도 만들지 않았다. 찾을 것이 처음부터 없다.",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 로그인에 성공한 사람을 곧바로 내쫓는다",
+      "correct" : false,
+      "rationale" : "서버는 내쫓은 적이 없다. 다음 요청이 같은 사람의 것인지 알 방법이 없을 뿐이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "HTTP 요청은 하나하나가 따로 논다.",
+    "title" : "화면을 넘길 때마다 비밀번호를 치는 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

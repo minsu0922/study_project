@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.139045500Z",
+  "domain" : "SECURITY",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "jwt-signature-scope-integrity-not-confidentiality-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "서버만 가진 비밀 키로 토큰 내용을 계산해 붙여, 내용이 바뀌면 어긋나게 만드는 값을 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 비밀 키로 계산한 값을 붙여 두면, 내용을 고친 토큰은 어긋난다.\n서버가 \"장려상\"이라는 내용으로 값을 계산해 붙인다: 상장에 도장을 찍는다.\n누가 \"대상\"으로 고친다: 붙어 있는 값은 \"장려상\"으로 계산한 것이다.\n서버가 \"대상\"으로 다시 계산한다: 붙은 값과 다르다 → 고친 토큰임을 안다.\n그래서 고친 흔적을 드러내는 이 값이 서명이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "유효 기간",
+      "correct" : false,
+      "rationale" : "유효 기간은 토큰 내용에 적는 항목이다. 언제까지 쓰는지를 알릴 뿐, 고친 흔적을 드러내지 못한다.",
+      "matchText" : ""
+    }, {
+      "text" : "기밀성",
+      "correct" : false,
+      "rationale" : "기밀성은 허락받은 사람만 내용을 읽게 하는 성질이다. 붙이는 값의 이름이 아니고, 이 값이 주지도 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "비밀 키",
+      "correct" : false,
+      "rationale" : "비밀 키는 이 값을 계산할 때 쓰는 서버의 열쇠다. 토큰에 붙이지 않고 서버가 혼자 갖고 있다.",
+      "matchText" : ""
+    }, {
+      "text" : "서명",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **서명(signature, 고친 흔적을 드러내는 표시)** — 서버만 가진 비밀 키로 토큰 내용을 계산해 붙인 값이다.",
+    "title" : "고친 흔적을 드러내는 값",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "일반 회원이 자기 토큰의 \"role\":\"USER\"를 \"role\":\"ADMIN\"으로 고쳐 보냈다. 서명은 받은 그대로 두었다. 서버가 이 토큰을 거절하는 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 비밀 키가 없으면, 고친 내용에 맞는 서명을 만들지 못한다.\n서버가 \"USER\"로 서명을 계산해 붙인다: 내용과 서명이 맞는다.\n회원이 \"ADMIN\"으로 고친다: 서명은 \"USER\"로 계산한 값 그대로다.\n서버가 \"ADMIN\"으로 다시 계산한다: 붙어 온 서명과 다르다 → 거절한다.\n그래서 다시 계산한 서명이 어긋나는 것이 까닭이다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "서버가 회원마다 적어 둔 토큰 사본과 하나씩 견준다",
+      "correct" : false,
+      "rationale" : "서버는 토큰의 사본을 두지 않는다. 받은 내용으로 서명을 다시 계산해 본다.",
+      "matchText" : ""
+    }, {
+      "text" : "브라우저가 고친 토큰을 알아채고 보내지 않는다",
+      "correct" : false,
+      "rationale" : "고친 토큰은 서버까지 간다. 고쳤는지 가려내는 쪽은 비밀 키를 가진 서버다.",
+      "matchText" : ""
+    }, {
+      "text" : "고친 내용으로 계산한 서명이 붙어 온 서명과 다르다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "토큰 내용은 암호라서 회원이 고칠 수 없게 잠겨 있다",
+      "correct" : false,
+      "rationale" : "토큰 내용은 누구나 풀어 읽고 고칠 수 있다. 고친 뒤에 맞는 서명을 만들지 못할 뿐이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "4. 서버가 받은 내용으로 서명을 다시 계산해, 붙어 온 서명과 같으면 믿고 다르면 거절한다.",
+    "title" : "role을 ADMIN으로 고친 토큰이 거절되는 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "JWT는 서명이 붙어 있어 고치면 들킨다. 그래도 JWT의 내용에 넣으면 안 되는 값은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 서명은 고치는 것을 막을 뿐, 읽는 것은 막지 않는다.\n토큰 내용을 푼다: 비밀 키가 없어도 원래 글자가 보인다.\n회원 번호 17이 보인다: 누구의 토큰인지 알려질 뿐이다.\n비밀번호가 보인다면: 읽은 사람이 그 비밀번호로 바로 로그인한다.\n그래서 남이 읽으면 안 되는 비밀번호는 넣지 않는다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "회원의 비밀번호",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "회원 번호",
+      "correct" : false,
+      "rationale" : "누구인지 알아보려고 넣는 값이다. 번호가 읽혀도 그것만으로는 로그인하지 못한다.",
+      "matchText" : ""
+    }, {
+      "text" : "유효 기간",
+      "correct" : false,
+      "rationale" : "언제까지 쓰는 토큰인지 서버가 읽어야 하므로 넣는다. 남이 봐도 되는 값이다.",
+      "matchText" : ""
+    }, {
+      "text" : "회원의 권한",
+      "correct" : false,
+      "rationale" : "권한은 읽혀도 고칠 수는 없다. 고치면 서명이 맞지 않아 서버가 거절한다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 막지 못하는 것 | 토큰 내용을 읽는 것은 막지 못한다. 비밀번호 같은 값은 처음부터 토큰에 넣지 않는다. |",
+    "title" : "토큰에 넣으면 안 되는 값",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}
