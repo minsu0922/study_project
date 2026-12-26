@@ -46,7 +46,7 @@ jobs:
           [ "$(login)" = 401 ]
           ./restore.sh "$file"
           [ "$(login)" = 200 ]
-          ls backups
+          ls backups; [ "$(ls backups | wc -l)" = 2 ]
       - name: 확인
         run: |
           set -eu

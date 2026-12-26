@@ -6,7 +6,11 @@ umask 077
 cd "$(dirname "$0")"
 mkdir -p backups
 
-file="backups/csquiz-$(date +%Y%m%d-%H%M%S).sql.gz"
+# 같은 초에 두 번 뜨면(되돌리기 직전의 백업) 이름이 겹쳐 되돌릴 파일을 덮어쓴다
+base="backups/csquiz-$(date +%Y%m%d-%H%M%S)"
+file="$base.sql.gz"
+n=1
+while [ -e "$file" ]; do n=$((n + 1)); file="$base-$n.sql.gz"; done
 docker compose exec -T mysql sh -c \
     'MYSQL_PWD=$MYSQL_PASSWORD exec mysqldump -ucsquiz --single-transaction --no-tablespaces --default-character-set=utf8mb4 csquiz' \
     | gzip > "$file.tmp"
