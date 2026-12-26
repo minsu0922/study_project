@@ -132,10 +132,37 @@ SHA가 아닌 값은 받지 않았다. `deploys.log`에 두 번의 배포와 결
 확인: CI에서 방금 뜬 백업은 「백업 정상: 0분 전」으로 통과했다.
 시각을 27시간 전으로 바꾸자 실패했고, 기록 파일을 지우자 「백업 기록을 읽지 못했다」로 실패했다.
 
+## 8. 스프링 부트 4.2.1 (SR #345)
+
+3.5.16에서 4.2.1로 올렸다. 3.5는 2026년 6월에 무료 보안 수정이 끝났고, 4.0도 2026년 12월 31일에 끝나서 4.2로 바로 갔다.
+
+- 함께 올라간 것: Spring Security 7.2.1, Tomcat 11.0.30, Hibernate 7.4.18, Flyway 12.11.0
+- 스타터 이름이 바뀌었다: web → webmvc, aop → aspectj, oauth2-client → security-oauth2-client. Flyway·캐시·RestClient는 스타터를 따로 넣는다
+- springdoc은 3.3.1로, QueryDSL은 새 판이 끊긴 `com.querydsl` 5.1.0에서 OpenFeign 7.9로 옮겼다
+- JSON은 Jackson 3로 다 옮기지 않았다. 코드가 쓰는 Jackson 2를 `spring-boot-jackson2`로 남기고, 요청 JSON을 읽는 Jackson 3에는 옛 기본값을 켰다
+
+자바 코드에서 바뀐 곳은 아래뿐이다.
+
+| 바뀐 것 | 고친 내용 |
+|---|---|
+| 클래스 위치 | 캐시·Redis·오류 컨트롤러·MockMvc·TestRestTemplate의 패키지 |
+| Security 7 | 관리자 문지기의 `check`가 없어져 `authorize`로. OIDC 로그인 때 사용자 정보 주소를 새로 부르게 바뀌어 예전처럼 끔 |
+| Spring 7 | 413 상수가 `CONTENT_TOO_LARGE`로 바뀌어 오류 코드가 COMMON_001로 샜다 |
+| Hibernate 7 | 네이티브 쿼리의 날짜를 `LocalDate`로 받는다 |
+| 설정 이름 | 프록시 헤더(`server.request.header.forwarded.strategy: web-server`), HTTP 클라이언트 시간 제한(`spring.http.clients`) |
+
+테스트가 놓친 것이 하나 있었다. RestClient 모듈을 테스트에만 넣었더니 테스트는 통과하고 앱은 뜨지 않았다(카카오 연결 해제).
+8081에 띄워 본 뒤에야 알았다.
+
+확인: 테스트 1,971개가 통과했다. 8081에서 가입·로그인·문제 제출·학습 추이·문서 캐시·관리 API·Swagger·health를 확인했다.
+쿠키 없이 관리 화면을 열면 여전히 404다.
+
+남은 경고는 셋이다. 테스트의 TestRestTemplate 둘, Redis 캐시의 Jackson 2 직렬화기 하나다. 셋 다 지금은 돌고, Jackson 3로 옮길 때 같이 정리한다.
+
 ## 남은 일
 
 | 할 일 | 누가 |
 |---|---|
 | AWS 가입과 결제, 도메인, 구글·카카오 키, 약관 시행일 | 직접 |
 | 공개한 뒤 새 문서와 문제를 운영에 더하는 방법 | 정하기 전 |
-| 스프링 부트 4.x | 검토 전 |
+| Jackson 3로 옮기기(남은 경고 셋 정리) | 나중에 |

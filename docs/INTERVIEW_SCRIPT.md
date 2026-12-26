@@ -711,11 +711,12 @@ if (tagNames != null && !tagNames.isEmpty())  where.and(d.tags.any().name.in(tag
 > "공짜는 아닙니다. `annotationProcessor`가 엔티티마다 Q클래스를 생성하니까 빌드 시간이 늘고,
 > 생성된 클래스가 꼬이면 clean 빌드를 해야 합니다. Spring Boot 3에서는 `:jakarta` 분류자를
 > 안 붙이면 javax 기준이라 컴파일이 아예 안 되는 함정도 있었고요.
+> 원래 라이브러리는 2024년 뒤로 새 판이 없어서, Boot 4로 올릴 때 고쳐 나오는 OpenFeign 갈래로 옮겼습니다.
 > 그 비용을 치를 만한 쿼리가 하나뿐이라 딱 하나만 옮긴 겁니다."
 
 ```gradle
-implementation 'com.querydsl:querydsl-jpa:5.1.0:jakarta'      // :jakarta 필수
-annotationProcessor 'com.querydsl:querydsl-apt:5.1.0:jakarta'
+implementation 'io.github.openfeign.querydsl:querydsl-jpa:7.9'
+annotationProcessor 'io.github.openfeign.querydsl:querydsl-apt:7.9:jakarta'   // :jakarta 필수
 ```
 
 ## 꼬리질문

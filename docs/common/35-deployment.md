@@ -29,7 +29,7 @@ Caddy는 HTTPS를 풀어 앱에 HTTP로 넘긴다. 앱이 이 사실을 모르�
 - 소셜 로그인이 `http://` 주소로 돌아오라고 요청한다. 구글과 카카오에 등록한 주소와 달라 거절된다.
 - 모든 요청이 Caddy의 IP에서 온 것으로 보인다. 이용자들이 로그인 한도(분당 5회)를 나눠 쓴다.
 
-그래서 `server.forward-headers-strategy: native`를 켰다. 톰캣이 Caddy가 보낸 `X-Forwarded-*` 헤더를 읽어
+그래서 `server.request.header.forwarded.strategy: web-server`를 켰다(4.2 전 이름은 `server.forward-headers-strategy: native`). 톰캣이 Caddy가 보낸 `X-Forwarded-*` 헤더를 읽어
 이용자 IP와 HTTPS 여부를 바로잡는다. 직접 붙은 상대가 사설 IP일 때만 헤더를 믿는다.
 이용자가 헤더를 꾸며 보내도 Caddy가 버리고 새로 쓴다.
 
