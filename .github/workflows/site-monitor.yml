@@ -1,0 +1,26 @@
+# 운영 사이트가 살아 있는지 10분마다 본다. 실패하면 GitHub가 저장소 주인에게 메일을 보낸다. 켜는 법은 docs/35.
+name: 사이트 감시
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # 서버 주소를 저장소 변수 SITE_URL에 넣기 전에는 건너뛴다
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: deploy/check-site.sh
+          sparse-checkout-cone-mode: false
+      - name: 살아 있는지 묻기
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: deploy/check-site.sh "$SITE_URL"

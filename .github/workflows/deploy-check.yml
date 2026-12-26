@@ -64,6 +64,14 @@ jobs:
           [ "$code" = 429 ]
           if curl -s -m 3 -o /dev/null http://localhost:8080/; then echo "앱 포트가 밖으로 열려 있다"; exit 1; fi
           docker stats --no-stream --format '{{.Name}} {{.MemUsage}}'
+          for c in caddy app mysql redis; do
+            docker inspect "csquiz-$c-1" --format '{{json .HostConfig.LogConfig.Config}}' | grep -q '"max-size":"10m"'
+          done
+          [ "$(docker compose exec -T mysql sh -c 'MYSQL_PWD=$MYSQL_PASSWORD mysql -ucsquiz -N -e "SELECT @@log_bin"')" = 0 ]
+          # 감시: 살아 있으면 통과하고, 앱을 멈추면 실패해야 메일이 간다
+          ./check-site.sh https://localhost -k
+          docker compose stop app
+          if ./check-site.sh https://localhost -k; then echo "앱이 멈췄는데 감시가 통과했다"; exit 1; fi
       - name: 실패하면 로그 보기
         if: failure()
         run: docker compose ps -a; docker compose logs --tail 80
