@@ -92,7 +92,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 
 ## 기술 스택
 
-Java 21 · Spring Boot 3.4.1 · MySQL 8(InnoDB) · Spring Data JPA + QueryDSL ·
+Java 21 · Spring Boot 3.5.16 · MySQL 8(InnoDB) · Spring Data JPA + QueryDSL ·
 Spring Security + JWT · Redis 7 · Flyway · springdoc-openapi · Docker Compose ·
 JUnit5 + AssertJ + Mockito · GitHub Actions(CI/CD + 일일 생성 배치) · Anthropic Java SDK
 

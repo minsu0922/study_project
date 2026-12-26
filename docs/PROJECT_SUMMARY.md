@@ -15,7 +15,7 @@ ADR(Architecture Decision Record)로 남겼고, 핵심 주장(인덱스 효과 �
 
 - **기간**: 2026-06 ~ 2026-08 (MVP → 로드맵 1~7 전부 완료 + AI 생성 파이프라인 3단계)
 - **형태**: 1인 개발, 백엔드 중심(Spring Boot) + 정적 HTML/JS 프론트엔드
-- **기술 스택**: Java 21 · Spring Boot 3.4.1 · MySQL 8(InnoDB) · Spring Data JPA + QueryDSL ·
+- **기술 스택**: Java 21 · Spring Boot 3.5.16 · MySQL 8(InnoDB) · Spring Data JPA + QueryDSL ·
   Spring Security(JWT) · Redis 7 · Flyway · Docker Compose · JUnit5 ·
   GitHub Actions(CI/CD) · Claude API(LLM 문제 생성) · Actuator
 

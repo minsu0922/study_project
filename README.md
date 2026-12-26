@@ -7,7 +7,7 @@ CS(컴퓨터 과학) 개념을 문서로 읽고, 퀴즈로 풀고, **틀린 문�
 
 ## 기술 스택
 
-Java 21 · Spring Boot 3.4 · Spring Security(JWT) · Spring Data JPA + QueryDSL ·
+Java 21 · Spring Boot 3.5 · Spring Security(JWT) · Spring Data JPA + QueryDSL ·
 MySQL 8(InnoDB) · Redis 7 · Flyway · springdoc-openapi · JUnit 5 ·
 Anthropic Java SDK(문제·문서 생성) · GitHub Actions(CI/CD + 일일 생성 배치) · Docker ·
 프론트: 순수 HTML/CSS/JS (빌드 도구 없이 Spring static 서빙)
