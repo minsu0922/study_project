@@ -10,7 +10,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import project.study.study_project.document.dto.DocumentDetailResponse;
 import project.study.study_project.document.service.DocumentService;
+import project.study.study_project.global.web.SiteMeta;
 import project.study.study_project.document.support.DocumentPageMeta;
 import project.study.study_project.global.exception.BusinessException;
 
@@ -36,6 +38,7 @@ public class DocumentPageController {
     private static final MediaType HTML_UTF8 = new MediaType(MediaType.TEXT_HTML, StandardCharsets.UTF_8);
 
     private final DocumentService documentService;
+    private final SiteMeta siteMeta;
 
     /**
      * @param slug 없으면 원본을 그대로 준다 — 화면의 JS가 "주소가 올바르지 않습니다"를 띄운다
@@ -48,7 +51,8 @@ public class DocumentPageController {
             return html(HttpStatus.OK, template);
         }
         try {
-            return html(HttpStatus.OK, DocumentPageMeta.apply(template, documentService.getDocument(slug)));
+            DocumentDetailResponse doc = documentService.getDocument(slug);
+            return html(HttpStatus.OK, DocumentPageMeta.apply(template, doc, siteMeta.ogTags(DocumentPageMeta.pathOf(doc))));
         } catch (BusinessException e) {
             // 없는 문서도 화면은 준다(JS가 안내 문구를 띄운다). 상태만 404로 바꿔 검색에 남지 않게 한다.
             return html(HttpStatus.NOT_FOUND, DocumentPageMeta.applyNotFound(template));

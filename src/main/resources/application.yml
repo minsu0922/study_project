@@ -341,3 +341,7 @@ management:
     # 자라는 것을 아무도 감시하지 않는다.
     env:
       enabled: false
+
+# 링크 미리보기의 og:url·og:image에 붙일 배포 주소(SR #343, SiteMeta). 비우면 두 태그를 넣지 않는다.
+site:
+  url: ${SITE_URL:}

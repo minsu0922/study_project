@@ -1,0 +1,4 @@
+# 관리 화면과 관리 API는 검색에 남기지 않는다. 관리 화면은 관리자가 아니면 404다(AdminGateFilter).
+User-agent: *
+Disallow: /admin/
+Disallow: /api/admin/
