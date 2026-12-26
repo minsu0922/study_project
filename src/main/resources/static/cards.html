@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>면접 질문 카드 — csquiz</title>
+<script>
+try {
+  var t = localStorage.getItem("csquiz_theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+<!-- 모범 답은 마크다운이다. document.html과 같은 판·같은 해시를 쓴다 -->
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"
+        integrity="sha384-NNQgBjjuhtXzPmmy4gurS5X7P4uTt1DThyevz4Ua0IVK5+kazYQI1W27JHjbbxQz"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"
+        integrity="sha384-JEyTNhjM6R1ElGoJns4U2Ln4ofPcqzSsynQkmEc/KGy6336qAZl70tDLufbkla+3"
+        crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="shell"></div>
+
+<main class="container">
+  <section id="setup">
+    <h1>면접 질문 카드</h1>
+    <p class="meta" style="margin-top:-6px">질문을 보고 속으로 답해 본 뒤 모범 답을 펼쳐 보세요.
+      질문은 심화편 「면접에서 이렇게 물어본다」에서 가져와요.</p>
+    <div class="card">
+      <div class="filters" style="margin-bottom:0">
+        <div class="field"><label for="fDomain">분야</label><select id="fDomain"></select></div>
+        <div class="field"><label for="fSize">장수</label>
+          <select id="fSize"><option>5</option><option selected>10</option><option>20</option></select>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:18px">
+        <button id="startBtn" class="btn-lg">카드 넘기기 시작 →</button>
+      </div>
+    </div>
+    <div id="message"></div>
+  </section>
+
+  <section id="deck" hidden></section>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script>
+/* 흐름: 분야·장수 고르기 → GET /api/interview-cards → 한 장씩 「모범 답 보기」 → 알았다·몰랐다
+ * → 끝나면 몰랐던 카드만 다시 넘기기. 기록은 남기지 않는다(docs/learning/36 1단계). */
+renderShell({ active: "problems", title: "면접 질문 카드" });
+
+const setupEl = document.getElementById("setup");
+const deckEl = document.getElementById("deck");
+const msgEl = document.getElementById("message");
+
+(async () => {
+  await domainsReady;
+  try {
+    // 카드가 있는 분야만 고르게 한다. 고르면 늘 빈 결과가 나오는 칸은 고장처럼 보인다
+    const counts = await api("/api/interview-cards/domains");
+    if (counts.length === 0) {
+      msgEl.innerHTML = `<div class="alert info">아직 면접 질문이 있는 문서가 없어요.</div>`;
+      document.getElementById("startBtn").disabled = true;
+      return;
+    }
+    fillSelect(document.getElementById("fDomain"),
+      counts.map(c => [c.domain, `${domainLabel(c.domain)} (${c.count})`]), "전체");
+    const wanted = new URLSearchParams(location.search).get("domain");
+    if (wanted && counts.some(c => c.domain === wanted)) document.getElementById("fDomain").value = wanted;
+  } catch (e) {
+    showErrorAlert(msgEl, e, "분야를 불러오지 못했어요");
+  }
+})();
+
+document.getElementById("startBtn").addEventListener("click", async () => {
+  msgEl.innerHTML = "";
+  const params = new URLSearchParams({ size: document.getElementById("fSize").value });
+  const domain = document.getElementById("fDomain").value;
+  if (domain) params.set("domain", domain);
+  try {
+    const cards = await api("/api/interview-cards?" + params);
+    if (cards.length === 0) {
+      msgEl.innerHTML = `<div class="alert info">이 분야에는 아직 카드가 없어요.</div>`;
+      return;
+    }
+    setupEl.hidden = true;
+    deckEl.hidden = false;
+    play(cards);
+  } catch (e) {
+    showErrorAlert(msgEl, e, "카드를 불러오지 못했어요");
+  }
+});
+
+function renderMd(md) {
+  return window.marked && window.DOMPurify
+    ? DOMPurify.sanitize(marked.parse(md))
+    : `<p style="white-space:pre-wrap">${escapeHtml(md)}</p>`;   // CDN이 막혀도 답은 읽히게
+}
+
+function play(cards) {
+  const unknown = [];
+  let i = 0;
+
+  const show = () => {
+    const c = cards[i];
+    deckEl.innerHTML = `
+      <div class="card ic-card">
+        <div class="ic-head"><span class="meta">${escapeHtml(domainLabel(c.domain))}</span>
+          <span class="meta">${i + 1} / ${cards.length}</span></div>
+        <h2 class="ic-question"><span class="ic-badge">Q</span><span>${escapeHtml(c.question)}</span></h2>
+        <p class="meta ic-hint">속으로 답해 보고 펼치세요.</p>
+        <div style="text-align:center"><button id="revealBtn" class="btn-lg">모범 답 보기</button></div>
+        <div id="answer" hidden>
+          <div class="ic-answer">${renderMd(c.answerMd)}</div>
+          <p class="meta">출처: <a href="/document.html?slug=${encodeURIComponent(c.slug)}">${escapeHtml(c.documentTitle)}</a></p>
+          <div class="ic-grade">
+            <button class="btn btn-outline" data-knew="0">몰랐다</button>
+            <button class="btn" data-knew="1">알았다</button>
+          </div>
+        </div>
+      </div>`;
+    const revealBtn = document.getElementById("revealBtn");
+    revealBtn.addEventListener("click", () => {
+      revealBtn.parentElement.remove();
+      deckEl.querySelector(".ic-hint").remove();
+      const answer = document.getElementById("answer");
+      answer.hidden = false;
+      answer.querySelector("[data-knew='1']").focus();
+    });
+    revealBtn.focus();
+    deckEl.querySelectorAll("[data-knew]").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.knew === "0") unknown.push(c);
+      i += 1;
+      if (i < cards.length) show(); else finish();
+    }));
+  };
+
+  const finish = () => {
+    const knew = cards.length - unknown.length;
+    deckEl.innerHTML = `
+      <div class="card" style="text-align:center">
+        <h2>다 넘겼어요</h2>
+        <p>알았다 <b>${knew}</b> · 몰랐다 <b>${unknown.length}</b></p>
+        <div class="ic-grade">
+          ${unknown.length ? `<button id="againBtn" class="btn">몰랐던 ${unknown.length}장 다시 보기</button>` : ""}
+          <button id="newBtn" class="btn btn-outline">새로 시작하기</button>
+        </div>
+      </div>`;
+    document.getElementById("againBtn")?.addEventListener("click", () => play(unknown));
+    document.getElementById("newBtn").addEventListener("click", () => {
+      deckEl.hidden = true;
+      deckEl.innerHTML = "";
+      setupEl.hidden = false;
+    });
+    window.scrollTo({ top: 0 });
+  };
+
+  show();
+  window.scrollTo({ top: 0 });
+}
+</script>
+</body>
+</html>

@@ -121,6 +121,10 @@ public interface DocumentRepository extends JpaRepository<Document, Long>, Docum
     @Query("update Document d set d.topicId = :topicId, d.topicUnlinked = :unlinked where d.id = :id")
     void updateTopicLink(@Param("id") Long id, @Param("topicId") Long topicId, @Param("unlinked") boolean unlinked);
 
+    /** 면접 질문 카드의 재료 — 「### Q.」 절이 있는 공개 문서. 본문을 잘라야 해서 엔티티째 읽는다(docs/learning/36) */
+    @Query("select d from Document d where d.hidden = false and d.contentMd like '%### Q.%' order by d.id")
+    List<Document> findPublicWithInterviewQuestions();
+
     /** 랜딩 화면의 문서 수 — 내려 둔 문서는 읽을 수 없으므로 세지 않는다. */
     long countByHiddenFalse();
 }

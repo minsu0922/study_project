@@ -74,6 +74,7 @@ class StaticPageStructureTest {
             "index.html",
             "404.html",
             "bookmarks.html",
+            "cards.html",
             "community.html",
             "daily.html",
             "discussion.html",

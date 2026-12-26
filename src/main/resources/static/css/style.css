@@ -4791,3 +4791,14 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .policy dl { margin: 0; }
 .policy dl > div { padding: 12px 0; border-top: 1px solid var(--border); }
 .policy dd { margin: 0; font-size: 14px; }
+
+/* 면접 질문 카드(cards.html, docs/learning/36) */
+.ic-card { max-width: 720px; margin: 0 auto; }
+.ic-head { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.ic-question { display: flex; gap: 10px; align-items: flex-start; font-size: 1.15rem; margin: 0 0 12px; }
+.ic-badge { flex: none; width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center;
+  background: var(--doc-key-line); color: var(--on-go); font-size: 14px; font-weight: 800; }
+.ic-hint { text-align: center; margin: 18px 0; }
+.ic-answer { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; line-height: 1.7; }
+.ic-answer pre { overflow-x: auto; }
+.ic-grade { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
