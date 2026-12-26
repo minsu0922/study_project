@@ -1,9 +1,10 @@
-# 운영 사이트가 살아 있는지 10분마다 본다. 실패하면 GitHub가 저장소 주인에게 메일을 보낸다. 켜는 법은 docs/35.
+# 운영 사이트가 살아 있는지 10분마다, 백업이 됐는지 하루 한 번 본다. 실패하면 GitHub가 저장소 주인에게 메일을 보낸다. 켜는 법은 docs/35.
 name: 사이트 감시
 
 on:
   schedule:
     - cron: "*/10 * * * *"
+    - cron: "30 18 * * *"   # 서버 cron이 백업을 뜨는 18시(UTC) 30분 뒤
   workflow_dispatch:
 
 permissions:
@@ -24,3 +25,17 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         run: deploy/check-site.sh "$SITE_URL"
+
+  backup:
+    if: vars.SITE_URL != '' && (github.event.schedule == '30 18 * * *' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: deploy/check-backup.sh
+          sparse-checkout-cone-mode: false
+      - name: 마지막 백업 시각 보기
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: deploy/check-backup.sh "$SITE_URL"
