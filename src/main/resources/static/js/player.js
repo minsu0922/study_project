@@ -859,13 +859,25 @@ function startPlayer(mountEl, problems, opts = {}) {
   }
 }
 
-/** 지문을 상황 설명과 마지막 묻는 문장으로 가른다. 자료는 둘 사이에 둬서 "아래는 …"이 바로 이어지게 하고,
- *  묻는 문장만 「질문」 표와 함께 굵게 둔다. */
+/** 지문을 상황 설명과 마지막 묻는 문장으로 가른다. 자료는 둘 사이에 두고, 묻는 문장만 「질문」 표와 함께 굵게 둔다.
+ *  고급 지문은 "상황: …"처럼 이름 붙은 줄로 온다(prompts/problem/system.txt [고급 지문의 꼴]).
+ *  줄 이름은 서버 ProblemItemRule.QUESTION_ROW와 같아야 한다. */
+const QUESTION_ROW = /^(상황|조건|증상|확인한 것|용어): *(.+)$/;
 function questionHtml(question, exhibitHtml) {
-  const sentences = String(question ?? "").trim().split(/(?<=[.?!])\s+/);
+  const rows = [], terms = [], rest = [];
+  for (const line of String(question ?? "").trim().split(/\s*\n\s*/)) {
+    const m = QUESTION_ROW.exec(line);
+    if (!m) rest.push(line);
+    else if (m[1] === "용어") terms.push(m[2].split(" = "));
+    else rows.push(`<div><dt>${m[1]}</dt><dd>${escapeHtml(m[2])}</dd></div>`);
+  }
+  const sentences = rest.join(" ").split(/(?<=[.?!])\s+/);
   const ask = sentences.pop();
   const situation = sentences.join(" ");
-  return `<div class="q-text">${situation ? `<p class="q-situation">${escapeHtml(situation)}</p>` : ""}${exhibitHtml}`
+  const termHtml = terms.map(([name, ...mean]) => `<b>${escapeHtml(name)}</b> ${escapeHtml(mean.join(" = "))}`).join("<br>");
+  return `<div class="q-text">${rows.length ? `<dl class="q-rows">${rows.join("")}</dl>` : ""}`
+    + `${situation ? `<p class="q-situation">${escapeHtml(situation)}</p>` : ""}${exhibitHtml}`
+    + `${termHtml ? `<p class="q-terms">${termHtml}</p>` : ""}`
     + `<div class="q-ask"><span class="q-ask-tag">질문</span><p>${escapeHtml(ask)}</p></div></div>`;
 }
 

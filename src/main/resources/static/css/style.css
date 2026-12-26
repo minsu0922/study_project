@@ -1782,6 +1782,11 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
 
 /* 지문 = 상황 설명(보통 굵기) + 자료 + 묻는 문장(「질문」 표와 굵게). questionHtml이 가른다 */
 .q-text .q-situation { margin: 0 0 12px; color: var(--text); }
+.q-text .q-rows { display: grid; gap: 12px; margin: 0 0 12px; color: var(--text); }
+.q-text .q-rows dt { font-size: var(--fs-2); font-weight: 800; color: var(--doc-key-ink); }
+.q-text .q-rows dd { margin: 0; }
+.q-text .q-terms { margin: 12px 0; font-size: var(--fs-2); line-height: 1.7; color: var(--text-2); }
+.q-text .q-terms b { color: var(--text); }
 .q-text .q-ask { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 12px 14px;
   border-radius: 10px; background: var(--primary-soft); }
 .q-text .q-ask p { margin: 0; font-weight: 800; color: var(--doc-key-ink); }
@@ -4417,7 +4422,7 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .land-quiz { flex: 1 1 400px; min-width: 0; margin-bottom: 34px; overflow: hidden; border: 4px solid var(--c); border-radius: 20px; background: var(--card); color: var(--text); }
 .land-quiz-head { display: flex; justify-content: space-between; gap: 10px; padding: 5px 18px; background: var(--c); color: var(--line-plate); font-size: var(--fs-2); font-weight: 700; }
 .land-quiz-body { padding: 20px 22px 22px; }
-.land-quiz h2 { margin: 0 0 14px; font-size: 1.1875rem; line-height: 1.45; }
+.land-quiz h2 { white-space: pre-line; margin: 0 0 14px; font-size: 1.1875rem; line-height: 1.45; }
 .land-choices { display: flex; flex-direction: column; gap: 8px; }
 .land-choices .sample-choice { justify-content: space-between; min-height: 50px; border: 2px solid var(--control-border); border-radius: 12px; color: var(--text); font-size: var(--fs-3); font-weight: 600; }
 .land-choices .sample-choice span:first-child { flex: 1 1 auto; min-width: 0; color: inherit; font-weight: inherit; white-space: normal; overflow-wrap: anywhere; }
