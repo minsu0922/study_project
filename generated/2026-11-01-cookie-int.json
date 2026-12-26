@@ -68,17 +68,17 @@
     "questionKind" : "COMPARISON",
     "skipReason" : ""
   }, {
-    "question" : "원래 www.example.com의 언어 쿠키는 lang=en; Path=/로 맡겨져 있었다. 새 코드가 언어를 바꾸며 Set-Cookie: lang=ko; Path=/shop을 보냈는데, /shop 화면이 계속 영어로 뜬다. 이 서버 프레임워크는 같은 이름의 쿠키가 여럿이면 마지막 값을 읽는다. 아래는 그 뒤 /shop/list로 간 요청이다. 원인으로 가장 적절한 것은?",
+    "question" : "상황: 언어 쿠키는 원래 lang=en; Path=/였다. 새 코드가 Set-Cookie: lang=ko; Path=/shop을 보냈다. 서버는 같은 이름의 쿠키가 여럿이면 마지막 값을 읽는다.\n증상: /shop 화면이 계속 영어로 뜬다.\n자료의 요청을 볼 때 원인으로 가장 적절한 것은?",
     "exhibit" : "GET /shop/list HTTP/1.1\nHost: www.example.com\nCookie: lang=ko; lang=en",
     "answer" : "",
-    "explanation" : "규칙: 브라우저는 쿠키를 이름·도메인·경로 세 값으로 구별한다. 세 값이 모두 같아야 옛 쿠키를 덮어쓰고, 하나라도 다르면 쿠키를 하나 더 저장한다.\n자료의 요청을 따라가 보자.\n옛 쿠키: lang=en, Path=/.\n새 Set-Cookie: lang=ko, Path=/shop. 경로가 달라 덮어쓰지 않고 하나 더 저장한다.\n/shop/list 요청: 두 쿠키의 경로에 모두 맞아 lang=ko와 lang=en이 함께 실린다.\n서버는 같은 이름이면 마지막 값을 읽는다: 옛 값 en을 읽어 영어로 띄운다.\n그래서 원인은 경로가 달라 옛 쿠키가 남고 두 값이 함께 실린 것이다.\n(심화편의 '브라우저가 쿠키를 구별하고 덮어쓰는 규칙' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: 이름, 도메인, 경로가 모두 같아야 옛 쿠키를 덮어쓴다.\nlang=en은 Path=/로 저장돼 있다.\nlang=ko가 Path=/shop으로 온다: 경로가 다르다 → 덮어쓰지 않고 하나 더 저장한다.\n/shop/list를 요청한다: 두 경로에 모두 맞는다 → lang=ko와 lang=en이 함께 실린다.\n서버가 마지막 값을 읽는다: en이다 → 영어로 뜬다.\n그래서 원인은 경로가 달라 옛 쿠키가 남은 것이다.\n(심화편의 '브라우저가 쿠키를 구별하고 덮어쓰는 규칙' 절을 다시 읽어 보라)",
     "choices" : [ {
-      "text" : "경로가 달라 옛 쿠키가 남고, 두 값이 함께 실려 en이 읽혔다",
+      "text" : "경로가 달라 옛 쿠키가 남고, 두 값 중 en이 읽혔다",
       "correct" : true,
       "rationale" : "",
       "matchText" : ""
     }, {
-      "text" : "브라우저가 새 쿠키를 저장하지 않고 버려 en만 남았다",
+      "text" : "브라우저가 새 쿠키를 저장하지 않아 en만 남았다",
       "correct" : false,
       "rationale" : "자료의 요청에 lang=ko가 실려 있다. 새 쿠키는 저장됐고, 옛 쿠키가 함께 남은 것이 문제다.",
       "matchText" : ""
@@ -88,7 +88,7 @@
       "rationale" : "세션 쿠키도 브라우저를 닫기 전까지는 실린다. 수명이 아니라 같은 이름 둘이 함께 실린 것이 영어가 뜬 까닭이다.",
       "matchText" : ""
     }, {
-      "text" : "다른 도메인의 쿠키가 섞여 www.example.com에 실렸다",
+      "text" : "다른 도메인의 쿠키가 섞여 이 요청에 함께 실렸다",
       "correct" : false,
       "rationale" : "두 쿠키 모두 www.example.com에 맡겨진 것이다. 도메인이 아니라 경로가 달라 둘로 갈라졌다.",
       "matchText" : ""
