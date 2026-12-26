@@ -39,7 +39,7 @@ IP만 고칠 뿐 HTTPS 여부는 그대로였고, 프록시 IP를 손으로 적�
 ## 처음 띄우는 순서
 
 1. 도메인의 A 레코드를 서버 IP로 맞추고, 서버 방화벽에서 80과 443을 연다.
-2. 서버에 Docker를 설치하고 `deploy/` 폴더를 올린다.
+2. 서버에 Docker를 설치하고 `git clone https://github.com/minsu0922/study_project.git`으로 저장소를 받는다. 아래 명령은 모두 그 안의 `deploy/`에서 실행한다.
 3. `env.example`을 `.env`로 복사해 채운다. 비밀번호와 서명 키는 `openssl rand -hex 32`로 만든다.
 4. `docker compose up -d --wait`를 실행한다.
 5. `https://도메인`이 열리는지 본다. 인증서는 Caddy가 처음 뜰 때 받는다.
@@ -47,7 +47,7 @@ IP만 고칠 뿐 HTTPS 여부는 그대로였고, 프록시 IP를 손으로 적�
 구글과 카카오에는 돌아올 주소를 `https://도메인/login/oauth2/code/google`, `https://도메인/login/oauth2/code/kakao`로 등록한다.
 
 이 순서로 띄우면 DB에는 표만 있고 문서와 문제는 없다. 다음 절에서 채운다.
-새 버전 배포는 아직 정하지 않았다.
+새 버전으로 바꾸는 법은 「새 버전 배포와 되돌리기」 절에 있다.
 
 ## 문서와 문제 옮기기
 
@@ -91,7 +91,7 @@ docker compose restart app
 2. Lightsail 화면에서 그 서버의 자동 스냅샷을 켜고 시각을 한국 새벽 4시로 둔다. 요금은 켜기 전에 그 화면에서 확인한다.
 
 ```
-0 18 * * * /home/ubuntu/deploy/backup.sh >> /home/ubuntu/deploy/backups/backup.log 2>&1
+0 18 * * * /home/ubuntu/study_project/deploy/backup.sh >> /home/ubuntu/study_project/deploy/backups/backup.log 2>&1
 ```
 
 되돌릴 때는 백업 파일을 하나 골라 `./restore.sh backups/csquiz-20270101-030000.sql.gz`를 실행한다.
@@ -121,6 +121,29 @@ gh workflow enable site-monitor.yml
 
 컨테이너 로그는 컨테이너마다 10MB짜리 파일 세 개, 30MB까지만 남는다. 넘으면 오래된 파일부터 지운다.
 MySQL의 binlog(변경 기록)는 껐다. 복제를 하지 않아 쓸 곳이 없는데, 켜 두면 30일치가 디스크에 쌓인다.
+
+## 새 버전 배포와 되돌리기
+
+main에 병합하면 CI가 이미지를 만들어 GHCR에 올린다. 이미지 이름 끝에는 그 커밋의 전체 SHA가 붙는다.
+이미지는 공개라 서버에서 로그인 없이 받는다.
+
+1. CI의 「build-and-push-image」가 끝났는지 본다. `gh run list --branch main --limit 1`
+2. 배포할 커밋의 전체 SHA를 구한다. `git rev-parse origin/main`
+3. 서버의 `deploy/`에서 `./deploy.sh <SHA>`를 실행한다.
+
+`deploy.sh`는 먼저 이미지를 받고 DB를 백업한 뒤 앱 컨테이너만 바꾼다. 바꾸는 동안 15~20초쯤 사이트가 열리지 않는다.
+새 앱이 3분 안에 뜨지 않으면 바로 전 이미지로 돌아가고 실패로 끝난다. 쓴 SHA와 결과는 `deploys.log`에 남는다.
+
+배포한 뒤에 문제를 찾았으면 `deploys.log`에서 전 SHA를 찾아 `./deploy.sh <전 SHA>`로 되돌린다.
+새 버전이 표를 바꿨다면 전 앱이 뜨지 않을 수 있다. 그때는 배포 전에 뜬 백업으로 DB부터 되돌린다.
+`deploy.sh`가 백업 파일 이름을 알려 준다. 배포한 뒤 생긴 가입과 풀이 기록은 사라진다.
+
+```bash
+./restore.sh backups/csquiz-20270101-120000.sql.gz
+./deploy.sh <전 SHA>
+```
+
+`deploy/`의 파일(구성, 스크립트, Caddyfile)이 바뀐 커밋이면 먼저 `git pull`을 하고 `docker compose up -d --wait`로 전체를 다시 띄운다.
 
 ## 확인
 

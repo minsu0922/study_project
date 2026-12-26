@@ -47,6 +47,22 @@ jobs:
           ./restore.sh "$file"
           [ "$(login)" = 200 ]
           ls backups; [ "$(ls backups | wc -l)" = 2 ]
+      - name: 새 버전 배포와 자동 되돌리기
+        run: |
+          set -eu
+          unset APP_TAG                   # 아래부터는 서버처럼 .env의 APP_TAG를 쓴다
+          echo "APP_TAG=ci" > .env
+          img=ghcr.io/minsu0922/study_project
+          good=$(printf 'a%.0s' {1..40}); bad=$(printf 'b%.0s' {1..40})
+          docker tag "$img:ci" "$img:$good"
+          printf 'FROM %s\nENTRYPOINT ["false"]\n' "$img:ci" | docker build -q -t "$img:$bad" -
+          ./deploy.sh "$good"
+          grep -q "^APP_TAG=$good$" .env
+          if ./deploy.sh "$bad"; then echo "망가진 이미지가 배포됐다"; exit 1; fi
+          grep -q "^APP_TAG=$good$" .env
+          [ "$(docker inspect csquiz-app-1 --format '{{.Config.Image}}')" = "$img:$good" ]
+          if ./deploy.sh "$good/x"; then echo "SHA가 아닌 값을 받았다"; exit 1; fi
+          cat deploys.log
       - name: 확인
         run: |
           set -eu

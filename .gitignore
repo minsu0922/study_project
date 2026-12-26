@@ -71,3 +71,4 @@ task*-*.png
 # 서버 비밀값 (deploy/env.example을 채운 것)
 .env
 deploy/backups/
+deploy/deploys.log
