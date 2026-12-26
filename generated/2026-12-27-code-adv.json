@@ -1,0 +1,55 @@
+{
+  "formatVersion" : 1,
+  "note" : "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
+  "date" : "2026-12-27",
+  "generatedAt" : "2026-12-26T21:08:58.048087146Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "ADVANCED",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-5",
+  "documentSlug" : null,
+  "problems" : [ {
+    "type" : null,
+    "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: char는 char를 받는 메서드가 없으면 int로 넓혀져 int를 받는 메서드가 골라진다.\n3행 new StringBuilder('a'): StringBuilder에는 char 생성자가 없다 → 'a'가 int 97로 넓혀져(넓히기 변환) 용량 97인 빈 sb를 만든다.\n4행 append('b'): append(char)가 있어 'b'를 붙인다 → sb는 \"b\"다.\n5행 append('c' + 1): char와 int를 더하면 int 100이 된다 → append(int)가 골라져 \"100\"을 붙인다 → sb는 \"b100\"이다.\n6~7행: b100과 길이 4를 출력한다.\n그래서 출력은 b100 / 4다.",
+    "choices" : [ {
+      "text" : "b100 / 4",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "abd / 3",
+      "correct" : false,
+      "rationale" : "생성자가 'a'를 내용으로 담고, 'c' + 1이 char 'd'로 붙는다고 오해했다.",
+      "matchText" : ""
+    }, {
+      "text" : "ab100 / 5",
+      "correct" : false,
+      "rationale" : "생성자가 'a'를 내용으로 담는다고 오해했다.",
+      "matchText" : ""
+    }, {
+      "text" : "bd / 2",
+      "correct" : false,
+      "rationale" : "'c' + 1의 결과가 char로 남아 'd'가 붙는다고 오해했다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "StringBuilder 생성자와 append에 넘긴 char",
+    "questionKind" : null,
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : [ ],
+  "codeTopic" : "String 불변성과 StringBuilder",
+  "codeParts" : [ {
+    "problemIndex" : 0,
+    "kind" : "CODE_OUTPUT",
+    "language" : "java",
+    "code" : "public class Main {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder('a');\n        sb.append('b');\n        sb.append('c' + 1);\n        System.out.println(sb);\n        System.out.println(sb.length());\n    }\n}",
+    "expectedOutput" : "b100\n4",
+    "targetLine" : 0,
+    "errorType" : ""
+  } ]
+}

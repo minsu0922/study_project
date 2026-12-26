@@ -1,0 +1,94 @@
+{
+  "formatVersion" : 1,
+  "note" : "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
+  "date" : "2026-12-27",
+  "generatedAt" : "2026-12-26T21:08:57.993828241Z",
+  "domain" : "LANGUAGE_RUNTIME",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-5",
+  "documentSlug" : null,
+  "problems" : [ {
+    "type" : null,
+    "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: StringBuilder의 append·reverse·insert는 자기 자신을 바꾸고 자기 자신을 돌려준다.\n4행 sb.append(4): sb가 \"1234\"로 바뀌고 같은 sb를 돌려준다 → 이어서 reverse()가 그 sb를 \"4321\"로 뒤집는다.\n5행 sb.insert(1, \"-\"): 인덱스 1 자리, 곧 '4' 뒤에 \"-\"를 끼운다 → sb는 \"4-321\"이다.\n6행: \"4-321\"을 출력한다.\n7행 sb.length(): 글자가 5개라 5를 출력한다.\n그래서 출력은 4-321 / 5다.",
+    "choices" : [ {
+      "text" : "4-321 / 5",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "1-234 / 5",
+      "correct" : false,
+      "rationale" : "reverse()가 새 객체를 돌려줄 뿐 sb는 그대로라고 오해했다.",
+      "matchText" : ""
+    }, {
+      "text" : "-4321 / 5",
+      "correct" : false,
+      "rationale" : "insert(1, ...)가 맨 앞에 끼워 넣는다고 오해했다.",
+      "matchText" : ""
+    }, {
+      "text" : "3-21 / 4",
+      "correct" : false,
+      "rationale" : "append(4)가 sb를 바꾸지 않는다고 보고 \"123\"만 뒤집었다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "StringBuilder 메서드 연쇄 호출",
+    "questionKind" : null,
+    "skipReason" : ""
+  }, {
+    "type" : null,
+    "question" : "다음 코드를 컴파일하면 어떻게 되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: String은 불변이라 안의 글자를 바꾸는 메서드가 아예 없다.\n4행 new StringBuilder(s): String을 받는 생성자가 있어 \"cat\"을 담은 sb를 만든다 → 문제없다.\n5행 sb.setCharAt(0, 'b'): StringBuilder에는 setCharAt이 있다 → 문제없다.\n6행 s.setCharAt(0, 'h'): s는 String이고 String에는 setCharAt이 없다 → 메서드를 찾지 못해 컴파일 오류가 난다.\n그래서 답은 6행에서 컴파일 오류가 난다는 것이다.",
+    "choices" : [ {
+      "text" : "4행에서 컴파일 오류가 난다",
+      "correct" : false,
+      "rationale" : "StringBuilder를 String으로 만들 수 없다고 오해했다.",
+      "matchText" : ""
+    }, {
+      "text" : "5행에서 컴파일 오류가 난다",
+      "correct" : false,
+      "rationale" : "StringBuilder에도 글자 하나를 바꾸는 메서드가 없다고 오해했다.",
+      "matchText" : ""
+    }, {
+      "text" : "6행에서 컴파일 오류가 난다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "컴파일된다",
+      "correct" : false,
+      "rationale" : "String에도 StringBuilder처럼 글자를 바꾸는 메서드가 있다고 오해했다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "",
+    "title" : "String과 StringBuilder의 글자 바꾸기 메서드",
+    "questionKind" : null,
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : [ ],
+  "codeTopic" : "String 불변성과 StringBuilder",
+  "codeParts" : [ {
+    "problemIndex" : 0,
+    "kind" : "CODE_OUTPUT",
+    "language" : "java",
+    "code" : "public class Main {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder(\"123\");\n        sb.append(4).reverse();\n        sb.insert(1, \"-\");\n        System.out.println(sb);\n        System.out.println(sb.length());\n    }\n}",
+    "expectedOutput" : "4-321\n5",
+    "targetLine" : 0,
+    "errorType" : ""
+  }, {
+    "problemIndex" : 1,
+    "kind" : "CODE_COMPILE",
+    "language" : "java",
+    "code" : "public class Main {\n    public static void main(String[] args) {\n        String s = \"cat\";\n        StringBuilder sb = new StringBuilder(s);\n        sb.setCharAt(0, 'b');\n        s.setCharAt(0, 'h');\n        System.out.println(sb + s);\n    }\n}",
+    "expectedOutput" : "",
+    "targetLine" : 6,
+    "errorType" : ""
+  } ]
+}
