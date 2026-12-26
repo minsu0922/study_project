@@ -10,7 +10,7 @@
   "problems" : [ {
     "question" : "다음 코드를 실행했을 때 출력되는 결과로 옳은 것은?",
     "answer" : "",
-    "explanation" : "3행과 4행은 내용이 같은 StringBuilder 두 개를 따로 만든다. StringBuilder는 equals를 재정의하지 않아 Object의 equals, 곧 참조 비교를 그대로 쓴다. 그래서 5행은 서로 다른 객체이므로 false를 출력한다. 6행은 toString()으로 얻은 String끼리 equals로 비교하는데, String의 equals는 내용을 비교하므로 true다. 7행의 toString()은 호출할 때마다 새 String 객체를 만들고, ==는 참조를 비교하므로 false다.",
+    "explanation" : "규칙: String은 equals를 내용 비교로 다시 정의했지만, StringBuilder는 하지 않아 같은 객체인지를 본다.\n3행 p = new StringBuilder(\"ab\"): 새 객체를 만든다.\n4행 q = new StringBuilder(\"ab\"): 내용은 같지만 다른 새 객체를 만든다.\n5행 p.equals(q): StringBuilder의 equals는 같은 객체인지를 본다 → 다른 객체라 false를 출력한다.\n6행 p.toString().equals(q.toString()): 둘 다 String ab가 된다 → String의 equals는 내용을 비교한다 → true를 출력한다.\n7행 p.toString() == q.toString(): toString()은 부를 때마다 새 String 객체를 만든다 → 내용은 같아도 다른 객체라 false를 출력한다.\n그래서 출력은 false / true / false다.",
     "choices" : [ {
       "text" : "false / true / false",
       "correct" : true,

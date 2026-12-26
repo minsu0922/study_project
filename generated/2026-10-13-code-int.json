@@ -10,7 +10,7 @@
   "problems" : [ {
     "question" : "다음 코드를 실행했을 때 출력되는 결과로 알맞은 것은?",
     "answer" : "",
-    "explanation" : "3행~6행의 오토박싱은 Integer.valueOf를 호출합니다. valueOf는 -128부터 127까지의 값을 미리 만들어 둔 캐시 객체로 돌려주므로 3행과 4행의 a와 b는 같은 객체이고, 7행의 a == b는 true입니다. 128은 캐시 범위 밖이라 5행과 6행에서 각각 새 객체가 만들어지고, 8행의 c == d는 참조가 달라 false입니다. 9행의 equals는 값을 비교하므로 true입니다.",
+    "explanation" : "규칙: Integer끼리 ==는 같은 객체인지를, equals는 값이 같은지를 비교한다.\n3행 Integer a = 127: -128~127은 미리 만든 객체를 돌려쓴다 → a는 그 127 객체를 받는다.\n4행 Integer b = 127: a와 같은 객체를 받는다.\n5~6행 c = 128, d = 128: 범위 밖이라 새 객체가 하나씩 따로 만들어진다.\n7행 a == b: 같은 객체라 true를 출력한다.\n8행 c == d: 값은 같아도 다른 객체라 false를 출력한다.\n9행 c.equals(d): 값이 둘 다 128이라 true를 출력한다.\n그래서 출력은 true / false / true다.",
     "choices" : [ {
       "text" : "true / false / true",
       "correct" : true,
@@ -39,7 +39,7 @@
   }, {
     "question" : "다음 코드를 실행하면 어떻게 되는가?",
     "answer" : "",
-    "explanation" : "5행과 6행에서 맵에는 \"kim\"만 넣었으므로 7행의 score.get(\"lee\")는 예외 없이 null을 돌려주고 lee는 null이 됩니다. 8행의 lee == null은 참조끼리의 비교라 true를 출력합니다. 9행의 lee == 90은 한쪽이 int이므로 Integer가 언박싱되어 lee.intValue()가 호출되는데, lee가 null이라 여기서 NullPointerException이 발생해 10행은 실행되지 않습니다.",
+    "explanation" : "규칙: Integer와 int를 ==로 비교하면 Integer에서 값을 꺼내는데, null이면 NullPointerException이 난다.\n5~6행: score에는 kim의 점수 90 하나만 있다.\n7행 score.get(\"lee\"): lee 키가 없다 → null을 돌려준다 → lee는 null이다.\n8행 lee == null: null과 비교할 때는 값을 꺼내지 않는다 → true를 출력한다.\n9행 lee == 90: 한쪽이 int 90이라 lee에서 int 값을 꺼내려 한다 → lee가 null이다 → NullPointerException이 나고 프로그램이 멈춘다.\n10행은 실행되지 않아 끝이 출력되지 않는다.\n그래서 9행에서 NullPointerException이 난다.",
     "choices" : [ {
       "text" : "9행에서 NullPointerException이 난다",
       "correct" : true,

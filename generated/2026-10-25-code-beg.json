@@ -10,7 +10,7 @@
   "problems" : [ {
     "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
     "answer" : "",
-    "explanation" : "오버로딩은 박싱 없이 맞는 메서드를 먼저 찾고, 없을 때만 박싱을 허용한다. 9행의 f(5)는 int 인자다. 1단계에서 int는 long으로 넓혀질 수 있으므로 2행의 f(long)이 바로 선택되어 3행이 long을 출력한다. 박싱이 필요한 5행 f(Integer)는 고려되지 않는다. 10행에서 n은 Integer이고, 11행의 f(n)은 1단계에서 5행 f(Integer)가 그대로 맞는다. f(long)은 언박싱이 필요해 2단계로 밀리므로 6행이 Integer를 출력한다.",
+    "explanation" : "규칙: 자바는 박싱 없이 맞는 메서드를 먼저 찾고, 없을 때만 박싱을 허용한다.\n9행 f(5): f(long)은 int 5를 long으로 넓혀 받는다. f(Integer)는 int를 객체로 감싸야(박싱) 해서 뒤로 밀린다 → 3행이 long을 출력한다.\n10행 Integer n = 5: n은 Integer 객체 5다.\n11행 f(n): f(Integer)는 타입이 그대로 맞는다. f(long)은 객체에서 값을 꺼내야(언박싱) 해서 뒤로 밀린다 → 6행이 Integer를 출력한다.\n그래서 출력은 long / Integer다.",
     "choices" : [ {
       "text" : "Integer / Integer",
       "correct" : false,
@@ -39,7 +39,7 @@
   }, {
     "question" : "빈칸에 들어갈 코드를 고르면 실행 결과가 many:1이 된다. 알맞은 것은 무엇인가?",
     "answer" : "",
-    "explanation" : "가변 인자 메서드는 고정 인자 메서드로 맞는 것이 하나도 없을 때만 선택된다. 9행에 g(new int[]{5})를 넣으면 인자 타입이 int[]이므로 2행 g(int)는 맞지 않고, 5행 g(int... a)가 int[]를 그대로 받는다. 배열 길이가 1이므로 6행이 many:1을 출력한다. g(5)를 넣으면 2행 g(int)가 정확히 맞아 one이 나오고, g()는 길이 0 배열이 만들어져 many:0, g(5, 6)은 many:2가 나온다.",
+    "explanation" : "규칙: 가변 인자 int... a는 실제로는 int 배열이라, 배열을 넘기면 그대로 받는다.\n9행 g(new int[]{5}): 인자가 배열이라 g(int)는 받지 못하고 g(int... a)가 받는다.\n6행: a가 길이 1인 배열 {5}라 many:1을 출력한다. 배열이 아닌 5를 넘기면 g(int)가 먼저 받아 one이 나온다.\n그래서 빈칸에는 g(new int[]{5})가 들어간다.",
     "choices" : [ {
       "text" : "g(5)",
       "correct" : false,

@@ -10,7 +10,7 @@
   "problems" : [ {
     "question" : "\"OrderService는 OrderRepository에 의존한다\"고 말할 때, 이 의존이 가리키는 관계로 옳은 것은?",
     "answer" : "",
-    "explanation" : "OrderService는 주문을 저장하려면 OrderRepository를 불러 써야 하고, 이렇게 어떤 객체가 제 일을 마치기 위해 다른 객체를 반드시 필요로 하는 관계를 의존이라 부른다. 부르는 쪽을 기준으로 말하므로 \"OrderService가 OrderRepository에 의존한다\"가 된다. 요리사가 재료 없이 요리를 낼 수 없는 관계와 같다. (문서의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: 의존은 어떤 객체가 제 일을 마치려면 다른 객체가 반드시 있어야 하는 관계다. 부르는 쪽을 기준으로 \"A가 B에 의존한다\"고 말한다.\n주문 하나를 저장한다.\n컨트롤러가 orderService.place(주문)을 부른다.\nOrderService가 금액을 계산한다: 여기까지는 혼자 할 수 있다.\n저장할 차례다: OrderService는 DB에 직접 쓰지 않고 orderRepository.save(주문)을 부른다 → OrderRepository가 없으면 이 일을 끝낼 수 없다.\n그래서 이 의존은 어떤 객체가 일을 마치려면 다른 객체가 있어야 하는 관계를 가리킨다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "어떤 객체가 제 일을 마치려면 다른 객체가 있어야 하는 관계",
       "correct" : true,
@@ -38,7 +38,7 @@
   }, {
     "question" : "두 클래스가 단단히 붙어 있어 따로 떼기 어렵다고 말할 때 쓰는 용어와 그 뜻으로 옳은 것은?",
     "answer" : "",
-    "explanation" : "OrderService 안에 new MySqlOrderRepository()라고 써 두면 저장소를 바꿀 때 OrderService의 소스까지 고쳐야 한다. 이렇게 한쪽을 고치면 다른 쪽도 함께 고쳐야 하는 정도를 결합도라 하고, 결합도가 높다는 말이 곧 두 클래스가 단단히 붙어 따로 떼기 어렵다는 뜻이다. (문서의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: 결합도는 한쪽을 고치면 다른 쪽도 같이 고쳐야 하는 정도다. 결합도가 높을수록 두 클래스는 따로 떼기 어렵다.\n저장소를 MySQL에서 PostgreSQL로 바꾼다.\nOrderService 안에 new MySqlOrderRepository()라고 써 둔 경우: 저장소를 바꾸려면 OrderService 소스를 열어 그 줄을 고쳐야 한다 → 결합도가 높다.\nOrderService가 OrderRepository 타입을 생성자로 받는 경우: 바깥에서 PostgresOrderRepository를 넣어 주기만 하면 된다 → OrderService는 손대지 않는다 → 결합도가 낮다.\n그래서 한쪽을 고치면 다른 쪽도 고쳐야 하는 정도를 가리키는 말은 결합도다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "결합도 — 한쪽을 고치면 다른 쪽도 같이 고쳐야 하는 정도",
       "correct" : true,
@@ -66,7 +66,7 @@
   }, {
     "question" : "객체를 만들고 서로 연결하는 흐름의 주도권이 쓰는 쪽에서 바깥으로 넘어간 구조를 부르는 용어와 그 뜻은?",
     "answer" : "",
-    "explanation" : "원래는 쓰는 객체가 직접 new로 상대를 골랐지만, 그 선택과 연결을 바깥으로 옮기면 객체는 건네받은 것을 쓸 뿐 고르지 않는다. 내가 하던 일을 남이 하고 나는 불려 쓰이는 처지가 되므로 역전이라 부른다. 요리사가 시장에 나가지 않고 주방에 놓인 재료로 요리만 하는 구조다. (문서의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: 제어의 역전은 객체를 만들고 연결하는 주도권이 쓰는 쪽에서 바깥으로 넘어간 구조다. 쓰는 객체는 상대를 고르지 않고 건네받은 것을 쓰기만 한다.\nOrderService가 저장소를 얻는다.\n전: OrderService 생성자 안에서 new MySqlOrderRepository()를 부른다 → 무엇을 쓸지 OrderService가 직접 고른다.\n후: 스프링 컨테이너가 MySqlOrderRepository를 만들고, OrderService를 만들면서 그것을 넣어 준다 → OrderService는 받은 것을 쓸 뿐이다.\n내가 하던 고르는 일을 남이 하고, 나는 불려 쓰이는 처지가 됐다. 그래서 역전이라 부른다.\n그래서 이 구조의 이름은 제어의 역전이다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "제어의 역전 — 쓰는 객체는 상대를 고르지 않고 받은 것을 쓰기만 한다",
       "correct" : true,
@@ -94,7 +94,7 @@
   }, {
     "question" : "스프링에서 빈(bean)이라고 부르는 대상으로 옳은 것은?",
     "answer" : "",
-    "explanation" : "스프링 컨테이너는 애플리케이션이 뜰 때 필요한 객체를 대신 만들고 서로 연결해 종료될 때까지 보관한다. 이때 컨테이너가 만들어 관리하는 객체 하나하나가 빈이다. 기준은 누가 만들었는지이며, 내가 new로 만든 객체는 아무리 같은 클래스라도 빈이 아니다. (문서의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: 빈(bean)은 스프링 컨테이너가 직접 만들어 보관하며 관리하는 객체다. 기준은 누가 만들었느냐다.\n애플리케이션이 뜬다: 컨테이너가 @Service가 붙은 OrderService를 찾아 객체를 만들고, 필요한 저장소를 연결해 보관한다 → 이 객체는 빈이다.\n테스트 코드에서 new OrderService(가짜저장소)를 부른다: 같은 클래스의 객체지만 컨테이너가 만든 것이 아니다 → 빈이 아니다.\n컨테이너는 자기가 만든 빈만 다른 빈에 넣어 주고, 종료될 때까지 관리한다.\n그래서 빈은 컨테이너가 직접 만들어 보관하며 관리하는 객체다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "컨테이너가 직접 만들어 보관하며 관리하는 객체",
       "correct" : true,
@@ -122,7 +122,7 @@
   }, {
     "question" : "생성자 주입이 의존 대상을 채우는 방식에 대한 설명으로 옳은 것은?",
     "answer" : "",
-    "explanation" : "생성자 주입은 객체가 필요로 하는 의존 대상을 생성자 인자로 받아, 객체가 태어나는 그 순간에 전부 채워 넣는 방식이다. 자바는 생성자가 끝나야 객체 참조를 내주므로 필요한 것이 빠진 반쯤 조립된 객체는 아예 만들어질 수 없고, 필드에 final을 붙일 수도 있다. (문서의 '무엇인가' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: 생성자 주입은 의존 대상을 생성자 인자로 받아, 객체가 만들어지는 순간에 채운다.\n컨테이너가 OrderRepository 빈을 먼저 만든다.\nnew OrderService(repository)를 부른다: 생성자 안에서 this.repository = repository가 실행된다.\n생성자가 끝난다: 그제야 OrderService 객체가 바깥에 나온다 → repository는 이미 채워져 있다.\n필드에 final을 붙일 수 있어 이후 바뀌지 않는다는 것도 보장된다.\n그래서 생성자 주입은 생성자 인자로 받아 객체가 만들어지는 순간에 전부 채운다.\n(입문편의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "생성자의 인자로 받아 객체가 만들어지는 그 순간에 전부 채운다",
       "correct" : true,
@@ -150,7 +150,7 @@
   }, {
     "question" : "필드 주입에서 컨테이너가 private으로 선언된 필드에 값을 직접 대입할 때 쓰는 자바 기능과 그 뜻은?",
     "answer" : "",
-    "explanation" : "필드 주입에서는 컨테이너가 인자 없는 생성자로 객체를 만든 뒤, @Autowired가 붙은 필드를 찾아 값을 대입한다. 이때 private으로 막힌 필드에 값을 넣기 위해 실행 중에 클래스의 필드와 메서드를 들여다보고 접근 제한을 우회하는 자바 기능인 리플렉션을 쓴다. 그래서 테스트에서도 같은 기능을 동원해야 값을 넣을 수 있다. (문서의 '무엇인가' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: 리플렉션은 실행 중에 필드와 메서드를 들여다보고, private 필드까지 읽고 쓰는 기능이다.\n@Autowired private OrderRepository repository;를 채운다.\n컨테이너가 인자 없는 생성자로 OrderService를 만든다: repository는 아직 null이다.\n컨테이너가 리플렉션으로 OrderService의 필드 목록을 훑는다: @Autowired가 붙은 repository를 찾는다.\nprivate이라 원래는 바깥에서 대입할 수 없다: 리플렉션으로 접근 제한을 풀고 OrderRepository 빈을 대입한다.\n테스트에서 컨테이너 없이 이 필드를 채우려면 같은 리플렉션을 동원해야 한다.\n그래서 private 필드에 값을 직접 넣을 때 쓰는 기능은 리플렉션이다.\n(입문편의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "리플렉션 — 실행 중에 클래스 내부를 들여다보고 접근 제한을 우회한다",
       "correct" : true,
@@ -178,7 +178,7 @@
   }, {
     "question" : "OrderService가 필드 타입을 OrderRepository로 선언하면 어느 구현이 들어와도 save를 부르는 코드는 그대로다. 이 OrderRepository 같은 선언을 가리키는 용어와 그 뜻은?",
     "answer" : "",
-    "explanation" : "인터페이스는 메서드의 이름과 인자, 반환 타입만 적어 두고 실제 코드는 적지 않는 자바 선언이다. \"저장한다\"는 기능이 있다는 사실까지만 말하고 어디에 어떻게 저장하는지는 말하지 않기 때문에, 필드 타입을 인터페이스로 두면 어느 구현이 들어와도 부르는 쪽 코드는 그대로다. (문서의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: 인터페이스는 메서드의 이름과 인자, 반환 타입만 적고 실제 코드는 비워 둔 선언이다.\nOrderService가 repository.save(order)를 부른다.\nOrderRepository 인터페이스: void save(Order order);라는 선언만 있다. 어디에 어떻게 저장하는지는 말하지 않는다.\nMySqlOrderRepository가 들어온다: save가 MySQL에 쓴다.\n테스트에서 MemoryOrderRepository가 들어온다: save가 메모리 목록에 넣는다.\n두 경우 모두 OrderService의 repository.save(order) 한 줄은 바뀌지 않는다.\n그래서 OrderRepository 같은 선언을 가리키는 말은 인터페이스다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "인터페이스 — 메서드의 이름과 인자, 반환 타입만 적어 둔 선언",
       "correct" : true,

@@ -12,7 +12,7 @@
     "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 필드는 오버라이딩되지 않고 숨겨진다. 숨김이란 자식이 같은 이름의 필드를 새로 만들어 부모 필드가 따로 남는 것이고, 어느 필드를 읽을지는 변수의 선언 타입으로 정해진다.\n9행 Animal a = new Dog(): 객체는 Dog지만 변수 a의 타입은 Animal이다 → Dog 객체 안에는 Animal의 name과 Dog의 name이 둘 다 있다.\n10행 Dog d = new Dog(): 변수 d의 타입은 Dog이다.\n11행 a.name: 선언 타입 Animal의 name을 읽는다 → animal을 출력한다.\n12행 d.name: 선언 타입 Dog의 name을 읽는다 → dog를 출력한다.\n그래서 출력은 animal / dog다.",
+    "explanation" : "규칙: 부모와 자식에 같은 이름의 필드가 있으면, 변수의 선언 타입이 어느 필드를 읽을지 정한다.\n9행 Animal a = new Dog(): 객체는 Dog지만 변수 a의 타입은 Animal이다 → Dog 객체 안에는 Animal의 name과 Dog의 name이 둘 다 있다.\n10행 Dog d = new Dog(): 변수 d의 타입은 Dog이다.\n11행 a.name: 선언 타입 Animal의 name을 읽는다 → animal을 출력한다.\n12행 d.name: 선언 타입 Dog의 name을 읽는다 → dog를 출력한다.\n그래서 출력은 animal / dog다.",
     "choices" : [ {
       "text" : "animal / dog",
       "correct" : true,
@@ -42,7 +42,7 @@
     "question" : "다음 코드는 컴파일되는가? 컴파일되지 않는다면 어느 행에서 오류가 나는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 오버라이딩하는 메서드는 부모 메서드보다 접근 범위를 좁힐 수 없다. 접근 제어자를 쓰지 않은 package-private는 public보다 좁은 범위다.\n2행 public void show(): 부모의 show는 public이다.\n7행 void show(): 같은 이름과 매개변수로 오버라이딩하려 하지만 접근 제어자가 없어 package-private다 → public보다 좁아진다 → 컴파일 오류가 난다.\n13행 Parent p = new Child(): 자식 객체를 부모 타입에 담는 것은 문제없다.\n14행 p.show(): Parent에 public show가 있으니 이 줄 자체는 문제없다.\n그래서 답은 7행에서 컴파일 오류가 난다는 보기다.",
+    "explanation" : "규칙: 오버라이딩하는 메서드는 부모 메서드보다 접근 범위를 좁힐 수 없다.\n2행 public void show(): 부모의 show는 public이다.\n7행 void show(): 접근 제어자가 없으면 같은 패키지에서만 보인다(package-private) → public보다 좁아져 컴파일 오류가 난다.\n13행 Parent p = new Child(): 자식 객체를 부모 타입에 담는 것은 문제없다.\n14행 p.show(): Parent에 public show가 있으니 이 줄 자체는 문제없다.\n그래서 답은 7행에서 컴파일 오류가 난다는 보기다.",
     "choices" : [ {
       "text" : "7행에서 컴파일 오류가 난다",
       "correct" : true,

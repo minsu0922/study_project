@@ -10,7 +10,7 @@
   "problems" : [ {
     "question" : "런타임(runtime)에 대한 설명으로 옳은 것은?",
     "answer" : "",
-    "explanation" : "프로그램은 두 번 검사받는다. 한 번은 사람이 쓴 소스 코드를 기계가 읽을 형태로 번역할 때(컴파일 시점)이고, 또 한 번은 번역이 끝난 프로그램이 실제로 돌아갈 때다. 뒤의 것을 런타임(runtime), 우리말로 실행 시점이라 부른다. 따옴표 안에 적은 질의문의 오타가 드러나는 자리가 바로 이 런타임이다. (입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: 런타임(runtime)은 번역이 끝난 프로그램이 실제로 돌아가는 때다. 소스 코드를 기계가 읽을 형태로 번역하는 때는 컴파일 시점이다.\n문자열로 쓴 질의문에 오타가 있다.\n코드를 쓴다: \"select m from Member m where m.usrName = :name\"처럼 따옴표 안에 usrName 오타가 있다.\n컴파일 시점: 자바 컴파일러에게 따옴표 안은 그냥 글자라 통과한다.\n런타임: 프로그램이 실행돼 이 질의를 처음 보낼 때 JPA가 usrName이라는 필드를 찾지 못한다 → 그제야 오류가 난다.\n그래서 런타임은 번역이 끝난 프로그램이 실제로 돌아가는 때다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "번역이 끝난 프로그램이 실제로 돌아가는 때",
       "correct" : true,
@@ -39,7 +39,7 @@
   }, {
     "question" : "자바 프로그램이 데이터베이스와 연결해 질의문을 보내고 결과를 받아 오는 표준 방식을 부르는 용어는?",
     "answer" : "",
-    "explanation" : "JDBC(java database connectivity, 자바 데이터베이스 연결 규약)는 자바 프로그램이 데이터베이스와 연결해 질의문을 보내고 결과를 받아 오는 표준 방식이다. 자바는 SQL을 직접 이해하지 못하므로 SQL을 글자로 만들어 이 방식으로 넘기고, 돌아온 결과를 객체에 옮겨 담는다. QueryDSL로 쓴 질의문도 마지막에는 JDBC가 SQL을 보내 결과를 받는다. (입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: JDBC는 자바 프로그램이 데이터베이스에 질의문을 보내고 결과를 받아 오는 표준 방식이다.\n회원 한 명을 조회한다.\n자바가 DB와 연결을 연다: JDBC 드라이버를 통해서다.\nSQL 글자 \"select * from members where id = 42\"를 연결 위로 보낸다.\nDB가 결과 한 줄을 돌려준다: JDBC가 받는다 → 자바 코드가 그 줄의 값을 꺼내 Member 객체에 옮겨 담는다.\nJPA를 쓰든 QueryDSL을 쓰든 마지막에는 이 JDBC가 SQL을 보내고 결과를 받는다.\n그래서 자바가 DB와 연결해 질의문을 보내고 결과를 받는 표준 방식은 JDBC다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "JDBC",
       "correct" : true,
@@ -68,7 +68,7 @@
   }, {
     "question" : "ORM(object-relational mapping)에 대한 설명으로 옳은 것은?",
     "answer" : "",
-    "explanation" : "ORM(object-relational mapping, 객체-관계 매핑)은 데이터베이스의 표 한 줄과 자바 객체 하나를 짝지어, 개발자가 객체를 다루면 표가 바뀌게 해 주는 기술이다. 이때 표 한 줄에 대응하도록 만든 클래스가 엔티티이고, 엔티티 이름으로 쓰는 질의어가 JPQL이다. 즉 ORM은 객체로 데이터를 다루게 해 주는 층 전체를 가리킨다. (입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: ORM은 표 한 줄과 자바 객체 하나를 짝지어, 객체를 다루면 표가 바뀌게 하는 기술이다.\n회원 이메일을 바꾼다.\nmembers 표의 id 42 줄이 Member 객체 하나와 짝지어져 있다. 이 짝을 위해 만든 Member 클래스가 엔티티다.\nmember.changeEmail(\"new@a.com\")을 부른다: 자바 객체의 필드만 바꿨다.\n트랜잭션이 끝날 때 ORM이 바뀐 것을 알아채 update members set email = ... where id = 42를 대신 보낸다.\n그래서 ORM은 표 한 줄과 자바 객체를 짝지어 주는 기술이다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "표 한 줄과 자바 객체를 짝지어 주는 기술",
       "correct" : true,
@@ -97,7 +97,7 @@
   }, {
     "question" : "엔티티의 필드가 자바 필드로 하나씩 대응되도록, 엔티티마다 자동으로 만들어지는 짝 클래스를 부르는 용어는?",
     "answer" : "",
-    "explanation" : "Q 타입(Q type)은 엔티티 하나마다 자동으로 만들어지는 짝 클래스다. Member 엔티티의 필드가 QMember의 자바 필드로 하나씩 대응되고, 필드마다 문자열 경로·숫자 경로 같은 타입 정보까지 붙는다. 필드 이름이 따옴표 안의 글자가 아니라 진짜 자바 필드가 되므로, 이름을 틀리면 컴파일러가 빌드를 멈춘다. (입문편의 '무엇인가' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: Q 타입은 엔티티 하나마다 빌드 중에 자동으로 만들어지는 짝 클래스다.\nMember 엔티티로 질의를 쓴다.\nMember 엔티티에 필드 userName과 age가 있다.\n빌드하면 QMember가 생긴다: QMember.member.userName(문자열 경로), QMember.member.age(숫자 경로)가 들어 있다.\n질의를 쓴다: where(member.userName.eq(\"kim\")) → userName은 진짜 자바 필드다.\n오타로 member.usrName이라 쓰면: QMember에 그런 필드가 없어 컴파일러가 빌드를 멈춘다.\n그래서 엔티티마다 자동으로 만들어지는 짝 클래스는 Q 타입이다.\n(입문편의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "Q 타입",
       "correct" : true,
@@ -126,7 +126,7 @@
   }, {
     "question" : "QueryDSL에서 selectFrom(...)처럼 메서드 호출을 이어 가며 질의문 조립을 시작하는 입구 객체는?",
     "answer" : "",
-    "explanation" : "JPAQueryFactory는 QueryDSL에서 질의문 조립을 시작하는 입구 객체다. selectFrom(...)을 호출하고 where(...), fetch()처럼 메서드를 이어 붙여 나가면 조건이 하나씩 쌓여 질의문이 완성된다. 이 호출 내용을 QueryDSL이 모아 JPQL 문자열로 만들고, JPA 구현체가 다시 SQL로 번역한다. (입문편의 '무엇인가' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: JPAQueryFactory는 QueryDSL에서 질의문 조립을 시작하는 입구 객체다.\n나이 20 이상 회원을 조회한다.\nqueryFactory.selectFrom(member): 입구에서 \"member를 조회한다\"를 시작한다.\n.where(member.age.goe(20)): 조건을 붙인다.\n.orderBy(member.age.asc()): 정렬을 붙인다.\n.fetch(): 실행한다 → QueryDSL이 지금까지 쌓은 호출을 JPQL로 만들고 → JPA가 SQL로 바꿔 보낸다.\n그래서 selectFrom(...)으로 질의 조립을 시작하는 입구 객체는 JPAQueryFactory다.\n(입문편의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "JPAQueryFactory",
       "correct" : true,
@@ -184,7 +184,7 @@
   }, {
     "question" : "입력값이 들어온 조건만 and()로 하나씩 담았다가 통째로 where()에 넘길 때 쓰는, 조건 객체를 담아 두는 그릇은?",
     "answer" : "",
-    "explanation" : "BooleanBuilder는 조건 객체를 담아 두는 그릇이다. 빈 그릇을 하나 만든 뒤 입력값이 들어온 조건만 and()로 담으면 내부에서 조건들을 묶어 주고, 다 담은 그릇을 where()에 그대로 넘긴다. 아무것도 담기지 않으면 조건절 없는 질의문이 나가므로, 글자를 이어 붙일 때처럼 공백이나 and 순서를 신경 쓸 필요가 없다. (입문편의 '조건을 실행 중에 골라 붙이는 세 가지 방법' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: BooleanBuilder는 조건 객체를 담아 두는 그릇이다. 입력값이 들어온 조건만 and()로 담았다가 통째로 where()에 넘긴다.\n검색 화면에서 이름만 입력하고 나이는 비웠다.\nBooleanBuilder builder = new BooleanBuilder();로 빈 그릇을 만든다.\n이름 \"kim\"이 들어왔다: builder.and(member.userName.eq(\"kim\"))로 담는다.\n나이는 비었다: 담지 않고 넘어간다.\nqueryFactory.selectFrom(member).where(builder): 이름 조건 하나만 붙은 질의가 나간다.\n아무것도 입력하지 않았다면 그릇이 비어 조건절 없는 질의가 나간다.\n그래서 들어온 조건만 담았다가 where()에 넘기는 그릇은 BooleanBuilder다.\n(입문편의 '조건을 실행 중에 골라 붙이는 세 가지 방법' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "BooleanBuilder",
       "correct" : true,

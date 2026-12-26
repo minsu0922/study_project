@@ -12,7 +12,7 @@
     "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 정적 메서드는 오버라이딩되지 않고 숨겨지므로 변수의 선언 타입으로 호출할 메서드가 컴파일 때 정해진다. 인스턴스 메서드는 오버라이딩되어 실행 때 실제 객체의 메서드가 불린다.\n11행 A x = new B(): 선언 타입은 A, 실제 객체는 B다.\n12행 x.s(): s는 static이라 선언 타입 A의 s를 고른다 → A-static을 출력한다.\n13행 x.i(): i는 인스턴스 메서드라 실제 객체 B의 i를 고른다 → B-inst를 출력한다.\n그래서 출력은 A-static / B-inst다.",
+    "explanation" : "규칙: static 메서드는 변수의 선언 타입이, 인스턴스 메서드는 실제 객체가 어느 것을 부를지 정한다.\n11행 A x = new B(): 선언 타입은 A, 실제 객체는 B다.\n12행 x.s(): s는 static이라 선언 타입 A의 s를 고른다 → A-static을 출력한다.\n13행 x.i(): i는 인스턴스 메서드라 실제 객체 B의 i를 고른다 → B-inst를 출력한다.\n그래서 출력은 A-static / B-inst다.",
     "choices" : [ {
       "text" : "A-static / B-inst",
       "correct" : true,
@@ -42,7 +42,7 @@
     "question" : "다음 코드가 circle을 출력하도록 8행을 한 줄로 고치려 한다. 8행을 무엇으로 바꿔야 하는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 자식이 같은 이름의 필드를 선언하면 부모 필드는 숨겨질 뿐 그대로 남고, 부모 클래스 안의 코드는 언제나 부모의 필드를 읽는다. 인스턴스 초기화 블록은 중괄호로 감싼 코드로, 객체를 만들 때 실행된다.\n8행 { type = \"circle\"; }: 새 필드를 만들지 않고 물려받은 Shape의 type에 circle을 넣는다.\n12행 Shape s = new Circle(): Shape의 type이 shape로 초기화된 뒤 8행 블록이 실행되어 circle로 바뀐다.\n13행 s.describe(): 4행 return type은 Shape의 type을 읽는다 → 값은 circle이다 → circle을 출력한다.\n원래 코드는 8행에서 Circle만의 새 type을 만들어 4행이 여전히 shape를 읽는 걸음에서 갈린다.\n그래서 정답은 { type = \"circle\"; }이고 출력은 circle이다.",
+    "explanation" : "규칙: 자식이 같은 이름의 필드를 선언해도 부모 필드는 그대로 남고, 부모 클래스의 코드는 부모 필드를 읽는다.\n8행 { type = \"circle\"; }: 객체를 만들 때 실행되는 초기화 블록이다. 새 필드를 만들지 않고 물려받은 type에 circle을 넣는다.\n12행 Shape s = new Circle(): Shape의 type이 shape로 초기화된 뒤 8행 블록이 실행되어 circle로 바뀐다.\n13행 s.describe(): 4행 return type은 Shape의 type을 읽는다 → 값은 circle이다 → circle을 출력한다.\n원래 8행: Circle만의 새 type을 만들어, 4행은 여전히 부모의 shape를 읽는다.\n그래서 정답은 { type = \"circle\"; }이고 출력은 circle이다.",
     "choices" : [ {
       "text" : "{ type = \"circle\"; }",
       "correct" : true,

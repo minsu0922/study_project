@@ -10,7 +10,7 @@
   "problems" : [ {
     "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
     "answer" : "",
-    "explanation" : "오버로딩은 1단계(넓히기·하위 타입만), 2단계(박싱·언박싱 허용), 3단계(가변 인자) 순으로 찾고 앞 단계에서 찾으면 멈춘다. 13행 f('a')는 1단계에서 char가 long으로 넓혀질 수 있어 5행 f(long)이 선택되고 6행이 long을 출력한다. 14행 f(n)에서 n은 12행의 Integer다. 1단계에서 Integer는 Object의 하위 타입이므로 2행 f(Object)가 바로 맞고, 언박싱이 필요한 f(long)은 2단계라 고려되지 않는다. 그래서 3행이 Object를 출력한다. 15행 f(1, 2)는 인자가 둘이라 8행 가변 인자 메서드만 맞아 varargs가 출력된다.",
+    "explanation" : "규칙: 자바는 맞는 메서드를 박싱 없이, 박싱해서, 가변 인자로 차례로 찾고, 먼저 찾은 단계에서 멈춘다.\n12행 Integer n = 7: n은 Integer 객체 7이다.\n13행 f('a'): 1단계에서 char를 더 큰 기본 타입 long으로 넓혀 f(long)이 맞는다. f(Object)는 객체로 감싸야(박싱) 해서 2단계다 → 6행이 long을 출력한다.\n14행 f(n): 1단계에서 Integer는 Object의 하위 타입이라 f(Object)가 맞는다. f(long)은 객체에서 값을 꺼내야(언박싱) 해서 2단계다 → 3행이 Object를 출력한다.\n15행 f(1, 2): 인자가 둘이라 1·2단계에서 맞는 메서드가 없다 → 3단계에서 f(int...)가 {1, 2}를 받는다 → 9행이 varargs를 출력한다.\n그래서 출력은 long / Object / varargs다.",
     "choices" : [ {
       "text" : "Object / Object / varargs",
       "correct" : false,

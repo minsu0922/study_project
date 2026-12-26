@@ -12,7 +12,7 @@
     "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 오버라이딩된 메서드는 부모 생성자 안에서 불러도 실제 객체의 메서드가 실행된다. 그런데 자식 필드의 초기화는 부모 생성자가 끝난 뒤에 일어나므로 그 시점의 int 필드는 기본값 0이다.\n17행 new Derived(): Derived 객체가 만들어지고 value는 기본값 0이다 → 먼저 부모 생성자 Base()가 실행된다.\n3행 print(): 실제 객체가 Derived라 11행의 print가 불린다 → value는 아직 0이다 → value=0을 출력한다.\n10행 int value = 7: 부모 생성자가 끝난 뒤 value가 7이 된다.\n18행 d.print(): Derived의 print가 불린다 → value는 7이다 → value=7을 출력한다.\n그래서 출력은 value=0 / value=7이다.",
+    "explanation" : "규칙: 부모 생성자에서 불러도 자식의 메서드가 실행되고, 그때 자식 필드에는 아직 초기값이 들어가 있지 않다.\n17행 new Derived(): Derived 객체가 만들어지고 value는 기본값 0이다 → 먼저 부모 생성자 Base()가 실행된다.\n3행 print(): 실제 객체가 Derived라 11행의 print가 불린다 → value는 아직 0이다 → value=0을 출력한다.\n10행 int value = 7: 부모 생성자가 끝난 뒤 value가 7이 된다.\n18행 d.print(): Derived의 print가 불린다 → value는 7이다 → value=7을 출력한다.\n그래서 출력은 value=0 / value=7이다.",
     "choices" : [ {
       "text" : "value=0 / value=7",
       "correct" : true,

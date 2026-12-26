@@ -12,7 +12,7 @@
     "question" : "다음 코드를 실행하면 어떻게 되는지 알맞은 것을 고른다.",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 일반 정수 연산과 형 변환은 넘쳐도 예외를 던지지 않는다. double을 int로 바꿀 때 범위를 넘으면 int 최댓값으로 고정되고, Math.abs(Integer.MIN_VALUE)는 양수로 표현할 수 없어 MIN_VALUE를 그대로 돌려준다. 이름이 Exact로 끝나는 Math 메서드만 넘칠 때 ArithmeticException을 던진다.\n3행 double d = 1e20: d는 1.0E20이다.\n4행 int a = (int) d: int 범위를 넘으므로 예외 없이 a는 2147483647이 된다.\n5행 int b = a + 1: 오버플로로 b는 -2147483648이 되고 예외는 없다.\n6행 int c = Math.abs(b): 2147483648은 int에 담을 수 없어 c는 -2147483648 그대로이고 예외는 없다.\n7행 Math.negateExact(c): -2147483648의 부호를 바꾼 값이 int 범위를 넘으므로 ArithmeticException이 나고 main 밖으로 나간다.\n그래서 7행에서 ArithmeticException이 난다는 보기가 정답이다.",
+    "explanation" : "규칙: 정수 연산과 형 변환은 넘쳐도 예외가 없고, 이름이 Exact로 끝나는 Math 메서드만 예외를 던진다.\n3행 double d = 1e20: d는 1.0E20이다.\n4행 int a = (int) d: 범위를 넘으면 int 최댓값이 된다 → 예외 없이 a는 2147483647이다.\n5행 int b = a + 1: 오버플로로 b는 -2147483648이 되고 예외는 없다.\n6행 int c = Math.abs(b): 2147483648은 int에 담을 수 없어 c는 -2147483648 그대로이고 예외는 없다.\n7행 Math.negateExact(c): -2147483648의 부호를 바꾼 값이 int 범위를 넘으므로 ArithmeticException이 나고 main 밖으로 나간다.\n그래서 7행에서 ArithmeticException이 난다는 보기가 정답이다.",
     "choices" : [ {
       "text" : "4행에서 ArithmeticException이 난다",
       "correct" : false,
