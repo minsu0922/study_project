@@ -47,7 +47,7 @@ IP만 고칠 뿐 HTTPS 여부는 그대로였고, 프록시 IP를 손으로 적�
 구글과 카카오에는 돌아올 주소를 `https://도메인/login/oauth2/code/google`, `https://도메인/login/oauth2/code/kakao`로 등록한다.
 
 이 순서로 띄우면 DB에는 표만 있고 문서와 문제는 없다. 다음 절에서 채운다.
-감시와 새 버전 배포는 아직 정하지 않았다.
+새 버전 배포는 아직 정하지 않았다.
 
 ## 문서와 문제 옮기기
 
@@ -99,6 +99,28 @@ docker compose restart app
 서버가 통째로 고장 났으면 스냅샷으로 새 서버를 만들고, 그 안의 백업 파일로 되돌린다.
 
 백업이 실패해도 지금은 알려 주는 곳이 없다. `backups/backup.log`를 직접 봐야 한다.
+
+## 감시와 로그
+
+GitHub Actions(`site-monitor.yml`)가 10분마다 `https://도메인/actuator/health/essential`을 부른다.
+앱과 MySQL이 둘 다 살아 있어야 `UP`이 온다. 1분 안에 세 번 다 실패하면 워크플로가 실패하고, GitHub가 저장소 주인에게 메일을 보낸다.
+따로 가입할 서비스가 없고, 공개 저장소라 요금도 없다.
+
+서버를 띄운 뒤 두 가지를 한다. 그 전에는 꺼 둔다.
+
+```bash
+gh variable set SITE_URL --body https://도메인
+gh workflow enable site-monitor.yml
+```
+
+| 알아 둘 것 | 내용 |
+|---|---|
+| 늦게 돌 수 있다 | GitHub가 바쁘면 예약 실행이 10분보다 늦는다. 멈춘 것을 알기까지 길면 20~30분 걸린다 |
+| 저절로 꺼진다 | 저장소에 60일 동안 커밋이 없으면 GitHub가 예약 실행을 끈다. 그때 오는 메일을 보고 다시 켠다 |
+| 메일 설정 | GitHub 설정의 Notifications → Actions에서 실패 알림 메일이 켜져 있어야 한다 |
+
+컨테이너 로그는 컨테이너마다 10MB짜리 파일 세 개, 30MB까지만 남는다. 넘으면 오래된 파일부터 지운다.
+MySQL의 binlog(변경 기록)는 껐다. 복제를 하지 않아 쓸 곳이 없는데, 켜 두면 30일치가 디스크에 쌓인다.
 
 ## 확인
 

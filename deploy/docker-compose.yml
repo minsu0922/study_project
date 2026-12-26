@@ -2,6 +2,13 @@
 # 밖으로 여는 포트는 Caddy의 80·443뿐이다. 앱·MySQL·Redis에 ports를 달면 인터넷에 그대로 열린다.
 name: csquiz
 
+# Docker는 로그를 크기 제한 없이 쌓는다. 컨테이너마다 10MB짜리 세 개, 30MB까지만 남긴다
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
 services:
   caddy:
     image: caddy:2-alpine
@@ -14,6 +21,7 @@ services:
       - caddy-data:/data          # 인증서. 지우면 다시 받는데 주간 발급 횟수에 한도가 있다
     depends_on: [app]
     mem_limit: 96m
+    logging: *logging
 
   app:
     image: ghcr.io/minsu0922/study_project:${APP_TAG:-latest}
@@ -34,6 +42,7 @@ services:
       mysql: { condition: service_healthy }
       redis: { condition: service_started }
     mem_limit: 900m
+    logging: *logging
 
   mysql:
     image: mysql:8.0
@@ -44,8 +53,8 @@ services:
       MYSQL_USER: csquiz
       MYSQL_PASSWORD: ${DB_PASSWORD:?}
       TZ: Asia/Seoul
-    # performance_schema를 끄면 메모리를 200MB쯤 아낀다
-    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci --performance-schema=OFF
+    # performance_schema를 끄면 메모리를 200MB쯤 아낀다. binlog는 복제를 안 해서 쓸 곳이 없는데 30일치 쌓여 끈다
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci --performance-schema=OFF --skip-log-bin
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
@@ -56,6 +65,7 @@ services:
       start_period: 120s
       retries: 5
     mem_limit: 600m
+    logging: *logging
 
   redis:
     image: redis:7-alpine
@@ -65,6 +75,7 @@ services:
     volumes:
       - redis-data:/data
     mem_limit: 128m
+    logging: *logging
 
 volumes:
   caddy-data:
