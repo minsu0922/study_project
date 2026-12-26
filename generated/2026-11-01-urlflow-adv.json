@@ -11,7 +11,7 @@
     "question" : "쇼핑몰 상품 페이지가 어느 날 오후 내내 몇 초씩 하얗게 남다가 한꺼번에 뜬다. 같은 시간 서버의 응답 시간과 오류율은 평소와 같고, 광고 업체가 자기 서버 장애를 공지했다. 아래는 상품 페이지 HTML 머리의 일부다. 가장 먼저 해야 할 조치는?",
     "exhibit" : "<head>\n  <link rel=\"stylesheet\" href=\"/css/shop.4b1e9d.css\">\n  <script src=\"https://ads.example.net/banner.js\"></script>\n  <script src=\"/js/app.3f9a2c.js\" defer></script>\n</head>",
     "answer" : "",
-    "explanation" : "규칙: defer도 async도 없는 스크립트는 받아서 실행할 때까지 브라우저가 HTML 읽기를 멈춘다. 그 스크립트가 느린 바깥 도메인에 있으면, 우리 서버가 멀쩡해도 화면 전체가 그 스크립트를 기다린다.\n자료의 머리를 위에서부터 따라가 보자.\nshop.css: 우리 도메인의 꾸밈 파일이라 금방 온다.\nads.example.net/banner.js: 아무 표시가 없다. 광고 서버가 느려 몇 초 동안 받지 못하고, 그동안 아래 HTML을 읽지 않는다.\napp.js는 defer라 화면을 막지 않지만, 그 앞에서 이미 읽기가 멈췄다.\n광고 스크립트에 async를 붙이면: 받는 동안에도 HTML을 계속 읽어 화면이 먼저 뜬다.\n그래서 먼저 광고 스크립트에 async를 붙인다.\n(심화편의 '어떤 때 통하지 않는가' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: defer도 async도 없는 스크립트는 받아서 실행할 때까지 브라우저가 HTML 읽기를 멈춘다.\nshop.css: 우리 도메인의 꾸밈 파일이라 금방 온다.\nads.example.net/banner.js: 아무 표시가 없다. 광고 서버가 느려 몇 초 동안 받지 못하고, 그동안 아래 HTML을 읽지 않는다.\napp.js는 defer라 화면을 막지 않지만, 그 앞에서 이미 읽기가 멈췄다.\n광고 스크립트에 async를 붙이면: 받는 동안에도 HTML을 계속 읽어 화면이 먼저 뜬다.\n그래서 먼저 광고 스크립트에 async를 붙인다.\n(심화편의 '어떤 때 통하지 않는가' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "광고 스크립트에 async를 붙여 화면을 막지 않게 한다",
       "correct" : true,
