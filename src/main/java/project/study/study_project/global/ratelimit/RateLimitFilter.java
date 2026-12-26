@@ -95,7 +95,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
             // 인증 경로는 "아직 누군지 모르는" 요청이므로 IP로 셀 수밖에 없다.
             // (공격자는 로그인 전이니 사용자 id가 없다)
             policy = properties.getAuthPolicy();
-            bucketKey = "ip:" + clientIp(request);
+            bucketKey = "ip:" + request.getRemoteAddr();
         } else {
             boolean isCommentWrite = "POST".equals(request.getMethod())
                     && WRITE_PATHS.contains(request.getRequestURI());
@@ -107,7 +107,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
                     : isCommentWrite ? properties.getCommentPolicy() : properties.getApiPolicy();
             // 로그인 사용자는 id로(NAT 뒤 다수 사용자의 공정성 + IP를 바꿔도 한도 회피 불가),
             // 비로그인은 IP로 센다.
-            bucketKey = (userId != null) ? "user:" + userId : "ip:" + clientIp(request);
+            bucketKey = (userId != null) ? "user:" + userId : "ip:" + request.getRemoteAddr();
         }
 
         RateLimitResult result = rateLimiter.tryConsume(bucketKey, policy);
@@ -131,28 +131,5 @@ public class RateLimitFilter extends OncePerRequestFilter {
             return userId;
         }
         return null;
-    }
-
-    /**
-     * 클라이언트 IP. X-Forwarded-For는 <b>직접 붙은 상대가 믿는 프록시일 때만</b> 읽는다
-     * ({@code ratelimit.trusted-proxies}). 그 밖에는 클라이언트가 마음대로 적어 보낼 수 있는 값이다.
-     *
-     * <p>헤더는 오른쪽부터 읽어 믿는 프록시가 아닌 첫 값을 고른다. 프록시는 자기가 본 상대를
-     * 오른쪽 끝에 덧붙이므로, 왼쪽 값들은 클라이언트가 미리 적어 보낸 것일 수 있다.
-     */
-    private String clientIp(HttpServletRequest request) {
-        String remote = request.getRemoteAddr();
-        String forwarded = request.getHeader("X-Forwarded-For");
-        if (forwarded == null || !properties.getTrustedProxies().contains(remote)) {
-            return remote;
-        }
-        String[] hops = forwarded.split(",");
-        for (int i = hops.length - 1; i >= 0; i--) {
-            String hop = hops[i].trim();
-            if (!hop.isEmpty() && !properties.getTrustedProxies().contains(hop)) {
-                return hop;
-            }
-        }
-        return remote;
     }
 }

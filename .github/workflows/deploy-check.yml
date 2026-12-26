@@ -1,0 +1,54 @@
+# 서버용 구성(deploy/)을 러너에서 실제로 띄워 본다. 개발 PC에는 Docker가 없어 여기서만 확인한다.
+name: 배포 구성 확인
+
+on:
+  pull_request:
+    paths: ["deploy/**", "Dockerfile", ".dockerignore", "build.gradle", "src/main/resources/application.yml", ".github/workflows/deploy-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: deploy
+    env:
+      DOMAIN: localhost            # Caddy가 자체 인증서를 만든다. 그래서 아래 curl에 -k를 준다
+      APP_TAG: ci
+      DB_PASSWORD: ci-only-db
+      JWT_SECRET: ci-only-signing-key-0123456789-0123456789-0123456789
+      ADMIN_PASSWORD: ci-only-admin
+      GOOGLE_CLIENT_ID: ci-client
+      GOOGLE_CLIENT_SECRET: ci-secret
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: 이미지와 바깥 이미지 준비
+        run: |
+          docker compose pull -q caddy mysql redis & pull=$!
+          docker build -q -t ghcr.io/minsu0922/study_project:ci ..
+          wait $pull
+      - name: 띄우기
+        run: docker compose up -d --wait --wait-timeout 300
+      - name: 확인
+        run: |
+          set -eu
+          curl -ksS --retry 10 --retry-delay 2 --retry-all-errors -f -o /dev/null https://localhost/
+          curl -sI http://localhost/ | grep -i '^location: https://localhost'
+          curl -ksI https://localhost/ | grep -i '^strict-transport-security'
+          curl -ksI -H 'Accept-Encoding: gzip' https://localhost/css/style.css | grep -i '^content-encoding: gzip'
+          curl -ksI https://localhost/oauth2/authorization/google | grep -i 'redirect_uri=https://localhost/login/oauth2/code/google'
+          # 이용자가 X-Forwarded-For를 바꿔 보내도 로그인 한도(분당 5회)를 새로 받지 못한다
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -ks -o /dev/null -w '%{http_code}' -H "X-Forwarded-For: 203.0.113.$i" -H 'Content-Type: application/json' \
+              -d '{"username":"nobody","password":"wrong-pass1"}' https://localhost/api/auth/login)
+            echo "로그인 $i: $code"
+          done
+          [ "$code" = 429 ]
+          if curl -s -m 3 -o /dev/null http://localhost:8080/; then echo "앱 포트가 밖으로 열려 있다"; exit 1; fi
+          docker stats --no-stream --format '{{.Name}} {{.MemUsage}}'
+      - name: 실패하면 로그 보기
+        if: failure()
+        run: docker compose ps -a; docker compose logs --tail 80

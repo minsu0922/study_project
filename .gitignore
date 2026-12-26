@@ -67,3 +67,6 @@ dump.rdb
 # 브라우저 확인 도구가 남기는 스크린샷·스냅샷 (저장소에 남길 것이 아니다)
 .playwright-mcp/
 task*-*.png
+
+# 서버 비밀값 (deploy/env.example을 채운 것)
+.env
