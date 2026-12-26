@@ -28,7 +28,10 @@ try {
     <h1>문제</h1>
     <!-- 라벨과 주소를 지금 걸린 필터에 맞춰 다시 쓴다(syncQuickStart) — 2026-09-09.
          전에는 고정 링크라, 네트워크 초급으로 걸러 놓고 눌러도 조건 없는 설정 화면이 떴다. -->
-    <a class="btn btn-outline" id="quickStart" href="/quiz.html?start=1">무작위로 풀기 →</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-outline" href="/cards.html">면접 질문 카드 →</a>
+      <a class="btn btn-outline" id="quickStart" href="/quiz.html?start=1">무작위로 풀기 →</a>
+    </div>
   </div>
   <div id="message"></div>
 
