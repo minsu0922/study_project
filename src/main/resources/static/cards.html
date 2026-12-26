@@ -48,12 +48,46 @@ try {
 <script src="/js/shell.js"></script>
 <script>
 /* 흐름: 분야·장수 고르기 → GET /api/interview-cards → 한 장씩 「모범 답 보기」 → 알았다·몰랐다
- * → 끝나면 몰랐던 카드만 다시 넘기기. 기록은 남기지 않는다(docs/learning/36 1단계). */
+ * → 끝나면 몰랐던 카드만 다시 넘기기. 로그인했으면 고를 때마다 기록해 몰랐던 카드를 복습에 싣는다.
+ * ?review=1 이면 설정을 건너뛰고 오늘 복습할 카드로 시작한다(복습 화면의 안내 줄). docs/learning/36 */
 renderShell({ active: "problems", title: "면접 질문 카드" });
 
 const setupEl = document.getElementById("setup");
 const deckEl = document.getElementById("deck");
 const msgEl = document.getElementById("message");
+
+const reviewMode = new URLSearchParams(location.search).get("review") === "1";
+if (reviewMode) startReview();
+
+async function startReview() {
+  setupEl.hidden = true;
+  if (!isLoggedIn()) {
+    setupEl.hidden = false;
+    msgEl.innerHTML = loginNotice("카드 복습은 <b>내 계정의 기록</b>이라 로그인이 필요해요.");
+    return;
+  }
+  try {
+    const cards = await api("/api/me/interview-cards/due");
+    if (cards.length === 0) {
+      setupEl.hidden = false;
+      msgEl.innerHTML = `<div class="alert info">오늘 복습할 카드가 없어요. 아래에서 새로 넘겨 보세요.</div>`;
+      return;
+    }
+    deckEl.hidden = false;
+    play(cards);
+  } catch (e) {
+    setupEl.hidden = false;
+    showErrorAlert(msgEl, e, "복습할 카드를 불러오지 못했어요");
+  }
+}
+
+// 기록이 실패해도 카드는 계속 넘긴다. 다만 조용히 버리면 복습에 안 실린 걸 모르니 한 줄 알린다
+function record(card, knew) {
+  if (!isLoggedIn()) return;
+  api("/api/me/interview-cards/grade", { method: "POST",
+    body: JSON.stringify({ slug: card.slug, question: card.question, knew }) })
+    .catch(e => showErrorAlert(msgEl, e, "기록하지 못했어요"));
+}
 
 (async () => {
   await domainsReady;
@@ -99,7 +133,8 @@ function renderMd(md) {
     : `<p style="white-space:pre-wrap">${escapeHtml(md)}</p>`;   // CDN이 막혀도 답은 읽히게
 }
 
-function play(cards) {
+// recordGrades: 「몰랐던 카드 다시 보기」 판은 기록하지 않는다. 방금 본 답을 알았다고 하면 같은 날 칸이 오른다
+function play(cards, recordGrades = true) {
   const unknown = [];
   let i = 0;
 
@@ -131,6 +166,7 @@ function play(cards) {
     });
     revealBtn.focus();
     deckEl.querySelectorAll("[data-knew]").forEach(b => b.addEventListener("click", () => {
+      if (recordGrades) record(c, b.dataset.knew === "1");
       if (b.dataset.knew === "0") unknown.push(c);
       i += 1;
       if (i < cards.length) show(); else finish();
@@ -143,12 +179,15 @@ function play(cards) {
       <div class="card" style="text-align:center">
         <h2>다 넘겼어요</h2>
         <p>알았다 <b>${knew}</b> · 몰랐다 <b>${unknown.length}</b></p>
+        <p class="meta">${isLoggedIn()
+          ? (unknown.length ? "몰랐던 카드는 내일부터 복습 화면에 다시 나와요." : "")
+          : `<a href="/login.html">로그인</a>하면 몰랐던 카드가 복습에 실려요.`}</p>
         <div class="ic-grade">
           ${unknown.length ? `<button id="againBtn" class="btn">몰랐던 ${unknown.length}장 다시 보기</button>` : ""}
           <button id="newBtn" class="btn btn-outline">새로 시작하기</button>
         </div>
       </div>`;
-    document.getElementById("againBtn")?.addEventListener("click", () => play(unknown));
+    document.getElementById("againBtn")?.addEventListener("click", () => play(unknown, false));
     document.getElementById("newBtn").addEventListener("click", () => {
       deckEl.hidden = true;
       deckEl.innerHTML = "";

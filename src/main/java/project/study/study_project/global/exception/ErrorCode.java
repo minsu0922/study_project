@@ -50,6 +50,7 @@ public enum ErrorCode {
     // 문서
     DOC_001("DOC_001", HttpStatus.NOT_FOUND, "문서를 찾을 수 없어요."),
     DOC_002("DOC_002", HttpStatus.CONFLICT, "이미 사용 중인 slug예요."),
+    DOC_003("DOC_003", HttpStatus.NOT_FOUND, "면접 질문을 찾을 수 없어요. 문서가 바뀌었을 수 있어요."),
 
     // LLM 문제 생성 (B안 — docs/13, ADR-0006)
     LLM_001("LLM_001", HttpStatus.NOT_FOUND, "생성 초안을 찾을 수 없어요."),

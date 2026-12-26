@@ -32,6 +32,8 @@ try {
 
     <div id="message"></div>
     <div id="todayBox"></div>
+    <!-- 면접 질문 카드 복습(docs/learning/36). 카드는 문제 플레이어가 아니라 cards.html에서 넘긴다 -->
+    <div id="cardBox"></div>
     <!-- 복습 단계를 역으로 그린 「복습 노선」(2026-12-02 「5 노선 느낌 더하기」). 수는 /api/me/reviews/counts의 stages -->
     <div id="ladder"></div>
 
@@ -119,6 +121,18 @@ if (!isLoggedIn()) {
 } else {
   loadToday();
   loadStatus();
+  loadCardsDue();
+}
+
+async function loadCardsDue() {
+  try {
+    const cards = await api("/api/me/interview-cards/due");
+    if (cards.length === 0) return;
+    document.getElementById("cardBox").innerHTML = `<div class="alert info">
+      오늘 복습할 면접 질문 카드가 <b>${cards.length}장</b> 있어요. <a href="/cards.html?review=1">카드 넘기기 →</a></div>`;
+  } catch (e) {
+    // 카드 안내 한 줄 때문에 문제 복습 화면을 깨지 않는다
+  }
 }
 
 /* ── 오늘의 복습 박스 ── */
