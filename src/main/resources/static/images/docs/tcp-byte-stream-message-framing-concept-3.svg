@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 236" role="img" aria-label="바이트가 6, 안녕, 11, 잘 지내? 순서로 한 줄로 흘러온다. 서버는 6을 읽고 6바이트를 잘라 안녕을 만들고, 11을 읽고 11바이트를 잘라 잘 지내?를 만든다"><defs><marker id="tcp-byte-stream-message-framing-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="tcp-byte-stream-message-framing-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<text x="200" y="18" text-anchor="middle" font-size="11" font-weight="700" class="cf-mut" fill="#5a5975">한 줄로 이어져 온 바이트</text>
+<rect x="14" y="30" width="44" height="32" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="36" y="50.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-sc" fill="#4f46e5">6</text>
+<rect x="58" y="30" width="102" height="32" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="109" y="50.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">안녕</text>
+<rect x="160" y="30" width="44" height="32" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="182" y="50.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-rc" fill="#92400e">11</text>
+<rect x="204" y="30" width="182" height="32" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="295" y="50.32" text-anchor="middle" font-size="12" font-weight="700" class="cf-ink" fill="#1b1a3a">잘 지내?</text>
+<text x="109" y="78" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">6바이트</text>
+<text x="295" y="78" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">11바이트</text>
+<rect x="27" y="105" width="150" height="46" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="102" y="124.85" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">6을 읽고</text>
+<text x="102" y="138.71" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">6바이트를 센다</text>
+<path d="M102 88 L102 102" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tcp-byte-stream-message-framing-concept-3-asc)"/>
+<path d="M102 153 L102 180" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tcp-byte-stream-message-framing-concept-3-asc)"/>
+<rect x="225" y="105" width="150" height="46" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="300" y="124.85" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">11을 읽고</text>
+<text x="300" y="138.71" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">11바이트를 센다</text>
+<path d="M300 88 L300 102" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tcp-byte-stream-message-framing-concept-3-arc)"/>
+<path d="M300 153 L300 180" class="cs-rc" fill="none" stroke="#92400e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tcp-byte-stream-message-framing-concept-3-arc)"/>
+<rect x="57" y="185" width="90" height="30" rx="10" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="102" y="204.68" text-anchor="middle" font-size="13" font-weight="700" class="cf-sc" fill="#4f46e5">안녕</text>
+<rect x="245" y="185" width="110" height="30" rx="10" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="2"/>
+<text x="300" y="204.68" text-anchor="middle" font-size="13" font-weight="700" class="cf-rc" fill="#92400e">잘 지내?</text>
+<text x="200" y="205" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">메시지 둘</text>
+</svg>
