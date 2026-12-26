@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 218" role="img" aria-label="채팅 앱은 안녕과 잘 지내?를 따로 보냈다. 프레이밍이 없으면 서버 화면에 안녕잘 지와 내?라는 엉뚱한 말풍선이 뜨고, 프레이밍이 있으면 안녕과 잘 지내?가 그대로 뜬다"><defs><marker id="tcp-byte-stream-message-framing-concept-2-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="tcp-byte-stream-message-framing-concept-2-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="6" y="60" width="116" height="96" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<path d="M6 75 L122 75" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="12" y="71" text-anchor="start" font-size="9" font-weight="700" class="cf-ink" fill="#1b1a3a">보낸 화면</text>
+<rect x="18" y="83" width="50" height="26" rx="10" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="43" y="99.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">안녕</text>
+<rect x="18" y="117" width="76" height="26" rx="10" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="56" y="133.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">잘 지내?</text>
+<rect x="268" y="8" width="126" height="92" rx="4" class="cf-pp cs-bd" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<path d="M268 23 L394 23" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="274" y="19" text-anchor="start" font-size="9" font-weight="700" class="cf-bd" fill="#dc2626">프레이밍 없음</text>
+<rect x="280" y="31" width="82" height="26" rx="10" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="280" y="31" width="82" height="26" rx="10" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.6" fill-opacity="0.13"/>
+<text x="321" y="47.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">안녕잘 지</text>
+<rect x="280" y="65" width="46" height="26" rx="10" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="280" y="65" width="46" height="26" rx="10" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.6" fill-opacity="0.13"/>
+<text x="303" y="81.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">내?</text>
+<rect x="268" y="118" width="126" height="92" rx="4" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+<path d="M268 133 L394 133" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="274" y="129" text-anchor="start" font-size="9" font-weight="700" class="cf-sc" fill="#4f46e5">프레이밍 있음</text>
+<rect x="280" y="141" width="50" height="26" rx="10" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="305" y="157.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">안녕</text>
+<rect x="280" y="175" width="76" height="26" rx="10" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="318" y="191.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">잘 지내?</text>
+<path d="M124 92 L264 54" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tcp-byte-stream-message-framing-concept-2-abd)"/>
+<path d="M124 124 L264 164" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tcp-byte-stream-message-framing-concept-2-asc)"/>
+<text x="196" y="112" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">같은 17바이트</text>
+</svg>

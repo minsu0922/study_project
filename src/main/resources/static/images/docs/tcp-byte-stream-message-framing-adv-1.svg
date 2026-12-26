@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 330" role="img" aria-label="누적 버퍼의 변화. 13바이트가 와서 길이 칸 6과 안녕을 잘라 내고 3바이트가 남는다. 12바이트가 더 와 15바이트가 되면 길이 칸 11과 잘 지내?를 잘라 낸다. 남은 3바이트를 버리지 않고 두는 것이 중요하다"><defs></defs>
+<rect x="4" y="4" width="392" height="76" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="19" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="22.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="31" y="23" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">13바이트가 왔다</text>
+<rect x="21" y="37" width="86" height="26" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="64" y="53.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">길이 6</text>
+<rect x="109" y="37" width="130" height="26" rx="2" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="174" y="53.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">안녕</text>
+<rect x="241" y="37" width="64" height="26" rx="2" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>
+<text x="273" y="53.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">3바이트</text>
+<rect x="4" y="86" width="392" height="76" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="101" r="8" class="cf-bd" fill="#dc2626" stroke-width="1.5"/>
+<text x="18" y="104.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="31" y="105" text-anchor="start" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">안녕을 잘라 냈다</text>
+<rect x="21" y="119" width="64" height="26" rx="2" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="21" y="119" width="64" height="26" rx="2" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.6" fill-opacity="0.13"/>
+<text x="53" y="135.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">3바이트</text>
+<text x="94" y="136" text-anchor="start" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">길이 칸 4바이트가 안 된다. 버리지 않고 둔다</text>
+<rect x="4" y="168" width="392" height="76" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="183" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="186.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="31" y="187" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">12바이트가 더 와서 15바이트가 됐다</text>
+<rect x="21" y="201" width="86" height="26" rx="2" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="64" y="217.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">길이 11</text>
+<rect x="109" y="201" width="240" height="26" rx="2" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="229" y="217.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">잘 지내?</text>
+<rect x="4" y="250" width="392" height="76" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<circle cx="18" cy="265" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="18" y="268.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<text x="31" y="269" text-anchor="start" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">잘 지내?를 잘라 냈다</text>
+<text x="20" y="302" text-anchor="start" font-size="10.5" font-weight="700" class="cf-mut" fill="#5a5975">버퍼가 비었다. 다시 길이 칸을 기다린다</text>
+</svg>
