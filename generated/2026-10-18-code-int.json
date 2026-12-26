@@ -10,7 +10,7 @@
   "problems" : [ {
     "question" : "출력이 123|3이 되도록 5행을 고치려 한다. 5행을 대신할 코드로 옳은 것은?",
     "answer" : "",
-    "explanation" : "3행에서 s는 빈 문자열이다. 4행의 반복문이 i를 1부터 3까지 돌지만, 5행의 s.concat(...)은 새 문자열을 돌려줄 뿐 s를 바꾸지 않는다. 그래서 지금 코드는 7행에서 |0을 출력한다. 5행을 s = s.concat(String.valueOf(i));로 바꾸면 돌려받은 새 문자열을 s에 다시 담아 \"1\", \"12\", \"123\" 순으로 쌓인다. 7행은 123|3을 출력한다. i + s는 앞에 붙여 순서가 뒤집히므로 답이 아니다.",
+    "explanation" : "규칙: String은 바뀌지 않으므로, concat()이 돌려준 새 문자열을 s에 다시 담아야 글자가 쌓인다.\n3행 s = \"\": s는 빈 문자열이다.\n5행 s = s.concat(String.valueOf(i)), i = 1: 빈 문자열 뒤에 1을 붙인 새 문자열을 s에 담는다 → s는 1이다.\ni = 2: s는 12가 된다.\ni = 3: s는 123이 된다.\n7행: s는 123, 길이는 3이라 123|3을 출력한다.\n원래 5행: 결과를 버려 s가 계속 빈 문자열이라 |0이 나온다.\n그래서 5행을 s = s.concat(String.valueOf(i));로 바꿔야 한다.",
     "choices" : [ {
       "text" : "s = s.concat(String.valueOf(i));",
       "correct" : true,
@@ -39,7 +39,7 @@
   }, {
     "question" : "다음 코드를 실행했을 때 출력되는 결과로 옳은 것은?",
     "answer" : "",
-    "explanation" : "3행과 4행에서 a와 b는 같은 \"hi\"를 가리킨다. 5행의 b += \"!\"는 String이 불변이므로 새 문자열 \"hi!\"를 만들어 b에만 다시 대입한다. a는 여전히 \"hi\"다. 6행과 7행에서 x와 y는 같은 StringBuilder 객체를 가리킨다. 8행의 append는 그 객체 자체를 바꾸므로 x와 y 모두 \"hi!\"를 보게 된다. 그래서 9행은 hi hi!, 10행은 hi! hi!를 출력한다.",
+    "explanation" : "규칙: String의 +=는 새 객체를 만들고, StringBuilder의 append는 가리키던 객체 자체를 고친다.\n3~4행 a = \"hi\", b = a: a와 b가 같은 hi 객체를 가리킨다.\n5행 b += \"!\": 새 문자열 hi!를 만들어 b에만 담는다 → a는 여전히 hi다.\n6~7행 y = x: x와 y가 hi를 담은 같은 StringBuilder 객체를 가리킨다.\n8행 y.append(\"!\"): 그 객체 자체가 hi!로 바뀐다 → x로 보든 y로 보든 hi!다.\n그래서 출력은 hi hi! / hi! hi!다.",
     "choices" : [ {
       "text" : "hi hi! / hi! hi!",
       "correct" : true,

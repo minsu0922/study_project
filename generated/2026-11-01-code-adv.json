@@ -11,7 +11,7 @@
     "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 자식 필드의 초기값 대입(int value = 7)은 부모 생성자가 끝난 뒤에야 실행되고, 그 전까지 필드는 기본값(int는 0)이다. 또 메서드 호출은 실제 객체의 타입을 따라 오버라이딩(자식이 같은 메서드를 다시 정의한 것)된 메서드로 간다.\n17행 new Derived(): Derived의 기본 생성자가 맨 먼저 super()로 Base 생성자를 부른다. 이때 value는 0이다.\n3행 show(): 실제 객체가 Derived라 11행 Derived의 show가 고른 메서드다.\n12행: value는 아직 0이라 value=0을 출력한다.\n10행 int value = 7: Base 생성자가 끝난 뒤 실행되어 value가 7이 된다.\n18행 d.show(): 12행이 value=7을 출력한다.\n그래서 출력은 value=0 / value=7이다.",
+    "explanation" : "규칙: 부모 생성자에서 불러도 자식의 메서드가 실행되고, 그때 자식 필드에는 아직 초기값이 들어가 있지 않다.\n17행 new Derived(): Base 생성자가 먼저 실행된다. 이때 value는 int의 기본값 0이다.\n3행 show(): 실제 객체가 Derived라 11행의 show가 불린다.\n12행: value는 아직 0이라 value=0을 출력한다.\n10행 int value = 7: Base 생성자가 끝난 뒤 실행되어 value가 7이 된다.\n18행 d.show(): 12행이 value=7을 출력한다.\n그래서 출력은 value=0 / value=7이다.",
     "choices" : [ {
       "text" : "value=0 / value=7",
       "correct" : true,

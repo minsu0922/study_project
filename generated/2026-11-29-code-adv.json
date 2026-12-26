@@ -13,7 +13,7 @@
     "question" : "다음 코드를 실행하면 어떻게 되는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 메서드의 매개변수 sb와 main의 sb는 이름만 같은 서로 다른 변수다. 참조가 복사되어 넘어가므로 객체 내용 변경은 공유되지만, 매개변수에 null을 대입하는 것은 매개변수 자신만 바꾼다.\n7행 StringBuilder sb = new StringBuilder(\"go\"): main의 sb는 \"go\"를 담은 객체를 가리킨다.\n8행 release(sb): 참조가 복사되어 매개변수 sb도 같은 객체를 가리킨다.\n3행 sb.append(\"!\"): 같은 객체의 내용이 \"go!\"가 된다.\n4행 sb = null: 매개변수 sb만 null이 된다. null을 대입하는 것만으로는 예외가 나지 않고, main의 sb는 여전히 \"go!\" 객체를 가리킨다.\n9행 System.out.println(sb.length()): 3을 출력한다.\n10행 System.out.println(sb): go!를 출력하고 main이 정상 종료된다.\n그래서 답은 예외 없이 끝난다이다.",
+    "explanation" : "규칙: 메서드에는 참조가 복사되어 넘어가므로, 매개변수에 null을 대입해도 매개변수 자신만 바뀐다.\n7행 StringBuilder sb = new StringBuilder(\"go\"): main의 sb는 \"go\"를 담은 객체를 가리킨다.\n8행 release(sb): 참조가 복사되어 매개변수 sb도 같은 객체를 가리킨다.\n3행 sb.append(\"!\"): 같은 객체의 내용이 \"go!\"가 된다.\n4행 sb = null: 매개변수 sb만 null이 된다. null을 대입하는 것만으로는 예외가 나지 않고, main의 sb는 여전히 \"go!\" 객체를 가리킨다.\n9행 System.out.println(sb.length()): 3을 출력한다.\n10행 System.out.println(sb): go!를 출력하고 main이 정상 종료된다.\n그래서 답은 예외 없이 끝난다는 보기다.",
     "choices" : [ {
       "text" : "4행에서 NullPointerException이 난다",
       "correct" : false,

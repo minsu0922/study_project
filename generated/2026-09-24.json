@@ -39,7 +39,7 @@
   }, {
     "question" : "JPQL(java persistence query language)에 대한 설명으로 옳은 것은?",
     "answer" : "",
-    "explanation" : "JPQL은 데이터베이스의 테이블·컬럼 이름이 아니라 엔티티 이름과 필드 이름으로 작성하는 질의어이고, 실행 직전에 SQL로 번역된다. 덕분에 데이터베이스 제품이 바뀌어도 질의문을 다시 쓸 일이 줄어든다. (이 글의 '바탕이 되는 개념' 절 중 '객체로 다루게 해 주는 층'을 다시 읽어 보라)",
+    "explanation" : "규칙: JPQL은 데이터베이스의 테이블·컬럼 이름 대신 엔티티 이름과 필드 이름으로 쓰는 질의어다. 실행 직전에 JPA가 SQL로 번역한다.\nMember 엔티티가 members 테이블에 매핑돼 있다.\nJPQL을 쓴다: select m from Member m where m.userName = :name\nMember는 클래스 이름, userName은 필드 이름이다. 테이블 이름 members나 컬럼 이름 user_name은 쓰지 않았다.\n실행 직전: JPA가 이것을 select ... from members m where m.user_name = ? 같은 SQL로 바꿔 데이터베이스에 보낸다.\n데이터베이스 제품이 바뀌어도 JPQL은 그대로 두고 번역 결과만 달라진다.\n그래서 JPQL은 엔티티 이름과 필드 이름으로 쓰는 질의어다.\n(이 글의 '바탕이 되는 개념' 절 중 '객체로 다루게 해 주는 층'을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "테이블과 컬럼 대신 엔티티 이름과 필드 이름으로 쓰는 질의어다",
       "correct" : true,
@@ -126,7 +126,7 @@
   }, {
     "question" : "QueryDSL에 대한 설명으로 옳은 것은?",
     "answer" : "",
-    "explanation" : "QueryDSL은 질의문을 문자열 대신 자바 메서드 호출로 조립하게 해 주는 라이브러리다. 필드 이름과 비교 연산이 모두 자바 코드가 되므로 이름을 틀리거나 타입이 어긋나면 컴파일 시점에 빌드가 실패한다. (이 글의 '무엇인가' 절을 다시 읽어 보라)",
+    "explanation" : "규칙: QueryDSL은 질의문을 문자열이 아니라 자바 메서드 호출로 조립하는 라이브러리다.\n회원 이름으로 조회한다.\n문자열 JPQL: \"select m from Member m where m.usrName = :name\"에 오타 usrName이 있다 → 컴파일은 통과하고, 실행할 때 비로소 오류가 난다.\nQueryDSL: query.selectFrom(member).where(member.usrName.eq(name))이라고 쓰면 → usrName이라는 필드가 생성된 클래스에 없다 → 빌드가 바로 실패한다.\n오타를 고쳐 member.userName.eq(name)으로 쓰면 컴파일이 통과하고, 실행 때 JPQL을 거쳐 SQL로 바뀐다.\n그래서 QueryDSL은 질의문을 자바 메서드 호출로 조립하게 해 주는 라이브러리다.\n(이 글의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
     "choices" : [ {
       "text" : "질의문을 문자열이 아니라 자바 메서드 호출로 조립하게 해 주는 라이브러리다",
       "correct" : true,

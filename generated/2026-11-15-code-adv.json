@@ -12,7 +12,7 @@
     "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: return x를 만나면 그 순간의 x 값을 돌려줄 값으로 따로 저장해 두고 finally를 실행한다. finally에서 기본형 변수 x를 바꿔도 이미 저장한 값은 바뀌지 않는다.\n13행 calc() 호출: calc 메서드로 들어간다.\n3행 int x = 1: x는 1이다.\n5행 x = 2: x는 2가 된다.\n6행 return x: 돌려줄 값으로 2를 저장해 두고 finally로 간다.\n8행 x = 3: 변수 x만 3이 되고 저장된 값 2는 그대로다.\n9행 println: finally x=3을 출력한다.\nfinally가 끝나면 저장해 둔 2가 돌려진다 → 13행 r은 2다.\n14행 println: r=2를 출력한다.\n그래서 출력은 finally x=3 / r=2다.",
+    "explanation" : "규칙: return x를 만나면 그때의 x 값을 따로 저장해 두고 finally를 실행한다.\n3~5행: x는 1이었다가 2가 된다.\n6행 return x: 돌려줄 값으로 2를 저장해 두고 finally로 간다.\n8행 x = 3: 변수 x만 3이 되고 저장된 값 2는 그대로다.\n9행 println: finally x=3을 출력한다.\nfinally가 끝나면 저장해 둔 2가 돌려진다 → 13행 r은 2다.\n그래서 출력은 finally x=3 / r=2다.",
     "choices" : [ {
       "text" : "finally x=3 / r=2",
       "correct" : true,

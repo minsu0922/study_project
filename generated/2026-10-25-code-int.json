@@ -10,7 +10,7 @@
   "problems" : [ {
     "question" : "다음 코드는 컴파일되는가? 컴파일되지 않는다면 오류가 나는 줄은 어디인가?",
     "answer" : "",
-    "explanation" : "2행, 5행, 8행은 매개변수 타입이 서로 달라 정상적인 오버로딩이다. 12행 f(1)은 박싱 없이 맞는 메서드가 없으므로 2단계에서 박싱을 허용하고, Integer로 박싱되어 8행 f(Integer)와 2행 f(Object)가 후보가 된다. 더 구체적인 f(Integer)가 선택되므로 문제없다. 13행 f(\"a\")는 5행 f(String)이 맞는다. 14행 f(null)은 null이 세 메서드 모두에 맞는데, String과 Integer는 서로 하위 타입 관계가 아니어서 어느 쪽이 더 구체적인지 정할 수 없다. 그래서 14행에서 모호한 호출로 컴파일 오류가 난다.",
+    "explanation" : "규칙: 맞는 메서드가 여럿이면 매개변수 타입이 더 구체적인 쪽을 고르고, 하나로 정할 수 없으면 컴파일 오류다.\n12행 f(1): 1을 Integer로 감싸면 f(Integer)와 f(Object)가 맞는다 → Integer는 Object의 하위 타입이라 더 구체적인 f(Integer)가 선택된다.\n13행 f(\"a\"): 인자는 String이다 → f(String)과 f(Object)가 맞고, 더 구체적인 f(String)이 선택된다.\n14행 f(null): null은 어떤 참조 타입에도 들어가서 세 메서드가 모두 맞는다 → f(String)과 f(Integer)는 서로 하위 타입이 아니라 어느 쪽이 더 구체적인지 정할 수 없다 → 모호한 호출로 컴파일 오류가 난다.\n그래서 14행에서 컴파일 오류가 난다.",
     "choices" : [ {
       "text" : "12행에서 컴파일 오류가 난다",
       "correct" : false,
@@ -39,7 +39,7 @@
   }, {
     "question" : "리스트에서 값 1을 지워 [2, 3]을 출력하려 한다. 8행을 어떻게 고쳐야 하는가?",
     "answer" : "",
-    "explanation" : "5~7행에서 list는 [1, 2, 3]이 된다. List에는 remove(int index)와 remove(Object o)가 오버로딩되어 있다. 원래 8행 list.remove(1)은 int 인자이므로 박싱 없이 맞는 remove(int)가 선택되어 인덱스 1의 값 2를 지우고 9행이 [1, 3]을 출력한다. 8행을 list.remove(Integer.valueOf(1))로 바꾸면 인자가 Integer이므로 remove(Object)가 선택되고 값 1을 찾아 지운다. 그 결과 9행은 [2, 3]을 출력한다.",
+    "explanation" : "규칙: List의 remove는 int를 넘기면 그 자리의 원소를, 객체를 넘기면 값이 같은 원소를 지운다.\n4~7행: list는 [1, 2, 3]이다.\n8행 list.remove(Integer.valueOf(1)): 객체를 넘겨 remove(Object)가 불린다 → 값이 1인 원소를 지워 list는 [2, 3]이 된다.\n9행 System.out.println(list): [2, 3]을 출력한다.\n원래 8행 list.remove(1): 1이 int라 인덱스 1에 있는 값 2가 지워지고 [1, 3]이 나온다.\n그래서 8행을 list.remove(Integer.valueOf(1))로 바꿔야 한다.",
     "choices" : [ {
       "text" : "list.remove(Integer.valueOf(1));",
       "correct" : true,

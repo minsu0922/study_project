@@ -10,7 +10,7 @@
   "problems" : [ {
     "question" : "다음 코드를 실행했을 때 출력되는 결과로 알맞은 것은?",
     "answer" : "",
-    "explanation" : "3행과 4행의 문자열 리터럴 \"java\"는 문자열 상수 풀에 하나만 만들어지므로 a와 b는 같은 객체를 가리킵니다. 5행의 new String은 힙에 새 객체를 만들기 때문에 c는 a와 다른 객체입니다. 6행의 a == b는 같은 참조라 true, 7행의 a == c는 참조가 달라 false입니다. 8행의 equals는 문자열 내용을 비교하므로 내용이 같은 a와 c는 true가 나옵니다.",
+    "explanation" : "규칙: ==는 같은 객체인지를, equals는 내용이 같은지를 비교한다.\n3행 String a = \"java\": 코드에 직접 쓴 문자열은 상수 풀이라는 공용 저장소에 하나만 만들어진다 → a가 그 객체를 가리킨다.\n4행 String b = \"java\": a와 같은 상수 풀 객체를 가리킨다.\n5행 String c = new String(\"java\"): 내용은 같지만 새 객체를 가리킨다.\n6행 a == b: 같은 객체라 true를 출력한다.\n7행 a == c: 다른 객체라 false를 출력한다.\n8행 a.equals(c): 내용이 둘 다 java라 true를 출력한다.\n그래서 출력은 true / false / true다.",
     "choices" : [ {
       "text" : "true / false / true",
       "correct" : true,
@@ -39,7 +39,7 @@
   }, {
     "question" : "실행했을 때 \"같다\"가 출력되도록 빈칸에 들어갈 코드로 알맞은 것은?",
     "answer" : "",
-    "explanation" : "3행과 4행은 각각 new String으로 힙에 서로 다른 객체를 만듭니다. 따라서 5행에서 s1 == s2로 비교하면 참조가 달라 false가 되어 8행의 \"다르다\"가 출력됩니다. 내용이 같은지 보려면 s1.equals(s2)를 써야 true가 되어 6행의 \"같다\"가 출력됩니다. s1 = s2는 String 대입식이라 조건으로 쓸 수 없고, compareTo는 int를 돌려주어 역시 컴파일되지 않습니다.",
+    "explanation" : "규칙: ==는 두 문자열이 같은 객체인지를, equals는 내용이 같은지를 비교한다.\n3행 s1 = new String(\"hello\"): 새 객체를 만든다.\n4행 s2 = new String(\"hello\"): 내용은 같지만 또 다른 새 객체를 만든다.\n5행 if (s1.equals(s2)): 내용이 둘 다 hello라 true → 6행이 같다를 출력한다.\n그래서 빈칸에는 s1.equals(s2)가 들어간다.",
     "choices" : [ {
       "text" : "s1.equals(s2)",
       "correct" : true,

@@ -13,7 +13,7 @@
     "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 자바는 인자를 값으로 넘기는데, 배열 변수에 든 값은 배열 객체를 가리키는 참조(주소 같은 것)다. 그래서 매개변수와 원래 변수가 같은 배열을 가리키고, 그 배열의 칸을 바꾸면 양쪽에서 보인다.\n6행 int[] nums = {1, 2, 3}: nums는 [1, 2, 3] 배열을 가리킨다.\n7행 change(nums): nums의 참조가 복사되어 arr도 같은 배열을 가리킨다.\n3행 arr[0] = 10: 같은 배열의 첫 칸이 10으로 바뀌어 배열은 [10, 2, 3]이 된다.\n8행 System.out.println(nums[0]): nums도 같은 배열을 보므로 10을 출력한다.\n그래서 출력은 10이다.",
+    "explanation" : "규칙: 배열을 넘기면 참조가 복사되어, 매개변수와 원래 변수가 같은 배열을 가리킨다.\n6행 int[] nums = {1, 2, 3}: nums는 [1, 2, 3] 배열을 가리킨다.\n7행 change(nums): nums의 참조가 복사되어 arr도 같은 배열을 가리킨다.\n3행 arr[0] = 10: 같은 배열의 첫 칸이 10으로 바뀌어 배열은 [10, 2, 3]이 된다.\n8행 System.out.println(nums[0]): nums도 같은 배열을 보므로 10을 출력한다.\n그래서 출력은 10이다.",
     "choices" : [ {
       "text" : "1",
       "correct" : false,
@@ -44,7 +44,7 @@
     "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 매개변수는 인자의 값을 복사해 받은 별개의 지역 변수다. 매개변수에 새 객체를 대입(재할당)하면 그 매개변수만 다른 객체를 가리키고, 호출한 쪽 변수는 그대로다.\n7행 String word = \"hi\": word는 \"hi\" 문자열을 가리킨다.\n8행 addMark(word): 참조가 복사되어 s도 \"hi\"를 가리킨다.\n3행 s = s + \"!\": 새 문자열 \"hi!\"가 만들어지고 s만 그것을 가리킨다. word는 여전히 \"hi\"다.\n4행 System.out.println(s): hi!를 출력한다.\n9행 System.out.println(word): word는 바뀌지 않았으므로 hi를 출력한다.\n그래서 출력은 hi! / hi다.",
+    "explanation" : "규칙: 매개변수에 새 객체를 대입하면 매개변수만 바뀌고, 호출한 쪽 변수는 그대로다.\n7행 String word = \"hi\": word는 \"hi\" 문자열을 가리킨다.\n8행 addMark(word): 참조가 복사되어 s도 \"hi\"를 가리킨다.\n3행 s = s + \"!\": 새 문자열 \"hi!\"를 만들어 s에만 담는다. word는 여전히 \"hi\"다.\n4행 System.out.println(s): hi!를 출력한다.\n9행 System.out.println(word): word는 바뀌지 않았으므로 hi를 출력한다.\n그래서 출력은 hi! / hi다.",
     "choices" : [ {
       "text" : "hi! / hi",
       "correct" : true,

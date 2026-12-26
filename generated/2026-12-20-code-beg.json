@@ -13,7 +13,7 @@
     "question" : "다음 코드를 실행하면 무엇이 출력되는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: ==의 한쪽이 int 같은 기본형이면 Integer 쪽이 언박싱(객체에서 기본형 값을 꺼내는 것)되어 값끼리 비교한다. equals에 int를 넘기면 박싱(기본형을 객체로 감싸는 것)되어 Integer로 들어간다.\n3행 Integer a = 500: 값이 500인 Integer 객체가 a에 담긴다.\n4행 int b = 500: b는 기본형 int 500이다.\n5행 a == b: b가 int라 a가 int 500으로 언박싱되고 500 == 500을 비교한다 → true를 출력한다.\n6행 a.equals(b): b가 Integer 500으로 박싱되어 넘어가고, 타입과 값이 같다 → true를 출력한다.\n그래서 출력은 true / true다.",
+    "explanation" : "규칙: ==의 한쪽이 int면 값끼리 비교하고, equals에 int를 넘기면 Integer로 감싸서 비교한다.\n3행 Integer a = 500: 값이 500인 Integer 객체가 a에 담긴다.\n4행 int b = 500: b는 기본형 int 500이다.\n5행 a == b: b가 int라 a에서도 int 500을 꺼낸다(언박싱) → 500 == 500이라 true를 출력한다.\n6행 a.equals(b): b를 Integer 500으로 감싸(박싱) 넘긴다 → 타입과 값이 같아 true를 출력한다.\n그래서 출력은 true / true다.",
     "choices" : [ {
       "text" : "true / true",
       "correct" : true,
@@ -44,7 +44,7 @@
     "question" : "다음 코드는 컴파일되는가? 되지 않는다면 어느 줄에서 오류가 나는가?",
     "exhibit" : "",
     "answer" : "",
-    "explanation" : "규칙: 두 참조형을 ==로 비교하려면 한쪽이 다른 쪽으로 형변환될 수 있어야 한다. 서로 아무 관계가 없는 클래스끼리는 비교 자체가 컴파일 오류다. 반면 equals는 Object를 인자로 받아 어떤 객체든 넘길 수 있다.\n3행 Integer num = 5: int 5가 오토박싱(자동으로 객체로 감싸는 것)되어 Integer에 담긴다 → 문제없다.\n4행 String text = \"5\": 문자열을 담는다 → 문제없다.\n5행 num.equals(text): equals(Object)라 String도 넘길 수 있다 → 컴파일된다(실행하면 false).\n6행 num == text: Integer와 String은 서로 형변환될 수 없는 타입이다 → incomparable types 컴파일 오류가 난다.\n그래서 정답은 6행에서 컴파일 오류가 난다는 보기다.",
+    "explanation" : "규칙: 서로 형변환될 수 없는 두 클래스의 값을 ==로 비교하면 컴파일 오류가 난다.\n3행 Integer num = 5: int 5가 오토박싱(자동으로 객체로 감싸는 것)되어 Integer에 담긴다 → 문제없다.\n4행 String text = \"5\": 문자열을 담는다 → 문제없다.\n5행 num.equals(text): equals(Object)라 String도 넘길 수 있다 → 컴파일된다(실행하면 false).\n6행 num == text: Integer와 String은 서로 형변환될 수 없는 타입이다 → incomparable types 컴파일 오류가 난다.\n그래서 정답은 6행에서 컴파일 오류가 난다는 보기다.",
     "choices" : [ {
       "text" : "5행에서 컴파일 오류가 난다",
       "correct" : false,
