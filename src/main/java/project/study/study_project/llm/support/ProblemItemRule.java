@@ -554,7 +554,10 @@ public final class ProblemItemRule {
      * 상한 근처에도 안 갔다. 실제로 지면을 쓰게 하는 것은 <b>하한</b>이다 — 문서 프롬프트에서
      * 이미 배운 것과 같다("개수를 박은 지시만 지켜졌다", {@code ClaudeDocumentGenerator}).
      *
-     * <p><b>150인 근거.</b> 프롬프트의 {@code [상황 지문 쓰는 법]}은 두 요소를 요구한다 —
+     * <p><b>2026-12-26에 150에서 100으로 내렸다.</b> 고급 지문을 이름 붙은 줄로 나눠 짧게 쓰기로 하면서
+     * ({@link #ADVANCED_QUESTION_MAX}) 군더더기를 뺀 멀쩡한 지문이 150자 아래로 내려왔다.
+     *
+     * <p><b>처음 150이던 근거.</b> 프롬프트의 {@code [상황 지문 쓰는 법]}은 두 요소를 요구한다 —
      * 무엇을 하려던 중인가(구체적 기능 이름), 무엇이 어긋났는가(숫자나 현상).
      * 둘을 제대로 쓰면 대략 150자다. 실측 다섯 중 셋(152·154·173)이 이미 넘었고,
      * 못 넘은 둘(118·134)이 정확히 "기능 이름이 뭉뚱그려졌거나 증상에 숫자가 없는" 쪽이었다.
@@ -572,7 +575,14 @@ public final class ProblemItemRule {
      * <b>형태를 잘못 적은 문제에만</b> 울리는데, 그건 이미 다른 경고가 잡는다 — 한 결함에
      * 메시지가 둘 뜨면 검수자가 둘 다 흘려 읽는다.
      */
-    public static final int SITUATION_QUESTION_MIN = 150;
+    public static final int SITUATION_QUESTION_MIN = 100;
+
+    /** 고급 지문 상한. 용어 풀이 줄은 빼고 잰다. 견본 셋(166·189·209자)이 들어가고 옛 지문(최대 322자)은 걸린다. */
+    public static final int ADVANCED_QUESTION_MAX = 230;
+
+    /** 고급 지문의 이름 붙은 줄. 화면(player.js QUESTION_ROW)이 같은 이름으로 칸을 나눈다. */
+    private static final Pattern QUESTION_ROW = Pattern.compile("(?m)^(상황|조건|증상|확인한 것): *\\S");
+    private static final Pattern TERM_ROW = Pattern.compile("(?m)^용어: .*\\R?");
 
     /**
      * 한 배치에 허용할 <b>상황 적용형</b>의 최대 개수 — 2026-08-25 신설, 같은 날 방향을 뒤집었다.
@@ -964,6 +974,16 @@ public final class ProblemItemRule {
             if (difficulty == Difficulty.INTERMEDIATE && question.trim().length() > INTERMEDIATE_QUESTION_MAX) {
                 warnings.add("중급 지문이 김 (%d자, 기준 %d자 — 길면 무엇을 묻는지가 흐려진다)"
                         .formatted(question.trim().length(), INTERMEDIATE_QUESTION_MAX));
+            }
+            if (difficulty == Difficulty.ADVANCED) {
+                int length = TERM_ROW.matcher(question).replaceAll("").trim().length();
+                if (length > ADVANCED_QUESTION_MAX) {
+                    warnings.add("고급 지문이 김 (%d자, 기준 %d자 — 답을 가르지 않는 정보를 지운다)"
+                            .formatted(length, ADVANCED_QUESTION_MAX));
+                }
+                if (item.questionKind() == QuestionKind.SITUATION && !QUESTION_ROW.matcher(question).find()) {
+                    warnings.add("고급 지문이 줄로 나뉘지 않음 (\"상황:\"·\"증상:\"·\"확인한 것:\" 줄로 적는다)");
+                }
             }
             // 상황형 지문 하한은 고급에만 건다(2026-09-17). 유형이 null이면(옛 초안, 테스트)
             // 조용히 넘어간다 — 유형을 도입하기 전에 만들어진 초안이 갑자기 경고를 달고 나오면

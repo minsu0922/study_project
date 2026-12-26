@@ -121,6 +121,26 @@ class ProblemItemRuleTest {
                     .noneSatisfy(w -> assertThat(w).contains("상황형 지문이 짧음"));
         }
 
+        @Test
+        @DisplayName("고급 지문은 용어 줄을 빼고 상한을 잰다")
+        void warnsWhenAdvancedQuestionIsTooLong() {
+            String atLimit = "상황: " + repeat(ProblemItemRule.ADVANCED_QUESTION_MAX - 4);
+
+            assertThat(advancedWarnings(atLimit + "\n용어: 리스 = " + repeat(50) + ".", QuestionKind.SITUATION))
+                    .noneSatisfy(w -> assertThat(w).contains("고급 지문이 김"));
+            assertThat(advancedWarnings(atLimit + "가", QuestionKind.SITUATION))
+                    .anySatisfy(w -> assertThat(w).contains("고급 지문이 김"));
+        }
+
+        @Test
+        @DisplayName("고급 상황형이 이름 붙은 줄로 나뉘지 않으면 경고한다")
+        void warnsWhenAdvancedSituationHasNoRows() {
+            assertThat(advancedWarnings(repeat(120), QuestionKind.SITUATION))
+                    .anySatisfy(w -> assertThat(w).contains("줄로 나뉘지 않음"));
+            assertThat(advancedWarnings("상황: " + repeat(60) + "\n증상: " + repeat(60), QuestionKind.SITUATION))
+                    .noneSatisfy(w -> assertThat(w).contains("줄로 나뉘지 않음"));
+        }
+
         /**
          * <b>중급에 상황형이 오면 길이가 아니라 형태를 지적한다</b>(2026-09-17).
          * 지문을 늘리라는 말은 이제 틀린 처방이다 — 장면 자체를 지워야 한다.
@@ -867,7 +887,7 @@ class ProblemItemRuleTest {
         }
 
         @Test
-        @DisplayName("자료가 붙은 고급 상황형은 지문이 150자보다 짧아도 된다 — 숫자 증상을 자료가 댄다")
+        @DisplayName("자료가 붙은 고급 상황형은 지문이 하한보다 짧아도 된다 — 숫자 증상을 자료가 댄다")
         void skipsSituationMinimumWhenExhibitPresent() {
             assertThat(SHORT_SITUATION.length()).isLessThan(ProblemItemRule.SITUATION_QUESTION_MIN);
             GeneratedProblemItem withData = withExhibit(SHORT_SITUATION, "rows  48210", QuestionKind.SITUATION);

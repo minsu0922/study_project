@@ -780,6 +780,9 @@ class ClaudeProblemGeneratorPromptTest {
                 .as("하한을 박는다 — 없던 동안 실측 다섯이 118~173자로 상한 근처에도 안 갔다")
                 .contains("고급 상황 지문은 %d자 이상으로 쓴다"
                         .formatted(ProblemItemRule.SITUATION_QUESTION_MIN))
+                .as("줄 이름은 화면과 검사기가 함께 쓰는 약속이다 — 하나라도 빠지면 칸이 안 나뉜다")
+                .contains("  상황: ", "  조건: ", "  증상: ", "  확인한 것: ", "  용어: 이름 = 뜻")
+                .contains("%d자를 넘기지 않는다".formatted(ProblemItemRule.ADVANCED_QUESTION_MAX))
                 .as("추상적 금지보다 실물 대비가 훨씬 잘 지켜진다")
                 .contains("두 메모리 영역을 대조하려고 발명한 장치다")
                 .as("자기 점검 항목이 있어야 모델이 만든 뒤 스스로 걸러낸다")
