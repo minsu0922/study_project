@@ -132,7 +132,7 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
 
     /** {@link #aggregateDaily} 결과 행. */
     interface DailyStat {
-        java.sql.Date getDay();
+        java.time.LocalDate getDay();
         long getAttempts();
         long getCorrectCount();
     }

@@ -2,7 +2,7 @@ package project.study.study_project.global.exception;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.boot.web.servlet.error.ErrorController;
+import org.springframework.boot.webmvc.error.ErrorController;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -47,7 +47,7 @@ public class GlobalErrorController implements ErrorController {
         return switch (status) {
             case NOT_FOUND -> ErrorCode.COMMON_404;
             case METHOD_NOT_ALLOWED -> ErrorCode.COMMON_405;
-            case PAYLOAD_TOO_LARGE -> ErrorCode.COMMON_413;
+            case CONTENT_TOO_LARGE -> ErrorCode.COMMON_413;
             case UNSUPPORTED_MEDIA_TYPE -> ErrorCode.COMMON_415;
             default -> status.is4xxClientError() ? ErrorCode.COMMON_001 : ErrorCode.COMMON_500;
         };
