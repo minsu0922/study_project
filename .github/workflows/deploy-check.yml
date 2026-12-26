@@ -32,6 +32,21 @@ jobs:
           wait $pull
       - name: 띄우기
         run: docker compose up -d --wait --wait-timeout 300
+      - name: 백업하고 지운 뒤 되돌리기
+        run: |
+          set -eu
+          curl -ksS --retry 10 --retry-delay 2 --retry-all-errors -f -o /dev/null https://localhost/
+          login() { curl -ks -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' \
+            -d '{"username":"backupcheck","password":"Passw0rd23"}' https://localhost/api/auth/login; }
+          curl -ksSf -o /dev/null -H 'Content-Type: application/json' \
+            -d '{"username":"backupcheck","password":"Passw0rd23","nickname":"backupcheck","agreed":true}' https://localhost/api/auth/signup
+          file=$(./backup.sh)
+          ls -l "$file"; [ "$(stat -c %a "$file")" = 600 ]
+          docker compose exec -T mysql sh -c 'MYSQL_PWD=$MYSQL_PASSWORD mysql -ucsquiz csquiz -e "DELETE FROM user WHERE username='"'"'backupcheck'"'"'"'
+          [ "$(login)" = 401 ]
+          ./restore.sh "$file"
+          [ "$(login)" = 200 ]
+          ls backups
       - name: 확인
         run: |
           set -eu
