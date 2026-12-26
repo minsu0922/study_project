@@ -49,7 +49,17 @@ public final class DocumentPageMeta {
 
     /** 템플릿의 제목 줄을 이 문서의 제목과 메타 태그로 갈아 끼운다. 자리를 못 찾으면 원본 그대로. */
     public static String apply(String template, DocumentDetailResponse doc) {
-        return template.replace(TITLE_MARKER, headOf(doc));
+        return apply(template, doc, "");
+    }
+
+    /** @param ogTags 배포 주소가 든 og:url·og:image 줄(SiteMeta). 로컬이면 빈 글자 */
+    public static String apply(String template, DocumentDetailResponse doc, String ogTags) {
+        return template.replace(TITLE_MARKER, headOf(doc) + ogTags);
+    }
+
+    /** og:url에 넣을 이 문서의 경로. slug는 영문·숫자·하이픈이라 그대로 붙는다 */
+    public static String pathOf(DocumentDetailResponse doc) {
+        return "/document.html?slug=" + escape(doc.slug());
     }
 
     /**
@@ -66,8 +76,7 @@ public final class DocumentPageMeta {
         String title = escape(titleOf(doc));
         String description = escape(descriptionOf(doc.contentMd()));
         StringBuilder head = new StringBuilder("<title>").append(title).append(" — csquiz</title>");
-        // og:* 는 메신저·SNS의 링크 미리보기가 읽는다. og:url과 og:image는 넣지 않는다 —
-        // 앞의 것은 배포 주소를 알아야 하고, 뒤의 것은 쓸 그림이 아직 없다.
+        // og:* 는 메신저·SNS의 링크 미리보기가 읽는다. og:url·og:image는 배포 주소가 있어야 해서 apply가 붙인다
         head.append("\n<meta property=\"og:type\" content=\"article\">");
         head.append("\n<meta property=\"og:site_name\" content=\"csquiz\">");
         head.append("\n<meta property=\"og:title\" content=\"").append(title).append("\">");

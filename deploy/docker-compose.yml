@@ -38,6 +38,7 @@ services:
       KAKAO_CLIENT_ID: ${KAKAO_CLIENT_ID:-}
       KAKAO_CLIENT_SECRET: ${KAKAO_CLIENT_SECRET:-}
       KAKAO_ADMIN_KEY: ${KAKAO_ADMIN_KEY:-}
+      SITE_URL: https://${DOMAIN:?}
       JAVA_TOOL_OPTIONS: -Xmx512m
     depends_on:
       mysql: { condition: service_healthy }
