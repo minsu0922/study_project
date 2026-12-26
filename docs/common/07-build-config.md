@@ -21,24 +21,25 @@
 | 항목 | 버전 | 비고 |
 |---|---|---|
 | Java | 21 | LTS. `build.gradle`의 toolchain으로 고정. |
-| Spring Boot | 3.5.16 | 4.x에서 다운그레이드한 안정 버전. 대부분의 라이브러리 버전은 Boot BOM이 관리. |
+| Spring Boot | 4.2.1 | 2026-12-26에 3.5.16에서 올렸다(SR #345). 대부분의 라이브러리 버전은 Boot BOM이 관리. |
 | Gradle | wrapper 사용 | `./gradlew`로 실행 → 팀원마다 Gradle 버전이 달라도 동일하게 빌드. |
 | MySQL | 8.0 | InnoDB, `utf8mb4_0900_ai_ci`. |
 | Spring Data JPA | (Boot BOM) | ORM. QueryDSL은 로드맵1에서 추가. |
 | Spring Security | (Boot BOM) | 인증/인가 → [06-security-jwt](../login-security/06-security-jwt.md). |
-| Flyway | (Boot BOM) | `flyway-core` + `flyway-mysql`(MySQL 8은 이 모듈 필요). |
+| Flyway | (Boot BOM) | `spring-boot-starter-flyway` + `flyway-mysql`(MySQL 8은 이 모듈 필요). |
 | jjwt | **0.12.6** | JWT 라이브러리. Boot BOM이 관리 안 하므로 **버전 명시 필수**. api/impl/jackson 3개로 분리. |
-| springdoc-openapi | **2.10.3** | Swagger UI. Boot 3.x는 2.x 계열. |
+| springdoc-openapi | **3.3.1** | Swagger UI. Boot 4는 3.x 계열. |
 | Lombok | (Boot BOM) | 보일러플레이트 축소. |
 | Redis | 7.x | refresh 토큰 저장 + 캐시 + 요청 제한 카운터 (로드맵 2·3). |
-| QueryDSL | 5.x | 동적 쿼리·fetch join (로드맵 1) → [08](../db/08-performance-experiments.md). |
+| QueryDSL | **7.9** (OpenFeign) | 동적 쿼리·fetch join (로드맵 1) → [08](../db/08-performance-experiments.md). 원래 `com.querydsl`은 5.1.0 뒤로 새 판이 없어 고쳐 나오는 OpenFeign 갈래를 쓴다. |
 | Anthropic Java SDK | — | Claude 호출. 구조화 출력(스키마 강제) 사용 → [13](../ai-content/13-llm-problem-generation.md). |
 | snakeyaml | (Boot BOM) | **Spring 없이** `application.yml`을 읽는 데 쓴다(배치 CLI). |
+| Jackson | 2와 3 함께 | Boot 4는 요청·응답 JSON을 Jackson 3로 읽는다. 코드가 쓰는 Jackson 2 `ObjectMapper`는 `spring-boot-jackson2`가 준다. `spring.jackson.use-jackson2-defaults: true`로 옛 기본값을 지킨다. |
 | Actuator | (Boot BOM) | 상태 점검 창구. `health`·`info`만 열고 상세는 ADMIN만 (2026-09-02) → 아래 `management` 절. |
 
 ### build.gradle 핵심 규칙
 
-- **버전을 직접 적어야 하는 것**은 `jjwt`(0.12.6)와 `springdoc`(2.10.3)뿐. 나머지는 Boot BOM(`io.spring.dependency-management`)이 알아서 맞춘다 → 버전 충돌 방지.
+- **버전을 직접 적어야 하는 것**은 `jjwt`(0.12.6), `springdoc`(3.3.1), QueryDSL(7.9)뿐. 나머지는 Boot BOM(`io.spring.dependency-management`)이 알아서 맞춘다 → 버전 충돌 방지.
 - jjwt는 3개로 나눠 넣는다: `jjwt-api`(컴파일), `jjwt-impl`·`jjwt-jackson`(런타임). API만 코드에서 쓰고 구현체는 실행 시점에만 필요해서 이렇게 나눈다.
 - QueryDSL / Redis / Actuator / Testcontainers는 **주석으로 넣어 두고 쓰게 될 때 해제**한다. 아직 안 쓰는 의존성을 미리 넣으면 빌드만 무거워지므로.
   - 해제된 것: QueryDSL(로드맵 1) · Redis(로드맵 2) · **Actuator(2026-09-02)**.

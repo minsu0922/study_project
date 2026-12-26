@@ -5,7 +5,7 @@ import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
@@ -328,7 +328,9 @@ class SocialLoginIntegrationTest {
     /** 떠났다가 그 사람으로 로그인하고 돌아온다. */
     private ResultActions visit(String url, String providerUserId) throws Exception {
         MultiValueMap<String, String> params = start(url);
+        // 브라우저처럼 세션 쿠키를 싣는다. Spring 7의 가짜 요청은 이게 없으면 세션을 새것으로 보고, Security가 세션 번호를 바꾸지 않는다
         return mockMvc.perform(get(URI.create(params.getFirst("redirect_uri")).getPath()).session(session)
+                .with(request -> { request.setRequestedSessionId(session.getId()); return request; })
                 .param("state", params.getFirst("state"))
                 .param("code", practice.issueCode(providerUserId, params.getFirst("nonce"))));
     }

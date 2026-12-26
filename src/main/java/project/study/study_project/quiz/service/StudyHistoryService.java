@@ -42,7 +42,7 @@ public class StudyHistoryService {
 
         Map<LocalDate, SubmissionRepository.DailyStat> byDate = submissionRepository
                 .aggregateDaily(userId, from.atStartOfDay()).stream()
-                .collect(Collectors.toMap(s -> s.getDay().toLocalDate(), s -> s));
+                .collect(Collectors.toMap(SubmissionRepository.DailyStat::getDay, s -> s));
 
         List<StudyTrendDay> result = new ArrayList<>(span);
         for (LocalDate d = from; !d.isAfter(today); d = d.plusDays(1)) {

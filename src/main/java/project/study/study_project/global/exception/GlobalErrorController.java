@@ -2,11 +2,12 @@ package project.study.study_project.global.exception;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.boot.web.servlet.error.ErrorController;
+import org.springframework.boot.webmvc.error.ErrorController;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import project.study.study_project.global.response.ApiError;
 import project.study.study_project.global.response.ApiResponse;
@@ -24,7 +25,9 @@ import project.study.study_project.global.response.ApiResponse;
 @RestController
 public class GlobalErrorController implements ErrorController {
 
-    @RequestMapping("${server.error.path:/error}")
+    // 오류 디스패치는 원래 요청의 메서드를 그대로 달고 온다. 그래서 쓰는 메서드를 모두 받는다
+    @RequestMapping(value = "${server.error.path:/error}", method = {RequestMethod.GET, RequestMethod.HEAD,
+            RequestMethod.POST, RequestMethod.PUT, RequestMethod.PATCH, RequestMethod.DELETE, RequestMethod.OPTIONS})
     public ResponseEntity<?> handle(HttpServletRequest request) {
         Object statusAttr = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
         Object uriAttr = request.getAttribute(RequestDispatcher.ERROR_REQUEST_URI);
@@ -47,7 +50,7 @@ public class GlobalErrorController implements ErrorController {
         return switch (status) {
             case NOT_FOUND -> ErrorCode.COMMON_404;
             case METHOD_NOT_ALLOWED -> ErrorCode.COMMON_405;
-            case PAYLOAD_TOO_LARGE -> ErrorCode.COMMON_413;
+            case CONTENT_TOO_LARGE -> ErrorCode.COMMON_413;
             case UNSUPPORTED_MEDIA_TYPE -> ErrorCode.COMMON_415;
             default -> status.is4xxClientError() ? ErrorCode.COMMON_001 : ErrorCode.COMMON_500;
         };

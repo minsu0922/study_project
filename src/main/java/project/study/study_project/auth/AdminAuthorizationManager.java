@@ -28,7 +28,7 @@ public class AdminAuthorizationManager implements AuthorizationManager<RequestAu
     private final UserRepository userRepository;
 
     @Override
-    public AuthorizationDecision check(Supplier<Authentication> authentication, RequestAuthorizationContext context) {
+    public AuthorizationDecision authorize(Supplier<? extends Authentication> authentication, RequestAuthorizationContext context) {
         Authentication auth = authentication.get();
         // 토큰부터 본다. 관리자 토큰이 아니면 DB까지 갈 일이 없다.
         boolean tokenSaysAdmin = auth != null && auth.getAuthorities().stream()

@@ -1,6 +1,10 @@
 spring:
   application:
     name: csquiz
+  # Boot 4는 요청·응답 JSON을 Jackson 3로 읽는다. 3은 기본값이 달라(빈 값을 int에 넣으면 실패 등)
+  # 그동안의 동작을 지키려고 Jackson 2 기본값을 쓴다(SR #345)
+  jackson:
+    use-jackson2-defaults: true
 
   datasource:
     url: jdbc:mysql://localhost:3306/csquiz?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&rewriteBatchedStatements=true
@@ -42,7 +46,7 @@ spring:
 
   # RestClient의 상한(카카오 연결 해제). 카카오가 늦어도 탈퇴 응답을 붙잡지 않는다
   http:
-    client:
+    clients:
       connect-timeout: 2s
       read-timeout: 3s
 
@@ -105,7 +109,11 @@ social:
 server:
   # 프록시가 넘긴 X-Forwarded-*로 이용자 IP와 https 여부를 바로잡는다(docs/35). 톰캣은 직접 붙은 상대가
   # 사설 IP일 때만 이 헤더를 믿는다. framework로 바꾸면 누가 보낸 헤더든 믿어 요청 제한을 피할 수 있다.
-  forward-headers-strategy: native
+  # Boot 4.2에서 server.forward-headers-strategy가 이 이름으로 바뀌었다(SR #345)
+  request:
+    header:
+      forwarded:
+        strategy: web-server
   servlet:
     session:
       timeout: 10m

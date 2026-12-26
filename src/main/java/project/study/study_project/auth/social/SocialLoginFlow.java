@@ -9,6 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
+import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.client.web.AuthorizationRequestRepository;
 import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver;
@@ -54,6 +55,10 @@ public class SocialLoginFlow {
             return;
         }
         ClientRegistrationRepository registrations = clients.repository();
+        // 고유 번호는 ID 토큰에 있어 사용자 정보 주소를 부를 일이 없다. Security 7부터 기본으로 부르는데,
+        // 그러면 로그인마다 제공자 호출이 하나 늘고 그 주소가 막히면 로그인이 실패한다
+        OidcUserService idTokenOnly = new OidcUserService();
+        idTokenOnly.setRetrieveUserInfo(userRequest -> false);
         http.oauth2Login(login -> login
                 .loginPage("/login.html")
                 .clientRegistrationRepository(registrations)
@@ -61,6 +66,7 @@ public class SocialLoginFlow {
                 .authorizationEndpoint(endpoint -> endpoint
                         .authorizationRequestResolver(new IntentResolver(registrations))
                         .authorizationRequestRepository(new IntentRequestRepository()))
+                .userInfoEndpoint(userInfo -> userInfo.oidcUserService(idTokenOnly))
                 .successHandler(this::onSuccess)
                 .failureHandler(this::onFailure));
     }

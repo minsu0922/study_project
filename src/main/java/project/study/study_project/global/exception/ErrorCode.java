@@ -17,7 +17,7 @@ public enum ErrorCode {
     // 아래 셋은 스프링이 컨트롤러에 닿기 전에 던지는 예외다. 따로 받지 않으면 COMMON_500으로
     // 뭉쳐, 부르는 쪽 실수가 서버 장애로 기록된다.
     COMMON_405("COMMON_405", HttpStatus.METHOD_NOT_ALLOWED, "지원하지 않는 요청 방식이에요."),
-    COMMON_413("COMMON_413", HttpStatus.PAYLOAD_TOO_LARGE, "보낸 파일이 너무 커요."),
+    COMMON_413("COMMON_413", HttpStatus.CONTENT_TOO_LARGE, "보낸 파일이 너무 커요."),
     COMMON_415("COMMON_415", HttpStatus.UNSUPPORTED_MEDIA_TYPE, "지원하지 않는 요청 형식이에요."),
     // 로드맵 3(요청 제한): RateLimitFilter가 사용. 응답에 Retry-After 헤더(재시도 가능 시점) 동반
     COMMON_429("COMMON_429", HttpStatus.TOO_MANY_REQUESTS, "요청이 너무 많아요. 잠시 후 다시 시도해 주세요."),
