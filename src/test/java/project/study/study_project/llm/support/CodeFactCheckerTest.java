@@ -100,6 +100,19 @@ class CodeFactCheckerTest {
     }
 
     @Test
+    @DisplayName("조건·증상 줄로 나눈 질문에서도 기대 출력과 지금 출력을 뽑아 견준다")
+    void readsValuesFromQuestionRows() {
+        String rows = "조건: \"2\"를 출력해야 한다.\n증상: 지금은 \"1\"을 출력한다.\n12행을 대신할 코드는?";
+
+        assertThat(checker.findingsOf(0, fix(rows, VALUE_OF_RATIONALE))).isEmpty();
+        assertThat(checker.findingsOf(0, fix(rows.replace("\"2\"", "\"3\"").replace("\"1\"", "\"0\""), VALUE_OF_RATIONALE)))
+                .singleElement().satisfies(f -> {
+                    assertThat(f.type()).isEqualTo(FindingType.QUESTION_MISMATCH);
+                    assertThat(f.detail()).contains("「3」", "「0」");
+                });
+    }
+
+    @Test
     @DisplayName("컴파일되는 오답을 '컴파일되지 않는다'고 하면 잡는다")
     void catchesFalseCompileClaim() {
         Item item = fix(FIX_QUESTION, "valueOf로 감싸면 값 비교가 된다고 오해했다. valueOf는 Integer를 받지 않아 컴파일되지 않는다.");
