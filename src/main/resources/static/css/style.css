@@ -4802,3 +4802,8 @@ a.led-next b { color: var(--led-text); text-decoration: underline; text-underlin
 .ic-answer { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; line-height: 1.7; }
 .ic-answer pre { overflow-x: auto; }
 .ic-grade { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+
+/* 실전 모의고사(exam.html, docs/learning/37) */
+.exam-timer { margin-left: auto; font-variant-numeric: tabular-nums; }
+.exam-domains { list-style: none; padding: 0; margin: 0; }
+.exam-domains li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); }

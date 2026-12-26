@@ -37,7 +37,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | `screens/` | 화면 구성, 메뉴, 디자인 |
 | `ai-content/` | 문서와 문제를 만들고 검수하고 공개하는 흐름 |
 
-- 번호는 폴더와 상관없이 하나로 이어 쓴다. 다음 번호는 37이다.
+- 번호는 폴더와 상관없이 하나로 이어 쓴다. 다음 번호는 38이다.
 - 한 번 쓴 번호는 바꾸지 않는다. 코드 주석이 `docs/14`처럼 번호로 문서를 가리킨다.
 - 두 폴더에 걸치면 그 문서를 고칠 일이 더 자주 생기는 쪽에 둔다.
 
@@ -78,6 +78,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | [34-social-login](login-security/34-social-login.md) | 소셜 로그인 — 구글·카카오는 본인 확인만, 소셜 계정 표, 마이페이지에서 연결 (구글·카카오 구현) |
 | [35-deployment](common/35-deployment.md) | 서버 한 대에 띄우기 — HTTPS 프록시, 메모리 배분, 처음 띄우는 순서 |
 | [36-interview-cards](learning/36-interview-cards.md) | 면접 질문 카드 — 심화편 「### Q.」 절을 카드로 넘기며 스스로 채점, 몰랐던 카드는 복습으로 |
+| [37-timed-exam](learning/37-timed-exam.md) | 실전 모의고사 — 20문제 15분, 푸는 동안 채점 안 함, 제출하면 한꺼번에 채점과 분야별 맞힌 수 |
 | [GLOSSARY](GLOSSARY.md) | **용어집** — 이 저장소에서 쓰는 말과 쓰지 않는 말 (빠진 값 채우기·들여오기·현황 파일…) |
 | [adr/](adr/README.md) | 기술 결정 기록 (Architecture Decision Records) |
 
