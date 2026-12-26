@@ -69,7 +69,7 @@
     "questionKind" : "JUDGMENT",
     "skipReason" : ""
   }, {
-    "question" : "아래 워크플로 설정에서 5번째 줄처럼, 차례가 오면 실행되는 명령 한 칸을 부르는 이름은?",
+    "question" : "이 워크플로 설정에서 5번째 줄처럼, 차례가 오면 실행되는 명령 한 칸을 부르는 이름은?",
     "exhibit" : "jobs:\n  build-and-test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: ./gradlew test",
     "answer" : "",
     "explanation" : "규칙: 워크플로는 잡을 담고, 잡은 스텝을 담는다. 스텝은 잡 안에서 위에서부터 하나씩 실행되는 한 칸이며, 직접 쓰는 명령(run) 하나나 남이 만든 작업 부품(uses) 하나를 담는다.\n자료를 위에서부터 따라가 보자.\n1번째 줄 jobs: 이 아래가 잡 목록이다.\n2번째 줄 build-and-test: 잡 하나의 이름이다 → 이 잡은 러너 한 대에서 돈다.\n3번째 줄 runs-on: 그 잡을 돌릴 러너 종류다.\n4번째 줄 steps: 이 아래가 그 잡의 스텝 목록이다.\n5번째 줄 run: ./gradlew test: steps 아래 놓인 명령 한 칸이다 → 차례가 오면 테스트를 돌린다.\n그래서 5번째 줄 같은 한 칸의 이름은 스텝이다.\n(입문편의 '무엇이고 왜 필요한가' 절을 다시 읽어 보라)",
