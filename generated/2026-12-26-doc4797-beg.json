@@ -1,0 +1,231 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.236372Z",
+  "domain" : "NETWORK",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "tcp-byte-stream-message-framing-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "받는 쪽이 이어진 바이트에서 메시지를 하나씩 잘라 낼 수 있도록, 보내는 쪽이 길이나 끝 표시를 함께 보내기로 한 약속은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 이어진 숫자는 어디서 끊을지 미리 약속해야 나눌 수 있다.\n1234와 56789를 쉬지 않고 불러 준다: 종이에는 123456789가 적힌다.\n친구가 나누려 한다: 123인지 1234인지 알 수 없다.\n\"네 자리야\"라고 먼저 말한다: 네 개를 세어 끊는다 → 1234가 나온다.\n그래서 길이나 끝 표시를 함께 보내는 이 약속이 프레이밍이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "바이트 스트림",
+      "correct" : false,
+      "rationale" : "바이트 스트림은 TCP가 데이터를 넘겨주는 모양이다. 끊김 없이 이어져 있어 약속이 따로 필요해진 쪽이다.",
+      "matchText" : ""
+    }, {
+      "text" : "메시지 경계",
+      "correct" : false,
+      "rationale" : "메시지 경계는 메시지 하나가 끝나는 자리다. 그 자리를 알아내려고 정하는 약속을 묻고 있다.",
+      "matchText" : ""
+    }, {
+      "text" : "TCP",
+      "correct" : false,
+      "rationale" : "TCP는 빠짐없이 순서대로 전하는 통신 규칙이다. 메시지가 어디서 끝나는지는 알려 주지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "프레이밍",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **프레이밍(framing, 경계를 정하는 약속)** — 받는 쪽이 메시지를 하나씩 잘라 낼 수 있도록, 보내는 쪽이 길이나 끝 표시를 함께 보내기로 한 약속이다.",
+    "title" : "메시지를 하나씩 잘라 내기로 한 약속",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "메시지 앞에 바이트 수를 붙이기로 약속했다. 영어 글자 하나는 1바이트다. 서버가 이렇게 이어진 데이터를 받았을 때 끊어 낸 메시지는?",
+    "exhibit" : "2 hi 5 there      (실제로는 빈칸 없이 이어져 온다)",
+    "answer" : "",
+    "explanation" : "규칙: 길이를 읽고, 그만큼 세어 끊고, 다음 길이를 읽는다.\n맨 앞의 2를 읽는다: 첫 메시지는 2바이트다.\n이어지는 2바이트를 센다: hi를 끊어 낸다.\n다음 수 5를 읽는다: 둘째 메시지는 5바이트다.\n이어지는 5바이트를 센다: there를 끊어 낸다.\n그래서 끊어 낸 메시지는 hi와 there다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "hi / there",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "h / i / there",
+      "correct" : false,
+      "rationale" : "앞의 2를 메시지 수로 읽었다. 2는 첫 메시지가 2바이트라는 뜻이다.",
+      "matchText" : ""
+    }, {
+      "text" : "hithe / re",
+      "correct" : false,
+      "rationale" : "뒤에 적힌 5를 먼저 썼다. 길이는 바로 뒤에 오는 메시지의 바이트 수다.",
+      "matchText" : ""
+    }, {
+      "text" : "hithere",
+      "correct" : false,
+      "rationale" : "도착한 글자를 하나로 여겼다. 앞의 2를 읽으면 두 글자에서 끊는다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "3. 받는 서버가 맨 앞의 6을 읽고, 이어지는 6바이트를 세어 \"안녕\"을 끊어 낸다.",
+    "title" : "앞에 적힌 수만큼 끊어 낸 메시지",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "채팅 앱이 \"안녕\"과 \"잘 지내?\"를 TCP로 따로 보냈다. 상대 화면에는 \"안녕잘 지내?\"라는 말풍선 하나가 떴다. 서버는 꺼낸 덩어리를 메시지 하나로 여긴다. 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: TCP는 빠짐과 순서를 책임지고, 끝나는 자리는 앱이 정한다.\n\"안녕\"과 \"잘 지내?\"를 보낸다: 바이트가 이어져 도착한다.\n서버가 바이트를 꺼낸다: 두 메시지가 한꺼번에 나온다.\n끊을 약속을 찾는다: 길이도 끝 표시도 없다 → 덩어리를 그대로 메시지로 여긴다.\n그래서 끝나는 자리를 정해 두지 않은 것이 까닭이다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "오는 길에 바이트 몇 개가 빠져 버렸다",
+      "correct" : false,
+      "rationale" : "글자는 하나도 빠지지 않았다. TCP는 빠진 바이트가 있으면 다시 보낸다.",
+      "matchText" : ""
+    }, {
+      "text" : "TCP가 두 메시지의 순서를 바꾸어 전했다",
+      "correct" : false,
+      "rationale" : "순서는 보낸 그대로다. \"안녕\" 뒤에 \"잘 지내?\"가 왔다.",
+      "matchText" : ""
+    }, {
+      "text" : "앱이 두 메시지를 한 번에 써서 보냈다",
+      "correct" : false,
+      "rationale" : "앱은 따로 보냈다. 따로 보내도 받는 쪽에는 이어진 바이트로 도착한다.",
+      "matchText" : ""
+    }, {
+      "text" : "메시지가 끝나는 자리를 정해 두지 않았다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 하지 않는 일 | TCP는 메시지가 어디서 끝나는지 알려 주지 않는다. 그 일은 앱이 정한 프레이밍이 맡는다. |",
+    "title" : "두 말이 말풍선 하나로 붙은 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "서버의 수신 버퍼에 13바이트가 와 있다. 1,024바이트짜리 그릇을 들고 read를 한 번 불렀다. 어떻게 되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: read는 지금 와 있는 만큼만 꺼낸다.\n수신 버퍼를 본다: 13바이트가 와 있다.\n그릇의 크기를 본다: 1,024바이트다 → 한 번에 꺼낼 수 있는 최대치일 뿐이다.\nread가 13바이트를 담는다: 13을 돌려주고 끝난다.\n그래서 13바이트만 담고 바로 돌아온다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "그릇이 덜 찼으므로 오류가 난다",
+      "correct" : false,
+      "rationale" : "덜 차도 오류가 아니다. 몇 바이트를 담았는지 돌려주는 값으로 알려 준다.",
+      "matchText" : ""
+    }, {
+      "text" : "1,024바이트가 찰 때까지 기다린다",
+      "correct" : false,
+      "rationale" : "read는 그릇이 차기를 기다리지 않는다. 버퍼가 비어 있을 때만 1바이트라도 올 때까지 기다린다.",
+      "matchText" : ""
+    }, {
+      "text" : "13바이트만 담고 바로 돌아온다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "메시지 하나만큼만 골라 담아 온다",
+      "correct" : false,
+      "rationale" : "read는 메시지를 모른다. 와 있는 바이트를 꺼낼 뿐이라 메시지 중간에서 잘리기도 한다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "서버가 1,024바이트짜리 그릇을 들고 `read`를 불러도 1,024바이트를 채워 주지 않는다. 수신 버퍼에 13바이트가 와 있으면 13바이트만 담고 바로 돌아온다.",
+    "title" : "그릇이 커도 돌려받는 바이트 수",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "앱이 \"안녕\"(6바이트)과 \"잘 지내?\"(11바이트)를 잇달아 보냈다. 서버의 첫 read가 9바이트를 꺼냈다. 한글은 한 글자가 3바이트다. 첫 read로 꺼낸 글자는?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 바이트 수를 앞에서부터 세면 어디까지 꺼냈는지 나온다.\n\"안녕\"을 센다: 6바이트 → 3바이트가 남는다.\n\"잘\"을 센다: 3바이트 → 9바이트가 찼다.\n남은 \" 지내?\"는 다음 read가 꺼낸다: 8바이트다.\n그래서 첫 read로 꺼낸 글자는 \"안녕잘\"이다.\n(입문편의 '메시지 두 개가 엉뚱한 자리에서 잘리는 과정' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "안녕잘 지",
+      "correct" : false,
+      "rationale" : "13바이트일 때의 답이다. \"잘\" 뒤에 띄어쓰기 1바이트와 \"지\" 3바이트가 더 있어야 한다.",
+      "matchText" : ""
+    }, {
+      "text" : "안녕",
+      "correct" : false,
+      "rationale" : "6바이트까지만 셌다. read는 메시지가 끝나는 자리에서 멈추지 않으므로 3바이트를 더 꺼냈다.",
+      "matchText" : ""
+    }, {
+      "text" : "안녕잘",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "안녕잘 지내?",
+      "correct" : false,
+      "rationale" : "두 메시지 17바이트가 모두 왔을 때의 답이다. 첫 read는 9바이트만 꺼냈다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "4. 서버가 `read`를 불러 13바이트를 꺼낸다. \"안녕\" 6바이트와 \"잘 지\" 7바이트다.",
+    "title" : "두 번에 나뉘어 읽힌 채팅 메시지",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "채팅 앱이 \"안녕\"을 길이 앞머리 방식으로 보내고 서버가 받는다. 일어나는 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "1|4|2|3",
+    "explanation" : "규칙: 길이를 알아야 적고, 적힌 길이를 읽어야 셀 수 있다.\n앱이 길이 칸과 본문을 쓴다: 6이라는 길이가 먼저 나간다.\n서버가 길이 칸을 읽는다: 앞으로 6바이트를 모으면 된다.\n서버가 6바이트를 모아 글자로 바꾼다: 다 모인 뒤라 글자가 깨지지 않는다.\n그래서 쓰기, 길이 읽기, 본문 읽기, 글자로 바꾸기 순서다.\n(입문편의 '길이 앞머리와 구분자로 자르는 코드' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "앱이 길이 칸에 6을 적고 본문을 이어 쓴다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 본문 6바이트가 다 찰 때까지 읽는다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 6바이트를 글자 \"안녕\"으로 바꾼다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서버가 길이 칸 4바이트를 읽어 6을 얻는다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "받는 서버는 길이를 읽고 그만큼 모일 때까지 기다린다.",
+    "title" : "길이를 붙여 보내고 받는 순서",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "메모 앱이 메시지 끝마다 줄바꿈을 붙여 보내고, 서버는 readLine으로 한 줄씩 읽어 메모 하나로 저장한다. 사용자가 두 줄짜리 메모를 하나 보냈더니 메모가 두 개 저장됐다. 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 구분자 방식은 본문 속의 같은 표시도 끝으로 읽는다.\n앱이 두 줄 메모를 보낸다: 우유\\n달걀\\n이 나간다.\n서버가 첫 줄바꿈을 만난다: \"우유\"를 메모 하나로 자른다.\n서버가 둘째 줄바꿈을 만난다: \"달걀\"을 또 하나로 자른다.\n길이 앞머리였다면: 적힌 바이트 수만큼 세므로 가운데 줄바꿈은 상관없다.\n그래서 본문의 줄바꿈을 끝으로 읽은 것이 까닭이다.\n(입문편의 '길이 앞머리와 구분자로 자르는 코드' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "메모가 길어서 read가 둘로 나눴다",
+      "correct" : false,
+      "rationale" : "readLine은 나뉘어 와도 줄바꿈이 나올 때까지 모은다. 잘린 자리는 줄바꿈이다.",
+      "matchText" : ""
+    }, {
+      "text" : "메모 본문의 줄바꿈도 끝 표시로 읽었다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "앱이 길이 칸에 틀린 수를 적었다",
+      "correct" : false,
+      "rationale" : "이 앱은 길이를 적지 않고 끝 표시를 쓴다. 틀릴 길이 칸이 없다.",
+      "matchText" : ""
+    }, {
+      "text" : "TCP가 메모 하나를 두 번 보내 버렸다",
+      "correct" : false,
+      "rationale" : "같은 메모가 두 번 온 것이 아니다. 첫 줄과 둘째 줄이 메모 하나씩으로 갈렸다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 본문에 끝 표시와 같은 바이트가 들어가면 | 상관없다 | 그 자리에서 잘못 잘린다 |",
+    "title" : "메모 하나가 두 개로 저장된 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

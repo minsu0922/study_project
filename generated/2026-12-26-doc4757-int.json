@@ -1,0 +1,169 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.221341700Z",
+  "domain" : "BACKEND_FRAMEWORK",
+  "difficulty" : "INTERMEDIATE",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "spring-layered-architecture-controller-service-repository-dto-entity-advanced",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "주문 상세 응답 DTO의 칸을 아래처럼 선언했다. Member는 엔티티다. buyer 자리에서 응답으로 나가는 것은?",
+    "exhibit" : "public record OrderDetailResponse(Long orderId, int totalPrice, Member buyer) {}",
+    "answer" : "",
+    "explanation" : "규칙: 응답에 나가는 칸은 DTO가 칸마다 선언한 타입이 정한다.\norderId와 totalPrice를 적는다: 숫자 한 칸씩이다.\nbuyer를 만난다: Member 객체다 → 그 안으로 들어간다.\nMember의 칸을 적는다: 이름뿐 아니라 비밀번호와 탈퇴 여부도 읽을 수 있다 → 모두 적는다.\n그래서 Member의 읽을 수 있는 칸이 전부 나간다.\n(심화편의 '반환 객체가 JSON으로 바뀌며 칸을 따라 내려가는 길' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "Member의 읽을 수 있는 칸 전부",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "엔티티라서 빈 값으로 바뀐 buyer 칸",
+      "correct" : false,
+      "rationale" : "변환기는 엔티티인지 DTO인지 가리지 않는다. 비워 주지 않고 그대로 적는다.",
+      "matchText" : ""
+    }, {
+      "text" : "주문 화면에 보여 주는 구매자 이름 한 칸",
+      "correct" : false,
+      "rationale" : "변환기는 화면이 무엇을 보여 주는지 모른다. 이름만 내보내려면 이름만 가진 DTO로 옮겨야 한다.",
+      "matchText" : ""
+    }, {
+      "text" : "buyer의 회원 번호를 담은 숫자 한 칸",
+      "correct" : false,
+      "rationale" : "객체를 번호로 줄여 주지 않는다. 칸을 따라 Member 안으로 들어가 모두 적는다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| `Member buyer` (엔티티) | 엔티티의 칸 전부, 테이블에 칸이 늘면 그 칸까지 |",
+    "title" : "응답에 나갈 칸을 정하는 것",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "닉네임 변경 주소가 요청 본문을 @RequestBody Member로 받아 저장한다. 어떤 회원이 본문에 \"role\": \"ADMIN\"을 함께 보내 관리자가 됐다. 가장 알맞은 대처는?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: @RequestBody 뒤 타입의 칸이 곧 받아들이는 키 목록이다.\n본문이 온다: nickname과 role 두 키가 있다.\nMember로 받는다: 둘 다 같은 이름 칸이 있다 → role까지 채워진다.\nnickname만 가진 DTO로 받는다: role은 채울 칸이 없다 → 엔티티에 닿지 못한다.\n서비스는 DB에서 꺼낸 회원의 닉네임만 바꾼다: 등급은 그대로다.\n그래서 요청 DTO로 받는 것이 알맞다.\n(심화편의 '요청 본문이 객체의 칸에 채워지는 방식' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "nickname 칸만 가진 요청 DTO로 본문을 받는다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "role 값이 바뀌면 관리자에게 알림을 보내게 한다",
+      "correct" : false,
+      "rationale" : "이미 저장된 뒤에 아는 방법이다. 값이 엔티티에 닿는 길은 열려 있다.",
+      "matchText" : ""
+    }, {
+      "text" : "앱 화면에서 등급을 입력하는 칸을 없애고 배포한다",
+      "correct" : false,
+      "rationale" : "화면에는 처음부터 닉네임 칸뿐이었다. 본문은 화면을 거치지 않고 직접 만들어 보낼 수 있다.",
+      "matchText" : ""
+    }, {
+      "text" : "응답 DTO에서 role 칸을 빼 값이 안 보이게 한다",
+      "correct" : false,
+      "rationale" : "응답은 나가는 쪽이다. 들어온 role이 저장되는 일은 그대로 일어난다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "요청 DTO에 `nickname` 칸 하나만 두면 다른 키는 모두 둘째 줄로 떨어져 엔티티에 닿지 못한다.",
+    "title" : "본문에 끼워 넣은 role 막기",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "요청 DTO로 받은 회원 번호와 닉네임으로 새 Member 객체를 만들어 save에 넘겼다. 닉네임은 바뀌었는데 이메일과 비밀번호 칸이 비었다. 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 새로 만든 객체는 채우지 않은 칸이 비어 있고, save는 그대로 덮는다.\n새 Member에 번호와 닉네임만 넣는다: 이메일과 비밀번호 칸은 null이다.\nsave를 부른다: 번호가 있으니 그 번호의 줄을 고친다.\n칸 값을 통째로 옮긴다: null도 함께 옮긴다 → 이메일이 빈다.\nDB에서 꺼낸 회원으로 시작했다면: 이메일이 채워진 채라 닉네임만 바뀐다.\n그래서 빈 칸까지 덮어쓴 것이 까닭이다.\n(심화편의 '요청 본문이 객체의 칸에 채워지는 방식' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "save가 회원을 지우고 새 번호로 다시 넣었다",
+      "correct" : false,
+      "rationale" : "번호는 그대로다. 같은 번호의 줄에 객체의 칸 값을 덮어쓴다.",
+      "matchText" : ""
+    }, {
+      "text" : "요청 DTO가 이메일을 빈 글자로 바꿔 보냈다",
+      "correct" : false,
+      "rationale" : "요청 DTO에는 이메일 칸이 없다. 비어 있던 것은 서비스가 새로 만든 객체의 칸이다.",
+      "matchText" : ""
+    }, {
+      "text" : "save가 빈 칸까지 그 번호의 줄에 덮어썼다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "닉네임이 바뀌면 이메일도 새로 받아야 한다",
+      "correct" : false,
+      "rationale" : "두 칸은 서로 상관없다. 꺼낸 회원에서 닉네임만 바꾸면 이메일은 남는다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "리포지토리의 `save`는 번호가 채워진 엔티티를 받으면, 그 번호의 줄을 엔티티의 칸 값으로 통째로 덮어쓰기 때문이다.",
+    "title" : "닉네임만 바꿨는데 이메일이 빈 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "테이블 칸 nickname과 엔티티 칸을 display_name, displayName으로 바꾼다. 앱은 응답의 nickname 키를 읽고, 서버는 응답 DTO MemberResponse의 from에서 값을 옮긴다. 앱을 고치지 않으려면 그대로 두어야 하는 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 앱이 읽는 이름은 응답 DTO의 칸 이름뿐이다.\n테이블과 엔티티 이름을 바꾼다: @Column과 엔티티 칸을 함께 고친다.\nfrom을 본다: 엔티티에서 getDisplayName()으로 꺼낸다.\nDTO 칸을 본다: nickname 그대로다 → 응답 키도 nickname이다.\n앱이 응답을 읽는다: 찾던 키가 있다 → 고칠 것이 없다.\n그래서 응답 DTO의 칸 이름을 그대로 둔다.\n(심화편의 '테이블 칸 이름과 API 키 이름이 만나는 한 줄' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "from에서 값을 꺼내 오는 코드",
+      "correct" : false,
+      "rationale" : "엔티티 쪽 이름이 바뀌었으니 getDisplayName()으로 고쳐야 컴파일된다.",
+      "matchText" : ""
+    }, {
+      "text" : "엔티티에서 값을 읽는 메서드 이름",
+      "correct" : false,
+      "rationale" : "엔티티 칸이 displayName이 되면 getDisplayName()으로 함께 바뀐다. 앱은 이 이름을 모른다.",
+      "matchText" : ""
+    }, {
+      "text" : "엔티티의 @Column에 적힌 이름",
+      "correct" : false,
+      "rationale" : "테이블 칸 이름과 짝을 짓는 자리다. 그대로 두면 없어진 nickname 칸을 찾는다.",
+      "matchText" : ""
+    }, {
+      "text" : "응답 DTO에 적힌 칸 이름",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "응답 DTO 칸 이름은 그대로 JSON 키가 되고, 앱은 그 키를 믿고 값을 꺼내 화면에 그린다.",
+    "title" : "테이블 칸 이름을 바꿀 때 그대로 둘 곳",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "본문 {\"nickname\": \"길동이\", \"role\": \"ADMIN\"}이 들어왔다. 요청 DTO에는 nickname 칸만 있고, 모르는 키는 버리도록 설정돼 있다. 일어나는 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "3|2|4|1",
+    "explanation" : "규칙: 걸러서 받고, 지금 값에서 출발해, 허락된 칸만 바꾼다.\n본문을 DTO로 바꾼다: 키와 칸 이름을 맞대어 본다 → role은 갈 곳이 없다.\n컨트롤러가 서비스를 부른다: 번호와 닉네임 두 값만 내려간다.\n서비스가 회원을 꺼낸다: 이메일과 등급이 채워진 채다.\n닉네임만 바꿔 저장한다: 나머지 칸은 그대로 남는다.\n그래서 거르기, 넘기기, 꺼내기, 저장 순서다.\n(심화편의 '요청 본문이 객체의 칸에 채워지는 방식' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "엔티티의 닉네임만 바꿔 저장한다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "컨트롤러가 회원 번호와 닉네임을 서비스에 넘긴다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "요청 DTO에 nickname만 채우고 role은 버린다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서비스가 DB에서 그 회원을 엔티티로 꺼낸다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "이 때문에 서비스는 리포지토리로 현재 줄을 엔티티로 꺼낸 뒤, 바꿔도 되는 칸만 고친다.",
+    "title" : "닉네임 변경 요청이 저장되기까지",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

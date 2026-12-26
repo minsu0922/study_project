@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.150555400Z",
+  "domain" : "DATABASE",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "phantom-read-isolation-levels-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "한 트랜잭션 안에서 같은 조건으로 두 번 조회했다. 그사이 다른 트랜잭션이 넣고 커밋한 행이 두 번째 조회에 새로 나타났다. 이 현상의 이름은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 처음엔 없던 행이 유령처럼 끼어드는 현상이다.\n직원 A가 100만 원 넘는 거래를 센다: 3건이다.\n직원 B가 150만 원 거래를 새 줄로 적고 커밋한다.\nA가 같은 조건으로 다시 센다: 4건이다 → 처음엔 없던 줄이 끼어 있다.\n그래서 이 현상의 이름은 팬텀 리드다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "격리 수준",
+      "correct" : false,
+      "rationale" : "격리 수준은 다른 트랜잭션의 작업을 어디까지 보게 할지 정한 단계다. 이 현상을 막거나 남기는 설정이다.",
+      "matchText" : ""
+    }, {
+      "text" : "트랜잭션",
+      "correct" : false,
+      "rationale" : "트랜잭션은 여러 읽기와 쓰기를 한 덩어리로 묶은 작업 단위다. 이 현상을 겪는 쪽이다.",
+      "matchText" : ""
+    }, {
+      "text" : "팬텀 리드",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "커밋",
+      "correct" : false,
+      "rationale" : "커밋은 트랜잭션이 한 일을 확정하는 것이다. 새 행이 보이게 된 계기이지 현상의 이름은 아니다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **팬텀 리드(phantom read, 유령 행 읽기)** — 한 트랜잭션 안에서 같은 조건으로 두 번 조회했는데, 그사이 다른 트랜잭션이 넣고 커밋한 행이 두 번째 조회에 새로 나타나는 현상이다.",
+    "title" : "두 번째 조회에 새로 나타난 행",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "장부에 50만, 120만, 80만, 200만, 300만 원 거래가 있다. A가 100만 원 이상을 센 뒤, B가 150만 원 거래를 넣고 커밋했다. 격리 수준이 새 행을 가리지 않으면 A가 다시 셀 때 몇 건인가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 새 행을 가리지 않으면, 조건에 맞는 새 행도 함께 세어진다.\nA가 처음 센다: 120만, 200만, 300만 → 3건이다.\nB가 150만을 넣고 커밋한다: 100만 원 이상이라 조건에 맞는다.\nA가 다시 센다: 120만, 200만, 300만, 150만 → 4건이다.\n그래서 다시 세면 4건이고, 이것이 팬텀 리드다.\n(개념편의 '직접 확인' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "5건",
+      "correct" : false,
+      "rationale" : "처음 장부에 있던 거래를 조건 없이 모두 센 수다. 50만과 80만은 100만 원에 못 미친다.",
+      "matchText" : ""
+    }, {
+      "text" : "6건",
+      "correct" : false,
+      "rationale" : "새 거래까지 조건 없이 모두 센 수다. 조건에 맞는 거래만 세어야 한다.",
+      "matchText" : ""
+    }, {
+      "text" : "4건",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "3건",
+      "correct" : false,
+      "rationale" : "처음 셌을 때의 답이다. 새 행이 가려졌다면 다시 세도 3건이겠지만, 여기서는 가리지 않는다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "4. 격리 수준이 새 행을 가리지 않으면 A는 4건을 받는다. 이것이 팬텀 리드다.",
+    "title" : "다시 셀 때 받는 건수",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "트랜잭션 A가 100만 원 이상인 거래를 두 번 셌더니 건수가 달랐다. 그사이에 일어난 일 가운데 팬텀 리드라고 볼 수 없는 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 이 글에서 팬텀 리드는 다른 트랜잭션이 새로 넣은 행이 나타나는 일이다.\n150만 원 거래를 넣는다: 장부에 없던 줄이 생긴다 → 팬텀 리드다.\n80만 원을 120만 원으로 고친다: 줄 수는 그대로다 → 있던 줄의 값이 바뀌었다.\n다시 센 결과만 보면: 둘 다 3건에서 4건이 된다 → 건수만으로는 가리지 못한다.\n무엇이 바뀌었는지 본다: 새로 생긴 줄인지, 고친 줄인지로 가른다.\n그래서 있던 거래의 금액이 바뀐 것은 팬텀 리드가 아니다.\n(개념편의 '직접 확인' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "다른 트랜잭션이 300만 원 거래 두 건을 넣고 커밋했다",
+      "correct" : false,
+      "rationale" : "새로 넣은 행이 둘일 뿐, 없던 행이 나타난 것은 같다. 팬텀 리드다.",
+      "matchText" : ""
+    }, {
+      "text" : "이미 있던 80만 원 거래가 120만 원으로 바뀌었다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "다른 트랜잭션이 150만 원 거래 한 건을 넣고 커밋했다",
+      "correct" : false,
+      "rationale" : "처음엔 없던 행이 새로 나타났다. 팬텀 리드의 가장 흔한 모습이다.",
+      "matchText" : ""
+    }, {
+      "text" : "다른 트랜잭션이 100만 원 거래 한 건을 넣고 커밋했다",
+      "correct" : false,
+      "rationale" : "100만 원도 \"이상\"이라는 조건에 맞는다. 새로 넣은 행이 잡혔으니 팬텀 리드다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 메모지 개수는 그대로인데 금액이 바뀌어 수가 달라졌다 | 팬텀 리드가 아님 | 있던 행의 값이 바뀐 다른 현상이다 |",
+    "title" : "건수가 달라졌지만 팬텀 리드가 아닌 것",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

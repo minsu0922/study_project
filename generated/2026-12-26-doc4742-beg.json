@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.107524400Z",
+  "domain" : "CLOUD_INFRA",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "git-collaborative-version-control-concept",
+  "problems" : [ {
+    "type" : "MATCHING",
+    "question" : "Git에서 쓰는 말과 하는 일을 알맞게 연결하라.",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 갈라져 나와 고치고, 순간을 남기고, 팀에 올린다.\n원본 문집을 복사해 내 갈래를 만든다: 원본은 그대로다 → 브랜치.\n한 꼭지를 끝내고 메모 적은 띠지를 붙인다: 이 순간으로 돌아올 수 있다 → 커밋.\n갈래를 교실 책장에 올려 둔다: 이때부터 친구들이 볼 수 있다 → push.\n교실 책장에는 모두의 갈래가 모인다: 팀이 함께 쓰는 자리다 → 코드 저장소.\n그래서 순간 남기기, 갈라져 고치기, 올리기, 모아 두는 곳이 차례로 짝이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "브랜치",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "원본에서 갈라져 따로 고쳐 나가는 줄기"
+    }, {
+      "text" : "코드 저장소",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "팀이 함께 쓰는 코드를 모아 두는 곳"
+    }, {
+      "text" : "push",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "쌓은 기록을 팀 저장소에 올리는 일"
+    }, {
+      "text" : "커밋",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "고친 순간을 메모와 함께 남기는 일"
+    } ],
+    "sourceQuote" : "내 컴퓨터에 쌓은 커밋을 팀이 함께 쓰는 코드 저장소에 올리는 일이다.",
+    "title" : "학급 문집으로 보는 Git의 네 가지",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "두 사람이 같은 파일을 각자 고쳐 메일로 주고받았다. 한 사람이 고친 부분이 어느새 사라졌다. 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 파일을 통째로 바꾸면, 그 안에 없는 앞 사람의 수정은 사라진다.\nA가 첫 줄을 고쳐 저장한다: 공용 폴더에 A의 수정이 있다.\nB는 고치기 전 파일을 받아 마지막 줄을 고쳤다: B의 파일에는 A의 수정이 없다.\nB가 자기 파일로 덮는다: A의 첫 줄이 옛 내용으로 돌아간다.\nGit으로 합쳤다면: 바뀐 첫 줄과 마지막 줄이 함께 들어간다.\n그래서 나중 파일이 앞 파일을 통째로 덮은 것이 까닭이다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "메일이 고친 부분만 골라서 지우고 보냈다",
+      "correct" : false,
+      "rationale" : "메일은 파일을 있는 그대로 보낸다. 사라진 것은 받은 파일로 앞 파일을 덮었기 때문이다.",
+      "matchText" : ""
+    }, {
+      "text" : "두 사람이 서로 다른 브랜치에서 고쳤다",
+      "correct" : false,
+      "rationale" : "이 두 사람은 브랜치를 쓰지 않았다. 브랜치에서 따로 고쳤다면 합칠 때 바뀐 부분끼리 맞춰 넣는다.",
+      "matchText" : ""
+    }, {
+      "text" : "나중 파일이 앞 파일을 통째로 덮었다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "고친 순간마다 커밋이 너무 많이 쌓였다",
+      "correct" : false,
+      "rationale" : "커밋은 고친 기록을 남기는 일이다. 기록이 있었다면 사라진 부분을 되찾을 수 있었다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "파일 하나를 각자 고쳐 메일로 주고받으면, 나중에 저장한 사람의 파일이 앞 사람의 파일을 통째로 덮는다.",
+    "title" : "메일로 주고받다 사라진 작업",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "커밋 세 개를 만들고 push한 뒤, 커밋 두 개를 더 만들었다. push하기 전에 노트북이 고장 나 안의 파일을 모두 잃었다. 되찾지 못하는 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 올리기 전까지 커밋은 내 컴퓨터에만 있다.\n커밋 세 개를 만들고 push한다: 노트북과 팀 저장소 두 곳에 있다.\n커밋 두 개를 더 만든다: 이 둘은 노트북에만 있다.\n노트북이 고장 난다: 노트북에만 있던 둘이 사라진다 → 앞의 셋은 저장소에서 다시 받는다.\n그래서 되찾지 못하는 것은 나중에 만든 두 개다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "다섯 개 모두",
+      "correct" : false,
+      "rationale" : "push한 세 개는 팀 저장소에 남아 있다. 내 컴퓨터에만 있던 것만 잃는다.",
+      "matchText" : ""
+    }, {
+      "text" : "나중에 만든 두 개",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "먼저 만든 세 개",
+      "correct" : false,
+      "rationale" : "앞의 세 개는 push해서 팀 저장소에도 있다. 다른 컴퓨터에서 다시 받으면 된다.",
+      "matchText" : ""
+    }, {
+      "text" : "팀 저장소의 원본",
+      "correct" : false,
+      "rationale" : "팀 저장소는 내 노트북과 따로 있다. 노트북이 고장 나도 원본은 그대로다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 하지 않는 일 | push하지 않은 커밋은 지켜 주지 않는다. 노트북이 고장 나면 내 컴퓨터에만 있던 커밋은 함께 사라진다. |",
+    "title" : "노트북이 고장 났을 때 잃는 커밋",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

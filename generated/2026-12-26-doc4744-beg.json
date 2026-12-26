@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.121032400Z",
+  "domain" : "DATABASE",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "how-database-knows-its-schema-version-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "데이터베이스에 어떤 테이블이 있고, 테이블마다 어떤 칸이 있는지를 정한 구조를 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 스키마는 담긴 데이터가 아니라 데이터를 담는 그릇의 모양이다.\n회원 테이블에 이름 칸과 이메일 칸을 둔다: 그릇의 모양을 정했다 → 스키마다.\n회원 100명을 넣는다: 내용이 늘었지만 칸은 그대로다 → 스키마는 바뀌지 않는다.\n별명 칸을 하나 더한다: 그릇의 모양이 바뀐다 → 스키마가 바뀌었다.\n그래서 테이블과 칸을 정한 구조가 스키마다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "마이그레이션",
+      "correct" : false,
+      "rationale" : "마이그레이션은 이 구조를 바꾸는 SQL을 번호 붙은 파일로 적은 것이다. 구조가 아니라 바꾸는 한 단계다.",
+      "matchText" : ""
+    }, {
+      "text" : "회원 데이터",
+      "correct" : false,
+      "rationale" : "회원 데이터는 그릇에 담긴 내용이다. 여기서 묻는 것은 그릇의 모양이다.",
+      "matchText" : ""
+    }, {
+      "text" : "스키마",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "기록 테이블",
+      "correct" : false,
+      "rationale" : "기록 테이블은 어느 버전까지 실행했는지 적는 곳이다. 레고 바닥의 진행 스티커에 해당한다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **스키마(schema, 데이터베이스 구조)** — 데이터베이스에 어떤 테이블이 있고, 테이블마다 어떤 칸이 있는지를 정한 구조다.",
+    "title" : "데이터베이스의 구조를 가리키는 말",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "마이그레이션 파일은 V1, V2, V3, V4 넷이다. 팀원 노트북의 기록 테이블에는 V2까지 남아 있다. 이 노트북에서 앱을 켜면 Flyway가 실행하는 파일은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 기록에 없는 번호만 골라 번호 순서대로 실행한다.\n기록 테이블을 읽는다: 마지막 버전이 V2다 → V1과 V2는 끝난 단계다.\n파일 목록과 견준다: V3과 V4가 기록에 없다.\nV3을 실행하고 기록한 다음 V4를 실행하고 기록한다: 기록의 마지막이 V4가 된다.\n다시 앱을 켠다: 남은 번호가 없다 → 아무것도 실행하지 않는다.\n그래서 V3과 V4를 차례로 실행한다.\n(개념편의 '직접 확인' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "가장 새것인 V4 하나",
+      "correct" : false,
+      "rationale" : "V3을 건너뛰면 V4가 고칠 테이블이 아직 없을 수 있다. 번호 순서대로 모두 실행한다.",
+      "matchText" : ""
+    }, {
+      "text" : "V2, V3, V4 세 개",
+      "correct" : false,
+      "rationale" : "V2는 기록에 남아 있다. 이미 끝낸 단계라 다시 실행하지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "V1부터 V4까지 네 개",
+      "correct" : false,
+      "rationale" : "기록이 아예 없는 새 데이터베이스일 때의 일이다. 이미 실행한 V1과 V2는 다시 하지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "V3, V4 순서로 두 개",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "팀원 노트북      | V2                 | V3, V4                | V4",
+    "title" : "기록이 V2일 때 실행할 파일",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "한 개발자가 자기 노트북 데이터베이스에만 SQL을 손으로 실행해 별명 칸을 더했다. 그 칸을 쓰는 코드를 운영 서버에 올리자 오류가 났다. 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 손으로 실행한 SQL은 그 데이터베이스 하나만 바꾼다.\n노트북에서 SQL을 실행한다: 노트북의 회원 테이블에만 별명 칸이 생긴다.\n새 코드를 노트북에서 돌린다: 별명 칸이 있다 → 잘 돈다.\n같은 코드를 운영에 올린다: 운영의 회원 테이블은 옛 모양이다 → 별명 칸을 찾다 오류가 난다.\nSQL을 번호 붙은 파일로 적어 두었다면: 운영에서도 앱이 뜰 때 같은 칸이 생긴다.\n그래서 운영에 별명 칸이 없는 것이 까닭이다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "노트북의 데이터가 운영으로 옮겨 갔다",
+      "correct" : false,
+      "rationale" : "두 데이터베이스는 서로 떨어져 있다. 옮겨 가지 않았기 때문에 오히려 구조가 달라졌다.",
+      "matchText" : ""
+    }, {
+      "text" : "운영 데이터베이스에는 별명 칸이 없다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "코드를 올리면서 별명 칸이 지워졌다",
+      "correct" : false,
+      "rationale" : "코드를 올리는 일은 칸을 지우지 않는다. 운영에는 처음부터 이 칸이 없었다.",
+      "matchText" : ""
+    }, {
+      "text" : "운영 서버가 별명 칸을 두 번 만들었다",
+      "correct" : false,
+      "rationale" : "운영 데이터베이스에서는 아무도 이 SQL을 실행하지 않았다. 두 번이 아니라 한 번도 만들지 않았다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "그 상태로 새 코드를 운영 서버에 올리면, 코드는 새 칸을 찾는데 운영 데이터베이스에는 그 칸이 없어 오류가 난다.",
+    "title" : "새 코드를 올리자 칸이 없다는 오류",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

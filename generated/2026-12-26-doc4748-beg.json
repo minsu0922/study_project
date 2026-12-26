@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.144551100Z",
+  "domain" : "CLOUD_INFRA",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "manual-deployment-over-ssh-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "내 컴퓨터에서 멀리 있는 서버에 접속해 명령을 내리고 파일을 보낸다. 주고받는 내용은 암호로 감싸 남이 엿보지 못한다. 이 방법의 이름은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 서버 앞에 앉을 수 없으니, 안전하게 이어진 길로 명령을 보낸다.\n노트북에서 서버에 접속한다: 잠긴 전용 전화를 건다.\n파일을 보낸다: 오가는 내용이 암호로 감싸여 있다 → 길에서 엿봐도 읽지 못한다.\n\"실행해\"라고 명령한다: 모니터 없는 서버가 그대로 따른다.\n그래서 이 방법의 이름은 SSH다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "가상 서버",
+      "correct" : false,
+      "rationale" : "가상 서버는 프로그램이 돌 자리다. 명령을 받는 쪽이지 명령을 보내는 방법이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "SSH",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "배포",
+      "correct" : false,
+      "rationale" : "배포는 결과물을 서버로 옮기고 실행해 사람들이 쓰게 하는 일 전체다. 접속 방법은 그 일에 쓰는 도구다.",
+      "matchText" : ""
+    }, {
+      "text" : "JAR",
+      "correct" : false,
+      "rationale" : "JAR는 자바 프로그램을 실행할 수 있게 묶은 파일이다. 보내는 상자이지 보내는 길이 아니다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **SSH(Secure Shell, 보안 원격 접속)** — 내 컴퓨터에서 멀리 있는 서버에 접속해 명령을 내리고 파일을 보내는 방법이다.",
+    "title" : "멀리 있는 서버에 명령을 내리는 방법",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "고친 코드를 서버에 손으로 배포하려 한다. 할 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "1|2|4|3",
+    "explanation" : "규칙: 보낼 파일을 먼저 만들고, 옛것을 멈춘 뒤에 새것을 켠다.\n빌드한다: 서버에 보낼 파일이 생긴다.\n복사한다: 옛 프로그램이 도는 동안 해 둔다 → 멈춰 있는 시간이 짧아진다.\n옛 프로그램을 멈춘다: 손님을 받던 자리가 빈다.\n새 파일을 실행한다: 그 자리에서 새 프로그램이 응답하기 시작한다.\n그래서 빌드, 복사, 멈추기, 실행 순서다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "노트북에서 코드를 빌드해 JAR 파일을 만든다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "SSH로 JAR 파일을 서버에 복사한다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서버에서 새 JAR 파일을 실행한다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서버에 접속해 돌고 있던 옛 프로그램을 멈춘다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "1. 개발자가 노트북에서 코드를 빌드해 빌드 결과물(JAR 파일)을 만든다.",
+    "title" : "손으로 새 판을 올리는 순서",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "내 노트북에서 웹사이트를 돌렸더니 친구도 접속해 잘 썼다. 그런데 밤에 노트북을 덮자 친구가 접속하지 못했다. 이 문제를 풀려고 할 일은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 프로그램은 그것이 도는 컴퓨터가 켜져 있는 동안만 응답한다.\n낮에 노트북이 켜져 있다: 프로그램이 돈다 → 친구가 접속한다.\n밤에 노트북을 덮는다: 프로그램도 멈춘다 → 응답이 없다.\n24시간 켜 두는 서버로 옮긴다: 노트북을 덮어도 서버의 프로그램은 돈다.\n그래서 늘 켜져 있는 서버로 옮겨 실행한다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "친구에게 JAR 파일을 보내고 밤에는 쓰지 말라고 한다",
+      "correct" : false,
+      "rationale" : "밤에 접속하지 못하는 문제가 그대로 남는다. 사람들이 언제든 쓰게 하려면 켜져 있는 곳에서 돌려야 한다.",
+      "matchText" : ""
+    }, {
+      "text" : "프로그램을 늘 켜져 있는 서버로 옮겨 실행한다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "코드를 다시 빌드해서 노트북에 한 번 더 저장한다",
+      "correct" : false,
+      "rationale" : "빌드한 파일이 있어도 돌릴 컴퓨터가 꺼지면 소용없다. 부족한 것은 파일이 아니라 켜져 있는 자리다.",
+      "matchText" : ""
+    }, {
+      "text" : "노트북에 SSH 도구를 설치하고 그대로 덮어 둔다",
+      "correct" : false,
+      "rationale" : "SSH는 서버에 명령을 보내는 길이다. 노트북이 잠들면 거기서 돌던 프로그램도 멈춘다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "그래서 프로그램을 24시간 켜 두는 서버로 옮겨야 한다.",
+    "title" : "노트북을 덮으면 꺼지는 웹사이트",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

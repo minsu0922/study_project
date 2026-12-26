@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.168067800Z",
+  "domain" : "CLOUD_INFRA",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "redis-persistence-rdb-aof-concept",
+  "problems" : [ {
+    "type" : "MATCHING",
+    "question" : "메모리 저장소와 관련된 말과 그 뜻을 알맞게 연결하라.",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 빠른 책상에 사본을 두고, 틈틈이 사진을 찍어 창고에 남긴다.\n서류를 책상에 펼쳐 둔다: 바로 집어 쓴다 → 메모리 저장소다.\n책상의 서류가 창고에 있는 원본의 사본이다: 잃어도 다시 꺼내 온다 → 캐시다.\n책상 위를 사진으로 찍어 창고에 넣는다: 흩어져도 사진을 보고 다시 차린다 → 영속화다.\n창고는 불이 꺼져도 물건이 남는다: 느리지만 오래 간다 → 디스크다.\n그래서 책상, 사본, 사진 찍기, 창고가 차례로 짝이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "영속화",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "메모리의 데이터를 디스크에도 남기는 일"
+    }, {
+      "text" : "캐시",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "자주 읽는 값의 사본을 빠른 곳에 두는 방식"
+    }, {
+      "text" : "메모리 저장소",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "데이터를 메모리에 두고 꺼내 주는 프로그램"
+    }, {
+      "text" : "디스크",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : "전원을 꺼도 데이터가 남는 보관 공간"
+    } ],
+    "sourceQuote" : "메모리에 있는 데이터를 디스크에도 남겨, 프로그램을 껐다 켜도 데이터를 되살리게 하는 일이다.",
+    "title" : "책상과 창고로 보는 네 가지",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "Redis가 10시에 메모리의 데이터를 디스크 파일에 남겼다. 10시 5분에 값 A를 새로 썼고, 10시 7분에 Redis가 갑자기 멈췄다. 그사이 파일에 더 남긴 것은 없다. 다시 켜면 어떻게 되는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 다시 켜면 마지막으로 디스크에 남긴 데까지만 돌아온다.\n10시에 파일로 남긴다: 이때까지의 데이터가 디스크에 있다.\n10시 5분에 값 A를 쓴다: 메모리에만 있다.\n10시 7분에 멈춘다: 메모리가 비워진다 → 값 A도 사라진다.\n다시 켜진다: 파일을 읽는다 → 10시의 데이터가 돌아온다.\n그래서 10시까지는 돌아오고 값 A는 사라진다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "메모리가 비워지므로 데이터가 하나도 남지 않는다",
+      "correct" : false,
+      "rationale" : "메모리는 비워지지만 디스크 파일은 남는다. 다시 켜질 때 그 파일을 읽어 메모리를 채운다.",
+      "matchText" : ""
+    }, {
+      "text" : "10시까지의 데이터는 사라지고, 값 A만 돌아온다",
+      "correct" : false,
+      "rationale" : "거꾸로다. 디스크 파일에 있는 것은 10시까지의 데이터다.",
+      "matchText" : ""
+    }, {
+      "text" : "10시까지의 데이터는 돌아오고, 값 A는 사라진다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "10시까지의 데이터와 값 A가 모두 그대로 돌아온다",
+      "correct" : false,
+      "rationale" : "값 A는 파일에 남기기 전에 메모리에만 있었다. 파일에 없는 값은 읽어 올 수 없다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "마지막으로 디스크에 남긴 뒤에 쓴 데이터는 3번에서 함께 사라진다.",
+    "title" : "다시 켠 뒤에도 남는 주문",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "쇼핑몰 서버의 데이터 가운데, 데이터베이스 없이 Redis에만 두면 안 되는 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 다시 만들 수 없고 잃으면 큰일인 데이터는 데이터베이스에 둔다.\n상품 목록 사본이 사라진다: 원본에서 다시 가져온다.\n요청 횟수가 사라진다: 0부터 다시 센다.\n인기 순위가 사라진다: 주문 기록으로 다시 셈한다.\n주문 내역이 사라진다: 원본이 없다 → 누가 무엇을 샀는지 되찾을 길이 없다.\n그래서 주문 내역은 Redis에만 두면 안 된다.\n(개념편의 '직접 확인' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "한 사람이 1분 동안 보낸 요청 횟수",
+      "correct" : false,
+      "rationale" : "사라지면 다시 세면 된다. 잠깐 쓰고 버리는 값이라 메모리 저장소에 잘 맞는다.",
+      "matchText" : ""
+    }, {
+      "text" : "데이터베이스에서 복사한 상품 목록",
+      "correct" : false,
+      "rationale" : "사라져도 데이터베이스의 원본에서 다시 가져오면 된다. 캐시로 두기 좋은 데이터다.",
+      "matchText" : ""
+    }, {
+      "text" : "주문 기록으로 다시 셈하는 인기 순위",
+      "correct" : false,
+      "rationale" : "원래 기록이 있으면 다시 계산할 수 있다. 잃어도 큰일이 나지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "손님이 결제를 마친 주문 내역",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "잃으면 안 되는 원본은 데이터베이스가 맡는다.",
+    "title" : "메모리 저장소에만 두면 안 되는 것",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

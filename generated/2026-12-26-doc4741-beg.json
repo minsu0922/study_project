@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.101522800Z",
+  "domain" : "CLOUD_INFRA",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "firewall-port-access-security-group-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "앱은 8080, MySQL은 3306처럼 서버 한 대 안에서 어느 프로그램에 연결할지 가리키는 번호를 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 기기를 찾은 다음에는 그 안의 어느 프로그램인지 가려야 한다.\n접속이 서버에 닿는다: 이 서버에는 앱과 MySQL이 함께 돈다.\n접속에 8080이 적혀 있다: 앱의 출입구다 → 앱으로 간다.\n접속에 3306이 적혀 있다: MySQL의 출입구다 → MySQL로 간다.\n그래서 이 출입구 번호가 포트다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "보안 그룹",
+      "correct" : false,
+      "rationale" : "보안 그룹은 어떤 접속을 들일지 적어 둔 규칙 묶음이다. 번호를 보고 판단하는 쪽이다.",
+      "matchText" : ""
+    }, {
+      "text" : "IP 주소",
+      "correct" : false,
+      "rationale" : "IP 주소는 어느 기기인지 가리킨다. 단지의 주소이고, 그 안의 출입구 번호는 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "방화벽",
+      "correct" : false,
+      "rationale" : "방화벽은 접속을 들이거나 막는 장치다. 출입구 번호를 확인하는 경비원에 해당한다.",
+      "matchText" : ""
+    }, {
+      "text" : "포트",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **포트(port, 출입구 번호)** — 서버 한 대 안에서 어느 프로그램에 연결할지 가리키는 번호다.",
+    "title" : "서버 안의 어느 프로그램인지 가리키는 번호",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "보안 그룹에 아래 두 줄만 적혀 있다. 카페에서 접속한 낯선 사람이 시도했을 때 통과하는 것은? 카페 주소는 개발자 집 주소와 다르다.",
+    "exhibit" : "포트      출발지             판단\n8080      누구나             허용\n22        개발자 집 주소     허용",
+    "answer" : "",
+    "explanation" : "규칙: 포트와 출발지가 모두 맞는 줄이 있어야 통과한다.\n카페에서 8080으로 온다: 첫 줄은 출발지가 누구나다 → 통과한다.\n카페에서 22로 온다: 포트는 맞지만 출발지가 다르다 → 막힌다.\n카페에서 3306이나 6379로 온다: 맞는 줄이 없다 → 막힌다.\n그래서 통과하는 것은 8080번 포트로 온 접속뿐이다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "6379번 포트로 Redis 접속하기",
+      "correct" : false,
+      "rationale" : "6379번도 규칙에 없다. 적혀 있지 않은 포트는 모두 막힌다.",
+      "matchText" : ""
+    }, {
+      "text" : "8080번 포트로 앱에 접속하기",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "22번 포트로 SSH 접속하기",
+      "correct" : false,
+      "rationale" : "22번은 개발자 집 주소에서 온 접속만 들인다. 카페 주소는 규칙과 맞지 않아 막힌다.",
+      "matchText" : ""
+    }, {
+      "text" : "3306번 포트로 MySQL 접속하기",
+      "correct" : false,
+      "rationale" : "3306번은 규칙에 없다. 규칙에 없는 접속은 비밀번호를 넣어 볼 기회도 없이 막힌다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "이 프로젝트에 맞춘 규칙이라면 앱 포트 `8080`은 누구에게나, SSH 포트 `22`는 개발자 집 주소에서만 열고, `3306`과 `6379`는 적지 않는다.",
+    "title" : "규칙표로 가르는 통과와 차단",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "보안 그룹이 8080을 누구에게나 열어 두었다. 방화벽이 막지 못해 앱 코드가 직접 걸러야 하는 것은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 방화벽은 포트 번호와 출발지 주소만 보고, 담긴 내용은 보지 않는다.\n6379로 접속이 온다: 규칙에 없다 → 방화벽이 막는다.\n8080으로 정상 요청이 온다: 규칙에 있다 → 들인다.\n8080으로 나쁜 내용을 담은 요청이 온다: 포트만 보면 앞의 요청과 같다 → 역시 들인다.\n앱이 요청을 연다: 여기서 처음으로 내용을 살핀다.\n그래서 열어 둔 포트로 온 나쁜 내용은 앱 코드가 걸러야 한다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "규칙에 적지 않은 3306으로 들어온 접속",
+      "correct" : false,
+      "rationale" : "규칙에 없는 포트는 방화벽이 서버에 닿기 전에 막는다. 앱 코드까지 가지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "규칙에 적지 않은 6379로 들어온 접속",
+      "correct" : false,
+      "rationale" : "이것도 규칙에 없어 문 앞에서 막힌다. 방화벽이 할 수 있는 일이다.",
+      "matchText" : ""
+    }, {
+      "text" : "8080으로 들어온 요청에 담긴 나쁜 내용",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "22에 허용하지 않은 주소에서 온 접속",
+      "correct" : false,
+      "rationale" : "허용한 포트라도 출발지가 다르면 방화벽이 막는다. 앱이 볼 일이 없다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 막지 못하는 것 | 열어 둔 `8080`으로 들어온 요청이 나쁜 내용을 담았는지는 가리지 못한다. 그 검사는 앱 코드가 맡는다. |",
+    "title" : "방화벽이 막지 못하는 요청",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

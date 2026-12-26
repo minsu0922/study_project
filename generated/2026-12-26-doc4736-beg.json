@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.059644Z",
+  "domain" : "CLOUD_INFRA",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "config-separation-secrets-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "프로그램을 실행하는 컴퓨터가 DB_PASSWORD 같은 이름과 그 값을 짝지어 프로그램에 건네준다. 이렇게 건네는 값을 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 코드에는 이름만 적고, 값은 실행하는 컴퓨터가 건넨다.\n코드에 DB_PASSWORD라는 이름을 적는다: 값은 어디에도 없다.\n운영 서버에서 프로그램을 켠다: 컴퓨터가 이름과 값의 짝을 건넨다 → 출근할 때 받는 쪽지다.\n프로그램이 이름으로 값을 찾는다: 비밀번호를 얻어 DB에 접속한다.\n그래서 이렇게 건네는 값이 환경변수다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "비밀값",
+      "correct" : false,
+      "rationale" : "비밀값은 남이 알면 안 되는 값 자체를 가리킨다. 그 값을 건네는 방법의 이름은 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "커밋 기록",
+      "correct" : false,
+      "rationale" : "커밋 기록은 코드를 고친 흔적이 남는 곳이다. 프로그램에 값을 건네는 길이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "설정 분리",
+      "correct" : false,
+      "rationale" : "설정 분리는 값을 코드 밖으로 빼내는 방식 전체다. 건네는 값 하나하나를 부르는 말이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "환경변수",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **환경변수(environment variable, 실행 환경이 건네는 값)** — 프로그램을 실행하는 컴퓨터가 프로그램에 이름과 값의 짝으로 건네주는 값이다.",
+    "title" : "실행할 때 이름과 값의 짝으로 건네는 것",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "DB 비밀번호를 코드에 적어 저장소에 올렸다가, 다음 날 그 줄을 지우고 다시 올렸다. 그래도 이 비밀번호가 안전하지 않은 까닭은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 저장소는 고친 기록을 모두 남기므로, 지워도 옛 기록에 남는다.\n첫날 비밀번호가 든 코드를 올린다: 기록 하나가 남는다.\n다음 날 그 줄을 지워 올린다: 새 기록이 하나 더 쌓인다 → 첫날 기록은 그대로다.\n누군가 첫날 기록을 연다: 비밀번호가 그대로 보인다.\n비밀번호를 새것으로 바꾼다: 그 사람이 읽은 값은 쓸모가 없어진다.\n그래서 지난 기록에 남아 있는 것이 까닭이고, 비밀번호 자체를 바꿔야 안전하다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "저장소의 지난 기록을 열면 그대로 보이기 때문이다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "비밀번호를 지우면 DB가 옛 값으로 돌아가기 때문이다",
+      "correct" : false,
+      "rationale" : "코드를 고쳐도 DB의 비밀번호는 바뀌지 않는다. 그래서 새어 나간 값이 여전히 통한다.",
+      "matchText" : ""
+    }, {
+      "text" : "지운 줄은 다음 날 저절로 되살아나기 때문이다",
+      "correct" : false,
+      "rationale" : "지운 줄이 새 코드에 되살아나지는 않는다. 지우기 전의 기록이 따로 남아 있을 뿐이다.",
+      "matchText" : ""
+    }, {
+      "text" : "줄을 지우면 환경변수가 그 값을 화면에 찍기 때문이다",
+      "correct" : false,
+      "rationale" : "코드에서 줄을 지우는 일은 환경변수와 이어져 있지 않다. 새는 자리는 저장소의 기록이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "코드 저장소는 고친 기록을 모두 남기므로, 지우기 전 기록을 열면 비밀번호가 그대로 보인다.",
+    "title" : "코드에서 지운 비밀번호가 아직 위험한 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "코드에는 이름만 적고 비밀번호는 환경변수로 넣도록 바꿨다. 이 변경으로 막을 수 있게 된 일은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 설정 분리는 비밀값이 코드를 따라 퍼지는 길을 끊는다.\n코드에 DB_PASSWORD라는 이름만 둔다: 새 코드를 받아도 값은 보이지 않는다 → 막힌다.\n서버에 들어온 사람이 환경변수를 본다: 값은 서버에 있다 → 막지 못한다.\n전에 올린 기록을 연다: 그때 적은 값이 남아 있다 → 막지 못한다.\n그래서 막을 수 있게 된 것은 새로 올린 코드로 비밀번호가 퍼지는 일이다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "새로 올린 코드에서 비밀번호를 읽는 일",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "지난 기록을 열어 전에 올린 비밀번호를 읽는 일",
+      "correct" : false,
+      "rationale" : "이미 올라간 기록은 설정 분리가 지워 주지 않는다. 그 비밀번호는 새것으로 바꿔야 한다.",
+      "matchText" : ""
+    }, {
+      "text" : "서버에 접속한 사람이 환경변수를 들여다보는 일",
+      "correct" : false,
+      "rationale" : "서버에 들어올 수 있으면 환경변수도 볼 수 있다. 서버 접속 권한은 관리자가 따로 지킨다.",
+      "matchText" : ""
+    }, {
+      "text" : "비밀번호가 샜을 때 새 비밀번호로 바꾸는 일",
+      "correct" : false,
+      "rationale" : "값을 바꾸는 일은 사람이 직접 한다. 설정 분리는 값이 코드와 함께 퍼지지 않게 할 뿐이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 하는 일 | 코드를 복사하고 올려도 비밀값은 따라가지 않게 한다. |",
+    "title" : "설정 분리가 지켜 주는 것",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

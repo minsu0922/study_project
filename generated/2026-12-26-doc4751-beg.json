@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.163070100Z",
+  "domain" : "DS_ALGORITHM",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "recursion-call-stack-overflow-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "함수를 부를 때마다 \"누가 어디까지 하고 기다리는지\"를 한 칸씩 쌓고, 끝난 함수의 칸부터 치우는 곳을 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 안쪽 호출이 끝나야 바깥쪽이 이어 가므로, 기다리는 호출을 적어 둔다.\nahead(4)가 ahead(3)을 부른다: 4번의 자리를 한 칸 적어 둔다.\nahead(3)이 ahead(2)를 부른다: 그 위에 3번의 자리를 쌓는다.\n안쪽이 끝난다: 맨 위 칸을 치우고 바로 아래 함수가 이어 간다.\n그래서 기다리는 호출을 쌓아 두는 이곳이 호출 스택이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "재귀 호출",
+      "correct" : false,
+      "rationale" : "재귀 호출은 함수가 자기 자신을 다시 부르는 일이다. 쌓이는 원인이지 쌓아 두는 곳이 아니다.",
+      "matchText" : ""
+    }, {
+      "text" : "호출 스택",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "반복문",
+      "correct" : false,
+      "rationale" : "반복문은 같은 일을 되풀이하는 코드다. 되풀이할 때마다 기다리는 칸을 쌓지는 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "멈추는 조건",
+      "correct" : false,
+      "rationale" : "멈추는 조건은 더 부르지 않고 답을 돌려주게 하는 코드다. 맨 앞 손님의 \"0명\"에 해당한다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **호출 스택(call stack, 함수 호출을 쌓는 스택)** — 함수를 부를 때마다 \"누가 어디까지 하고 기다리는지\"를 한 칸씩 쌓아 두는 스택이다.",
+    "title" : "기다리는 호출을 쌓아 두는 곳",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "이 함수로 ahead(3)을 부르면 돌려받는 값은?",
+    "exhibit" : "int ahead(int position) {\n    if (position == 1) return 0;\n    return ahead(position - 1) + 1;\n}",
+    "answer" : "",
+    "explanation" : "규칙: 맨 안쪽 답 0에서 시작해, 돌아올 때마다 1을 더한다.\nahead(3)이 ahead(2)를, ahead(2)가 ahead(1)을 부른다: 세 칸이 쌓인다.\nahead(1)은 멈추는 조건에 닿는다: 0을 돌려준다.\nahead(2)는 0에 1을 더한다: 1을 돌려준다.\nahead(3)은 1에 1을 더한다: 2를 돌려준다.\n그래서 돌려받는 값은 2다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "2",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "1",
+      "correct" : false,
+      "rationale" : "ahead(2)의 답이다. ahead(3)은 이 답을 받아 1을 한 번 더 더한다.",
+      "matchText" : ""
+    }, {
+      "text" : "3",
+      "correct" : false,
+      "rationale" : "부른 횟수를 센 값이다. ahead(1)은 1을 더하지 않고 0을 돌려주므로 더하기는 두 번뿐이다.",
+      "matchText" : ""
+    }, {
+      "text" : "0",
+      "correct" : false,
+      "rationale" : "맨 안쪽 ahead(1)이 돌려주는 값이다. 돌아오는 길에 호출마다 1을 더해야 한다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "4. `ahead(2)`는 1, `ahead(3)`은 2, `ahead(4)`는 3을 돌려주며 위에서부터 한 칸씩 치워진다.",
+    "title" : "앞에 몇 명인지 묻는 함수의 답",
+    "questionKind" : "COMPARISON",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "ahead(4)가 ahead(3), ahead(2), ahead(1)까지 차례로 불렀다. 네 호출을 먼저 끝나는 것부터 배열하라.",
+    "exhibit" : "",
+    "answer" : "2|1|3|4",
+    "explanation" : "규칙: 나중에 부른 호출이 맨 위에 쌓이고, 맨 위부터 끝난다.\n네 칸이 쌓인다: 아래부터 4, 3, 2, 1이다.\nahead(1)이 0을 돌려주고 끝난다: 남은 칸은 4, 3, 2다.\nahead(2)가 1을 돌려주고 끝난다: 남은 칸은 4, 3이다.\nahead(3)과 ahead(4)가 차례로 끝난다: 칸이 모두 치워진다.\n그래서 1, 2, 3, 4 순서로 끝난다. 부른 순서와 거꾸로다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "ahead(2)",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "ahead(1)",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "ahead(3)",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "ahead(4)",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "`ahead(4)`는 가장 먼저 시작했지만 가장 나중에 끝난다.",
+    "title" : "재귀 호출이 끝나는 순서",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

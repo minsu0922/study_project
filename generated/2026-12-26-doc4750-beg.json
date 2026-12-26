@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.156556600Z",
+  "domain" : "BACKEND_FRAMEWORK",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "querydsl-compile-time-query-typos-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "QueryDSL이 엔티티마다 자동으로 만들어 주고, 엔티티의 칸 이름을 그대로 담은 클래스를 무엇이라 하는가?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 메뉴판을 보고 버튼을 만들어 두면, 없는 메뉴는 누를 수 없다.\n개발자가 엔티티 Member에 name 칸을 적는다: 메뉴판이다.\n빌드하면 QueryDSL이 QMember를 만든다: name 버튼이 생긴다.\n쿼리를 짜며 name을 고른다: 버튼이 있다 → 통과한다.\nnmae를 고르려 한다: 그런 버튼이 없다 → 컴파일에서 멈춘다.\n그래서 엔티티를 본떠 만든 이 클래스가 Q클래스다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "컴파일러",
+      "correct" : false,
+      "rationale" : "컴파일러는 코드를 검사하고 번역하는 도구다. 이 클래스에 없는 이름을 부르면 오류를 내는 쪽이다.",
+      "matchText" : ""
+    }, {
+      "text" : "엔티티",
+      "correct" : false,
+      "rationale" : "엔티티는 데이터베이스 표의 한 줄과 짝을 이룬 객체다. 개발자가 직접 쓰고, 도구가 이것을 읽어 본떠 만든다.",
+      "matchText" : ""
+    }, {
+      "text" : "Q클래스",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "리포지토리",
+      "correct" : false,
+      "rationale" : "리포지토리는 데이터를 꺼내고 넣는 층이다. 쿼리를 보내는 쪽이지 칸 이름을 담은 버튼판이 아니다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **Q클래스(Q-class, 엔티티를 본떠 만든 클래스)** — QueryDSL이 엔티티마다 자동으로 만들어 주는 클래스로, 엔티티의 칸 이름을 그대로 담는다.",
+    "title" : "엔티티의 칸을 그대로 담은 클래스",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "아래처럼 쿼리를 글자로 쓰면서 name을 nmae로 잘못 쳤는데 컴파일은 그대로 통과했다. 까닭은?",
+    "exhibit" : "em.createQuery(\"select m from Member m where m.nmae = :name\");",
+    "answer" : "",
+    "explanation" : "규칙: 자바는 따옴표 안의 글자를 읽지 않고 글자인지만 확인한다.\n컴파일러가 이 줄을 본다: createQuery에 글자를 넘긴다 → 문제가 없다.\n글자 속 nmae를 본다: 살피지 않는다 → 그대로 통과한다.\n앱이 이 쿼리를 실제로 부른다: 그런 칸이 없다 → 여기서 오류가 난다.\nQueryDSL로 짰다면: member.nmae가 자바 코드라 컴파일에서 멈춘다.\n그래서 쿼리가 따옴표 안의 글자라는 것이 까닭이다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "자바가 오타를 알아서 name으로 고쳐 준다",
+      "correct" : false,
+      "rationale" : "고쳐 주지 않는다. 오타는 그대로 남아 이 쿼리를 실행할 때 오류로 드러난다.",
+      "matchText" : ""
+    }, {
+      "text" : "회원 표에 nmae라는 칸이 실제로 들어 있다",
+      "correct" : false,
+      "rationale" : "그런 칸은 없다. 그래서 실행하면 오류가 난다. 컴파일할 때는 표를 확인하지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "자바에게 쿼리는 따옴표 안의 글자일 뿐이다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "컴파일은 이름이 틀려도 언제나 통과시킨다",
+      "correct" : false,
+      "rationale" : "자바 코드의 이름이 틀리면 컴파일에서 멈춘다. 이 오타는 코드가 아니라 글자 속에 있어서 지나갔다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "칸 이름 `name`을 `nmae`로 잘못 쳐도 자바는 글자 속까지 살피지 않아 컴파일을 그대로 통과한다.",
+    "title" : "글자로 쓴 쿼리의 오타가 통과하는 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "쿼리를 QueryDSL로 짜서 컴파일까지 통과했다. 그래도 남아 있을 수 있는 잘못은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 컴파일은 이름과 자료의 종류를 볼 뿐, 하려던 뜻은 모른다.\nnmae를 부른다: Q클래스에 없다 → 걸린다.\n숫자 칸에 글자를 견준다: 종류가 다르다 → 걸린다.\n\"이전\"을 써야 할 자리에 \"이후\"를 쓴다: 이름도 종류도 맞다 → 통과한다.\n테스트를 돌린다: 최근 회원이 나온다 → 여기서 잘못을 안다.\n그래서 조건을 거꾸로 쓴 잘못은 남는다.\n(개념편의 '역할과 한계' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "회원의 name 칸을 nmae로 잘못 적어 둔 코드",
+      "correct" : false,
+      "rationale" : "Q클래스에 nmae가 없으니 컴파일이 멈춘다. QueryDSL이 가장 잘 잡는 잘못이다.",
+      "matchText" : ""
+    }, {
+      "text" : "가입일이 오래된 회원 대신 최근 회원을 찾는 조건",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "Q클래스에 없는 이름으로 칸을 부르는 코드",
+      "correct" : false,
+      "rationale" : "없는 칸은 컴파일에서 바로 걸린다. 여기까지 왔다면 이름은 모두 맞다.",
+      "matchText" : ""
+    }, {
+      "text" : "나이처럼 숫자를 담는 칸에 글자를 견주는 코드",
+      "correct" : false,
+      "rationale" : "자료의 종류가 맞지 않는 비교도 컴파일에서 걸린다. 통과한 코드에는 남지 않는다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "| 하지 않는 일 | 조건을 거꾸로 쓴 쿼리처럼 문법은 맞고 뜻이 틀린 쿼리는 잡지 못한다. 그런 잘못은 테스트가 잡는다. |",
+    "title" : "QueryDSL로 짜도 남는 잘못",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}

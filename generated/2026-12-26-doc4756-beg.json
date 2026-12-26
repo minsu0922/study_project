@@ -1,0 +1,107 @@
+{
+  "formatVersion" : 1,
+  "note" : "Claude Code 대화에서 직접 쓴 문제 초안입니다(API 배치 아님). 로컬 앱이 기동할 때 검수 대기함으로 흡수합니다. AI 문제 검수는 돌리지 않았습니다.",
+  "date" : "2026-12-26",
+  "generatedAt" : "2026-12-26T04:48:08.200082Z",
+  "domain" : "BACKEND_FRAMEWORK",
+  "difficulty" : "BEGINNER",
+  "type" : "MULTIPLE_CHOICE",
+  "model" : "claude-opus-5-6",
+  "documentSlug" : "why-constructor-injection-in-spring-concept",
+  "problems" : [ {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "객체가 일하는 데 필요한 다른 객체를 생성자의 입력으로 받아, 받지 않으면 아예 만들어지지 않게 하는 방식은?",
+    "exhibit" : "",
+    "answer" : "",
+    "explanation" : "규칙: 가방을 받아야만 차에 오르게 하면, 빈손으로 나가는 기사가 없다.\n회사가 공구 가방을 챙긴다: 스프링이 리포지토리를 만든다.\n기사에게 가방을 쥐여 주고 차에 태운다: 리포지토리를 넣어 서비스를 만든다.\n가방이 없다: 차에 오르지 못한다 → 서비스가 만들어지지 않고 앱이 뜰 때 알린다.\n그래서 만들 때 생성자로 받는 이 방식이 생성자 주입이다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "생성자 주입",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "계층 구조",
+      "correct" : false,
+      "rationale" : "계층 구조는 코드를 컨트롤러·서비스·리포지토리로 나누는 방식이다. 객체를 어떻게 건네받는지는 정하지 않는다.",
+      "matchText" : ""
+    }, {
+      "text" : "빈",
+      "correct" : false,
+      "rationale" : "빈은 스프링이 만들어 보관하다가 건네주는 객체다. 건네받는 방식이 아니라 건네지는 물건이다.",
+      "matchText" : ""
+    }, {
+      "text" : "필드 주입",
+      "correct" : false,
+      "rationale" : "필드 주입은 객체를 먼저 만든 뒤에 스프링이 칸에 꽂아 준다. 스프링 없이 만들면 빈 채로 남는다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "- **생성자 주입(constructor injection, 만들 때 건네주기)** — 필요한 객체를 생성자의 입력으로 받는 의존성 주입 방식이다.",
+    "title" : "만들 때 건네받는 방식",
+    "questionKind" : "JUDGMENT",
+    "skipReason" : ""
+  }, {
+    "type" : "ORDERING",
+    "question" : "주문 컨트롤러는 주문 서비스를, 주문 서비스는 주문 리포지토리를 생성자로 받는다. 앱이 뜰 때 스프링이 하는 일을 순서대로 배열하라.",
+    "exhibit" : "",
+    "answer" : "3|4|1|2",
+    "explanation" : "규칙: 받을 것이 먼저 만들어져 있어야 그것을 받는 객체를 만든다.\n생성자를 읽는다: 컨트롤러는 서비스를, 서비스는 리포지토리를 받는다.\n리포지토리를 본다: 받을 것이 없다 → 먼저 만든다.\n서비스를 본다: 리포지토리가 준비됐다 → 넣어서 만든다.\n컨트롤러를 본다: 서비스가 준비됐다 → 넣어서 만든다.\n그래서 읽기, 리포지토리, 서비스, 컨트롤러 순서다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "리포지토리를 넣어 주문 서비스를 만든다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "서비스를 넣어 주문 컨트롤러를 만든다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "표시가 붙은 클래스를 찾아 생성자가 받는 것을 읽는다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "받을 것이 없는 주문 리포지토리를 만든다",
+      "correct" : false,
+      "rationale" : "",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "4. 스프링이 만든 리포지토리를 서비스 생성자에 넣어 서비스를 만들고, 같은 방식으로 컨트롤러까지 만든다.",
+    "title" : "스프링이 객체를 만드는 순서",
+    "questionKind" : "SEQUENCE",
+    "skipReason" : ""
+  }, {
+    "type" : "MULTIPLE_CHOICE",
+    "question" : "주문 서비스를 테스트하려고 진짜 데이터베이스 대신 가짜 리포지토리를 쓰려 한다. 서비스가 아래처럼 되어 있어 서비스 코드를 고치지 않고는 바꿀 수 없다. 까닭은?",
+    "exhibit" : "class OrderService {\n    private final OrderRepository repo;\n    OrderService() { this.repo = new OrderRepository(); }\n}",
+    "answer" : "",
+    "explanation" : "규칙: 안에서 만들면 박히고, 밖에서 받으면 건네는 쪽이 고른다.\nnew OrderService()를 부른다: 안에서 진짜 리포지토리를 만든다 → 끼어들 틈이 없다.\n생성자를 OrderService(OrderRepository repo)로 바꾼다: 밖에서 받을 자리가 생긴다.\n테스트에서 가짜를 넣어 만든다: 서비스 코드는 그대로다 → 가짜로 돈다.\n그래서 서비스가 리포지토리를 직접 만드는 것이 까닭이다.\n(개념편의 '필요한 이유' 절을 다시 읽어 보라)",
+    "choices" : [ {
+      "text" : "서비스에 @Service 표시를 붙이지 않았다",
+      "correct" : false,
+      "rationale" : "표시는 스프링이 찾을 때 쓴다. 붙여도 안에서 new로 만드는 줄은 그대로 남는다.",
+      "matchText" : ""
+    }, {
+      "text" : "서비스가 쓸 리포지토리를 안에서 직접 만든다",
+      "correct" : true,
+      "rationale" : "",
+      "matchText" : ""
+    }, {
+      "text" : "리포지토리가 데이터베이스에 연결되지 않았다",
+      "correct" : false,
+      "rationale" : "연결되고 말고의 문제가 아니다. 연결할 필요가 없는 가짜를 넣을 자리가 없다.",
+      "matchText" : ""
+    }, {
+      "text" : "리포지토리를 담는 칸을 final로 묶어 두었다",
+      "correct" : false,
+      "rationale" : "final이어도 생성자로 받으면 가짜를 넣을 수 있다. 막힌 까닭은 밖에서 받지 않기 때문이다.",
+      "matchText" : ""
+    } ],
+    "sourceQuote" : "서비스가 리포지토리를 `new`로 직접 만들면, 서비스 코드 안에 그 리포지토리가 박혀 버린다.",
+    "title" : "가짜 리포지토리로 바꿔 끼우지 못하는 까닭",
+    "questionKind" : "CAUSE",
+    "skipReason" : ""
+  } ],
+  "shortfallReasons" : null,
+  "reviewFindings" : null
+}
