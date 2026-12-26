@@ -103,6 +103,9 @@ social:
 # 로그인 상태는 세션에 두지 않는다. 소셜 로그인이 제공자에 다녀오는 동안에만 쓴다.
 # shortcut: 세션이 이 서버의 메모리에 있다. 서버를 두 대 이상으로 늘리면 Redis로 옮긴다.
 server:
+  # 프록시가 넘긴 X-Forwarded-*로 이용자 IP와 https 여부를 바로잡는다(docs/35). 톰캣은 직접 붙은 상대가
+  # 사설 IP일 때만 이 헤더를 믿는다. framework로 바꾸면 누가 보낸 헤더든 믿어 요청 제한을 피할 수 있다.
+  forward-headers-strategy: native
   servlet:
     session:
       timeout: 10m
@@ -116,9 +119,6 @@ server:
 # capacity = 순간 버스트 허용량, refill-tokens/refill-period-seconds = 장기 평균 속도.
 ratelimit:
   enabled: true                  # 부하 테스트·디버깅 시 false로 임시 해제 가능
-  # X-Forwarded-For를 믿을 프록시 IP(쉼표로 구분). 비워 두면 그 헤더를 읽지 않고 접속한 IP로 센다.
-  # 프록시 뒤에 배포하면 반드시 채운다 — 비우면 모든 사용자가 프록시 IP 하나로 묶여 한도를 나눠 쓴다.
-  trusted-proxies: ${RATELIMIT_TRUSTED_PROXIES:}
   auth:                          # 로그인/회원가입/재발급 — IP당. 무차별 대입 방어가 목적
     capacity: 5
     refill-tokens: 5
