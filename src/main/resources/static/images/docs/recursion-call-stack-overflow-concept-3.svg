@@ -1,31 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 200" role="img" aria-label="함수를 부르면 쌓이고 끝나면 꺼낸다. main 한 칸에서 시작해 A와 B가 쌓여 세 칸이 되고, 맨 위 B가 빠져 A로 돌아간 뒤 A도 빠져 main만 남았다가 빈 더미가 된다"><defs><marker id="recursion-call-stack-overflow-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker><marker id="recursion-call-stack-overflow-concept-3-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="recursion-call-stack-overflow-concept-3-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="recursion-call-stack-overflow-concept-3-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="recursion-call-stack-overflow-concept-3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
-<circle cx="18" cy="16" r="9" class="cf-sc" fill="#4f46e5"/>
-<text x="18" y="20" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
-<path d="M12 40 V160 H92 V40" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="18" y="132" width="68" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
-<text x="52.0" y="146.4" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">main</text>
-<text x="52" y="184" text-anchor="middle" font-size="10.5" class="cf-ink" fill="#1b1a3a">main 호출</text>
-<circle cx="116" cy="16" r="9" class="cf-sc" fill="#4f46e5"/>
-<text x="116" y="20" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
-<path d="M110 40 V160 H190 V40" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="116" y="132" width="68" height="26" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
-<text x="150.0" y="146.4" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">main</text>
-<rect x="116" y="102" width="68" height="26" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
-<text x="150.0" y="116.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">A</text>
-<rect x="116" y="72" width="68" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
-<text x="150.0" y="86.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">B</text>
-<text x="150" y="184" text-anchor="middle" font-size="10.5" class="cf-ink" fill="#1b1a3a">A, B 호출</text>
-<circle cx="214" cy="16" r="9" class="cf-sc" fill="#4f46e5"/>
-<text x="214" y="20" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
-<path d="M208 40 V160 H288 V40" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="214" y="132" width="68" height="26" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
-<text x="248.0" y="146.4" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-ink" fill="#1b1a3a">main</text>
-<rect x="214" y="102" width="68" height="26" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
-<text x="248.0" y="116.5" text-anchor="middle" font-size="11.5" font-weight="700" class="cf-sc" fill="#4f46e5">A</text>
-<text x="248" y="184" text-anchor="middle" font-size="10.5" class="cf-ink" fill="#1b1a3a">B 끝 → A로</text>
-<circle cx="312" cy="16" r="9" class="cf-sc" fill="#4f46e5"/>
-<text x="312" y="20" text-anchor="middle" font-size="11" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
-<path d="M306 40 V160 H386 V40" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="346" y="140" text-anchor="middle" font-size="10.5" class="cf-mut" fill="#5a5975">빈 더미</text>
-<text x="346" y="184" text-anchor="middle" font-size="10.5" class="cf-ink" fill="#1b1a3a">모두 끝</text>
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 330" role="img" aria-label="호출 스택의 변화. ahead(4) 한 칸에서 시작해 ahead(3), ahead(2), ahead(1)이 위로 쌓여 네 칸이 된다. 그다음 0, 1, 2, 3을 돌려주며 맨 위 칸부터 치워져 비워진다"><defs><marker id="recursion-call-stack-overflow-concept-3-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-mut" fill="#5a5975"/></marker></defs>
+<rect x="4" y="4" width="392" height="158" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="22" text-anchor="start" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">부를 때: 위로 쌓인다</text>
+<path d="M12 140 L96 140" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="117" width="80" height="22" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="54" y="131.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">ahead(4)</text>
+<path d="M97 104 L108 104" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#recursion-call-stack-overflow-concept-3-amut)"/>
+<text x="54" y="155" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">1칸</text>
+<path d="M109 140 L193 140" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="111" y="117" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="151" y="131.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(4)</text>
+<rect x="111" y="92" width="80" height="22" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="151" y="106.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">ahead(3)</text>
+<path d="M194 104 L205 104" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#recursion-call-stack-overflow-concept-3-amut)"/>
+<text x="151" y="155" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">2칸</text>
+<path d="M206 140 L290 140" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="208" y="117" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="248" y="131.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(4)</text>
+<rect x="208" y="92" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="248" y="106.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(3)</text>
+<rect x="208" y="67" width="80" height="22" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="248" y="81.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">ahead(2)</text>
+<path d="M291 104 L302 104" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#recursion-call-stack-overflow-concept-3-amut)"/>
+<text x="248" y="155" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">3칸</text>
+<path d="M303 140 L387 140" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="305" y="117" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="345" y="131.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(4)</text>
+<rect x="305" y="92" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="345" y="106.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(3)</text>
+<rect x="305" y="67" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="345" y="81.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(2)</text>
+<rect x="305" y="42" width="80" height="22" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="345" y="56.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">ahead(1)</text>
+<text x="345" y="155" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">4칸</text>
+<rect x="4" y="167" width="392" height="158" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="14" y="185" text-anchor="start" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">끝날 때: 맨 위부터 치운다</text>
+<path d="M12 303 L96 303" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="280" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="54" y="294.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(4)</text>
+<rect x="14" y="255" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="54" y="269.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(3)</text>
+<rect x="14" y="230" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="54" y="244.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(2)</text>
+<rect x="14" y="205" width="80" height="22" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="54" y="219.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">0 돌려줌</text>
+<path d="M97 267 L108 267" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#recursion-call-stack-overflow-concept-3-amut)"/>
+<text x="54" y="318" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">3칸</text>
+<path d="M109 303 L193 303" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="111" y="280" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="151" y="294.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(4)</text>
+<rect x="111" y="255" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="151" y="269.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(3)</text>
+<rect x="111" y="230" width="80" height="22" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="151" y="244.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">1 돌려줌</text>
+<path d="M194 267 L205 267" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#recursion-call-stack-overflow-concept-3-amut)"/>
+<text x="151" y="318" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">2칸</text>
+<path d="M206 303 L290 303" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="208" y="280" width="80" height="22" rx="4" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="248" y="294.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">ahead(4)</text>
+<rect x="208" y="255" width="80" height="22" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="248" y="269.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">2 돌려줌</text>
+<path d="M291 267 L302 267" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#recursion-call-stack-overflow-concept-3-amut)"/>
+<text x="248" y="318" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">1칸</text>
+<path d="M303 303 L387 303" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="305" y="280" width="80" height="22" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="345" y="294.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">3 돌려줌</text>
+<text x="345" y="318" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">비었다</text>
 </svg>
