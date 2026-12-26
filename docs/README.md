@@ -13,7 +13,7 @@ CS(컴퓨터 과학) 개념을 정리해 두고 문제로 풀어 보는 학습 �
 |---|---|---|
 | 명세 | 01~07, 11, 16, 28, 35, GLOSSARY, WRITING_STYLE, PROJECT_SUMMARY | 코드와 늘 맞아야 한다. SR PR 안에서 함께 고친다 |
 | 기능 설계 | 08~10, 12, 14, 15, 17, 18, 20~27, 29, 30, 32~34 | 그 기능을 만들 때의 결정과 버린 안. 큰 변경 때만 고친다 |
-| 이력 | IMPROVEMENTS(~2026-12-07), INTERVIEW_SCRIPT, adr/ | 지난 일을 남긴다. 12-07 이후 이력은 SR Issue와 PR에 있다 |
+| 이력 | IMPROVEMENTS(~2026-12-07), INTERVIEW_SCRIPT, DEPLOY_LOG, adr/ | 지난 일을 남긴다. 12-07 이후 이력은 SR Issue와 PR에 있다 |
 
 SR 한 건은 이렇게 처리한다.
 
@@ -87,6 +87,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | [PROJECT_SUMMARY](PROJECT_SUMMARY.md) | 프로젝트 전체를 한 번에 훑는 요약 |
 | [IMPROVEMENTS](IMPROVEMENTS.md) | SR 이전(~2026-12-07) 개선 이력 — 발견/원인/조치/확인 네 칸, 시점 점검 결과도 여기에 |
 | [INTERVIEW_SCRIPT](INTERVIEW_SCRIPT.md) | 면접에서 말할 대본 — 주제별 문답 카드 |
+| [DEPLOY_LOG](DEPLOY_LOG.md) | 배포 준비 기록 — 단계마다 한 일, 버린 방법, 확인한 것 |
 
 > 💡 이 문서들만 보고도 프로젝트를 처음부터 다시 만들 수 있게 하는 걸 목표로 한다.
 > "무엇을(01~03)", "어떤 규칙으로(04)", "어떻게 나눠서(05)", "어떻게 잠그고(06)", "어떤 버전·설정으로(07)".
