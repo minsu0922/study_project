@@ -72,3 +72,4 @@ task*-*.png
 .env
 deploy/backups/
 deploy/deploys.log
+deploy/status/last-backup

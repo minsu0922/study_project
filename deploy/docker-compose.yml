@@ -18,6 +18,7 @@ services:
       DOMAIN: ${DOMAIN:?}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./status:/srv/status:ro   # backup.sh가 쓰는 마지막 백업 시각
       - caddy-data:/data          # 인증서. 지우면 다시 받는데 주간 발급 횟수에 한도가 있다
     depends_on: [app]
     mem_limit: 96m

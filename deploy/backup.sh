@@ -4,7 +4,7 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")"
-mkdir -p backups
+mkdir -p backups status
 
 # 같은 초에 두 번 뜨면(되돌리기 직전의 백업) 이름이 겹쳐 되돌릴 파일을 덮어쓴다
 base="backups/csquiz-$(date +%Y%m%d-%H%M%S)"
@@ -19,4 +19,6 @@ gunzip -c "$file.tmp" | tail -n 1 | grep -q 'Dump completed' || { rm -f "$file.t
 mv "$file.tmp" "$file"
 
 find backups -name 'csquiz-*.sql.gz' -mtime +6 -delete
+# 성공한 시각을 Caddy가 /backup-status로 내보낸다. 감시가 읽어 오래됐으면 메일을 보낸다(check-backup.sh)
+date +%s > status/last-backup.tmp && mv status/last-backup.tmp status/last-backup
 echo "$file"
