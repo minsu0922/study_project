@@ -44,6 +44,9 @@ IP만 고칠 뿐 HTTPS 여부는 그대로였고, 프록시 IP를 손으로 적�
 4. `docker compose up -d --wait`를 실행한다.
 5. `https://도메인`이 열리는지 본다. 인증서는 Caddy가 처음 뜰 때 받는다.
 
+앱은 `.env`의 `DOMAIN`으로 `SITE_URL=https://도메인`을 받는다(docker-compose.yml). 링크 미리보기의
+og:url·og:image가 이 주소로 만들어진다. 로컬처럼 비어 있으면 두 태그를 넣지 않는다.
+
 구글과 카카오에는 돌아올 주소를 `https://도메인/login/oauth2/code/google`, `https://도메인/login/oauth2/code/kakao`로 등록한다.
 
 이 순서로 띄우면 DB에는 표만 있고 문서와 문제는 없다. 다음 절에서 채운다.
