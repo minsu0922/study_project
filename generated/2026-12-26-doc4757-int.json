@@ -10,7 +10,7 @@
   "documentSlug" : "spring-layered-architecture-controller-service-repository-dto-entity-advanced",
   "problems" : [ {
     "type" : "MULTIPLE_CHOICE",
-    "question" : "주문 상세 응답 DTO의 반환 타입과 칸 선언이 아래와 같다. Member는 엔티티다. buyer 자리에서 응답으로 나가는 것은?",
+    "question" : "주문 상세 응답 DTO의 칸을 아래처럼 선언했다. Member는 엔티티다. buyer 자리에서 응답으로 나가는 것은?",
     "exhibit" : "public record OrderDetailResponse(Long orderId, int totalPrice, Member buyer) {}",
     "answer" : "",
     "explanation" : "규칙: 응답에 나가는 칸은 DTO가 칸마다 선언한 타입이 정한다.\norderId와 totalPrice를 적는다: 숫자 한 칸씩이다.\nbuyer를 만난다: Member 객체다 → 그 안으로 들어간다.\nMember의 칸을 적는다: 이름뿐 아니라 비밀번호와 탈퇴 여부도 읽을 수 있다 → 모두 적는다.\n그래서 Member의 읽을 수 있는 칸이 전부 나간다.\n(심화편의 '반환 객체가 JSON으로 바뀌며 칸을 따라 내려가는 길' 절을 다시 읽어 보라)",

@@ -41,7 +41,7 @@
     "skipReason" : ""
   }, {
     "type" : "MULTIPLE_CHOICE",
-    "question" : "학생이 n명일 때 아래 코드가 shake를 부르는 횟수는 어떤 꼴로 느는가?",
+    "question" : "학생이 n명일 때 이 코드가 shake를 부르는 횟수는 어떤 꼴로 느는가?",
     "exhibit" : "for (Student a : students)\n    for (Student b : students)\n        shake(a, b);",
     "answer" : "",
     "explanation" : "규칙: 겹친 반복문은 바깥 횟수와 안쪽 횟수를 곱한다.\n학생이 10명이다: 바깥 10번, 그때마다 안쪽 10번 → 100번이다.\n학생이 20명이다: 20 × 20 → 400번이다.\n인원이 2배가 되었다: 횟수는 4배가 되었다 → 제곱 꼴이다.\n그래서 이 코드의 일의 양은 O(n²)이다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",

@@ -41,7 +41,7 @@
     "skipReason" : ""
   }, {
     "type" : "MULTIPLE_CHOICE",
-    "question" : "로그 문턱을 WARN으로 올렸다. 서버가 아래 네 줄을 만들었을 때, 파일에 남는 줄 수는?",
+    "question" : "로그 문턱을 WARN으로 올렸다. 서버가 이 네 줄을 만들었을 때, 파일에 남는 줄 수는?",
     "exhibit" : "INFO   주문을 받았다\nDEBUG  장바구니에 담긴 상품은 3개다\nWARN   결제 응답이 평소보다 늦다\nERROR  결제에 실패했다",
     "answer" : "",
     "explanation" : "규칙: 문턱과 같거나 더 무거운 줄만 남는다.\nINFO 줄을 견준다: WARN보다 가볍다 → 버린다.\nDEBUG 줄을 견준다: INFO보다도 가볍다 → 버린다.\nWARN 줄을 견준다: 문턱과 같다 → 남긴다.\nERROR 줄을 견준다: 문턱보다 무겁다 → 남긴다.\n그래서 남는 것은 WARN과 ERROR 두 줄이다.\n(개념편의 '동작 원리' 절을 다시 읽어 보라)",

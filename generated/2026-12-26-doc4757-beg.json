@@ -196,7 +196,7 @@
     "skipReason" : ""
   }, {
     "type" : "MULTIPLE_CHOICE",
-    "question" : "「내 정보」 화면은 이름과 이메일만 보여 준다. 그런데 응답을 열어 보니 암호화된 비밀번호까지 들어 있다. 컨트롤러 코드가 아래와 같을 때 까닭은?",
+    "question" : "「내 정보」 화면은 이름과 이메일만 보여 준다. 그런데 응답을 열어 보니 암호화된 비밀번호까지 들어 있다. 컨트롤러 코드가 이렇게 생겼을 때 까닭은?",
     "exhibit" : "@GetMapping(\"/members/{id}\")\npublic Member myInfo(@PathVariable Long id) {\n    return memberRepository.findById(id).orElseThrow();\n}",
     "answer" : "",
     "explanation" : "규칙: 스프링은 돌려준 객체의 읽을 수 있는 칸을 모두 옮겨 적는다.\nfindById가 회원 줄을 꺼낸다: 엔티티에 비밀번호까지 다섯 칸이 있다.\n컨트롤러가 엔티티를 그대로 돌려준다: 칸을 고르는 자리가 없다.\n스프링이 칸을 글자로 옮긴다: 비밀번호 칸도 옮긴다 → 응답에 실린다.\n이름과 이메일만 가진 DTO로 옮겼다면: 옮겨 적을 비밀번호 칸이 없다.\n그래서 엔티티를 그대로 돌려준 것이 까닭이다.\n(입문편의 '엔티티가 DTO로 바뀌는 자리' 절을 다시 읽어 보라)",
