@@ -51,17 +51,16 @@ class BatchOptionsModelTest {
     }
 
     @Test
-    @DisplayName("application.yml에는 독자 점검이 꺼진 채로 들어 있다")
-    void readerCheckOffInApplicationYml() throws Exception {
+    @DisplayName("application.yml에는 독자 점검이 켜진 채로 들어 있다")
+    void readerCheckOnInApplicationYml() throws Exception {
         Map<String, Object> generation = BatchOptions.readGenerationConfig();
-        assertThat(generation).containsEntry("reader-check-enabled", false);
+        assertThat(BatchOptions.readerCheckEnabled(generation)).isTrue();
     }
 
     @Test
-    @DisplayName("application.yml에는 교정 교열이 꺼진 채로 들어 있다")
-    void polishOffInApplicationYml() throws Exception {
+    @DisplayName("application.yml에는 교정 교열이 켜진 채로 들어 있다")
+    void polishOnInApplicationYml() throws Exception {
         Map<String, Object> generation = BatchOptions.readGenerationConfig();
-        assertThat(generation).containsEntry("polish-enabled", false);
-        assertThat(BatchOptions.polishEnabled(generation)).isFalse();
+        assertThat(BatchOptions.polishEnabled(generation)).isTrue();
     }
 }
