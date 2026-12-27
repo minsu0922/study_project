@@ -11,7 +11,7 @@ CS(컴퓨터 과학) 개념을 정리해 두고 문제로 풀어 보는 학습 �
 
 | 구분 | 문서 | 언제 고치나 |
 |---|---|---|
-| 명세 | 01~07, 11, 16, 28, 35, 38, GLOSSARY, WRITING_STYLE, PROJECT_SUMMARY | 코드와 늘 맞아야 한다. SR PR 안에서 함께 고친다 |
+| 명세 | 01~07, 11, 16, 28, 35, 38~41, GLOSSARY, WRITING_STYLE, PROJECT_SUMMARY | 코드와 늘 맞아야 한다. SR PR 안에서 함께 고친다 |
 | 기능 설계 | 08~10, 12, 14, 15, 17, 18, 20~27, 29, 30, 32~34 | 그 기능을 만들 때의 결정과 버린 안. 큰 변경 때만 고친다 |
 | 이력 | IMPROVEMENTS(~2026-12-07), INTERVIEW_SCRIPT, DEPLOY_LOG, adr/ | 지난 일을 남긴다. 12-07 이후 이력은 SR Issue와 PR에 있다 |
 
@@ -37,7 +37,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | `screens/` | 화면 구성, 메뉴, 디자인 |
 | `ai-content/` | 문서와 문제를 만들고 검수하고 공개하는 흐름 |
 
-- 번호는 폴더와 상관없이 하나로 이어 쓴다. 다음 번호는 39이다.
+- 번호는 폴더와 상관없이 하나로 이어 쓴다. 다음 번호는 42이다.
 - 한 번 쓴 번호는 바꾸지 않는다. 코드 주석이 `docs/14`처럼 번호로 문서를 가리킨다.
 - 두 폴더에 걸치면 그 문서를 고칠 일이 더 자주 생기는 쪽에 둔다.
 
@@ -80,6 +80,9 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | [36-interview-cards](learning/36-interview-cards.md) | 면접 질문 카드 — 심화편 「### Q.」 절을 카드로 넘기며 스스로 채점, 몰랐던 카드는 복습으로 |
 | [37-timed-exam](learning/37-timed-exam.md) | 실전 모의고사 — 20문제 15분, 푸는 동안 채점 안 함, 제출하면 한꺼번에 채점과 분야별 맞힌 수 |
 | [38-feature-map](common/38-feature-map.md) | 기능 지도 — dev-notes 공통 모듈로 뺀 기능과 원본 패키지, 이 프로젝트에만 쓰는 기능 |
+| [39-overview](common/39-overview.md) | **프로젝트 한눈에 보기** — 시스템 구성도와 기능 지도 그림 두 장, 기술 스택 |
+| [40-core-flows](common/40-core-flows.md) | 핵심 흐름 넷 — 학습·로그인·콘텐츠 생성·배포를 그림과 규칙 표로 |
+| [41-operations](common/41-operations.md) | **운영 정보** — 환경·계정·DB·비밀값 자리·설정 스위치·예약 작업·자주 하는 작업 (값은 적지 않는다) |
 | [GLOSSARY](GLOSSARY.md) | **용어집** — 이 저장소에서 쓰는 말과 쓰지 않는 말 (빠진 값 채우기·들여오기·현황 파일…) |
 | [adr/](adr/README.md) | 기술 결정 기록 (Architecture Decision Records) |
 
@@ -144,7 +147,8 @@ MVP가 돌아간 다음, 아래를 하나씩 붙이면서 그때마다 "왜 지�
 
 ## 어디를 먼저 읽나
 
-- **처음 보는 사람**: 루트 [README](../README.md) → [PROJECT_SUMMARY](PROJECT_SUMMARY.md)
+- **처음 보는 사람**: [39-overview](common/39-overview.md) → [40-core-flows](common/40-core-flows.md) → [PROJECT_SUMMARY](PROJECT_SUMMARY.md)
+- **운영하러 온 사람**: [41-operations](common/41-operations.md) → [35-deployment](common/35-deployment.md)
 - **코드를 고치러 온 사람**: [05-package-structure](common/05-package-structure.md) →
   [04-response-format](common/04-response-format.md) → [03-api-spec](common/03-api-spec.md)
 - **AI 파이프라인을 돌리러 온 사람**: [16-llm-pipeline-operations](ai-content/16-llm-pipeline-operations.md) 한 편이면 된다
