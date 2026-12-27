@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.transaction.annotation.Transactional;
 import project.study.study_project.TestDomains;
 import project.study.study_project.document.dto.AdminDocumentRequest;
@@ -168,6 +169,20 @@ class DocumentReadIntegrationTest {
         assertThat(documentService.getDocuments(null, List.of(beginner), null, org.springframework.data.domain.PageRequest.of(0, 20))
                 .content()).extracting(project.study.study_project.document.dto.DocumentListItem::edition)
                 .containsExactlyInAnyOrder("입문편", "개념편");
+    }
+
+    /**
+     * 위 무효화 테스트는 비동기 쓰기가 경쟁에서 질 때만 깨져 CI에서 가끔만 드러났다(SR #353).
+     * 원인인 설정 자체를 본다. 라이브러리가 칸 이름을 바꾸면 여기서 깨지니 그때 새 이름을 찾는다.
+     */
+    @Test
+    @DisplayName("캐시 저장·무효화는 Redis 명령이 끝날 때까지 기다린다")
+    void cacheWritesAreImmediate() {
+        Object writer = ReflectionTestUtils.getField(
+                cacheManager.getCache(DocumentCacheConfig.DOCUMENT_CACHE), "cacheWriter");
+        assertThat(ReflectionTestUtils.getField(writer, "asynchronousWrites"))
+                .as("비동기면 고친 직후 읽을 때 옛 본문이 나올 수 있다")
+                .isEqualTo(false);
     }
 
     /* ── 도우미 ─────────────────────────────────────────────── */
