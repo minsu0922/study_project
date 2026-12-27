@@ -1,13 +1,10 @@
 package project.study.study_project.document.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.springframework.boot.cache.autoconfigure.RedisCacheManagerBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.cache.RedisCacheConfiguration;
-import org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer;
+import org.springframework.data.redis.serializer.JacksonJsonRedisSerializer;
 import org.springframework.data.redis.serializer.RedisSerializationContext;
 import project.study.study_project.document.dto.DocumentDetailResponse;
 
@@ -30,7 +27,7 @@ import java.time.Duration;
  *
  * <p><b>직렬화</b>: 값 타입을 {@link DocumentDetailResponse}로 못박은 직렬화기를 쓴다 — 제네릭
  * 직렬화기의 기본 타입정보(@class) 방식은 record(final 클래스)에서 타입 표기가 빠져 역직렬화가
- * LinkedHashMap으로 깨지는 함정이 있다. LocalDateTime 때문에 JavaTimeModule 등록 필수.
+ * LinkedHashMap으로 깨지는 함정이 있다. Jackson 3은 LocalDateTime을 기본으로 ISO 문자열로 쓴다.
  */
 @Configuration
 public class DocumentCacheConfig {
@@ -39,14 +36,10 @@ public class DocumentCacheConfig {
 
     @Bean
     public RedisCacheManagerBuilderCustomizer documentCacheCustomizer() {
-        ObjectMapper om = new ObjectMapper()
-                .registerModule(new JavaTimeModule())                       // LocalDateTime 직렬화
-                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);   // 배열 대신 ISO 문자열로
-
         RedisCacheConfiguration documentCache = RedisCacheConfiguration.defaultCacheConfig()
                 .entryTtl(Duration.ofMinutes(10))
                 .serializeValuesWith(RedisSerializationContext.SerializationPair.fromSerializer(
-                        new Jackson2JsonRedisSerializer<>(om, DocumentDetailResponse.class)));
+                        new JacksonJsonRedisSerializer<>(DocumentDetailResponse.class)));
 
         return builder -> builder.withCacheConfiguration(DOCUMENT_CACHE, documentCache);
     }

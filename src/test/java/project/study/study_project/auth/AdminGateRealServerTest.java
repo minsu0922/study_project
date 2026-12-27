@@ -4,11 +4,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.resttestclient.TestRestTemplate;
-import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.test.web.servlet.client.EntityExchangeResult;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -36,11 +36,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = "ratelimit.enabled=false")
-@AutoConfigureTestRestTemplate
+@AutoConfigureRestTestClient
 class AdminGateRealServerTest {
 
     @Autowired
-    private TestRestTemplate restTemplate;
+    private RestTestClient client;
+
+    private EntityExchangeResult<String> get(String path) {
+        return client.get().uri(path).exchange().expectBody(String.class).returnResult();
+    }
 
     /**
      * 이 테스트가 지키는 것은 상태 코드만이 아니다. <b>본문이 비어 있어야</b> 한다 —
@@ -50,12 +54,12 @@ class AdminGateRealServerTest {
     @Test
     @DisplayName("출입증 없이 관리 화면을 열면 진짜 서버에서도 404이고 본문이 비어 있다")
     void hidesAdminPageOnARealServer() {
-        ResponseEntity<String> response = restTemplate.getForEntity("/admin/index.html", String.class);
+        EntityExchangeResult<String> response = get("/admin/index.html");
 
-        assertThat(response.getStatusCode())
+        assertThat(response.getStatus())
                 .as("401이면 '여기 뭔가 있다'를 알려 주는 셈이다 — 감추기로 한 결정이 무효가 된다")
                 .isEqualTo(HttpStatus.NOT_FOUND);
-        assertThat(response.getBody())
+        assertThat(response.getResponseBody())
                 .as("문구를 남기면 그 자체가 단서다. 브라우저 기본 404 화면이 나가야 한다")
                 .isNull();
     }
@@ -67,16 +71,16 @@ class AdminGateRealServerTest {
     @Test
     @DisplayName("응답이 우리 공통 JSON 봉투가 아니다 — 에러 처리기로 다시 들어가지 않았다는 증거")
     void doesNotFallIntoTheJsonErrorHandler() {
-        ResponseEntity<String> response = restTemplate.getForEntity("/admin/", String.class);
+        EntityExchangeResult<String> response = get("/admin/");
 
-        assertThat(response.getHeaders().getContentType())
+        assertThat(response.getResponseHeaders().getContentType())
                 .as("APPLICATION_JSON이면 /error로 재진입해 엔트리포인트가 응답을 만든 것이다")
                 .isNotEqualTo(MediaType.APPLICATION_JSON);
 
         // 본문은 지금 null이다(비운 응답). 그래도 null 자체를 단언하지는 않는다 —
         // 이 테스트가 지키려는 것은 "비어 있음"이 아니라 "에러 코드가 새지 않음"이고,
         // 앞 테스트가 이미 비어 있음을 본다. 빈 문자열로 바꿔 두 경우를 함께 통과시킨다.
-        String body = response.getBody() == null ? "" : response.getBody();
+        String body = response.getResponseBody() == null ? "" : response.getResponseBody();
         assertThat(body).doesNotContain("AUTH_003");
     }
 
@@ -87,7 +91,7 @@ class AdminGateRealServerTest {
     @Test
     @DisplayName("공개 화면은 진짜 서버에서도 그대로 열린다")
     void keepsPublicPagesOpenOnARealServer() {
-        assertThat(restTemplate.getForEntity("/login.html", String.class).getStatusCode())
+        assertThat(get("/login.html").getStatus())
                 .isEqualTo(HttpStatus.OK);
     }
 }
