@@ -13,6 +13,7 @@ import org.springframework.cache.interceptor.CacheErrorHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.cache.RedisCacheManager;
+import org.springframework.data.redis.cache.RedisCacheWriter;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 
 import java.time.Duration;
@@ -51,10 +52,16 @@ public class CacheConfig implements CachingConfigurer {
                 .build());
     }
 
+    /**
+     * Spring Data Redis 4는 Lettuce에서 캐시 저장·무효화를 기본으로 비동기로 보낸다.
+     * 그러면 문서를 고친 직후 읽을 때 옛 본문이 나올 수 있고, 실패해도 errorHandler에 오지 않는다.
+     * immediateWrites로 명령이 끝날 때까지 기다린다.
+     */
     @Bean
     public RedisCacheManager cacheManager(RedisConnectionFactory connectionFactory,
                                           ObjectProvider<RedisCacheManagerBuilderCustomizer> customizers) {
-        RedisCacheManager.RedisCacheManagerBuilder builder = RedisCacheManager.builder(connectionFactory);
+        RedisCacheManager.RedisCacheManagerBuilder builder = RedisCacheManager.builder(
+                RedisCacheWriter.create(connectionFactory, writer -> writer.immediateWrites()));
         customizers.orderedStream().forEach(customizer -> customizer.customize(builder));
         return builder.build();
     }
