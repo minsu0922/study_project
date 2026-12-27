@@ -1,6 +1,6 @@
 package project.study.study_project.llm.support;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.llm.dto.TopicQueueFile;
 import project.study.study_project.llm.dto.TopicUsageFile;

@@ -1,7 +1,7 @@
 package project.study.study_project.llm.cli;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import project.study.study_project.llm.client.ClaudeDocumentFactChecker;
@@ -150,7 +150,7 @@ class ReviewEvalCliTest {
     @Test
     @DisplayName("표본 파일의 모든 오류가 지금 문서에 그대로 심기고, 원래 있던 오류 인용도 문서에 있다")
     void realSamplesStillApply() throws Exception {
-        ObjectMapper mapper = new ObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        ObjectMapper mapper = JsonMappers.LENIENT;
         SampleFile file = mapper.readValue(Path.of("eval-samples/fact-check.json").toFile(), SampleFile.class);
 
         assertThat(file.samples()).isNotEmpty();

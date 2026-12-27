@@ -1,7 +1,7 @@
 package project.study.study_project.llm.cli;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import project.study.study_project.global.common.Difficulty;
@@ -126,7 +126,7 @@ class ProblemReviewEvalCliTest {
     @Test
     @DisplayName("표본 파일의 모든 묶음이 지금 파일들로 준비된다 — 문제 파일이 바뀌면 여기서 먼저 깨진다")
     void realSamplesPrepare() throws Exception {
-        ObjectMapper mapper = new ObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        ObjectMapper mapper = JsonMappers.LENIENT;
         SampleFile file = mapper.readValue(Path.of("eval-samples/problem-review.json").toFile(), SampleFile.class);
 
         assertThat(file.groups()).isNotEmpty();

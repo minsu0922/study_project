@@ -1,6 +1,7 @@
 package project.study.study_project.llm;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -77,7 +78,7 @@ class CodeProblemWiringTest {
                 null, List.of(item("1"), item("2")))
                 .withCode("코드 문제 배선 테스트", parts);
         Path file = tempDir.resolve("2099-01-04-code-beg.json");
-        new ObjectMapper().writeValue(file.toFile(), batch);
+        JsonMappers.STRICT.writeValue(file.toFile(), batch);
         return file;
     }
 
@@ -145,7 +146,7 @@ class CodeProblemWiringTest {
         Path file = writeFile(List.of(
                 new CodeProblem.Part(0, CodeProblem.Kind.CODE_OUTPUT, "java", CODE_A, "1", 0, ""),
                 new CodeProblem.Part(1, CodeProblem.Kind.CODE_OUTPUT, "java", CODE_B, "2", 0, "")));
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = JsonMappers.STRICT;
         GeneratedBatchFile batch = mapper.readValue(file.toFile(), GeneratedBatchFile.class);
         mapper.writeValue(file.toFile(), batch.withReviewFindings(List.of(
                 new ProblemReview.Finding(0, ProblemReview.FindingType.RATIONALE_MISMATCH, "오답 이유가 실제와 다르다"),
@@ -169,7 +170,7 @@ class CodeProblemWiringTest {
         Path file = writeFile(List.of(
                 new CodeProblem.Part(0, CodeProblem.Kind.CODE_OUTPUT, "java", CODE_A, "1", 0, ""),
                 new CodeProblem.Part(1, CodeProblem.Kind.CODE_OUTPUT, "java", CODE_B, "2", 0, "")));
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = JsonMappers.STRICT;
         GeneratedBatchFile batch = mapper.readValue(file.toFile(), GeneratedBatchFile.class);
         mapper.writeValue(file.toFile(), batch.withReviewFindings(List.of(new ProblemReview.Finding(1,
                 ProblemReview.FindingType.EXPLANATION_MISMATCH, "해설이 코드에 없는 줄을 가리킵니다", "9행 — 코드는 5줄입니다"))));

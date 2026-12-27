@@ -1,6 +1,6 @@
 package project.study.study_project.llm.cli;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import project.study.study_project.llm.support.FileFormats;
 import project.study.study_project.llm.support.JsonMappers;
 import project.study.study_project.global.common.Difficulty;

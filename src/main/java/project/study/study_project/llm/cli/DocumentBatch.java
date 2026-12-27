@@ -1,5 +1,6 @@
 package project.study.study_project.llm.cli;
 
+import tools.jackson.core.JacksonException;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import project.study.study_project.global.common.DomainCode;
@@ -23,7 +24,7 @@ import project.study.study_project.llm.support.GenerationSchedule;
 import project.study.study_project.llm.support.TopicBrief;
 import project.study.study_project.llm.support.TopicQueue;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import project.study.study_project.llm.support.JsonMappers;
 
 import java.io.IOException;
@@ -731,7 +732,7 @@ final class DocumentBatch {
             Files.writeString(temp, FileFormats.toJson(MAPPER, FileFormats.Kind.DOCUMENTS, file));
             Files.move(temp, outFile, StandardCopyOption.REPLACE_EXISTING);
             return null;
-        } catch (IOException e) {
+        } catch (IOException | JacksonException e) {
             try {
                 Files.deleteIfExists(temp);
             } catch (IOException ignored) {

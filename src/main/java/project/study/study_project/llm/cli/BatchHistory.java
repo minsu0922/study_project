@@ -9,7 +9,7 @@ import project.study.study_project.llm.client.RejectionNote;
 import project.study.study_project.llm.dto.GeneratedBatchFile;
 import project.study.study_project.llm.dto.RejectionNotesFile;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import project.study.study_project.llm.support.JsonMappers;
 
 import java.nio.file.Files;

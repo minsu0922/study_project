@@ -1,7 +1,7 @@
 package project.study.study_project.llm.dto;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
+import tools.jackson.core.type.TypeReference;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import project.study.study_project.llm.client.GeneratedProblemItem;
@@ -51,7 +51,7 @@ class DraftAiFindingTest {
                  {"type":"AWKWARD_SENTENCE","message":"m","detail":"d"},
                  {"type":"QUESTION_REVEALS","message":"m","detail":null,"resolution":"영향 없음"}]""";
 
-        List<DraftAiFinding> read = new ObjectMapper().readValue(json, new TypeReference<>() {
+        List<DraftAiFinding> read = JsonMappers.STRICT.readValue(json, new TypeReference<>() {
         });
 
         assertThat(read).extracting(DraftAiFinding::type).containsExactly(FindingType.CHOICE_CUE_LEAK,

@@ -1,6 +1,7 @@
 package project.study.study_project.admin.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import project.study.study_project.llm.support.JsonMappers;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -121,7 +122,7 @@ public class AdminCodeBatchService {
                             .count();
                     findings = (findings == null ? 0 : findings) + (int) count;
                 }
-            } catch (IOException e) {
+            } catch (JacksonException e) {
                 log.warn("코드 문제 결과 파일을 읽지 못했습니다: {} ({})", file.getFileName(), e.getMessage());
             }
         }

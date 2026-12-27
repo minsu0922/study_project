@@ -62,9 +62,6 @@ dependencies {
     // Swagger / OpenAPI — Boot 4는 springdoc 3.x가 맞는다
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1'
 
-    // Boot 4의 기본 JSON은 Jackson 3(tools.jackson)이다. 코드가 아직 Jackson 2 ObjectMapper를 써서
-    // Jackson 2 모듈을 함께 둔다(SR #345). Jackson 3으로 옮기면 뺀다
-    implementation 'org.springframework.boot:spring-boot-jackson2'
 
     // [캐싱 레이어 / 로드맵2] Redis — 문서 캐싱 + refresh 토큰 저장소
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'

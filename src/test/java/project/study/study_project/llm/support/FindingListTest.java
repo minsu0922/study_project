@@ -1,7 +1,7 @@
 package project.study.study_project.llm.support;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import project.study.study_project.global.exception.BusinessException;
@@ -21,7 +21,7 @@ class FindingListTest {
         }
     }
 
-    private final ObjectMapper mapper = new ObjectMapper();
+    private final ObjectMapper mapper = JsonMappers.STRICT;
 
     @Test
     @DisplayName("없는 번호와 이미 처리한 지적은 화면에 보일 이유로 막는다")

@@ -1,6 +1,7 @@
 package project.study.study_project.llm.cli;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -25,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class DocumentFactFindingsTest {
 
     private static final LocalDate DATE = LocalDate.of(2026, 10, 13);
-    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private static final ObjectMapper MAPPER = JsonMappers.STRICT;
 
     private static final FactCheckFinding FINDING = new FactCheckFinding(
             "정의.", Kind.FACT_ERROR, "틀렸다", "이렇게 고친다", Confidence.HIGH);
@@ -62,7 +63,7 @@ class DocumentFactFindingsTest {
     @DisplayName("지적 칸이 없는 옛 문서 파일도 읽히고, 지적은 null이다")
     void oldFileWithoutFindingsStillParses(@TempDir Path tmp) throws Exception {
         Path out = write(tmp, file());
-        var tree = (com.fasterxml.jackson.databind.node.ObjectNode) MAPPER.readTree(out.toFile());
+        var tree = (tools.jackson.databind.node.ObjectNode) MAPPER.readTree(out.toFile());
         tree.remove("factFindings");
         MAPPER.writeValue(out.toFile(), tree);
 
@@ -85,11 +86,11 @@ class DocumentFactFindingsTest {
                 item("test-slug", "# 입문편\n\n## 무엇인가\n정의.\n"), null, null);
         Path out = tmp.resolve("x.json");
         Files.writeString(out, project.study.study_project.llm.support.FileFormats.toJson(
-                project.study.study_project.llm.support.JsonMappers.STRICT,
+                JsonMappers.STRICT,
                 project.study.study_project.llm.support.FileFormats.Kind.DOCUMENTS, polished));
 
         GeneratedDocumentFile read = project.study.study_project.llm.support.FileFormats.read(
-                project.study.study_project.llm.support.JsonMappers.STRICT, out,
+                JsonMappers.STRICT, out,
                 project.study.study_project.llm.support.FileFormats.Kind.DOCUMENTS, GeneratedDocumentFile.class);
 
         assertThat(read.document().contentMd()).contains("고친 정의.");
@@ -101,12 +102,12 @@ class DocumentFactFindingsTest {
     @DisplayName("원본 칸이 없는 옛 문서 파일도 읽히고, 원본 칸은 null이다")
     void oldFileWithoutOriginalsParses(@TempDir Path tmp) throws Exception {
         Path out = write(tmp, file());
-        var tree = (com.fasterxml.jackson.databind.node.ObjectNode) MAPPER.readTree(out.toFile());
+        var tree = (tools.jackson.databind.node.ObjectNode) MAPPER.readTree(out.toFile());
         tree.remove("originalDocument");
         tree.remove("originalAdvancedDocument");
         MAPPER.writeValue(out.toFile(), tree);
 
-        GeneratedDocumentFile read = project.study.study_project.llm.support.JsonMappers.STRICT
+        GeneratedDocumentFile read = JsonMappers.STRICT
                 .readValue(out.toFile(), GeneratedDocumentFile.class);
 
         assertThat(read.originalDocument()).isNull();
@@ -136,7 +137,7 @@ class DocumentFactFindingsTest {
     @DisplayName("독자 점검 칸이 없는 옛 문서 파일도 엄격한 읽기로 읽히고, 그 칸은 null이다")
     void oldFileWithoutReaderFindingsStillReads(@TempDir Path tmp) throws Exception {
         Path out = write(tmp, file());
-        var tree = (com.fasterxml.jackson.databind.node.ObjectNode) MAPPER.readTree(out.toFile());
+        var tree = (tools.jackson.databind.node.ObjectNode) MAPPER.readTree(out.toFile());
         tree.remove("readerFindings");
         MAPPER.writeValue(out.toFile(), tree);
 
@@ -170,7 +171,7 @@ class DocumentFactFindingsTest {
 
     private static GeneratedDocumentFile readStrict(Path out) throws Exception {
         return project.study.study_project.llm.support.FileFormats.read(
-                project.study.study_project.llm.support.JsonMappers.STRICT, out,
+                JsonMappers.STRICT, out,
                 project.study.study_project.llm.support.FileFormats.Kind.DOCUMENTS, GeneratedDocumentFile.class);
     }
 

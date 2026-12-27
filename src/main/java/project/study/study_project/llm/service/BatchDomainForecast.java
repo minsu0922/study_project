@@ -1,6 +1,7 @@
 package project.study.study_project.llm.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -124,7 +125,7 @@ public class BatchDomainForecast {
         }
         try {
             return objectMapper.readValue(file.toFile(), GeneratedBatchFile.class);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             log.warn("생성 결과 파일을 읽지 못했습니다: {} — {}", file, e.getMessage());
             return null;
         }
@@ -138,7 +139,7 @@ public class BatchDomainForecast {
         }
         try {
             return objectMapper.readValue(file.toFile(), GeneratedDocumentFile.class).domain();
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             log.warn("근거 문서를 읽지 못했습니다: {} — {}", file, e.getMessage());
             return null;
         }

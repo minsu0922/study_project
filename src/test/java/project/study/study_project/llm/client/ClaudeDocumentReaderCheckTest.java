@@ -1,6 +1,6 @@
 package project.study.study_project.llm.client;
 
-import com.fasterxml.jackson.databind.node.TextNode;
+import tools.jackson.databind.node.StringNode;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -37,7 +37,7 @@ class ClaudeDocumentReaderCheckTest {
                 {"kind":"BLOCK","type":"UNDEFINED_TERM","weight":"PAUSE","section":"무엇인가",
                  "quote":%s,"earlier":"","reason":"리졸버가 무엇인지 모른다",
                  "suggestion":{"op":"%s","target":%s,"text":%s,"note":"본문에서 가져왔다"}}"""
-                .formatted(TextNode.valueOf(quote), op, TextNode.valueOf(target), TextNode.valueOf(text));
+                .formatted(StringNode.valueOf(quote), op, StringNode.valueOf(target), StringNode.valueOf(text));
     }
 
     @Test

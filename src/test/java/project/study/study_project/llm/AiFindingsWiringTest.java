@@ -1,6 +1,6 @@
 package project.study.study_project.llm;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -193,7 +193,7 @@ class AiFindingsWiringTest {
                 SLUG, List.of(item("지적 없는 문제"), item("지적 있는 문제")))
                 .withReviewFindings(findings);
         Path file = tempDir.resolve("ai-findings-wiring-test.json");
-        new ObjectMapper().writeValue(file.toFile(), batch);
+        JsonMappers.STRICT.writeValue(file.toFile(), batch);
         return file;
     }
 

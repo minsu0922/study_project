@@ -1,6 +1,7 @@
 package project.study.study_project.admin.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -405,7 +406,7 @@ public class AdminBatchService {
         }
         try {
             return objectMapper.readValue(file.toFile(), GeneratedDocumentFile.class).domain();
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             // 못 읽는 문서는 "없는 문서"와 같게 다룬다 — sourceOf와 같은 판단이다.
             log.warn("근거 문서를 읽지 못했습니다: {} — {}", file, e.getMessage());
             return null;
@@ -421,7 +422,7 @@ public class AdminBatchService {
     private GeneratedBatchFile readBatchFile(Path file) {
         try {
             return objectMapper.readValue(file.toFile(), GeneratedBatchFile.class);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             log.warn("생성 결과 파일을 읽지 못했습니다: {} — {}", file, e.getMessage());
             return null;
         }
@@ -557,7 +558,7 @@ public class AdminBatchService {
                 return SourceInfo.NONE;
             }
             return new SourceInfo(edition.slug(), parsed.domain());
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             // 못 읽는 것도 "근거가 없다"와 같은 결과다 — 화면을 죽이지 않고 로그만 남긴다.
             log.warn("근거 문서를 읽지 못했습니다: {} — {}", file, e.getMessage());
             return SourceInfo.NONE;

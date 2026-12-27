@@ -1,9 +1,9 @@
 package project.study.study_project.llm.service;
 
 import project.study.study_project.global.event.ReviewCompleted;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import org.springframework.context.ApplicationEventPublisher;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
@@ -387,7 +387,7 @@ public class LlmProblemService {
                     draft.recordAiFindings(findingsJson);
                 }
             }
-        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+        } catch (tools.jackson.core.JacksonException e) {
             log.warn("관리 화면 생성: AI 검수 결과를 적지 못함 — {}", e.getMessage());
             return;
         }
@@ -885,7 +885,7 @@ public class LlmProblemService {
     }
 
     /** 저장된 지적 목록. 검수를 안 돌린 초안이면 {@code null}. */
-    private List<DraftAiFinding> storedFindingsOf(GeneratedProblemDraft draft) throws JsonProcessingException {
+    private List<DraftAiFinding> storedFindingsOf(GeneratedProblemDraft draft) throws JacksonException {
         return draft.getAiFindingsJson() == null ? null
                 : objectMapper.readValue(draft.getAiFindingsJson(), new TypeReference<>() {
                 });
@@ -894,7 +894,7 @@ public class LlmProblemService {
     private String writeJson(Object value) {
         try {
             return objectMapper.writeValueAsString(value);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             // record 직렬화는 실패할 수 없는 경로지만 검사 예외라 형식상 변환 — 발생하면 버그다
             throw new IllegalStateException("JSON 직렬화 실패", e);
         }
@@ -945,7 +945,7 @@ public class LlmProblemService {
         try {
             return objectMapper.readValue(json, new TypeReference<>() {
             });
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException("보기 JSON 역직렬화 실패: " + json, e);
         }
     }
@@ -1020,7 +1020,7 @@ public class LlmProblemService {
                                     f.suggestion().text()),
                             resolutionOf(f)))
                     .toList();
-        } catch (JsonProcessingException | RuntimeException e) {
+        } catch (RuntimeException e) {
             log.warn("초안 #{}의 AI 검수 지적을 읽지 못함: {}", d.getId(), e.getMessage());
             return null;
         }

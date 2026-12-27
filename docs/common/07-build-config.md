@@ -34,7 +34,7 @@
 | QueryDSL | **7.9** (OpenFeign) | 동적 쿼리·fetch join (로드맵 1) → [08](../db/08-performance-experiments.md). 원래 `com.querydsl`은 5.1.0 뒤로 새 판이 없어 고쳐 나오는 OpenFeign 갈래를 쓴다. |
 | Anthropic Java SDK | — | Claude 호출. 구조화 출력(스키마 강제) 사용 → [13](../ai-content/13-llm-problem-generation.md). |
 | snakeyaml | (Boot BOM) | **Spring 없이** `application.yml`을 읽는 데 쓴다(배치 CLI). |
-| Jackson | 2와 3 함께 | Boot 4는 요청·응답 JSON을 Jackson 3로 읽는다. 코드가 쓰는 Jackson 2 `ObjectMapper`는 `spring-boot-jackson2`가 준다. `spring.jackson.use-jackson2-defaults: true`로 옛 기본값을 지킨다. |
+| Jackson | 3 (`tools.jackson`) | 코드 전체가 Jackson 3를 쓴다(SR #355). 기본값은 Jackson 2 것을 쓴다. Boot는 `spring.jackson.use-jackson2-defaults: true`, 배치는 `JsonMappers`의 `builderWithJackson2Defaults()`다. Jackson 3 기본값이면 일반 클래스 칸이 알파벳순이 돼 `generated/` 파일 모양이 바뀐다. 애너테이션은 3도 `com.fasterxml.jackson.annotation`을 쓴다. |
 | Actuator | (Boot BOM) | 상태 점검 창구. `health`·`info`만 열고 상세는 ADMIN만 (2026-09-02) → 아래 `management` 절. |
 
 ### build.gradle 핵심 규칙

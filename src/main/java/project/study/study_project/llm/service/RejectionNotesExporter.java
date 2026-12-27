@@ -2,7 +2,7 @@ package project.study.study_project.llm.service;
 
 import project.study.study_project.global.event.ReviewCompleted;
 import project.study.study_project.llm.support.FileFormats;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.annotation.Order;

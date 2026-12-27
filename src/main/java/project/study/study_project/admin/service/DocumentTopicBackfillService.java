@@ -1,6 +1,7 @@
 package project.study.study_project.admin.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -138,7 +139,7 @@ public class DocumentTopicBackfillService {
         try {
             TopicUsageFile usage = FileFormats.read(objectMapper, file, FileFormats.Kind.TOPIC_USAGE, TopicUsageFile.class);
             return usage.usage() == null ? List.of() : usage.usage();
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             log.error("주제 사용 기록 파일을 읽지 못했습니다: {}", file, e);
             throw new BusinessException(ErrorCode.COMMON_500);
         }
@@ -147,7 +148,7 @@ public class DocumentTopicBackfillService {
     private GeneratedDocumentFile readFile(Path path) {
         try {
             return FileFormats.read(objectMapper, path, FileFormats.Kind.DOCUMENTS, GeneratedDocumentFile.class);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             log.warn("문서 파일을 읽지 못해 건너뜁니다: {} — {}", path.getFileName(), e.getMessage());
             return null;
         }

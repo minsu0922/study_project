@@ -67,7 +67,7 @@ class ClaudeDocumentPolisherTest {
     }
 
     private static Raw reply(String contentMd, boolean truncated) {
-        String json = "{\"contentMd\":" + com.fasterxml.jackson.databind.node.TextNode.valueOf(contentMd) + "}";
+        String json = "{\"contentMd\":" + tools.jackson.databind.node.StringNode.valueOf(contentMd) + "}";
         return new Raw(json, 1000, 500, 0, false, "", truncated);
     }
 

@@ -1,10 +1,10 @@
 package project.study.study_project.llm.service;
 
 import project.study.study_project.global.event.ReviewCompleted;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
 import project.study.study_project.llm.support.FindingList;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import lombok.extern.slf4j.Slf4j;
@@ -330,7 +330,7 @@ public class LlmDocumentService {
         }
         try {
             return objectMapper.readValue(d.getPolishResultJson(), PolishResults.Edition.class);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             log.warn("문서 초안 #{}의 교정 교열 결과를 읽지 못함: {}", d.getId(), e.getMessage());
             return null;
         }
@@ -352,7 +352,7 @@ public class LlmDocumentService {
         }
         try {
             return storedReaderFindingsOf(d).stream().map(f -> readerView(d.getContentMd(), f)).toList();
-        } catch (JsonProcessingException | RuntimeException e) {
+        } catch (RuntimeException e) {
             log.warn("문서 초안 #{}의 독자 점검 지적을 읽지 못함: {}", d.getId(), e.getMessage());
             return null;
         }
@@ -389,7 +389,7 @@ public class LlmDocumentService {
         };
     }
 
-    private List<DraftReaderFinding> storedReaderFindingsOf(GeneratedDocumentDraft d) throws JsonProcessingException {
+    private List<DraftReaderFinding> storedReaderFindingsOf(GeneratedDocumentDraft d) throws JacksonException {
         return objectMapper.readValue(d.getReaderFindingsJson(), new TypeReference<>() {
         });
     }
@@ -532,7 +532,7 @@ public class LlmDocumentService {
                             f.resolution() == null ? paragraphOf(d.getContentMd(), f.quote()) : null,
                             factAcceptable(d.getContentMd(), f), f.resolution(), f.status().name()))
                     .toList();
-        } catch (JsonProcessingException | RuntimeException e) {
+        } catch (RuntimeException e) {
             log.warn("문서 초안 #{}의 사실 검수 지적을 읽지 못함: {}", d.getId(), e.getMessage());
             return null;
         }
@@ -588,13 +588,13 @@ public class LlmDocumentService {
         }
         try {
             return storedFactFindingsOf(d).stream().filter(f -> f.status() == DraftFactFinding.Status.OPEN).count();
-        } catch (JsonProcessingException | RuntimeException e) {
+        } catch (RuntimeException e) {
             log.warn("문서 초안 #{}의 사실 검수 지적을 읽지 못해 승인 검사에서 건너뜀: {}", d.getId(), e.getMessage());
             return 0;
         }
     }
 
-    private List<DraftFactFinding> storedFactFindingsOf(GeneratedDocumentDraft d) throws JsonProcessingException {
+    private List<DraftFactFinding> storedFactFindingsOf(GeneratedDocumentDraft d) throws JacksonException {
         return objectMapper.readValue(d.getFactFindingsJson(), new TypeReference<>() {
         });
     }
@@ -706,7 +706,7 @@ public class LlmDocumentService {
         }
         try {
             return objectMapper.writeValueAsString(tags);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             // 문자열 목록 직렬화는 실패할 수 없는 경로다 — 도달하면 버그
             throw new IllegalStateException("태그 JSON 직렬화 실패", e);
         }
@@ -726,7 +726,7 @@ public class LlmDocumentService {
         try {
             return objectMapper.readValue(json, new TypeReference<>() {
             });
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             log.warn("태그 JSON을 읽지 못해 빈 목록으로 처리합니다: {}", json);
             return List.of();
         }

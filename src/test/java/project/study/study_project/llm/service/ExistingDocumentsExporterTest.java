@@ -1,9 +1,10 @@
 package project.study.study_project.llm.service;
 
+import project.study.study_project.llm.support.JsonMappers;
 import project.study.study_project.TestDomains;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.domainsetting.dto.DomainTitle;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -49,7 +50,7 @@ class ExistingDocumentsExporterTest {
     @TempDir
     Path tempDir;
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = JsonMappers.STRICT;
     private ExistingDocumentsExporter exporter;
 
     @BeforeEach

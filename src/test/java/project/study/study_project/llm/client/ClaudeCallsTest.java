@@ -1,9 +1,9 @@
 package project.study.study_project.llm.client;
 
+import project.study.study_project.llm.support.JsonMappers;
 import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.StructuredMessageCreateParams;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -222,7 +222,7 @@ class ClaudeCallsTest {
     @Test
     @DisplayName("실제 생성 파일의 문제 JSON을 문제 스키마로 읽는다")
     void parsesRealProblemBatch() throws Exception {
-        JsonNode file = new ObjectMapper().readTree(Path.of("generated/2026-09-28.json").toFile());
+        JsonNode file = JsonMappers.STRICT.readTree(Path.of("generated/2026-09-28.json").toFile());
         String json = "{\"problems\":" + file.get("problems") + "}";
 
         GeneratedProblemItem.Batch batch = ClaudeCalls.parse(json, GeneratedProblemItem.Batch.class);
@@ -237,7 +237,7 @@ class ClaudeCallsTest {
     @Test
     @DisplayName("실제 생성 파일의 문서 JSON을 문서 스키마로 읽는다")
     void parsesRealDocument() throws Exception {
-        JsonNode file = new ObjectMapper().readTree(Path.of("generated/documents/2026-09-27.json").toFile());
+        JsonNode file = JsonMappers.STRICT.readTree(Path.of("generated/documents/2026-09-27.json").toFile());
 
         GeneratedDocumentItem doc = ClaudeCalls.parse(file.get("document").toString(), GeneratedDocumentItem.class);
 

@@ -1,10 +1,9 @@
 package project.study.study_project.llm.support;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
-import java.io.IOException;
 import java.nio.file.Path;
 
 /**
@@ -76,18 +75,18 @@ public final class FileFormats {
     }
 
     /** 버전을 확인하고 칸을 걷어 낸 뒤 읽는다. 엄격한 매퍼로 읽어도 버전 칸 때문에 실패하지 않는다 */
-    public static <T> T read(ObjectMapper mapper, Path file, Kind kind, Class<T> type) throws IOException {
+    public static <T> T read(ObjectMapper mapper, Path file, Kind kind, Class<T> type) {
         return fromTree(mapper, mapper.readTree(file.toFile()), kind, type, file.getFileName().toString());
     }
 
     /** 이미 읽은 글에서 읽는다 */
     public static <T> T read(ObjectMapper mapper, String json, Kind kind, Class<T> type, String fileName)
-            throws IOException {
+            {
         return fromTree(mapper, mapper.readTree(json), kind, type, fileName);
     }
 
     private static <T> T fromTree(ObjectMapper mapper, JsonNode tree, Kind kind, Class<T> type, String fileName)
-            throws IOException {
+            {
         check(tree, kind, fileName);
         if (tree instanceof ObjectNode object) {
             object.remove(FIELD);
@@ -96,7 +95,7 @@ public final class FileFormats {
     }
 
     /** 파일에 쓸 글. {@code formatVersion}을 맨 앞에 찍고 보기 좋게 줄을 나눈다 */
-    public static String toJson(ObjectMapper mapper, Kind kind, Object payload) throws IOException {
+    public static String toJson(ObjectMapper mapper, Kind kind, Object payload) {
         JsonNode body = mapper.valueToTree(payload);
         ObjectNode stamped = mapper.createObjectNode();
         stamped.put(FIELD, kind.current());
