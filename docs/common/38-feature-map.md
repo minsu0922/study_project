@@ -46,7 +46,7 @@ dev-notes에 올릴 때(`/notes-upload`, 규칙은 `UPLOAD_RULES.md`) 이 문서
 
 | 묶음 | 기능 | 원본 | 설계 문서 |
 |---|---|---|---|
-| 학습 | 문제 풀이와 자동 채점(객관식·OX·단답·순서) | `quiz` | [01](../db/01-data-model.md), [03](03-api-spec.md) |
+| 학습 | 문제 풀이와 채점(객관식·OX·단답·짝짓기·순서, 서술형은 스스로 채점) | `quiz` | [01](../db/01-data-model.md), [03](03-api-spec.md) |
 | 학습 | 문제 목록·풀이 기록·오답 | `quiz` | [18](../screens/18-problem-list-ui.md) |
 | 학습 | 오늘의 퀴즈 | `dailyquiz` | [12](../learning/12-daily-quiz.md) |
 | 학습 | 학습 로드맵(코스·진도) | `learningpath` | [26](../learning/26-learning-paths.md) |
