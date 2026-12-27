@@ -11,7 +11,7 @@ CS(컴퓨터 과학) 개념을 정리해 두고 문제로 풀어 보는 학습 �
 
 | 구분 | 문서 | 언제 고치나 |
 |---|---|---|
-| 명세 | 01~07, 11, 16, 28, 35, GLOSSARY, WRITING_STYLE, PROJECT_SUMMARY | 코드와 늘 맞아야 한다. SR PR 안에서 함께 고친다 |
+| 명세 | 01~07, 11, 16, 28, 35, 38, GLOSSARY, WRITING_STYLE, PROJECT_SUMMARY | 코드와 늘 맞아야 한다. SR PR 안에서 함께 고친다 |
 | 기능 설계 | 08~10, 12, 14, 15, 17, 18, 20~27, 29, 30, 32~34 | 그 기능을 만들 때의 결정과 버린 안. 큰 변경 때만 고친다 |
 | 이력 | IMPROVEMENTS(~2026-12-07), INTERVIEW_SCRIPT, DEPLOY_LOG, adr/ | 지난 일을 남긴다. 12-07 이후 이력은 SR Issue와 PR에 있다 |
 
@@ -37,7 +37,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | `screens/` | 화면 구성, 메뉴, 디자인 |
 | `ai-content/` | 문서와 문제를 만들고 검수하고 공개하는 흐름 |
 
-- 번호는 폴더와 상관없이 하나로 이어 쓴다. 다음 번호는 38이다.
+- 번호는 폴더와 상관없이 하나로 이어 쓴다. 다음 번호는 39이다.
 - 한 번 쓴 번호는 바꾸지 않는다. 코드 주석이 `docs/14`처럼 번호로 문서를 가리킨다.
 - 두 폴더에 걸치면 그 문서를 고칠 일이 더 자주 생기는 쪽에 둔다.
 
@@ -79,6 +79,7 @@ SR 처리 대장은 `scripts/sr-report.ps1`이 Issue와 PR을 읽어 md·csv로 
 | [35-deployment](common/35-deployment.md) | 서버 한 대에 띄우기 — HTTPS 프록시, 메모리 배분, 처음 띄우는 순서 |
 | [36-interview-cards](learning/36-interview-cards.md) | 면접 질문 카드 — 심화편 「### Q.」 절을 카드로 넘기며 스스로 채점, 몰랐던 카드는 복습으로 |
 | [37-timed-exam](learning/37-timed-exam.md) | 실전 모의고사 — 20문제 15분, 푸는 동안 채점 안 함, 제출하면 한꺼번에 채점과 분야별 맞힌 수 |
+| [38-feature-map](common/38-feature-map.md) | 기능 지도 — dev-notes 공통 모듈로 뺀 기능과 원본 패키지, 이 프로젝트에만 쓰는 기능 |
 | [GLOSSARY](GLOSSARY.md) | **용어집** — 이 저장소에서 쓰는 말과 쓰지 않는 말 (빠진 값 채우기·들여오기·현황 파일…) |
 | [adr/](adr/README.md) | 기술 결정 기록 (Architecture Decision Records) |
 
