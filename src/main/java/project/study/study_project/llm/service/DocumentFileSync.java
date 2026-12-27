@@ -1,6 +1,6 @@
 package project.study.study_project.llm.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import tools.jackson.core.JacksonException;
 import project.study.study_project.llm.support.FileFormats;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -154,7 +154,7 @@ public class DocumentFileSync {
                     concept != null ? concept : parsed.conceptDocument(), parsed.originalConceptDocument());
             write(file, rewritten(raw, parsed, target));
             return Optional.of(file.getFileName().toString());
-        } catch (IOException | IllegalArgumentException e) {
+        } catch (IOException | IllegalArgumentException | JacksonException e) {
             log.warn("배치 파일을 고치지 못했습니다({}): {}", file.getFileName(), e.getMessage());
             return Optional.empty();
         }
@@ -191,7 +191,7 @@ public class DocumentFileSync {
 
     /** 본문만 다르면 그 글자를 바꾼 문자열, 그대로면 원래 문자열, 본문 말고도 다르거나 못 찾으면 {@code null}. */
     private static String replaceBody(String raw, GeneratedDocumentItem before, GeneratedDocumentItem after)
-            throws JsonProcessingException {
+            throws JacksonException {
         if (Objects.equals(before, after)) {
             return raw;
         }

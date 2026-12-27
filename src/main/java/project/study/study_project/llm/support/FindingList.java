@@ -1,8 +1,8 @@
 package project.study.study_project.llm.support;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
 
@@ -34,7 +34,7 @@ public final class FindingList {
         }
         try {
             return objectMapper.readValue(json, type);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new BusinessException(ErrorCode.COMMON_001, label + "을 읽지 못했어요.");
         }
     }
@@ -66,7 +66,7 @@ public final class FindingList {
     public static String write(ObjectMapper objectMapper, List<?> findings) {
         try {
             return objectMapper.writeValueAsString(findings);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException("검수 지적 직렬화 실패", e);
         }
     }

@@ -1,5 +1,6 @@
 package project.study.study_project.llm.cli;
 
+import project.study.study_project.llm.support.JsonMappers;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
@@ -1557,7 +1558,7 @@ class DraftGeneratorCliTest {
                     "테스트", DATE.toString(), DATE + "T00:00:00Z", TestDomains.NETWORK, "test-model",
                     new project.study.study_project.llm.client.GeneratedDocumentItem(
                             "제목", "test-slug", contentMd, List.of("net")), null);
-            new com.fasterxml.jackson.databind.ObjectMapper()
+            JsonMappers.STRICT
                     .writeValue(docDir.resolve(DATE + ".json").toFile(), file);
             return outDir;
         }
@@ -1618,7 +1619,7 @@ class DraftGeneratorCliTest {
                     new project.study.study_project.llm.client.GeneratedDocumentItem(
                             "제목", "test-slug-advanced",
                             "# 심화편\n\n## 실무에서 어디에 나타나는가\n항목들.\n", List.of("net")));
-            new com.fasterxml.jackson.databind.ObjectMapper()
+            JsonMappers.STRICT
                     .writeValue(docDir.resolve(DATE + ".json").toFile(), file);
 
             var resolved = SourceDocumentFinder.findSourceDocument(
@@ -1847,7 +1848,7 @@ class DraftGeneratorCliTest {
                 DomainCode.of(domain), Difficulty.INTERMEDIATE, ProblemType.MULTIPLE_CHOICE,
                 "test-model", null, problems);
         java.nio.file.Files.writeString(dir.resolve(fileName),
-                new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(batch));
+                JsonMappers.STRICT.writeValueAsString(batch));
     }
 
     /* ── 사실 검수 보고 (docs/22 §3.1) ── */

@@ -1,6 +1,7 @@
 package project.study.study_project.global.common;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -35,7 +36,7 @@ class DomainCodeTest {
     @Test
     @DisplayName("JSON에는 문자열 하나로 나간다 — 지금 API의 \"domain\": \"NETWORK\" 모양이 그대로여야 한다")
     void serializesAsPlainString() throws Exception {
-        ObjectMapper om = new ObjectMapper();
+        ObjectMapper om = JsonMappers.STRICT;
         assertThat(om.writeValueAsString(DomainCode.of("NETWORK"))).isEqualTo("\"NETWORK\"");
         assertThat(om.readValue("\"OS\"", DomainCode.class)).isEqualTo(DomainCode.of("OS"));
     }

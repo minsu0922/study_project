@@ -1,6 +1,6 @@
 package project.study.study_project.llm.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -176,7 +176,7 @@ class LlmProblemServiceTest {
         // reportService는 null — 이 테스트가 보는 것은 거절 사례 쪽 되먹임이다. 제보가 섞이는
         // 경로는 ProblemReportFeedbackTest가 진짜 DB로 따로 본다(합류 지점이 여기라는 것까지).
         return new LlmProblemService(fakeGenerator, draftRepository, problemRepository,
-                adminProblemService, documentRepository, null, new ObjectMapper(), event -> { },
+                adminProblemService, documentRepository, null, JsonMappers.STRICT, event -> { },
                 "test-model", domainSettingService, reviewers);
     }
 

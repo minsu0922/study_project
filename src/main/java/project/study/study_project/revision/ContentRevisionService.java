@@ -1,8 +1,8 @@
 package project.study.study_project.revision;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.security.core.Authentication;
@@ -44,7 +44,7 @@ public class ContentRevisionService {
         try {
             revisionRepository.save(ContentRevision.of(targetType, targetId,
                     objectMapper.writeValueAsString(current), currentUsername(), LocalDateTime.now()));
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException("수정 이력을 적지 못했습니다: " + targetType + " " + targetId, e);
         }
     }
@@ -66,7 +66,7 @@ public class ContentRevisionService {
                 .orElseThrow(() -> new BusinessException(ErrorCode.COMMON_001, "수정 이력을 찾을 수 없어요."));
         try {
             return objectMapper.readValue(revision.getSnapshotJson(), type);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new BusinessException(ErrorCode.COMMON_001, "수정 이력을 읽을 수 없어요. 형식이 달라졌어요.");
         }
     }
@@ -80,7 +80,7 @@ public class ContentRevisionService {
         try {
             JsonNode title = objectMapper.readTree(revision.getSnapshotJson()).get("title");
             return title == null || title.isNull() ? null : title.asText();
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             return null;
         }
     }

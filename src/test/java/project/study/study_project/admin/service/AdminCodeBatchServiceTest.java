@@ -1,6 +1,6 @@
 package project.study.study_project.admin.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -83,6 +83,6 @@ class AdminCodeBatchServiceTest {
                 TestDomains.LANGUAGE_RUNTIME, Difficulty.BEGINNER, ProblemType.MULTIPLE_CHOICE, "m", null, items)
                 .withReviewFindings(findings)
                 .withCode("주제", List.<CodeProblem.Part>of());
-        new ObjectMapper().writeValue(dir.resolve(name).toFile(), file);
+        JsonMappers.STRICT.writeValue(dir.resolve(name).toFile(), file);
     }
 }

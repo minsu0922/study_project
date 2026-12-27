@@ -1,6 +1,6 @@
 package project.study.study_project.global.ratelimit;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -116,7 +116,7 @@ class RateLimitFilterTest {
     @BeforeEach
     void setUp() {
         limiter = mock(TokenBucketRateLimiter.class);
-        filter = new RateLimitFilter(limiter, props(true), new ObjectMapper());
+        filter = new RateLimitFilter(limiter, props(true), JsonMappers.STRICT);
         // 기본은 허용 — 거부 케이스는 개별 테스트에서 재정의
         when(limiter.tryConsume(anyString(), any())).thenReturn(new RateLimitResult(true, 0));
     }
@@ -142,7 +142,7 @@ class RateLimitFilterTest {
     @Test
     @DisplayName("enabled=false면 API 요청도 제한 없이 통과한다")
     void disabledBypass() throws Exception {
-        filter = new RateLimitFilter(limiter, props(false), new ObjectMapper());
+        filter = new RateLimitFilter(limiter, props(false), JsonMappers.STRICT);
         doFilter(new MockHttpServletRequest("POST", "/api/auth/login"));
         verify(limiter, never()).tryConsume(anyString(), any());
     }

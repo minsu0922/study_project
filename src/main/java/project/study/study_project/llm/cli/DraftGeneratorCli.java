@@ -1,6 +1,7 @@
 package project.study.study_project.llm.cli;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import project.study.study_project.llm.support.FileFormats;
 import project.study.study_project.llm.support.JsonMappers;
 import project.study.study_project.global.common.Difficulty;
@@ -423,7 +424,7 @@ public final class DraftGeneratorCli {
         try {
             Files.writeString(temp, FileFormats.toJson(MAPPER, FileFormats.Kind.BATCH_PROBLEMS, reviewed));
             Files.move(temp, outFile, StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException e) {
+        } catch (IOException | JacksonException e) {
             BatchReports.announce("⚠️ 검수 지적을 파일에 싣지 못했습니다 — 문제는 저장했고, 지적은 위 요약에만 있습니다 (%s)"
                     .formatted(e.getMessage()));
             try {

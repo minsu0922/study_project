@@ -1,6 +1,6 @@
 package project.study.study_project.llm.client;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import project.study.study_project.llm.support.JsonMappers;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import project.study.study_project.global.common.ProblemType;
@@ -33,7 +33,7 @@ class GeneratedProblemItemTypeTest {
                 {"question":"q","exhibit":"","answer":"O","explanation":"e","choices":[],
                  "sourceQuote":"","title":"t","questionKind":null,"skipReason":""}
                 """;
-        GeneratedProblemItem read = new ObjectMapper().readValue(json, GeneratedProblemItem.class);
+        GeneratedProblemItem read = JsonMappers.STRICT.readValue(json, GeneratedProblemItem.class);
         assertThat(read.type()).isNull();
         assertThat(read.question()).isEqualTo("q");
     }

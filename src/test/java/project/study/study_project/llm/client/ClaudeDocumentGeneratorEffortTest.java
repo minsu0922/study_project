@@ -27,7 +27,7 @@ class ClaudeDocumentGeneratorEffortTest {
 
     private static ClaudeDocumentPolisherTest.Fake install() {
         String json = "{\"title\":\"이름 풀이\",\"slug\":\"name-resolution\",\"contentMd\":"
-                + com.fasterxml.jackson.databind.node.TextNode.valueOf(BODY) + ",\"tags\":[\"network\"]}";
+                + tools.jackson.databind.node.StringNode.valueOf(BODY) + ",\"tags\":[\"network\"]}";
         ClaudeDocumentPolisherTest.Fake fake = new ClaudeDocumentPolisherTest.Fake(new Raw(json, 1000, 500, 0, false, "", false));
         ClaudeCalls.useTransport(fake, ms -> { });
         return fake;

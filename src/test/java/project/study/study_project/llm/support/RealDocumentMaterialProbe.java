@@ -1,6 +1,6 @@
 package project.study.study_project.llm.support;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import project.study.study_project.global.common.ProblemType;
@@ -44,7 +44,7 @@ class RealDocumentMaterialProbe {
             return; // 가를 것이 없으면 볼 것도 없다
         }
 
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = JsonMappers.STRICT;
         int passed = 0;
         int blocked = 0;
         for (Path file : files) {
