@@ -3901,6 +3901,9 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
   /* 좁은 화면에서는 분야 이름을 칸 위 줄로 내리고 4칸을 넓게 쓴다 —
      96px 기둥을 유지하면 칸 하나가 40px 남아 날짜가 두 줄로 깨진다. */
   .batch-cal { grid-template-columns: repeat(4, 1fr); }
+  /* 탭이 세 줄로 접히면 고른 탭 밑줄이 어느 줄 것인지 안 보인다 — 한 줄로 두고 옆으로 민다 */
+  .batch-tablist { flex-wrap: nowrap; overflow-x: auto; }
+  .batch-tablist [role=tab] { flex: none; padding: 0 12px; }
   .cal-corner { display: none; }          /* 머리줄 왼쪽의 빈 칸 — 기둥이 없어졌으니 자리도 없앤다 */
   .cal-side { grid-column: 1 / -1; padding: 6px 0 0; font-size: 11px; }
   .cal-cell { min-height: 40px; padding: 5px 6px; }
