@@ -16,10 +16,10 @@
 name: LLM 코드 문제
 
 on:
-  # 예약 실행은 껐다(SR #365). 다시 켜려면 아래 schedule을 되살린다.
-  # schedule:
-  #   # 토요일 17:47 UTC = 일요일 02:47 KST. 일일 배치(16:17 UTC)가 끝난 뒤다.
-  #   - cron: '47 17 * * 6'
+  # 켜고 끄기는 관리 콘솔 배치 현황 화면의 버튼으로 한다(SR #367). 이 파일은 고치지 않는다.
+  schedule:
+    # 토요일 17:47 UTC = 일요일 02:47 KST. 일일 배치(16:17 UTC)가 끝난 뒤다.
+    - cron: '47 17 * * 6'
   workflow_dispatch:
     inputs:
       topic:

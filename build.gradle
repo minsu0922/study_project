@@ -228,6 +228,18 @@ tasks.named('bootRun') {
             environment env, value
         }
     }
+    // 관리 콘솔 배치 스위치(SR #367). 따로 넣지 않으면 이 PC의 gh 로그인 토큰을 쓴다. 파일에 적지 않으려는 것이다
+    String ghToken = project.findProperty('githubActionsToken') ?: System.getenv('GITHUB_ACTIONS_TOKEN')
+    if (!ghToken) {
+        try {
+            ghToken = ['gh', 'auth', 'token'].execute().text.trim()
+        } catch (IOException ignored) {
+            // gh가 없으면 스위치만 "쓸 수 없음"으로 뜬다
+        }
+    }
+    if (ghToken) {
+        environment 'GITHUB_ACTIONS_TOKEN', ghToken
+    }
     // docker-compose.yml의 로컬 MySQL 비밀번호와 같은 값이다.
     environment 'DB_PASSWORD', project.findProperty('dbPassword')
             ?: System.getenv('DB_PASSWORD')

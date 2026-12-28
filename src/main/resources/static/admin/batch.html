@@ -36,6 +36,13 @@ try {
          "지금 정상인가"를 알려면 표를 읽고 날짜를 세어 봐야 했다. -->
     <div class="batch-summary" id="bSummary"></div>
 
+    <!-- 배치 켜고 끄기(SR #367). 서버가 GitHub에 워크플로 켜기·끄기를 요청한다. 커밋이 없다. -->
+    <div class="card" id="switch">
+      <h3>배치 켜고 끄기 <span class="q-tip" tabindex="0" title="GitHub 워크플로를 켜고 꺼요 · 끄면 손으로 돌리기도 막혀요" aria-label="GitHub 워크플로를 켜고 꺼요 · 끄면 손으로 돌리기도 막혀요">?</span></h3>
+      <div id="bSwitch" class="meta">불러오는 중…</div>
+      <div id="bSwitchResult"></div>
+    </div>
+
     <!-- 배치로 보낼 변경(docs/29). 이 화면에서 누르는 유일한 버튼이다. 배치를 돌리는 것이 아니라
          앱이 고친 파일을 저장소에 올려 다음 배치가 읽게 한다. 보낼 것이 없으면 한 줄로 줄어든다. -->
     <div class="card" id="publish">
@@ -102,11 +109,11 @@ try {
       <section class="more-section">
         <h4>켜고 끄는 법 · 손으로 돌리는 법</h4>
         <p class="meta">
-          배치는 <b>GitHub Actions에서 돌아요</b> — 이 화면에서 켜거나 즉시 실행할 수 없어요.<br>
-          켜고 끄기: <code>application.yml</code>의 <code>batch-enabled</code>를 고쳐 커밋해요.<br>
-          한 번 돌리기: 저장소의 <b>Actions → llm-daily → Run workflow</b>.
-          코드 문제는 <b>Actions → LLM 코드 문제</b>이고, <code>batch-enabled</code>를 보지 않아요 —
-          멈추려면 코드 문제 주제를 비워요.
+          배치는 <b>GitHub Actions에서 돌아요</b>. 켜고 끄기는 위 <b>배치 켜고 끄기</b> 버튼으로 해요.<br>
+          한 번 돌리기: 저장소의 <b>Actions → llm-daily → Run workflow</b>. 꺼 둔 배치는 먼저 켜야 돌릴 수 있어요.
+          코드 문제는 <b>Actions → LLM 코드 문제</b>예요.<br>
+          <code>application.yml</code>의 <code>batch-enabled</code>는 일일 배치의 두 번째 자물쇠예요.
+          <code>false</code>면 버튼으로 켜도 아무것도 만들지 않아요.
           주제 범위 목록의 <b>복사</b> 버튼이 거기 넣을 값을 만들어 줘요.<br>
           지나간 날짜를 손으로 채울 때는 <code>--suffix</code>를 붙여요 — 안 붙이면 그날 예약 실행이 죽어요.
         </p>
@@ -136,6 +143,57 @@ if (initAdminPage("batch")) {
   loadBatchStatus();
   loadCodeBatch();
   loadPublish();
+  loadSwitch();
+}
+
+/* ── 배치 켜고 끄기 ──────────────────────────────────────────────────── */
+const SWITCH_ROWS = [
+  { key: "DAILY", field: "daily", label: "일일 배치", when: "매일 01:17" },
+  { key: "CODE", field: "code", label: "코드 문제 배치", when: "매주 일요일 02:47" },
+];
+
+async function loadSwitch() {
+  const el = document.getElementById("bSwitch");
+  let s;
+  try {
+    s = await api("/api/admin/batch-switch");
+  } catch (e) {
+    el.textContent = "불러오지 못했어요: " + e.message;
+    return;
+  }
+  if (!s.available) {
+    el.innerHTML = `이 앱에서는 켜고 끌 수 없어요. <span class="meta">GITHUB_ACTIONS_TOKEN 환경변수를 넣고 앱을 다시 켜요.</span>`;
+    return;
+  }
+  el.innerHTML = `<table><tbody>${SWITCH_ROWS.map(r => {
+    const on = s[r.field];
+    const state = on === null
+      ? `<span class="meta">GitHub에서 상태를 못 읽었어요</span>`
+      : on ? `<span class="batch-state on">켜짐 · ${r.when}</span>`
+           : `<span class="batch-state off">꺼짐</span>`;
+    const btn = on === null ? "" : `<button class="${on ? "btn-outline" : ""}" data-key="${r.key}" data-on="${!on}"
+        onclick="setSwitch(this)">${on ? "끄기" : "켜기"}</button>`;
+    return `<tr><th>${r.label}</th><td>${state}</td><td>${btn}</td></tr>`;
+  }).join("")}</tbody></table>`;
+}
+
+/** 누르는 동안 버튼을 잠근다. GitHub 요청이 1~2초 걸려 또 누르면 같은 요청이 두 번 간다 */
+async function setSwitch(btn) {
+  const out = document.getElementById("bSwitchResult");
+  document.querySelectorAll("#bSwitch button").forEach(b => b.disabled = true);
+  out.innerHTML = "";
+  try {
+    await api(`/api/admin/batch-switch/${btn.dataset.key}`, {
+      method: "PUT",
+      body: JSON.stringify({ enabled: btn.dataset.on === "true" }),
+    });
+  } catch (e) {
+    showError(out, e);
+  } finally {
+    await loadSwitch();
+    loadBatchStatus();
+    refreshAdminBadges();
+  }
 }
 
 /* ── 배치로 보낼 변경 ────────────────────────────────────────────────── */

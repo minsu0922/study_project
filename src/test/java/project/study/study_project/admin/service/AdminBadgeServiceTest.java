@@ -49,7 +49,7 @@ class AdminBadgeServiceTest {
         when(provider.getIfAvailable()).thenReturn(publisher);
 
         AdminBadgeCounts c = new AdminBadgeService(problems, documents, topics, reports, comments, posts,
-                inquiries, provider).counts();
+                inquiries, provider, mock(BatchWorkflowSwitch.class)).counts();
 
         assertThat(c).extracting(AdminBadgeCounts::problems, AdminBadgeCounts::conceptProblems,
                         AdminBadgeCounts::codeProblems, AdminBadgeCounts::documents, AdminBadgeCounts::topics,
@@ -68,7 +68,8 @@ class AdminBadgeServiceTest {
 
         AdminBadgeCounts c = new AdminBadgeService(mock(LlmProblemService.class), mock(LlmDocumentService.class),
                 mock(TopicQueueService.class), mock(ProblemReportService.class), mock(CommentReportService.class),
-                mock(PostService.class), mock(InquiryService.class), provider).counts();
+                mock(PostService.class), mock(InquiryService.class), provider,
+                mock(BatchWorkflowSwitch.class)).counts();
 
         assertThat(c.publish().available()).isFalse();
     }

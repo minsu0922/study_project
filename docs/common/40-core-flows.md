@@ -103,7 +103,7 @@ flowchart TB
 | 격리 | 배치는 DB를 보지 않는다. 앱과는 저장소의 파일로만 주고받는다 |
 | 사람 검수 | 승인하기 전에는 학습자에게 보이지 않는다. 거절 사유는 다음 배치의 프롬프트에 실린다 |
 | 현황 파일 | 앱이 쓰고 사람이 「배치로 보내기」를 눌러야 배치에 닿는다. 14일 넘게 안 바뀌면 배치가 경고한다 |
-| 스위치 | `llm.generation.batch-enabled`, `polish-enabled`, `reader-check-enabled` (지금 셋 다 켜짐) |
+| 스위치 | 배치 켜고 끄기는 관리 콘솔 버튼(GitHub 워크플로). 설정은 `llm.generation.batch-enabled`, `polish-enabled`, `reader-check-enabled` (지금 셋 다 켜짐) |
 
 운영 서버에 공개한 뒤 새 문서·문제를 운영 DB에 더하는 방법은 아직 정하지 않았다.
 

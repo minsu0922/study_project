@@ -58,6 +58,7 @@ Redis가 꺼져도 앱은 뜬다. 다만 그동안은 로그인 유지(재발급
 | `ANTHROPIC_API_KEY` | Claude 호출 | `gradle.properties`의 `anthropicApiKey` | Secrets | 쓰지 않는다 | AI 기능만 503 |
 | `GOOGLE_CLIENT_ID`·`SECRET` | 구글 로그인 | `gradle.properties`(있으면) | - | `.env` | 구글 버튼이 숨는다 |
 | `KAKAO_CLIENT_ID`·`SECRET`·`ADMIN_KEY` | 카카오 로그인, 탈퇴 때 연결 끊기 | `gradle.properties`(있으면) | - | `.env` | 카카오 버튼이 숨는다 |
+| `GITHUB_ACTIONS_TOKEN` | 관리 콘솔에서 배치 켜고 끄기 | `bootRun`이 `gh auth token`으로 넣는다 | - | `.env` | 배치 스위치가 「쓸 수 없음」으로 뜬다 |
 | `SONAR_TOKEN` | 코드 분석 | - | Secrets | - | CI의 분석 단계가 돌지 못한다 |
 | `SITE_URL` | 링크 미리보기 주소, 감시 대상 | 비움 | Variables | `.env`의 `DOMAIN`에서 만든다 | 미리보기 태그를 넣지 않고, 감시가 쉰다 |
 
@@ -69,7 +70,7 @@ Redis가 꺼져도 앱은 뜬다. 다만 그동안은 로그인 유지(재발급
 
 | 설정 | 지금 값 | 바꾸면 |
 |---|---|---|
-| `llm.generation.batch-enabled` | `true` | `false`면 매일 생성 배치가 아무것도 만들지 않고 끝난다 |
+| `llm.generation.batch-enabled` | `true` | `false`면 매일 생성 배치가 아무것도 만들지 않고 끝난다. 평소 켜고 끄기는 관리 콘솔 버튼으로 한다 |
 | `llm.generation.polish-enabled` | `true` | 문서 교정 교열 단계를 켜고 끈다 |
 | `llm.generation.reader-check-enabled` | `true` | 문서 독자 점검 단계를 켜고 끈다 |
 | `llm.generation.model` | `claude-opus-5-5` | 생성·검수에 쓰는 모델 |

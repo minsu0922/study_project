@@ -48,6 +48,7 @@ final class AdminActionLabels {
             Map.entry("POST /api/admin/llm-problems/{id}/ai-findings/{index}/resolve", "문제 AI 지적 처리"),
             Map.entry("POST /api/admin/llm-documents/{id}/fact-findings/{index}/resolve", "문서 사실 지적 처리"),
             Map.entry("POST /api/admin/generated/publish", "배치로 보내기"),
+            Map.entry("PUT /api/admin/batch-switch/{batch}", "배치 켜기·끄기"),
             Map.entry("POST /api/admin/notices", "공지 등록"),
             Map.entry("PUT /api/admin/notices/{id}", "공지 수정"),
             Map.entry("DELETE /api/admin/notices/{id}", "공지 삭제"),
