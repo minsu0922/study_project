@@ -290,6 +290,12 @@
     "lastUsedAt" : "2026-11-21",
     "usedCount" : 1
   }, {
+    "id" : 1138,
+    "domain" : "BACKEND_FRAMEWORK",
+    "topic" : "스프링 MVC 요청 흐름 — 주소 하나를 불렀을 때 어느 메서드가 실행될지 정해지는 과정",
+    "lastUsedAt" : "2027-01-05",
+    "usedCount" : 1
+  }, {
     "id" : 1148,
     "domain" : "NETWORK",
     "topic" : "TCP 메시지 경계 — 보낸 쪽이 두 번 나눠 쓴 데이터가 받는 쪽에서 한 번에 읽히는 이유",
