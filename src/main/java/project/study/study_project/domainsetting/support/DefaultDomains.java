@@ -52,7 +52,7 @@ public final class DefaultDomains {
             DomainCode.of("SOFTWARE_ENGINEERING"),
             DomainCode.of("SECURITY"),
             DomainCode.of("LANGUAGE_RUNTIME"),
-            // 스프링·백엔드: Spring DI/AOP/트랜잭션, JPA 영속성 컨텍스트/N+1, 커넥션 풀 등
+            // 스프링: Spring DI/AOP/트랜잭션, JPA 영속성 컨텍스트/N+1, 커넥션 풀 등
             // "프레임워크 동작 원리". 순수 Java/JVM(GC·메모리·동시성)은 LANGUAGE_RUNTIME 유지 —
             // 사용자(백엔드 개발자)의 주력 스택을 별도 칸으로 둬야 "Spring만 골라 복습"이 가능하다.
             DomainCode.of("BACKEND_FRAMEWORK"),
@@ -161,7 +161,7 @@ public final class DefaultDomains {
         map.put(DomainCode.of("SOFTWARE_ENGINEERING"), "소프트웨어공학");
         map.put(DomainCode.of("SECURITY"), "보안");
         map.put(DomainCode.of("LANGUAGE_RUNTIME"), "언어·런타임");
-        map.put(DomainCode.of("BACKEND_FRAMEWORK"), "스프링·백엔드");
+        map.put(DomainCode.of("BACKEND_FRAMEWORK"), "스프링");
         map.put(DomainCode.of("CLOUD_INFRA"), "클라우드·인프라");
         map.put(DomainCode.of("INTEGRATED"), "통합시나리오");
         return Map.copyOf(map);

@@ -42,7 +42,7 @@
     "domain" : "BACKEND_FRAMEWORK",
     "enabled" : true,
     "sortOrder" : 7,
-    "displayName" : "스프링·백엔드",
+    "displayName" : "스프링",
     "hint" : "Spring DI/IoC·Bean 생명주기·AOP·@Transactional 전파·MVC 흐름, JPA 영속성 컨텍스트·지연 로딩·N+1, 커넥션 풀·서블릿 컨테이너. 순수 JVM/GC 주제는 제외"
   }, {
     "domain" : "CLOUD_INFRA",

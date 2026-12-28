@@ -23,7 +23,7 @@ class DefaultDomainsTest {
     @DisplayName("이름은 예전 enum의 displayName 그대로다")
     void keepsEnumDisplayNames() {
         assertThat(DefaultDomains.displayName(DomainCode.of("DS_ALGORITHM"))).isEqualTo("자료구조·알고리즘");
-        assertThat(DefaultDomains.displayName(DomainCode.of("BACKEND_FRAMEWORK"))).isEqualTo("스프링·백엔드");
+        assertThat(DefaultDomains.displayName(DomainCode.of("BACKEND_FRAMEWORK"))).isEqualTo("스프링");
     }
 
     @Test
