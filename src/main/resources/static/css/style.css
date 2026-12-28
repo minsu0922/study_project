@@ -3761,27 +3761,40 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
  * 깔고(달력), 결론을 맨 위로 올리고(칩), 나머지 표는 접었다.
  * ===================================================================== */
 
-/* ── 요약 칩 ── 화면을 열자마자 답해야 하는 넷: 켜졌나 · 오늘 뭐가 나오나 ·
- * 마지막으로 언제 들어왔나 · 내가 할 일이 얼마나 쌓였나. */
-.batch-summary {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 10px; margin-bottom: 18px;
+/* ── 배치 카드(SR #377) ── 배치 하나에 카드 하나. 켜고 끄는 버튼을 그 배치의 다음 실행·마지막 결과 옆에 둔다. */
+.batch-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.batch-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.batch-card { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.batch-card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.batch-card-head h2 { margin: 0; font-size: 1.1rem; }
+.batch-card-sw { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.batch-card-sw button { min-height: 40px; padding: 0 18px; }
+/* 알약은 글자로도 상태를 말한다 — 색만으로 알리면 색을 구분하기 어려운 사람에게는 신호가 아니다. */
+.batch-pill { font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.batch-pill.on { color: var(--correct); background: color-mix(in srgb, var(--correct) 12%, var(--card)); }
+.batch-pill.off, .batch-pill.unknown { color: var(--text-2); background: var(--fill); }
+.batch-card-note { margin: 0; font-size: 13px; color: var(--lv2-fg); background: var(--lv2-bg); border-radius: var(--radius); padding: 8px 12px; }
+.batch-facts { margin: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 9px 12px; font-size: 14px; }
+.batch-facts dt { color: var(--muted); }
+.batch-facts dd { margin: 0; overflow-wrap: anywhere; }
+.batch-facts dd.warn b { color: var(--lv2-fg); }
+
+/* 할 일 한 줄 — 손댈 것이 있을 때만 진하게, 없으면 회색 "0"으로 둔다. */
+.batch-todo { margin-bottom: 14px; }
+.batch-todo-row { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; font-size: 14px; }
+.batch-todo-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.todo-hot { color: var(--lv2-fg); font-weight: 700; }
+.batch-todo .link-btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; }
+
+/* 자세히 볼 것은 탭으로 하나씩 */
+.batch-tabs { padding-top: 0; }
+.batch-tablist { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin: 0 0 16px; }
+.batch-tablist [role=tab] {
+  min-height: 46px; padding: 0 14px; background: none; border: 0; border-bottom: 3px solid transparent;
+  color: var(--text-2); font: inherit; font-size: 14px; cursor: pointer; border-radius: 0;
 }
-.batch-chip {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 12px 14px;
-  text-decoration: none; color: inherit; display: block;
-}
-a.batch-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
-.batch-chip .label { font-size: 11px; color: var(--muted); }
-.batch-chip .value { font-size: 15px; font-weight: 600; margin-top: 3px; line-height: 1.35; }
-.batch-chip .sub { font-size: 12px; color: var(--text-2); margin-top: 2px; }
-/* 나쁜 소식은 색을 바꾼다. 다만 글자로도 반드시 말한다 — 색만으로 알리면
-   색을 구분하기 어려운 사람에게는 아무 신호도 아니다(난이도 배지와 같은 규칙). */
-.batch-chip.warn { border-color: var(--lv2-solid); background: var(--lv2-bg); }
-.batch-chip.warn .value, .batch-chip.warn .label { color: var(--lv2-fg); }
-.batch-chip.bad { border-color: var(--wrong); background: color-mix(in srgb, var(--wrong) 10%, var(--card)); }
-.batch-chip.bad .value { color: var(--wrong); }
+.batch-tablist [role=tab][aria-selected=true] { color: var(--text); font-weight: 700; border-bottom-color: var(--primary); }
+.batch-tablist [role=tab]:hover { color: var(--text); background: var(--fill); }
 
 /* ── 주기 달력 ──
  * 한 줄 = 한 주기(문서 → 초급 → 중급 → 고급). 흔한 7칸 달력을 쓰지 않은 이유는
@@ -3794,16 +3807,17 @@ a.batch-chip:hover { border-color: var(--primary); background: var(--primary-sof
   display: flex; align-items: center; padding-right: 6px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+/* 한 줄짜리 칸(SR #377). 날짜는 왼쪽, 표시와 수는 오른쪽 — 여섯 주기가 화면 하나에 들어오게 낮춘다. */
 .cal-cell {
   border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--card); color: inherit; font: inherit;
-  padding: 7px 4px; min-height: 58px; cursor: pointer; text-align: center;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  padding: 6px 8px; min-height: 36px; cursor: pointer;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px;
 }
 .cal-cell:hover { border-color: var(--primary); }
 .cal-cell .d { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.cal-cell .m { font-size: 15px; line-height: 1.2; }
-.cal-cell .n { font-size: 11px; color: var(--text-2); }
+.cal-cell .m { font-size: 13px; line-height: 1.2; margin-left: auto; }
+.cal-cell .n { font-size: 12px; color: var(--text-2); }
 
 /* 상태 색. 아이콘(✓ ↓ ✕ ·)이 이미 뜻을 말하므로 색은 <훑을 때 덩어리로 보이게>
    하는 보조다 — 그래서 옅게 깐다. 특히 안 나온 날은 몇 주씩 이어질 수 있어
@@ -3819,11 +3833,13 @@ a.batch-chip:hover { border-color: var(--primary); background: var(--primary-sof
 }
 .cal-cell[data-state="PLANNED"] { background: var(--fill); border-style: dashed; color: var(--muted); }
 .cal-cell[data-state="PRESET"] { background: var(--fill); }
+/* 꺼진 배치의 앞날 — 고장이 아니라 일부러 쉬는 날이라 빨강이 아닌 회색으로 둔다. */
+.cal-cell[data-state="OFF"] { background: var(--fill); color: var(--muted); }
 /* 오늘은 위치가 곧 정보다 — 색이 아니라 테두리로 표시해 상태 색과 겹치지 않게 한다. */
 .cal-cell.today { outline: 2px solid var(--primary); outline-offset: -2px; }
 /* 근거 문서 없이 도는 날. 문제는 나오지만 문서 링크가 안 붙는다 — 조용히 지나가면
    2단계 구조가 헛돌고 있다는 것을 몇 주 뒤에야 안다(renderPlan의 판단과 같다). */
-.cal-cell .fb { font-size: 10px; color: var(--lv2-fg); }
+.cal-cell .fb { font-size: 10px; color: var(--lv2-fg); flex-basis: 100%; }
 
 .cal-legend {
   display: flex; flex-wrap: wrap; gap: 4px 14px;
@@ -3887,8 +3903,8 @@ a.batch-chip:hover { border-color: var(--primary); background: var(--primary-sof
   .batch-cal { grid-template-columns: repeat(4, 1fr); }
   .cal-corner { display: none; }          /* 머리줄 왼쪽의 빈 칸 — 기둥이 없어졌으니 자리도 없앤다 */
   .cal-side { grid-column: 1 / -1; padding: 6px 0 0; font-size: 11px; }
-  .cal-cell { min-height: 52px; padding: 6px 2px; }
-  .cal-cell .m { font-size: 14px; }
+  .cal-cell { min-height: 40px; padding: 5px 6px; }
+  .cal-cell .m { font-size: 13px; }
   /* "4번 중 4번 모자람"을 막대 아래 줄로 내린다 — 네 칸을 한 줄에 두면 막대가 20px로 줄어 비교가 안 된다. */
   .yield-rows { grid-template-columns: 36px 1fr auto; }
   .yield-short { grid-column: 2 / -1; margin-top: -4px; font-size: 12px; }
