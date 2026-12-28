@@ -93,6 +93,35 @@ class SuggestionZonesTest {
     }
 
     @Test
+    @DisplayName("표 칸 하나 안의 한 줄 바꾸기는 받고, 칸 수가 바뀌거나 여러 칸에 걸치면 막는다")
+    void tableCellAcceptsOneLineReplace() {
+        String md = "| 보기 | 뜻 |\n| --- | --- |\n| 맞는 봉투가 없다 | 서버는 `404` 응답을 돌려준다 |\n";
+        int[] cell = TextSpans.locateOnce(md, "서버는 `404` 응답을 돌려준다").orElseThrow();
+        int[] twoCells = TextSpans.locateOnce(md, "없다 | 서버는").orElseThrow();
+
+        assertThat(SuggestionZones.forbidden(md, cell[0], cell[1], ReaderFinding.Op.REPLACE, "서버는 `405`를 돌려준다")).isFalse();
+        assertThat(SuggestionZones.forbidden(md, cell[0], cell[1], ReaderFinding.Op.REPLACE, "404 | 405")).isTrue();
+        assertThat(SuggestionZones.forbidden(md, cell[0], cell[1], ReaderFinding.Op.REPLACE, "첫 줄\n둘째 줄")).isTrue();
+        assertThat(SuggestionZones.forbidden(md, cell[0], cell[1], ReaderFinding.Op.DELETE, "")).isTrue();
+        assertThat(SuggestionZones.forbidden(md, twoCells[0], twoCells[1], ReaderFinding.Op.REPLACE, "없다 서버는")).isTrue();
+        assertThat(forbidden("대신 묻는 서버 |")).isTrue();
+    }
+
+    @Test
+    @DisplayName("손그림 요청 줄은 한 줄 바꾸기를 받고, 손그림 표시가 사라지거나 다른 코드 줄이면 막는다")
+    void sketchLineAcceptsOneLineReplace() {
+        String md = "```mermaid\nflowchart LR\n  %% 손그림: 갈림길. DELETE /orders는 404 칸으로 빠진다.\n  A[\"자리\"]\n```\n";
+        int[] part = TextSpans.locateOnce(md, "DELETE /orders는 404 칸으로 빠진다.").orElseThrow();
+        int[] whole = TextSpans.locateOnce(md, "%% 손그림: 갈림길. DELETE /orders는 404 칸으로 빠진다.").orElseThrow();
+        int[] node = TextSpans.locateOnce(md, "A[\"자리\"]").orElseThrow();
+
+        assertThat(SuggestionZones.forbidden(md, part[0], part[1], ReaderFinding.Op.REPLACE, "DELETE /orders는 405 칸으로 빠진다.")).isFalse();
+        assertThat(SuggestionZones.forbidden(md, whole[0], whole[1], ReaderFinding.Op.REPLACE, "%% 손그림: 갈림길. 405 칸으로 빠진다.")).isFalse();
+        assertThat(SuggestionZones.forbidden(md, whole[0], whole[1], ReaderFinding.Op.REPLACE, "405 칸으로 빠진다고 고친다.")).isTrue();
+        assertThat(SuggestionZones.forbidden(md, node[0], node[1], ReaderFinding.Op.REPLACE, "B")).isTrue();
+    }
+
+    @Test
     @DisplayName("용어 정의 줄의 앞부분(줄표까지)은 고치지 않는다")
     void definitionHeadForbidden() {
         assertThat(forbidden("리졸버(resolver)")).isTrue();
