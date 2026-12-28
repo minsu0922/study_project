@@ -2,21 +2,25 @@ package project.study.study_project.llm.support;
 
 import project.study.study_project.llm.client.ReaderFinding;
 
+import java.util.regex.Pattern;
+
 /**
  * 독자 점검 제안으로 고치면 안 되는 자리 — 교정 교열 프롬프트의 「건드리지 않는 것」과 같다.
  * 제목·코드·그림·인용 상자·표·용어 정의 줄 앞부분은 형식이나 사람이 쓴 글이라, 제안 수락으로 바꾸면
- * 검수자가 모르는 사이 형식이 깨진다.
+ * 검수자가 모르는 사이 형식이 깨진다. 예외로 표 칸 하나·손그림 요청 줄 안의 한 줄 바꾸기는 형식이 그대로라 받는다.
  */
 public final class SuggestionZones {
 
     private static final String DEFINITION_DASH = " — ";
+    private static final String SKETCH_MARK = "%% 손그림:";
+    private static final Pattern TABLE_RULE = Pattern.compile("[|:\\-\\s]+");
 
     private SuggestionZones() {
     }
 
     /** {@code [start, end)}가 금지 자리에 걸치거나 강조·코드 표시를 반만 걸치면 true. */
     public static boolean forbidden(String contentMd, int start, int end) {
-        return forbidden(contentMd, start, end, false);
+        return forbidden(contentMd, start, end, null);
     }
 
     /**
@@ -26,10 +30,12 @@ public final class SuggestionZones {
     public static boolean forbidden(String contentMd, int start, int end, ReaderFinding.Op op, String text) {
         boolean oneLineReplace = op == ReaderFinding.Op.REPLACE && text != null && !text.isBlank()
                 && text.strip().indexOf('\n') < 0;
-        return forbidden(contentMd, start, end, oneLineReplace);
+        return forbidden(contentMd, start, end, oneLineReplace ? text.strip() : null);
     }
 
-    private static boolean forbidden(String contentMd, int start, int end, boolean quoteEditable) {
+    /** @param replacement 한 줄 바꾸기 글. 그 밖의 제안이면 {@code null}이고, 금지 자리는 하나도 풀지 않는다 */
+    private static boolean forbidden(String contentMd, int start, int end, String replacement) {
+        boolean quoteEditable = replacement != null;
         if (halfMarkup(contentMd.substring(start, end))) {
             return true;
         }
@@ -44,7 +50,8 @@ public final class SuggestionZones {
             boolean overlaps = start < lineEnd + 1 && end > lineStart;
             boolean editableQuote = quoteEditable && !inFence
                     && insidePlainQuote(line, lineStart, lineEnd, start, end);
-            if (overlaps && !editableQuote && (inFence || fenceLine || lockedLine(trimmed)
+            boolean editableLine = quoteEditable && keepsShape(line, lineStart, start, end, replacement, inFence);
+            if (overlaps && !editableQuote && !editableLine && (inFence || fenceLine || lockedLine(trimmed)
                     || overlapsDefinitionHead(line, lineStart, start))) {
                 return true;
             }
@@ -77,6 +84,27 @@ public final class SuggestionZones {
         }
         int textStart = lineStart + (line.length() - trimmed.length()) + 2;
         return start >= textStart && end <= lineEnd;
+    }
+
+    /**
+     * 표 칸 안이나 손그림 요청 줄({@code %% 손그림:}) 안의 한 줄 바꾸기는 받는다.
+     * 바꾼 줄의 {@code |} 수가 그대로여야 칸이 안 밀리고, 손그림 표시로 시작해야 mermaid 주석으로 남는다.
+     */
+    private static boolean keepsShape(String line, int lineStart, int start, int end, String text, boolean inFence) {
+        if (start < lineStart || end > lineStart + line.length()) {
+            return false;
+        }
+        String after = line.substring(0, start - lineStart) + text + line.substring(end - lineStart);
+        String trimmed = line.stripLeading();
+        if (inFence) {
+            return trimmed.startsWith(SKETCH_MARK) && after.stripLeading().startsWith(SKETCH_MARK);
+        }
+        return trimmed.startsWith("|") && !TABLE_RULE.matcher(trimmed).matches()
+                && pipes(after) == pipes(line);
+    }
+
+    private static long pipes(String s) {
+        return s.chars().filter(c -> c == '|').count();
     }
 
     private static boolean lockedLine(String trimmed) {
