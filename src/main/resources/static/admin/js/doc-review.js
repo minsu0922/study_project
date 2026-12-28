@@ -464,17 +464,13 @@ function readerCard(it) {
       <div class="row-actions">
         ${f.acceptable ? `<button data-act="reader-accept" data-i="${it.index}">제안 수락</button>` : ""}
         ${f.paragraph != null ? `<button class="btn-outline" data-act="reader-edit-open" data-i="${it.index}">직접 고치기</button>` : ""}
-        <button class="btn-outline" data-act="reader-dismiss-open" data-i="${it.index}">넘김</button>
+        <button class="btn-outline" data-act="reader-dismiss" data-i="${it.index}">넘김</button>
       </div>
       ${f.paragraph != null ? `
       <div id="readerEdit-${it.index}" hidden>
         <textarea id="readerEditText-${it.index}" rows="6" maxlength="20000" style="width:100%">${escapeHtml(f.paragraph)}</textarea>
         <div class="row-actions"><button data-act="reader-edit" data-i="${it.index}">고친 문단 적용</button></div>
-      </div>` : ""}
-      <div id="readerDismiss-${it.index}" hidden>
-        <input id="readerDismissNote-${it.index}" type="text" maxlength="300" style="width:100%" placeholder="넘기는 이유 (선택)">
-        <div class="row-actions"><button data-act="reader-dismiss" data-i="${it.index}">넘기기</button></div>
-      </div>` : ""}
+      </div>` : ""}` : ""}
     </li>`;
 }
 
@@ -523,7 +519,6 @@ async function onCardAction(btn) {
   switch (btn.dataset.act) {
     case "fact-fix-open": toggle(`factFix-${i}`); return;
     case "fact-false-open": toggle(`factFalse-${i}`); return;
-    case "reader-dismiss-open": toggle(`readerDismiss-${i}`); return;
     case "reader-edit-open": toggle(`readerEdit-${i}`); return;
     case "reader-edit":
       return act(btn, `/reader-findings/${i}/edit`, { text: document.getElementById(`readerEditText-${i}`).value });
@@ -535,10 +530,8 @@ async function onCardAction(btn) {
       return act(btn, `/fact-findings/${i}/resolve`, { note: document.getElementById(`factFalseNote-${i}`).value });
     case "reader-accept":
       return act(btn, `/reader-findings/${i}/accept`, null);
-    case "reader-dismiss": {
-      const note = document.getElementById(`readerDismissNote-${i}`).value.trim();
-      return act(btn, `/reader-findings/${i}/dismiss`, note ? { note } : {});
-    }
+    case "reader-dismiss":
+      return act(btn, `/reader-findings/${i}/dismiss`, {});
   }
 }
 
