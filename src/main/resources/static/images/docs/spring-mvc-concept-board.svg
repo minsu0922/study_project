@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 256" role="img" aria-label="갈림길. 왼쪽 요청 네 개 GET /orders, POST /orders, GET /members, DELETE /orders가 가운데 핸들러 매핑으로 모인다. GET /orders는 list, POST /orders는 create, GET /members는 회원 목록 메서드로 간다. DELETE /orders는 경로는 있지만 요청 방법이 맞지 않아 405로 빠진다"><defs><marker id="spring-mvc-concept-board-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="spring-mvc-concept-board-arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-rc" fill="#92400e"/></marker><marker id="spring-mvc-concept-board-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="165" y="24" width="70" height="176" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2.4"/>
+<text x="200" y="108.7" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">핸들러</text>
+<text x="200" y="123.22" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">매핑</text>
+<rect x="6" y="20" width="104" height="28" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="58" y="37.5" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">GET /orders</text>
+<path d="M110 34 L163 73" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-board-arc)"/>
+<path d="M237 73 L288 34" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-board-asc)"/>
+<rect x="290" y="20" width="96" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="338" y="37.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">list()</text>
+<rect x="6" y="72" width="104" height="28" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="58" y="89.5" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">POST /orders</text>
+<path d="M110 86 L163 99" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-board-arc)"/>
+<path d="M237 99 L288 86" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-board-asc)"/>
+<rect x="290" y="72" width="96" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="338" y="89.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">create()</text>
+<rect x="6" y="124" width="104" height="28" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="58" y="141.5" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">GET /members</text>
+<path d="M110 138 L163 125" class="cs-rc" fill="none" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-board-arc)"/>
+<path d="M237 125 L288 138" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-board-asc)"/>
+<rect x="290" y="124" width="96" height="28" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="338" y="141.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">회원 목록</text>
+<rect x="6" y="176" width="104" height="28" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="6" y="176" width="104" height="28" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="58" y="193.5" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-bd" fill="#dc2626">DELETE /orders</text>
+<path d="M110 190 L163 151" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-board-abd)"/>
+<path d="M237 151 L288 190" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3" marker-end="url(#spring-mvc-concept-board-abd)"/>
+<rect x="290" y="176" width="96" height="28" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="290" y="176" width="96" height="28" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="338" y="193.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">405</text>
+<text x="338" y="218" text-anchor="middle" font-size="9" font-weight="700" class="cf-bd" fill="#dc2626">경로는 있는데</text>
+<text x="338" y="230" text-anchor="middle" font-size="9" font-weight="700" class="cf-bd" fill="#dc2626">요청 방법이 안 맞음</text>
+<text x="200" y="248" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">같은 /orders도 요청 방법에 따라 다른 메서드로 간다</text>
+</svg>

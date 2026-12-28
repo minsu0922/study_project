@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 330" role="img" aria-label="요청 GET /problems/3/submissions/latest가 경로 패턴 거름망과 요청 방법·consumes·produces 거름망을 지나 두 줄이 남는다. latest 줄은 경로 변수 1개, submissionId 줄은 2개라 점수가 낮은 latest 줄이 이긴다. 글자 3을 Long 3으로 바꾸는 일은 그 뒤 핸들러 어댑터에서 한다"><defs><marker id="spring-mvc-adv-filter-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="spring-mvc-adv-filter-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="64" y="5" width="272" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="200" y="22" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">GET /problems/3/submissions/latest</text>
+<path d="M200 31 L200 44" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-adv-filter-aink)"/>
+<path d="M50 46 L350 46 L275 80 L125 80 Z" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="66.5" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">① 경로 패턴이 맞는가</text>
+<path d="M200 80 L200 94" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-adv-filter-aink)"/>
+<path d="M50 96 L350 96 L275 130 L125 130 Z" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="116.5" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">② 요청 방법 · consumes · produces</text>
+<path d="M170 130 L112 158" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-adv-filter-aink)"/>
+<path d="M230 130 L288 158" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-adv-filter-aink)"/>
+<text x="200" y="152" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">두 줄이 남는다</text>
+<rect x="23" y="161" width="170" height="46" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2.4"/>
+<text x="108" y="180" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">.../submissions/latest</text>
+<text x="108" y="197" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">경로 변수 1개</text>
+<rect x="207" y="161" width="170" height="46" rx="4" class="cf-pn cs-mut" fill="#f1f2f6" stroke="#5a5975" stroke-width="1.4"/>
+<text x="292" y="180" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-mut" fill="#5a5975">.../{submissionId}</text>
+<text x="292" y="197" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">경로 변수 2개</text>
+<path d="M364 160 L376 172" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M364 172 L376 160" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="292" y="222" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">빈칸이 많아 밀린다</text>
+<path d="M108 207 L108 262" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-adv-filter-asc)"/>
+<text x="116" y="238" text-anchor="start" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">③ 빈칸이 적은 줄</text>
+<rect x="64" y="267" width="272" height="42" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="200" y="285" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">④ 핸들러 어댑터</text>
+<text x="200" y="298.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">여기서야 글자 &quot;3&quot;을 Long 3으로 바꾼다</text>
+</svg>
