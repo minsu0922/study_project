@@ -3023,14 +3023,6 @@ a.todo-tile:hover { border-color: var(--primary); background: var(--primary-soft
 /* 배치 상태는 숫자가 아니라 상태다. 타일과 같은 모양이면 "꺼짐"이 0건처럼 읽혀
  * 좋은 소식으로 오해된다 — 그래서 줄 하나로 따로 둔다. */
 .batch-row { flex: 1 1 100%; }
-.batch-state { font-size: .85rem; }
-.batch-state.on { color: var(--muted); }
-.batch-state.off {
-  color: var(--lv2-fg); background: var(--lv2-bg);
-  border: 1px solid color-mix(in srgb, var(--lv2-solid) 45%, var(--lv2-bg));
-  border-radius: 8px;
-  padding: 6px 10px; display: inline-block;
-}
 
 /* ── 출제 현황 히트맵 ── 2026-08-29
  *
@@ -3784,6 +3776,8 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .batch-todo-row { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; font-size: 14px; }
 .batch-todo-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 .todo-hot { color: var(--lv2-fg); font-weight: 700; }
+.batch-waiting { margin-top: 12px; padding: 10px 14px; background: var(--fill); border-radius: var(--radius); font-size: 13px; }
+.batch-waiting ul { margin: 6px 0 0; padding-left: 18px; }
 .batch-todo .link-btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; }
 
 /* 자세히 볼 것은 탭으로 하나씩 */
