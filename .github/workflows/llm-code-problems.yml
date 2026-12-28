@@ -16,9 +16,10 @@
 name: LLM 코드 문제
 
 on:
-  schedule:
-    # 토요일 17:47 UTC = 일요일 02:47 KST. 일일 배치(16:17 UTC)가 끝난 뒤다.
-    - cron: '47 17 * * 6'
+  # 예약 실행은 껐다(SR #365). 다시 켜려면 아래 schedule을 되살린다.
+  # schedule:
+  #   # 토요일 17:47 UTC = 일요일 02:47 KST. 일일 배치(16:17 UTC)가 끝난 뒤다.
+  #   - cron: '47 17 * * 6'
   workflow_dispatch:
     inputs:
       topic:
