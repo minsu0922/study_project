@@ -13,14 +13,9 @@ import project.study.study_project.global.response.ApiResponse;
 /**
  * 배치 현황 — 읽기 전용(2026-09-01 신설, docs/14).
  *
- * <p><b>왜 GET 하나뿐인가.</b> 이 화면에서 할 수 있는 일이 그것뿐이기 때문이다. 배치는 GitHub
- * Actions에서 돌고 스위치는 {@code application.yml}에 있어서, 앱에는 켜거나 즉시 실행할 수단이
- * 아예 없다. POST를 하나라도 두면 "여기서 조작할 수 있다"는 인상을 주고, 그러면 눌러 놓고
- * 안 돌아간 이유를 다시 찾게 된다.
- *
- * <p>경로가 {@code /batch-status}인 이유도 같다. {@code /batch}로 두면 나중에
- * {@code POST /batch/run} 같은 것이 자연스러워 보이는데, 이 앱에서는 만들 수 없는 것이라
- * 이름부터 <b>"상태"</b>로 못 박는다.
+ * <p><b>왜 GET뿐인가.</b> 배치는 GitHub Actions에서 돌아 앱이 즉시 실행할 수 없다. 켜고 끄기만은
+ * GitHub에 요청해 할 수 있어 {@link AdminBatchSwitchController}로 나눴다(SR #367).
+ * 경로를 {@code /batch-status}로 둔 것도 "여기는 상태만 본다"를 이름으로 못 박으려는 것이다.
  *
  * <p>같은 화면의 "배치로 보내기" 버튼은 {@link AdminGeneratedController}다. 배치를 돌리지 않고
  * 앱이 고친 파일을 저장소에 올리기만 해서, 이 컨트롤러와 나눴다.

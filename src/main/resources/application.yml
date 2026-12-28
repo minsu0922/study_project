@@ -213,7 +213,11 @@ llm:
     # 8/25에 껐던 이유(옛 기준 문제가 새 코퍼스에 섞임)는 프롬프트 개정이 전부 끝나 사라졌다.
     # 켜면서 아래 cycle-anchor를 함께 넣었다 — 그냥 켰다면 9월 주기 다섯 개가 "문서를 만들고도
     # 문제를 한 건도 못 받는" 상태였다(소모된 날짜가 결과 파일 이름을 선점하고 있어서).
-    batch-enabled: false
+    #
+    # [2026-12-28 켜고 끄기는 관리 콘솔로 — SR #367]
+    # 평소에는 이 값을 true로 두고, 배치 현황 화면의 버튼으로 GitHub 워크플로를 켜고 끈다(커밋이 없다).
+    # 이 값은 버튼과 별개인 두 번째 자물쇠로 남는다. false면 워크플로가 켜져 있어도 아무것도 만들지 않는다.
+    batch-enabled: true
 
     # 문서 두 편을 만든 뒤 문장만 다시 다듬는 호출을 한 번 더 한다(설계 2026-11-18).
     # 평가(evalPolish) 결과를 본 뒤 켠다. 켜기 전에 로컬 앱 코드를 먼저 받는다(문서 파일에 칸이 는다).
@@ -329,6 +333,12 @@ llm:
 # 그래서 "이게 죽으면 진짜 못 판다"만 담은 그룹을 따로 만들고(db=MySQL, ping=프로세스),
 # HEALTHCHECK는 이쪽을 본다(Dockerfile). Redis 상태는 기본 /actuator/health에 그대로
 # 남아 있어 사람이 보러 갈 때는 보인다 — 감추는 것이 아니라 <판정에서 뺀> 것이다.
+# 배치 워크플로 켜기·끄기(SR #367, BatchWorkflowSwitch). 토큰은 이 저장소의 Actions 읽기·쓰기 권한이면 된다.
+# 비어 있으면 관리 콘솔 스위치가 "쓸 수 없음"으로 뜬다. 로컬 bootRun은 gh 로그인 토큰을 넣어 준다(build.gradle).
+github:
+  repo: minsu0922/study_project
+  actions-token: ${GITHUB_ACTIONS_TOKEN:}
+
 management:
   endpoints:
     web:

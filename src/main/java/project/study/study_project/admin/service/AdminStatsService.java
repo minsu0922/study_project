@@ -1,7 +1,6 @@
 package project.study.study_project.admin.service;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -65,11 +64,9 @@ public class AdminStatsService {
      * 없었다</b>. 검수함이 비어 있는 것이 "오늘 몫을 다 처리했다"인지 "배치가 꺼져 있다"인지
      * 구별할 방법이 없었던 셈이다 — 이 프로젝트가 이미 한 번 당한 종류의 침묵이다(docs/14).
      *
-     * <p>설정을 화면으로 바꾸는 길은 만들지 않는다. 배치를 켜고 끄는 것은 저장소에 기록이
-     * 남아야 하는 결정이라 커밋으로 하는 편이 맞다(그 판단은 DraftGeneratorCli 주석에 있다).
+     * <p>yml 스위치와 GitHub 워크플로가 둘 다 켜져야 켜짐이다. 화면에서 켜고 끄는 길은 배치 현황 화면에 있다(SR #367).
      */
-    @Value("${llm.generation.batch-enabled:true}")
-    private boolean batchEnabled;
+    private final BatchWorkflowSwitch batchWorkflowSwitch;
 
     /**
      * 배치가 채우는 분야 — "빈 칸"을 세는 기준이다(2026-08-29).
@@ -140,7 +137,7 @@ public class AdminStatsService {
         var todo = new AdminDashboardResponse.Todo(
                 problemDraftRepository.countByStatus(DraftStatus.PENDING),
                 documentDraftRepository.countByStatus(DraftStatus.PENDING),
-                batchEnabled, emptyCells, plannedCells);
+                batchWorkflowSwitch.dailyEnabled(), emptyCells, plannedCells);
 
         return new AdminDashboardResponse(totals, matrix, domainStats, llmReview, todo);
     }

@@ -153,7 +153,11 @@ public enum ErrorCode {
     NOTICE_001("NOTICE_001", HttpStatus.NOT_FOUND, "공지를 찾을 수 없어요."),
     NOTICE_002("NOTICE_002", HttpStatus.BAD_REQUEST, "팝업 기간이 맞지 않아요."),
     INQUIRY_001("INQUIRY_001", HttpStatus.NOT_FOUND, "문의를 찾을 수 없어요."),
-    INQUIRY_002("INQUIRY_002", HttpStatus.CONFLICT, "이미 답한 문의예요.");
+    INQUIRY_002("INQUIRY_002", HttpStatus.CONFLICT, "이미 답한 문의예요."),
+
+    // 배치 스위치(GitHub 워크플로 켜기·끄기). 실패 이유가 GitHub 쪽이라 LLM_003·004와 같은 상태 코드를 쓴다
+    BATCH_001("BATCH_001", HttpStatus.SERVICE_UNAVAILABLE, "GITHUB_ACTIONS_TOKEN이 없어 배치를 켜고 끌 수 없어요."),
+    BATCH_002("BATCH_002", HttpStatus.BAD_GATEWAY, "GitHub에 배치 켜기·끄기를 요청하지 못했어요. 잠시 후 다시 시도해 주세요.");
 
     private final String code;
     private final HttpStatus httpStatus;

@@ -2,7 +2,6 @@ package project.study.study_project.admin.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import project.study.study_project.admin.dto.AdminBadgeCounts;
@@ -38,9 +37,8 @@ public class AdminBadgeService {
     /** 설정으로 끄면 빈이 없다. 그때 칩은 숨는다 */
     private final ObjectProvider<GeneratedPublisher> generatedPublisher;
 
-    // 배치 현황 화면(AdminBatchService)과 같은 키·기본값이다. 어긋나면 띠와 화면이 다른 말을 한다
-    @Value("${llm.generation.batch-enabled:true}")
-    private boolean batchEnabled;
+    // 배치 현황 화면(AdminBatchService)과 같은 판정을 쓴다. 어긋나면 띠와 화면이 다른 말을 한다
+    private final BatchWorkflowSwitch batchWorkflowSwitch;
 
     @Transactional(readOnly = true)
     public AdminBadgeCounts counts() {
@@ -54,7 +52,7 @@ public class AdminBadgeService {
                 commentReportService.pendingCount(),
                 inquiryService.pendingCount(),
                 postService.errataPendingCount(),
-                batchEnabled,
+                batchWorkflowSwitch.dailyEnabled(),
                 topicQueueService.count(TopicKind.CODE),
                 AdminCodeBatchService.nextRunAt(LocalDateTime.now(ZoneId.of("Asia/Seoul"))),
                 publishSummary());

@@ -103,8 +103,8 @@ public class AdminBatchService {
      */
     private final BatchDomainForecast batchDomainForecast;
 
-    @Value("${llm.generation.batch-enabled:true}")
-    private boolean batchEnabled;
+    // yml 스위치와 GitHub 워크플로가 둘 다 켜져야 켜짐이다(SR #367)
+    private final BatchWorkflowSwitch batchWorkflowSwitch;
 
     @Value("${llm.generation.batch-type:auto}")
     private String batchType;
@@ -159,7 +159,7 @@ public class AdminBatchService {
         }
 
         return new AdminBatchStatus(
-                batchEnabled, batchType, count, today,
+                batchWorkflowSwitch.dailyEnabled(), batchType, count, today,
                 plan,
                 calendar(dir, today, batchDomains),
                 harvest(today),
