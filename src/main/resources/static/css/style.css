@@ -3795,6 +3795,8 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 }
 .batch-tablist [role=tab][aria-selected=true] { color: var(--text); font-weight: 700; border-bottom-color: var(--primary); }
 .batch-tablist [role=tab]:hover { color: var(--text); background: var(--fill); }
+/* 도움말은 읽으려고 여는 글이라 보조 글씨(12px)가 아니라 본문 크기로 */
+#panel-help .meta { font-size: var(--fs-3); line-height: 1.75; color: var(--text-2); }
 
 /* ── 주기 달력 ──
  * 한 줄 = 한 주기(문서 → 초급 → 중급 → 고급). 흔한 7칸 달력을 쓰지 않은 이유는
