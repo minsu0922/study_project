@@ -168,7 +168,7 @@ public class AdminBatchService {
                 recentImports(),
                 waitingFiles(dir),
                 blockedDates(dir, today),
-                nextDocumentDate(plan, today),
+                nextDocumentDate(dir, plan, today),
                 yieldByDifficulty(dir, today));
     }
 
@@ -197,10 +197,15 @@ public class AdminBatchService {
      * {@code planOf}가 {@code dayInCycle}을 문서 날짜와의 차이로 얻는 것과 같은 이유다 —
      * 같은 계산이 두 벌이 되면 <b>화면만 조용히 틀린다</b>.
      */
-    private LocalDate nextDocumentDate(AdminBatchStatus.TodayPlan plan, LocalDate today) {
-        return plan.documentDay()
+    private LocalDate nextDocumentDate(Path dir, AdminBatchStatus.TodayPlan plan, LocalDate today) {
+        LocalDate date = plan.documentDay()
                 ? today
                 : plan.documentDate().plusDays(GenerationSchedule.CYCLE_DAYS);
+        // 문서 파일이 미리 있는 날은 배치가 건너뛰어 대기열 주제를 쓰지 않는다
+        while (Files.exists(dir.resolve(DOCUMENT_SUBDIR).resolve(date + ".json"))) {
+            date = date.plusDays(GenerationSchedule.CYCLE_DAYS);
+        }
+        return date;
     }
 
     /**

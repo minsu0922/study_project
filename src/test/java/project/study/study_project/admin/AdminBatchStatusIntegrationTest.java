@@ -229,6 +229,18 @@ class AdminBatchStatusIntegrationTest {
                 .isAfterOrEqualTo(status.today());
     }
 
+    /** 문서 파일이 미리 있는 문서일은 대기열 주제를 쓰지 않는다 — 배치가 그날을 건너뛰니 다음 문서일로 넘긴다(SR #377). */
+    @Test
+    @DisplayName("다음 문서일은 문서 파일이 이미 있는 날을 건너뛴다")
+    void nextDocumentDateSkipsPresetDocuments() throws Exception {
+        LocalDate first = adminBatchService.getStatus().nextDocumentDate();
+        Files.createDirectories(DIR.resolve("documents"));
+        writeDocumentAt(first, "preset-a");
+        writeDocumentAt(first.plusDays(4), "preset-b");
+
+        assertThat(adminBatchService.getStatus().nextDocumentDate()).isEqualTo(first.plusDays(8));
+    }
+
     /**
      * <b>화면이 배치와 같은 편을 가리키는지</b>(2026-09-14 신설).
      *
