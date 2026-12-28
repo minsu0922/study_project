@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 236" role="img" aria-label="왼쪽 JSON 칸 language와 code, 오른쪽 SubmissionRequest 필드 language와 sourceCode. language끼리는 이어지지만 code에서 나간 선은 짝을 못 찾아 중간에서 끊겨 떨어지고, sourceCode 칸은 null로 남는다. 제출 840건이 전부 0점이 되었는데 400 오류는 없다"><defs><marker id="spring-mvc-adv-null-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker><marker id="spring-mvc-adv-null-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<text x="84" y="20" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-rc" fill="#92400e">JSON 요청 본문</text>
+<text x="316" y="20" text-anchor="middle" font-size="10.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">SubmissionRequest</text>
+<rect x="8" y="46" width="152" height="32" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="84" y="66" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">&quot;language&quot;: &quot;java&quot;</text>
+<rect x="8" y="100" width="152" height="32" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="84" y="120" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">&quot;code&quot;: &quot;답안 글자&quot;</text>
+<rect x="240" y="46" width="152" height="32" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="316" y="66" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">language = &quot;java&quot;</text>
+<rect x="240" y="100" width="152" height="32" rx="4" class="cf-pp" fill="#ffffff" stroke-width="0"/>
+<rect x="240" y="100" width="152" height="32" rx="4" class="cf-bd cs-bd" fill="#dc2626" stroke="#dc2626" stroke-width="2.4" fill-opacity="0.13"/>
+<text x="248" y="120" text-anchor="start" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">sourceCode =</text>
+<text x="366" y="122" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-bd" fill="#dc2626">null</text>
+<path d="M160 62 L240 62" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-adv-null-asc)"/>
+<path d="M160 116 L186 116" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M194 120 L204 150 L206 168" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#spring-mvc-adv-null-abd)"/>
+<path d="M182 178 L230 178" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="206" y="194" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">짝이 없어 건너뜀</text>
+<text x="200" y="224" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-bd" fill="#dc2626">제출 840건 전부 0점 · 400 오류는 없음</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 236" role="img" aria-label="회사 로비. 왼쪽 손님(브라우저)의 전화가 가운데 안내 데스크의 안내원(DispatcherServlet)을 거쳐 주문팀 담당자(컨트롤러 메서드)에게 가고, 답도 안내원을 거쳐 손님에게 돌아온다. 안내원 위 벽에는 부서 안내판(핸들러 매핑)이 붙어 있다"><defs><marker id="spring-mvc-concept-lobby-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<circle cx="40" cy="84" r="9.1" class="cf-ink" fill="#1b1a3a" stroke-width="1.5"/>
+<path d="M24.4 120.4 Q24.4 97 40 97 Q55.6 97 55.6 120.4 Z" class="cf-ink" fill="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="140" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">손님</text>
+<text x="40" y="154" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">= 브라우저</text>
+<rect x="146" y="6" width="100" height="52" rx="3" class="cf-pn cs-ink" fill="#f1f2f6" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="196" y="22" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">부서 안내판</text>
+<text x="196" y="36" text-anchor="middle" font-size="8.5" class="cf-mut" fill="#5a5975">주문 → 주문팀</text>
+<text x="196" y="49" text-anchor="middle" font-size="8.5" class="cf-mut" fill="#5a5975">회원 → 회원팀</text>
+<text x="196" y="72" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">= 핸들러 매핑</text>
+<circle cx="196" cy="96" r="8.4" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M181.6 129.6 Q181.6 108 196 108 Q210.4 108 210.4 129.6 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="150" y="124" width="92" height="30" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="196" y="143" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">안내 데스크</text>
+<text x="196" y="172" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">안내원 =</text>
+<text x="196" y="186" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">Dispatcher</text>
+<text x="196" y="200" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-sc" fill="#4f46e5">Servlet</text>
+<circle cx="350" cy="44" r="7.7" class="cf-ink" fill="#1b1a3a" stroke-width="1.5"/>
+<path d="M336.8 74.8 Q336.8 55 350 55 Q363.2 55 363.2 74.8 Z" class="cf-ink" fill="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="350" y="90" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">주문팀</text>
+<circle cx="350" cy="130" r="7.7" class="cf-mut" fill="#5a5975" stroke-width="1.5"/>
+<path d="M336.8 160.8 Q336.8 141 350 141 Q363.2 141 363.2 160.8 Z" class="cf-mut" fill="#5a5975" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="350" y="176" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-mut" fill="#5a5975">회원팀</text>
+<text x="350" y="196" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">= 컨트롤러</text>
+<text x="350" y="209" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">메서드</text>
+<path d="M64 100 L162 100" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-lobby-asc)"/>
+<text x="112" y="92" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">전화(요청)</text>
+<path d="M230 92 L324 64" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-lobby-asc)"/>
+<path d="M324 80 L232 108" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3" marker-end="url(#spring-mvc-concept-lobby-asc)"/>
+<path d="M162 116 L64 116" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3" marker-end="url(#spring-mvc-concept-lobby-asc)"/>
+<text x="112" y="132" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">답(응답)</text>
+<text x="200" y="228" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">오가는 길이 모두 안내원을 지난다</text>
+</svg>

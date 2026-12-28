@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 300" role="img" aria-label="조건 칸이 붙은 핸들러 매핑 표. 칸은 전체 경로, 요청 방법, consumes, produces, 메서드다. 전체 경로는 클래스의 /problems 조각과 메서드의 조각을 이어 붙인 것이다. GET /problems 두 줄은 produces text/html과 application/json으로 목록 페이지와 getProblems로 갈린다. POST /problems/{id}/submissions 두 줄은 consumes application/json과 multipart/form-data로 submit과 submitFile로 갈린다. 맨 아래 회색 줄은 /app 아래 모든 주소를 받는 캐치올 화면이다"><defs></defs>
+<rect x="4" y="8" width="110" height="26" rx="0" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="59" y="25" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">전체 경로</text>
+<rect x="114" y="8" width="42" height="26" rx="0" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="135" y="25" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">방법</text>
+<rect x="156" y="8" width="80" height="26" rx="0" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="196" y="25" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">consumes</text>
+<rect x="236" y="8" width="80" height="26" rx="0" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="276" y="25" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">produces</text>
+<rect x="316" y="8" width="80" height="26" rx="0" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="356" y="25" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">메서드</text>
+<rect x="4" y="34" width="110" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="114" y="34" width="42" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="156" y="34" width="80" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="236" y="34" width="80" height="44" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<rect x="316" y="34" width="80" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="10" y="60" text-anchor="start" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">/problems</text>
+<text x="135" y="60" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">GET</text>
+<text x="196" y="60" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">-</text>
+<text x="276" y="53" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">text/</text>
+<text x="276" y="66" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">html</text>
+<text x="356" y="60" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">목록 페이지</text>
+<rect x="4" y="78" width="110" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="114" y="78" width="42" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="156" y="78" width="80" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="236" y="78" width="80" height="44" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<rect x="316" y="78" width="80" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="10" y="104" text-anchor="start" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">/problems</text>
+<text x="135" y="104" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">GET</text>
+<text x="196" y="104" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">-</text>
+<text x="276" y="97" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">application/</text>
+<text x="276" y="110" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">json</text>
+<text x="356" y="104" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">getProblems</text>
+<rect x="4" y="122" width="110" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="114" y="122" width="42" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="156" y="122" width="80" height="44" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<rect x="236" y="122" width="80" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="316" y="122" width="80" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="10" y="140" text-anchor="start" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">/problems</text>
+<text x="10" y="155" text-anchor="start" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">/{id}/submissions</text>
+<text x="135" y="148" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">POST</text>
+<text x="196" y="141" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">application/</text>
+<text x="196" y="154" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">json</text>
+<text x="276" y="148" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">-</text>
+<text x="356" y="148" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">submit</text>
+<rect x="4" y="166" width="110" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="114" y="166" width="42" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="156" y="166" width="80" height="44" rx="0" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<rect x="236" y="166" width="80" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="316" y="166" width="80" height="44" rx="0" class="cf-pp cs-ln" fill="#ffffff" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="10" y="184" text-anchor="start" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">/problems</text>
+<text x="10" y="199" text-anchor="start" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">/{id}/submissions</text>
+<text x="135" y="192" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">POST</text>
+<text x="196" y="185" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">multipart/</text>
+<text x="196" y="198" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">form-data</text>
+<text x="276" y="192" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">-</text>
+<text x="356" y="192" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">submitFile</text>
+<rect x="4" y="210" width="110" height="44" rx="0" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="114" y="210" width="42" height="44" rx="0" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="156" y="210" width="80" height="44" rx="0" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="236" y="210" width="80" height="44" rx="0" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2"/>
+<rect x="316" y="210" width="80" height="44" rx="0" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.2"/>
+<text x="10" y="236" text-anchor="start" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-mut" fill="#5a5975">/app/**</text>
+<text x="135" y="236" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-mut" fill="#5a5975">GET</text>
+<text x="196" y="236" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">-</text>
+<text x="276" y="236" text-anchor="middle" font-size="9" class="cf-mut" fill="#5a5975">-</text>
+<text x="356" y="236" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">캐치올 화면</text>
+<text x="10" y="270" text-anchor="start" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">/problems</text>
+<text x="66" y="270" text-anchor="start" font-size="9" class="cf-rc" fill="#92400e">= 클래스에 붙인 조각</text>
+<text x="200" y="270" text-anchor="start" font-size="9" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">/{id}...</text>
+<text x="248" y="270" text-anchor="start" font-size="9" class="cf-sc" fill="#4f46e5">= 메서드에 붙인 조각</text>
+<text x="200" y="292" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">경로가 같은 줄은 보라 칸(consumes·produces)으로만 갈린다</text>
+</svg>

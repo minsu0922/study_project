@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 250" role="img" aria-label="요청이 응답이 되는 네 단계. 1 브라우저의 GET /orders가 DispatcherServlet에 닿는다. 2 DispatcherServlet이 핸들러 매핑에 묻고 list 메서드를 답으로 받는다. 3 컨트롤러 list를 실행해 주문 목록을 받는다. 4 응답 변환을 거쳐 브라우저로 응답을 보낸다. 모든 화살표가 DispatcherServlet을 들른다"><defs><marker id="spring-mvc-concept-steps-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="12" y="98" width="64" height="36" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="44" y="119.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">브라우저</text>
+<rect x="134" y="78" width="84" height="76" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2.6"/>
+<text x="176" y="112.7" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">Dispatcher</text>
+<text x="176" y="127.22" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">Servlet</text>
+<rect x="274" y="23" width="112" height="34" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="330" y="43.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">핸들러 매핑</text>
+<rect x="274" y="99" width="112" height="34" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="330" y="119.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">컨트롤러 list()</text>
+<rect x="274" y="175" width="112" height="34" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="330" y="195.78" text-anchor="middle" font-size="10.5" font-weight="700" class="cf-ink" fill="#1b1a3a">응답 변환</text>
+<path d="M76 116 L132 116" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-steps-asc)"/>
+<circle cx="88" cy="98" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="88" y="101.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<text x="104" y="136" text-anchor="middle" font-size="8" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">GET /orders</text>
+<path d="M218 92 L274 46" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-steps-asc)"/>
+<path d="M274 60 L218 104" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3" marker-end="url(#spring-mvc-concept-steps-asc)"/>
+<circle cx="236" cy="58" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="236" y="61.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<text x="266" y="82" text-anchor="start" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">list</text>
+<path d="M218 110 L274 110" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-steps-asc)"/>
+<path d="M274 124 L218 124" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3" marker-end="url(#spring-mvc-concept-steps-asc)"/>
+<circle cx="246" cy="96" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="246" y="99.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">3</text>
+<text x="246" y="140" text-anchor="middle" font-size="9" font-weight="700" class="cf-sc" fill="#4f46e5">주문 목록</text>
+<path d="M218 140 L274 186" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-steps-asc)"/>
+<circle cx="236" cy="176" r="8" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<text x="236" y="179.76" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">4</text>
+<path d="M330 209 L330 234 L44 234 L44 134" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-steps-asc)"/>
+<text x="186" y="228" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">응답</text>
+</svg>

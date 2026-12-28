@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 270" role="img" aria-label="안내판에 새 문제 등록 오후 접수만 줄과 ○번 문제 문의 문제팀 줄이 있다. 오전에 GET /problems/new 쪽지를 든 손님이 오자 오후 접수만 줄은 X로 탈락하고, 안내원은 홀로 남은 ○번 줄로 보낸다. 비서는 번호 칸에 new를 Long으로 적지 못해 400을 돌려준다"><defs><marker id="spring-mvc-adv-new-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="spring-mvc-adv-new-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="100" y="6" width="296" height="78" rx="3" class="cf-pn cs-ink" fill="#f1f2f6" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="112" y="22" text-anchor="start" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">안내판</text>
+<text x="132" y="44" text-anchor="start" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">새 문제 등록 — 오후 접수만</text>
+<text x="388" y="44" text-anchor="end" font-size="8.5" font-family="ui-monospace, Consolas, monospace" class="cf-mut" fill="#5a5975">POST /problems/new</text>
+<path d="M112 34 L124 46" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112 46 L124 34" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M130 40 L390 40" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="132" y="72" text-anchor="start" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">○번 문제 문의 — 문제팀</text>
+<text x="388" y="72" text-anchor="end" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-sc" fill="#4f46e5">GET /problems/{id}</text>
+<text x="250" y="100" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-bd" fill="#dc2626">POST 줄 탈락 → {id} 줄만 홀로 남음</text>
+<circle cx="34" cy="120" r="10" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<path d="M34 114 L34 120 L39 122" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="52" y="124" text-anchor="start" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">오전</text>
+<circle cx="34" cy="150" r="8.4" class="cf-ink" fill="#1b1a3a" stroke-width="1.5"/>
+<path d="M19.6 183.6 Q19.6 162 34 162 Q48.4 162 48.4 183.6 Z" class="cf-ink" fill="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="4" y="200" width="92" height="24" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="50" y="216" text-anchor="middle" font-size="8" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-rc" fill="#92400e">GET /problems/new</text>
+<circle cx="170" cy="150" r="8.4" class="cf-sc" fill="#4f46e5" stroke-width="1.5"/>
+<path d="M155.6 183.6 Q155.6 162 170 162 Q184.4 162 184.4 183.6 Z" class="cf-sc" fill="#4f46e5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="140" y="180" width="60" height="22" rx="3" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="170" y="195" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">안내원</text>
+<path d="M58 166 L148 166" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-adv-new-aink)"/>
+<path d="M178 138 L150 86" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-adv-new-asc)"/>
+<path d="M370 86 L340 138" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-adv-new-asc)"/>
+<circle cx="330" cy="150" r="8.4" class="cf-ink" fill="#1b1a3a" stroke-width="1.5"/>
+<path d="M315.6 183.6 Q315.6 162 330 162 Q344.4 162 344.4 183.6 Z" class="cf-ink" fill="#1b1a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="358" y="150" text-anchor="start" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">비서</text>
+<rect x="270" y="190" width="126" height="34" rx="2" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.6"/>
+<text x="280" y="211" text-anchor="start" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">번호 칸:</text>
+<rect x="330" y="197" width="58" height="20" rx="2" class="cf-rs cs-bd" fill="#fffbeb" stroke="#dc2626" stroke-width="1.8"/>
+<text x="359" y="211" text-anchor="middle" font-size="10" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-bd" fill="#dc2626">new</text>
+<text x="333" y="246" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">Long으로 못 바꿈</text>
+<text x="333" y="262" text-anchor="middle" font-size="10" font-weight="700" class="cf-bd" fill="#dc2626">→ 400 Bad Request</text>
+</svg>

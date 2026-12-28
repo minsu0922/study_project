@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 262" role="img" aria-label="좌우 비교. 왼쪽 회사는 주문팀, 회원팀, 상품팀이 저마다 요청 읽기, 업무, 응답 쓰기 칸을 갖고 있어 요청 읽기와 응답 쓰기가 세 번 되풀이된다. 오른쪽 회사는 맨 앞 안내 데스크 하나가 요청 읽기와 응답 쓰기를 맡고, 세 부서에는 업무 칸만 있다"><defs><marker id="spring-mvc-concept-compare-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker></defs>
+<rect x="4" y="4" width="194" height="254" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="101" y="22" text-anchor="middle" font-size="11" font-weight="700" class="cf-rc" fill="#92400e">안내 데스크가 없을 때</text>
+<rect x="202" y="4" width="194" height="254" rx="6" class="cf-pn" fill="#f1f2f6" stroke-width="0"/>
+<text x="299" y="22" text-anchor="middle" font-size="11" font-weight="700" class="cf-sc" fill="#4f46e5">안내 데스크가 있을 때</text>
+<text x="16" y="48" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">주문팀</text>
+<rect x="12" y="57" width="56" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="40" y="73.42" text-anchor="middle" font-size="9.5" class="cf-rc" fill="#92400e">요청 읽기</text>
+<rect x="73" y="57" width="56" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="101" y="73.42" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">업무</text>
+<rect x="134" y="57" width="56" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="162" y="73.42" text-anchor="middle" font-size="9.5" class="cf-rc" fill="#92400e">응답 쓰기</text>
+<text x="16" y="112" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">회원팀</text>
+<rect x="12" y="121" width="56" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="40" y="137.42" text-anchor="middle" font-size="9.5" class="cf-rc" fill="#92400e">요청 읽기</text>
+<rect x="73" y="121" width="56" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="101" y="137.42" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">업무</text>
+<rect x="134" y="121" width="56" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="162" y="137.42" text-anchor="middle" font-size="9.5" class="cf-rc" fill="#92400e">응답 쓰기</text>
+<text x="16" y="176" text-anchor="start" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">상품팀</text>
+<rect x="12" y="185" width="56" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="40" y="201.42" text-anchor="middle" font-size="9.5" class="cf-rc" fill="#92400e">요청 읽기</text>
+<rect x="73" y="185" width="56" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="101" y="201.42" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">업무</text>
+<rect x="134" y="185" width="56" height="26" rx="4" class="cf-rs cs-rc" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+<text x="162" y="201.42" text-anchor="middle" font-size="9.5" class="cf-rc" fill="#92400e">응답 쓰기</text>
+<text x="101" y="246" text-anchor="middle" font-size="10" font-weight="700" class="cf-rc" fill="#92400e">같은 칸이 세 번 되풀이된다</text>
+<rect x="211" y="39" width="176" height="46" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="299" y="59" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">안내 데스크</text>
+<text x="299" y="72.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">요청 읽기 · 응답 쓰기</text>
+<path d="M299 86 L241 128" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-compare-asc)"/>
+<rect x="215" y="132" width="52" height="76" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="241" y="150" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">주문팀</text>
+<rect x="220" y="171" width="42" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="241" y="187.42" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">업무</text>
+<path d="M299 86 L299 128" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-compare-asc)"/>
+<rect x="273" y="132" width="52" height="76" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="299" y="150" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">회원팀</text>
+<rect x="278" y="171" width="42" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="299" y="187.42" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">업무</text>
+<path d="M299 86 L357 128" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-concept-compare-asc)"/>
+<rect x="331" y="132" width="52" height="76" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="357" y="150" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">상품팀</text>
+<rect x="336" y="171" width="42" height="26" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="357" y="187.42" text-anchor="middle" font-size="9.5" class="cf-ink" fill="#1b1a3a">업무</text>
+<text x="299" y="246" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">한 번이면 된다</text>
+</svg>
