@@ -168,6 +168,7 @@ function initTabs() {
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
     if (focus) tab.focus();
+    tab.scrollIntoView({ block: "nearest", inline: "nearest" });   // 좁은 화면에서 탭 줄이 옆으로 밀려 있을 때
   };
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => pick(t, false));
