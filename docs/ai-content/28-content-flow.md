@@ -103,7 +103,7 @@ flowchart TB
 | 3일차 | 고급 문제 | 0일차 심화편 |
 
 - 4일이 지나면 다음 분야로 넘어간다. 기준일은 `application.yml`의 `llm.generation.cycle-anchor`다.
-- 끄는 스위치는 `llm.generation.batch-enabled`다.
+- 켜고 끄기는 관리 콘솔 배치 현황 화면의 버튼으로 한다. `llm.generation.batch-enabled`는 두 번째 자물쇠다.
 - Batch API로 부른다. 요금이 반값인 대신 답이 늦게 온다.
 
 ### 자바 코드 문제: 매주 일요일 02:47 (한국 시간)

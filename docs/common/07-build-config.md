@@ -72,7 +72,8 @@ DB 접속·JPA·Flyway·JWT·로깅을 담는다. 값마다 "왜 이 값인지"�
 | `ratelimit.*` | auth 5/분, api 60/분 | 경로별 정책. |
 | `admin.email` / `admin.password` | 환경변수 우선 | 첫 기동 시 관리자 계정 자동 생성(`AdminAccountInitializer`). 이미 있으면 아무것도 안 한다(멱등). |
 | `llm.generation.model` | `claude-opus-5` | **배치 CLI도 이 값을 읽는다** — 설정의 단일 출처. |
-| `llm.generation.batch-enabled` | `true` | 생성 중단 스위치 → [16 §5](../ai-content/16-llm-pipeline-operations.md). |
+| `llm.generation.batch-enabled` | `true` | 생성 중단 스위치(두 번째 자물쇠). 평소 켜고 끄기는 관리 콘솔 버튼 → [16 §5](../ai-content/16-llm-pipeline-operations.md). |
+| `github.actions-token` | `${GITHUB_ACTIONS_TOKEN:}` | 관리 콘솔 배치 스위치가 GitHub에 보내는 토큰. 비면 스위치를 쓸 수 없다. |
 | `llm.generation.batch-type` | `auto` | `auto`\|`problem`\|`document` — 한쪽만 돌리기. |
 | `llm.generation.batch-count` | `5` | 폴백 회당 문제 수. 아래 난이도별 값이 없을 때만 쓴다. |
 | `llm.generation.batch-count-by-difficulty` | 초7·중5·고3 | 난이도별 회당 문제 수. 초급을 가장 많이, 고급을 가장 적게 쌓는다 → [16 §3](../ai-content/16-llm-pipeline-operations.md). |
