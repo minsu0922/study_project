@@ -119,6 +119,10 @@ public class TopicQueueItem {
     @Column(name = "skip_advanced", nullable = false)
     private boolean skipAdvanced;
 
+    /** 입문편 코드 예제 최대 개수(V69). {@code null}이면 프롬프트 기본을 따른다. */
+    @Column(name = "beginner_code_examples")
+    private Integer beginnerCodeExamples;
+
     /** 노선도 역 이름(V54). {@code null}이면 주제 문장을 줄여 쓴다. */
     @Column(name = "short_name", length = 20)
     private String shortName;
@@ -295,6 +299,11 @@ public class TopicQueueItem {
     public void editEditions(boolean skipConcept, boolean skipAdvanced) {
         this.skipConcept = skipConcept;
         this.skipAdvanced = skipAdvanced;
+    }
+
+    /** 입문편 코드 예제 개수를 정한다(V69). {@code null}이면 기본으로 돌린다. */
+    public void editBeginnerCodeExamples(Integer count) {
+        this.beginnerCodeExamples = count;
     }
 
     /** 만들 편의 상자가 다 있는가 — 없으면 배치가 이 주제를 건너뛴다. 개념편은 선택이라 보지 않는다. */

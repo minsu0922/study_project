@@ -119,6 +119,7 @@ final class DocumentBatch {
                     brief = brief.withLaterTopics(queue.laterTopicsInBlock(picked));
                 }
                 brief = TopicBrief.withConceptTopicBox(brief, picked.conceptTopicBox());
+                brief = TopicBrief.withBeginnerCodeExamples(brief, picked.beginnerCodeExamples());
             } else if (queue.boxlessCount() > 0) {
                 // 글의 주제는 사람이 쓴다(V48). 쓴 주제가 없을 때 모델 자동 선택으로 흘리면
                 // 사람이 고르지도, 쓰지도 않은 문서가 나온다 — 그날은 만들지 않는다
@@ -390,8 +391,8 @@ final class DocumentBatch {
                     .formatted(opts.get("topic-id")));
             return;
         }
-        TopicBrief brief = TopicBrief.withTopicBoxes(TopicBrief.parse(picked.memo()),
-                picked.beginnerTopicBox(), picked.advancedTopicBox());
+        TopicBrief brief = TopicBrief.withBeginnerCodeExamples(TopicBrief.withTopicBoxes(TopicBrief.parse(picked.memo()),
+                picked.beginnerTopicBox(), picked.advancedTopicBox()), picked.beginnerCodeExamples());
         String box = brief == null ? null
                 : edition == DocumentEdition.BEGINNER ? brief.beginnerTopicBox() : brief.advancedTopicBox();
         if (box == null || box.isBlank()) {

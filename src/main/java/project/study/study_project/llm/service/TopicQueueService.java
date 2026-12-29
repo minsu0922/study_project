@@ -422,8 +422,10 @@ public class TopicQueueService {
     public TopicQueueItemResponse updateEditions(Long id, AdminTopicEditionsRequest request) {
         TopicQueueItem item = find(id);
         item.editEditions(!request.concept(), !request.advanced());
-        log.info("만들 편 수정: #{} {} (개념 {}, 심화 {}) — 커밋해야 다음 배치부터 반영됩니다",
-                id, item.getTopic(), request.concept() ? "만듦" : "뺌", request.advanced() ? "만듦" : "뺌");
+        item.editBeginnerCodeExamples(request.codeExamples());
+        log.info("만들 편 수정: #{} {} (개념 {}, 심화 {}, 입문 코드 예제 {}) — 커밋해야 다음 배치부터 반영됩니다",
+                id, item.getTopic(), request.concept() ? "만듦" : "뺌", request.advanced() ? "만듦" : "뺌",
+                request.codeExamples() == null ? "기본" : request.codeExamples() + "개");
         events.publishEvent(new TopicQueueChanged());
         int last = (int) repository.countByKind(item.getKind());
         return TopicQueueItemResponse.from(
@@ -774,6 +776,7 @@ public class TopicQueueService {
         item.editTopicBoxes(entry.beginnerTopicBox(), entry.advancedTopicBox());
         item.editConceptTopicBox(entry.conceptTopicBox());
         item.editEditions(Boolean.TRUE.equals(entry.skipConcept()), Boolean.TRUE.equals(entry.skipAdvanced()));
+        item.editBeginnerCodeExamples(entry.beginnerCodeExamples());
         return repository.save(item);
     }
 

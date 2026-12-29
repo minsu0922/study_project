@@ -151,6 +151,16 @@ class TopicQueueExporterTest {
         assertThat(TopicQueueExporter.toEntry(dropped).skipAdvanced()).isTrue();
     }
 
+    @Test
+    void 입문편_코드_예제_개수는_정한_주제만_파일에_적는다() {
+        TopicQueueItem plain = item(1L, DomainCode.of("NETWORK"), "기본", null, 1);
+        TopicQueueItem code = item(2L, DomainCode.of("NETWORK"), "코드 많음", null, 2);
+        code.editBeginnerCodeExamples(3);
+
+        assertThat(TopicQueueExporter.toEntry(plain).beginnerCodeExamples()).isNull();
+        assertThat(TopicQueueExporter.toEntry(code).beginnerCodeExamples()).isEqualTo(3);
+    }
+
     private TopicQueueFile read() throws Exception {
         return objectMapper.readValue(tempDir.resolve(TopicQueue.FILE_NAME).toFile(), TopicQueueFile.class);
     }

@@ -838,6 +838,21 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
     }
 
     /**
+     * 주제마다 정한 입문편 코드 예제 개수(V69)를 싣는다. 시스템 지시의 "2개까지"는 모든 주제가 함께 쓰는
+     * 글이라 바꿀 수 없어, 요청에 이 주제의 수를 적고 그쪽을 따르게 한다. {@code null}이면 싣지 않는다.
+     */
+    static void appendCodeExampleLimit(StringBuilder sb, Integer count) {
+        if (count == null) {
+            return;
+        }
+        sb.append("[코드 예제 개수]\n");
+        sb.append(count == 0
+                ? "이 주제에는 코드 예제를 넣지 마라. 시스템 지시의 [코드 예제] 개수보다 이 줄이 앞선다.\n\n"
+                : "이 주제는 코드 예제를 %d개까지 넣는다. 시스템 지시의 \"2개까지\" 대신 이 수를 따른다. 개수를 채우려고 넣지는 마라.\n\n"
+                        .formatted(count));
+    }
+
+    /**
      * 사람이 쓴 글의 주제를 프롬프트에 싣는다. 상자는 코드가 끼우지만, 모델이 이 글을 봐야
      * 본문이 이 글이 던진 질문에 맞춰 나온다.
      */
@@ -1010,6 +1025,7 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
             if (brief.hasMemoFields()) {
                 sb.append("[작성 지시]\n").append(brief.forBeginner()).append('\n');
             }
+            appendCodeExampleLimit(sb, brief.beginnerCodeExamples());
             // 대기열 주제는 글의 주제를 다 쓴 것만 꺼낸다(TopicQueue.next) — 질문의 뼈대는 늘 그 글이다
             sb.append("""
                     [주제 선정 원칙]

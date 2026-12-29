@@ -831,6 +831,22 @@ class ClaudeDocumentGeneratorTest {
     }
 
     @Test
+    @DisplayName("주제마다 정한 입문편 코드 예제 개수를 요청에 싣고, 정하지 않았으면 싣지 않는다(SR #407)")
+    void appendsPerTopicCodeExampleLimit() {
+        StringBuilder none = new StringBuilder();
+        ClaudeDocumentGenerator.appendCodeExampleLimit(none, null);
+        assertThat(none).isEmpty();
+
+        StringBuilder three = new StringBuilder();
+        ClaudeDocumentGenerator.appendCodeExampleLimit(three, 3);
+        assertThat(three.toString()).contains("[코드 예제 개수]").contains("3개까지").contains("\"2개까지\" 대신");
+
+        StringBuilder zero = new StringBuilder();
+        ClaudeDocumentGenerator.appendCodeExampleLimit(zero, 0);
+        assertThat(zero.toString()).contains("코드 예제를 넣지 마라");
+    }
+
+    @Test
     @DisplayName("입문편은 결론 칸마다 몫이 달라 같은 결론을 되풀이하지 않는다")
     void beginnerGivesEachConclusionSlotItsOwnJob() {
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
