@@ -168,9 +168,10 @@ function render(t) {
 }
 
 /* ═══════════ 글의 주제(V48) ═══════════
- * 입문편·심화편 상자를 사람이 쓴다. 둘 중 하나라도 비면 배치가 이 주제를 건너뛴다.
- * 개념편 상자는 선택이다. 비어 있으면 배치가 개념편 없이 두 편만 만든다.
- *   PUT /api/admin/topic-queue/{id}/topic-boxes  { beginner, advanced, concept } */
+ * 입문편·심화편 상자를 사람이 쓴다. 만들 편의 상자가 하나라도 비면 배치가 이 주제를 건너뛴다.
+ * 개념편 상자는 선택이다. 비어 있으면 배치가 개념편 없이 만든다.
+ *   PUT /api/admin/topic-queue/{id}/topic-boxes  { beginner, advanced, concept }
+ *   PUT /api/admin/topic-queue/{id}/editions     { concept, advanced } */
 
 /** 문단만 보인다. 굵게(**)만 살린다 */
 function topicBoxHtml(text) {
@@ -187,15 +188,24 @@ let viewSide = "Beginner";
 function renderBoxes(t) {
   const card = document.getElementById("boxCard");
   if (t.kind === "CODE") { card.hidden = true; return; }   // 코드 문제 주제에는 문서가 없다
-  // 배치가 쓰는 조건은 입문·심화 둘이다. 개념편은 선택이라 따로 적는다
+  // 배치가 쓰는 조건은 만들 편의 상자다. 개념편은 선택이라 따로 적는다
   const status = t.hasTopicBoxes
-    ? `<span class="badge green">${t.conceptTopicBox ? "세 편 다 씀" : "입문·심화 씀"}</span>`
+    ? `<span class="badge green">만들 편 다 씀</span>`
     : `<span class="badge orange">주제 없음 · 배치가 건너뜀</span>`;
+  const conceptNote = !t.skipConcept && !t.conceptTopicBox ? ` <span class="meta">(글의 주제를 써야 만들어요)</span>` : "";
   const texts = { Beginner: t.beginnerTopicBox, Advanced: t.advancedTopicBox, Concept: t.conceptTopicBox };
   const tab = (side, label) =>
     `<button type="button" class="seg-btn${side === viewSide ? " active" : ""}" data-side="${side}">${label}</button>`;
   card.innerHTML = `
     <h2>글의 주제 ${status}</h2>
+    <!-- 만들 편(SR #401). 누르면 바로 저장한다. 입문편은 늘 만든다 -->
+    <div class="filters" id="editions" style="margin:4px 0 10px;align-items:center;gap:14px">
+      <b>만들 편</b>
+      <label><input type="checkbox" checked disabled> 입문편</label>
+      <label><input type="checkbox" id="edConcept"${t.skipConcept ? "" : " checked"}> 개념편${conceptNote}</label>
+      <label><input type="checkbox" id="edAdvanced"${t.skipAdvanced ? "" : " checked"}> 심화편</label>
+      <span class="meta">심화편을 빼면 고급 문제도 안 나와요</span>
+    </div>
     <div class="seg" id="vTabs" style="margin:6px 0 12px">
       ${tab("Beginner", "입문편")}${tab("Advanced", "심화편")}${tab("Concept", "개념편(선택)")}
     </div>
@@ -210,6 +220,25 @@ function renderBoxes(t) {
     });
   }
   document.getElementById("boxEditBtn").addEventListener("click", openBoxEdit);
+  for (const id of ["edConcept", "edAdvanced"]) {
+    document.getElementById(id).addEventListener("change", saveEditions);
+  }
+}
+
+async function saveEditions() {
+  try {
+    await api(`/api/admin/topic-queue/${current.id}/editions`, {
+      method: "PUT",
+      body: JSON.stringify({
+        concept: document.getElementById("edConcept").checked,
+        advanced: document.getElementById("edAdvanced").checked,
+      }),
+    });
+    showOk(message, `만들 편을 저장했어요. ${topicFile(current)}을 커밋하면 다음 배치부터 반영돼요.`);
+    await reload();
+  } catch (e) {
+    showError(message, e);
+  }
 }
 
 /** 지금 보이는 탭. 글자 수는 이 칸만 센다 */
@@ -277,7 +306,7 @@ async function saveBoxes() {
     });
     showOk(message, saved.hasTopicBoxes
       ? `저장했어요. ${topicFile(current)}을 커밋하면 다음 배치부터 이 글로 써요.`
-      : `저장했어요. 두 편을 다 써야 배치가 이 주제를 써요. ${topicFile(current)}을 커밋하세요.`);
+      : `저장했어요. 만들 편을 다 써야 배치가 이 주제를 써요. ${topicFile(current)}을 커밋하세요.`);
     showBoxEditing(false);
     await reload();
   } catch (e) {
