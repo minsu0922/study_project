@@ -118,7 +118,14 @@ public final class TopicQueue {
      * {@code id}는 대기열 줄의 id로, 손으로 적은 줄은 null이다.
      */
     public record Picked(int index, DomainCode domain, String topic, String memo,
-                         String beginnerTopicBox, String advancedTopicBox, Long id, String conceptTopicBox) {
+                         String beginnerTopicBox, String advancedTopicBox, Long id, String conceptTopicBox,
+                         boolean skipAdvanced) {
+
+        /** 만들 편을 고르지 않은 줄(V68 전) */
+        public Picked(int index, DomainCode domain, String topic, String memo,
+                      String beginnerTopicBox, String advancedTopicBox, Long id, String conceptTopicBox) {
+            this(index, domain, topic, memo, beginnerTopicBox, advancedTopicBox, id, conceptTopicBox, false);
+        }
 
         /** 개념편 상자가 없는 줄(V59 전) */
         public Picked(int index, DomainCode domain, String topic, String memo,
@@ -231,9 +238,14 @@ public final class TopicQueue {
         if (best < 0) {
             return null;
         }
-        TopicQueueFile.Entry picked = topics.get(best);
-        return new Picked(best, parseDomain(picked.domain()), picked.topic().trim(), picked.memo(),
-                picked.beginnerTopicBox(), picked.advancedTopicBox(), picked.id(), picked.conceptTopicBox());
+        return picked(best, topics.get(best));
+    }
+
+    /** 끈 편의 상자는 싣지 않는다(V68) — 개념편 상자가 없으면 배치가 개념편을 건너뛴다 */
+    private static Picked picked(int index, TopicQueueFile.Entry e) {
+        return new Picked(index, parseDomain(e.domain()), e.topic().trim(), e.memo(),
+                e.beginnerTopicBox(), e.skipsAdvanced() ? null : e.advancedTopicBox(), e.id(),
+                e.skipsConcept() ? null : e.conceptTopicBox(), e.skipsAdvanced());
     }
 
     /**
@@ -371,8 +383,7 @@ public final class TopicQueue {
         for (int i = 0; i < topics.size(); i++) {
             TopicQueueFile.Entry e = topics.get(i);
             if (isUsable(e) && e.id() != null && e.id() == id) {
-                return new Picked(i, parseDomain(e.domain()), e.topic().trim(), e.memo(),
-                        e.beginnerTopicBox(), e.advancedTopicBox(), e.id(), e.conceptTopicBox());
+                return picked(i, e);
             }
         }
         return null;
