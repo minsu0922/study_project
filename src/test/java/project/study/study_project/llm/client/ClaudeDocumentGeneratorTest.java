@@ -839,7 +839,7 @@ class ClaudeDocumentGeneratorTest {
 
         StringBuilder three = new StringBuilder();
         ClaudeDocumentGenerator.appendCodeExampleLimit(three, 3);
-        assertThat(three.toString()).contains("[코드 예제 개수]").contains("3개까지").contains("\"2개까지\" 대신");
+        assertThat(three.toString()).contains("[코드 예제 개수]").contains("3개까지");
 
         StringBuilder zero = new StringBuilder();
         ClaudeDocumentGenerator.appendCodeExampleLimit(zero, 0);
@@ -1046,11 +1046,10 @@ class ClaudeDocumentGeneratorTest {
                 .as("2026-11-13 개수를 뺐다 — 개수를 채우려고 붙인 예제가 나왔다")
                 .contains("[코드 예제]")
                 .doesNotContain("예제를 3~5개 넣는다")
-                .as("2026-12-16 입문편은 코드를 다루는 주제에만 — 운영체제 글에 time cat 출력이 끼었다")
-                .contains("「글의 주제」가 코드·명령·설정을 직접 다룰 때만 예제를 넣는다")
-                .contains("동작 원리를 설명하는 주제라면 예제를 넣지 마라")
-                .as("SR #196 DB 글의 SQL 예제까지 빠지지 않게, '반드시 하나'가 금지와 부딪치지 않게")
-                .contains("DB·자바·스프링 주제는 SQL이나 코드로 쓰는 개념이라 여기에 든다")
+                .as("SR #413 입문편은 기본 0개, 주제마다 정한 개수가 요청에 있을 때만 넣는다")
+                .contains("기본은 코드 예제를 넣지 않는다")
+                .contains("요청에 [코드 예제 개수]가 있으면 그 수까지 넣는다")
+                .doesNotContain("글 전체에서 2개까지다")
                 .contains("예제를 넣는 글이라면 아래를 지킨다")
                 .doesNotContain("예제가 반드시 하나 있어야 한다")
                 .as("한 절에 몰아넣으면 개수만 채우고 주장은 못 보여 준다(09-03 실물이 그랬다)")

@@ -838,8 +838,8 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
     }
 
     /**
-     * 주제마다 정한 입문편 코드 예제 개수(V69)를 싣는다. 시스템 지시의 "2개까지"는 모든 주제가 함께 쓰는
-     * 글이라 바꿀 수 없어, 요청에 이 주제의 수를 적고 그쪽을 따르게 한다. {@code null}이면 싣지 않는다.
+     * 주제마다 정한 입문편 코드 예제 개수(V69)를 싣는다. 시스템 지시는 기본 0개라(SR #413),
+     * 이 줄이 있는 주제만 코드를 넣는다. {@code null}이면 싣지 않는다.
      */
     static void appendCodeExampleLimit(StringBuilder sb, Integer count) {
         if (count == null) {
@@ -847,8 +847,8 @@ public class ClaudeDocumentGenerator implements DocumentGenerator {
         }
         sb.append("[코드 예제 개수]\n");
         sb.append(count == 0
-                ? "이 주제에는 코드 예제를 넣지 마라. 시스템 지시의 [코드 예제] 개수보다 이 줄이 앞선다.\n\n"
-                : "이 주제는 코드 예제를 %d개까지 넣는다. 시스템 지시의 \"2개까지\" 대신 이 수를 따른다. 개수를 채우려고 넣지는 마라.\n\n"
+                ? "이 주제에는 코드 예제를 넣지 마라.\n\n"
+                : "이 주제는 코드 예제를 %d개까지 넣는다. 개수를 채우려고 넣지는 마라.\n\n"
                         .formatted(count));
     }
 
