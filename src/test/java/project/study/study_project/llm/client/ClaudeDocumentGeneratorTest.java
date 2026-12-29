@@ -845,6 +845,18 @@ class ClaudeDocumentGeneratorTest {
     }
 
     @Test
+    @DisplayName("심화편도 결론 상자는 그 절의 새 사실만, 정리 목록은 대본에 없는 것만 쓴다")
+    void advancedGivesEachConclusionSlotItsOwnJob() {
+        assertThat(ClaudeDocumentGenerator.ADVANCED_SYSTEM_PROMPT)
+                .as("SR #399 입문편(SR #397)과 같은 규칙")
+                .contains("문서 전체에서 1~2개다")
+                .doesNotContain("문서 전체에서 2~4개다")
+                .contains("상자에는 그 절에서 처음 나온 사실만 쓴다")
+                .contains("상자 문장을 바로 앞 문단에 먼저 쓰지 마라")
+                .contains("목록에는 대본에 없는 판단 기준만 쓴다. 첫 항목도 같다");
+    }
+
+    @Test
     @DisplayName("입문편은 무대 하나를 세워 절마다 잇고, 심화편은 그 무대를 이어받는다")
     void bothEditionsShareOneStage() {
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
