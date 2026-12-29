@@ -34,6 +34,33 @@ class TopicQueueTopicBoxTest {
     }
 
     @Test
+    void 심화편을_뺀_주제는_입문편_상자만_있어도_꺼내고_끈_편의_상자는_싣지_않는다() throws Exception {
+        Files.writeString(dir.resolve(TopicQueue.FILE_NAME), """
+                { "topics": [
+                  { "id": 7, "domain": "OS", "topic": "입문만", "beginnerTopicBox": "입문 글",
+                    "conceptTopicBox": "개념 글", "skipConcept": true, "skipAdvanced": true }
+                ] }
+                """);
+
+        TopicQueue queue = TopicQueue.read(dir);
+        TopicQueue.Picked picked = queue.next();
+
+        assertThat(picked.topic()).isEqualTo("입문만");
+        assertThat(picked.skipAdvanced()).isTrue();
+        assertThat(picked.conceptTopicBox()).as("개념편을 끄면 상자가 있어도 만들지 않는다").isNull();
+        assertThat(queue.boxlessCount()).isZero();
+        assertThat(queue.byId(7).skipAdvanced()).isTrue();
+    }
+
+    @Test
+    void 끈_편은_사용_기록을_찍어도_남는다() {
+        var entry = new project.study.study_project.llm.dto.TopicQueueFile.Entry(
+                1L, "OS", "주제", null, null, null, null, "입문", null, null, null, true);
+
+        assertThat(entry.usedOn("2026-12-29").skipsAdvanced()).isTrue();
+    }
+
+    @Test
     void 다_쓴_주제가_없으면_아무것도_꺼내지_않는다() throws Exception {
         Files.writeString(dir.resolve(TopicQueue.FILE_NAME), """
                 { "topics": [ { "domain": "OS", "topic": "안 쓴 주제" } ] }

@@ -111,6 +111,14 @@ public class TopicQueueItem {
     @Column(name = "concept_topic_box", columnDefinition = "TEXT")
     private String conceptTopicBox;
 
+    /** 개념편을 만들지 않는다(V68). 상자를 써 두었어도 배치가 개념편을 건너뛴다. */
+    @Column(name = "skip_concept", nullable = false)
+    private boolean skipConcept;
+
+    /** 심화편을 만들지 않는다(V68). 입문편 상자만 있으면 배치가 꺼내고, 고급 문제일은 건너뛴다. */
+    @Column(name = "skip_advanced", nullable = false)
+    private boolean skipAdvanced;
+
     /** 노선도 역 이름(V54). {@code null}이면 주제 문장을 줄여 쓴다. */
     @Column(name = "short_name", length = 20)
     private String shortName;
@@ -283,9 +291,15 @@ public class TopicQueueItem {
         this.conceptTopicBox = normalizeBox(concept);
     }
 
-    /** 두 편 상자가 모두 있는가 — 없으면 배치가 이 주제를 건너뛴다. */
+    /** 만들 편을 고른다(V68). 입문편은 늘 만들어 칸이 없다. */
+    public void editEditions(boolean skipConcept, boolean skipAdvanced) {
+        this.skipConcept = skipConcept;
+        this.skipAdvanced = skipAdvanced;
+    }
+
+    /** 만들 편의 상자가 다 있는가 — 없으면 배치가 이 주제를 건너뛴다. 개념편은 선택이라 보지 않는다. */
     public boolean hasTopicBoxes() {
-        return beginnerTopicBox != null && advancedTopicBox != null;
+        return beginnerTopicBox != null && (skipAdvanced || advancedTopicBox != null);
     }
 
     static String normalizeBox(String raw) {

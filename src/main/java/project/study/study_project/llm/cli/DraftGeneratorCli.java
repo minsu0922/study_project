@@ -232,6 +232,16 @@ public final class DraftGeneratorCli {
                 : BatchOptions.resolveDocumentDate(opts, plan).toString();
         boolean documentPinned = opts.containsKey(BatchOptions.DOCUMENT_DATE_OPT) || opts.containsKey("document-file");
 
+        // 심화편을 뺀 주제는 고급 재료가 없다. 폴백하면 근거 없는 고급 문제가 나와서 그날은 만들지 않는다(SR #401)
+        if (difficulty == Difficulty.ADVANCED && !opts.containsKey("difficulty")
+                && SourceDocumentFinder.advancedSkipped(outDir, documentFile)) {
+            BatchReports.announce("""
+                    ⏭️ **아무것도 만들지 않았습니다 — 심화편을 뺀 주제입니다**
+
+                    `%s` 문서의 주제는 관리 콘솔에서 심화편을 껐습니다. 고급 문제는 심화편으로 내므로 이 날은 건너뜁니다."""
+                    .formatted(documentFile));
+            return;
+        }
         SourceDocumentFinder.ResolvedSource resolved = SourceDocumentFinder.findSourceDocument(outDir, documentFile, difficulty, type);
         SourceDocument source = resolved == null ? null : resolved.document();
 

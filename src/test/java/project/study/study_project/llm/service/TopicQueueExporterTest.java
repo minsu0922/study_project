@@ -139,6 +139,18 @@ class TopicQueueExporterTest {
         when(repository.findAllByKindOrderBySortOrderAsc(any())).thenReturn(List.of(items));
     }
 
+    @Test
+    void 끈_편만_파일에_적는다() {
+        TopicQueueItem all = item(1L, DomainCode.of("NETWORK"), "세 편", null, 1);
+        TopicQueueItem dropped = item(2L, DomainCode.of("NETWORK"), "입문만", null, 2);
+        dropped.editEditions(true, true);
+
+        assertThat(TopicQueueExporter.toEntry(all).skipConcept()).isNull();
+        assertThat(TopicQueueExporter.toEntry(all).skipAdvanced()).isNull();
+        assertThat(TopicQueueExporter.toEntry(dropped).skipConcept()).isTrue();
+        assertThat(TopicQueueExporter.toEntry(dropped).skipAdvanced()).isTrue();
+    }
+
     private TopicQueueFile read() throws Exception {
         return objectMapper.readValue(tempDir.resolve(TopicQueue.FILE_NAME).toFile(), TopicQueueFile.class);
     }

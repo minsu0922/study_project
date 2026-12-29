@@ -8,6 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import project.study.study_project.llm.dto.AdminTopicBoxesRequest;
+import project.study.study_project.llm.dto.AdminTopicEditionsRequest;
 import project.study.study_project.llm.dto.AdminTopicQueueRequest;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.global.common.Texts;
@@ -416,6 +417,19 @@ public class TopicQueueService {
                 item, domainCatalog.displayName(item.getDomain()), false, last, last);
     }
 
+    /** 만들 편을 고른다(V68). 배치가 읽는 파일로 나가야 하므로 내보내기 이벤트를 낸다. */
+    @Transactional
+    public TopicQueueItemResponse updateEditions(Long id, AdminTopicEditionsRequest request) {
+        TopicQueueItem item = find(id);
+        item.editEditions(!request.concept(), !request.advanced());
+        log.info("만들 편 수정: #{} {} (개념 {}, 심화 {}) — 커밋해야 다음 배치부터 반영됩니다",
+                id, item.getTopic(), request.concept() ? "만듦" : "뺌", request.advanced() ? "만듦" : "뺌");
+        events.publishEvent(new TopicQueueChanged());
+        int last = (int) repository.countByKind(item.getKind());
+        return TopicQueueItemResponse.from(
+                item, domainCatalog.displayName(item.getDomain()), false, last, last);
+    }
+
     /**
      * 「글의 주제」 상자 두 편을 바꾼다(V48). 사용 기록과 순서는 그대로다.
      * 상자는 배치가 읽는 파일로 나가야 하므로 수정과 같이 내보내기 이벤트를 낸다.
@@ -759,6 +773,7 @@ public class TopicQueueService {
         // 손으로 적은 줄에 글의 주제가 있으면 함께 들여온다. id가 있는 줄은 DB가 원본이라 읽지 않는다
         item.editTopicBoxes(entry.beginnerTopicBox(), entry.advancedTopicBox());
         item.editConceptTopicBox(entry.conceptTopicBox());
+        item.editEditions(Boolean.TRUE.equals(entry.skipConcept()), Boolean.TRUE.equals(entry.skipAdvanced()));
         return repository.save(item);
     }
 

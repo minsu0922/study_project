@@ -190,10 +190,15 @@ final class DocumentBatch {
         // 문제까지 폴백으로 떨어진다. 심화편만 없으면 고급 날 하루가 입문편 폴백으로 가면 된다
         // (findSourceDocument가 그 경로를 이미 갖고 있다) — 손해가 사흘에서 하루로 줄어든다.
         GeneratedDocumentItem advanced = null;
-        try {
-            advanced = generator.generateAdvanced(domain, document, brief, tags);
-        } catch (RuntimeException e) {
-            System.out.println("⚠️ 심화편 생성에 실패했습니다(입문편은 그대로 저장합니다): " + e.getMessage());
+        boolean skipAdvanced = picked != null && picked.skipAdvanced();
+        if (skipAdvanced) {
+            System.out.println("심화편을 뺀 주제입니다(SR #401) — 입문편만 만듭니다. 고급 문제일은 건너뜁니다.");
+        } else {
+            try {
+                advanced = generator.generateAdvanced(domain, document, brief, tags);
+            } catch (RuntimeException e) {
+                System.out.println("⚠️ 심화편 생성에 실패했습니다(입문편은 그대로 저장합니다): " + e.getMessage());
+            }
         }
         if (advanced != null && (advanced.contentMd() == null || advanced.contentMd().isBlank())) {
             System.out.println("⚠️ 심화편 본문이 비어 버립니다 — 입문편만 저장합니다.");
@@ -209,7 +214,8 @@ final class DocumentBatch {
                 .formatted(date, (advanced == null ? 1 : 2) + (concept == null ? 0 : 1), domain, outFile,
                         document.contentMd().length(), document.title(),
                         advanced == null ? "없음" : "%,d자".formatted(advanced.contentMd().length()),
-                        advanced == null ? "— 고급 날은 입문편으로 폴백합니다" : advanced.title()));
+                        advanced != null ? advanced.title()
+                                : skipAdvanced ? "— 뺀 편이라 고급 날은 건너뜁니다" : "— 고급 날은 입문편으로 폴백합니다"));
         if (concept != null) {
             BatchReports.announce("> 개념편(%,d자) %s".formatted(concept.contentMd().length(), concept.slug()));
         }

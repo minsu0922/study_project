@@ -11,6 +11,7 @@ import project.study.study_project.llm.client.SourceDocument;
 import project.study.study_project.llm.dto.GeneratedDocumentFile;
 import project.study.study_project.llm.support.DifficultyMaterialRule;
 import project.study.study_project.llm.support.DocumentEditionRule;
+import project.study.study_project.llm.support.TopicQueue;
 import project.study.study_project.llm.support.TypeMaterialRule;
 
 import tools.jackson.databind.ObjectMapper;
@@ -91,6 +92,29 @@ final class SourceDocumentFinder {
     static ResolvedSource findSourceDocument(Path outDir, LocalDate documentDate,
                                              Difficulty difficulty, ProblemType type) {
         return findSourceDocument(outDir, documentDate.toString(), difficulty, type);
+    }
+
+    /**
+     * 심화편을 뺀 주제의 문서인가(SR #401). 고급 재료는 심화편에만 있어서, 입문편으로 폴백하면
+     * 근거 없는 고급 문제가 나온다. 그래서 고급 문제일은 이 값이 참이면 건너뛴다.
+     * 심화편이 실제로 있으면(빼기 전에 만든 문서) 거짓이다.
+     */
+    static boolean advancedSkipped(Path outDir, String fileStem) {
+        Path file = outDir.resolve(BatchOptions.DOCUMENT_SUBDIR).resolve(fileStem + ".json");
+        if (!Files.exists(file)) {
+            return false;
+        }
+        try {
+            GeneratedDocumentFile parsed = FileFormats.read(MAPPER, file, FileFormats.Kind.DOCUMENTS, GeneratedDocumentFile.class);
+            GeneratedDocumentItem advanced = parsed.advancedDocument();
+            if (parsed.topicId() == null || advanced != null && advanced.contentMd() != null && !advanced.contentMd().isBlank()) {
+                return false;
+            }
+            TopicQueue.Picked topic = TopicQueue.read(outDir).byId(parsed.topicId());
+            return topic != null && topic.skipAdvanced();
+        } catch (Exception e) {
+            return false; // 못 읽으면 지금까지처럼 findSourceDocument가 판단한다
+        }
     }
 
     /** 파일 이름(확장자 뺌)으로 찾는다 — 한 편만 다시 만든 파일은 날짜 이름이 아니다(SR #204) */

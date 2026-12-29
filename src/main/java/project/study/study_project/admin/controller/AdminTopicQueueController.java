@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import project.study.study_project.admin.dto.AdminTopicQueueMoveRequest;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.llm.dto.AdminTopicBoxesRequest;
+import project.study.study_project.llm.dto.AdminTopicEditionsRequest;
 import project.study.study_project.llm.dto.AdminTopicQueueRequest;
 import project.study.study_project.global.response.ApiResponse;
 import project.study.study_project.global.response.PageResponse;
@@ -124,6 +125,13 @@ public class AdminTopicQueueController {
     public ApiResponse<TopicQueueItemResponse> updateTopicBoxes(@PathVariable Long id,
                                                                @Valid @RequestBody AdminTopicBoxesRequest request) {
         return ApiResponse.ok(topicQueueService.updateTopicBoxes(id, request));
+    }
+
+    /** 만들 편 고르기(V68). 없는 id면 404(TOPIC_001). */
+    @PutMapping("/{id}/editions")
+    public ApiResponse<TopicQueueItemResponse> updateEditions(@PathVariable Long id,
+                                                             @RequestBody AdminTopicEditionsRequest request) {
+        return ApiResponse.ok(topicQueueService.updateEditions(id, request));
     }
 
     /** 삭제 — 되돌릴 수 없다. 없는 id면 404(TOPIC_001). */
