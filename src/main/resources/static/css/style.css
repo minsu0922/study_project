@@ -225,6 +225,10 @@
      그래서 채우는 색(--go)과 글자·링크·고른 상태(--primary)를 나눈다 */
   --go: #ffc91f; --go-dark: #f0b800; --on-go: #1b1a3a; --go-dot: #d99f00;
   --led: #1b1a3a; --led-off: #34326a; --led-text: #ffb52e;
+  /* 문서 코드 예제 색(SR #411). 다크 값은 아래 두 다크 블록에 있다 */
+  --code-bg: #fbfbfd; --code-text: #24292f; --code-head: #f1f2f6;
+  --tk-keyword: #cf222e; --tk-string: #0a3069; --tk-comment: #6e7781;
+  --tk-title: #8250df; --tk-number: #0550ae; --tk-meta: #953800;
   --font-sign: "Do Hyeon", "Pretendard Variable", "Pretendard", "Malgun Gothic", sans-serif;
 }
 
@@ -344,6 +348,9 @@
 
   --overlay-shadow: 0 8px 24px rgba(0, 0, 0, .45);
   --led: #10102a;
+  --code-bg: #17163d; --code-text: #e8e7fb; --code-head: #2d2b63;
+  --tk-keyword: #ff8fb1; --tk-string: #9fd8ff; --tk-comment: #a29fd6;
+  --tk-title: #d7b4ff; --tk-number: #8cc8ff; --tk-meta: #ffc57a;
 }
 
 /* 기기 설정을 따르는 경우. 위 블록과 <값이 같다> — 고칠 때 둘을 함께 고친다.
@@ -407,6 +414,9 @@
 
     --overlay-shadow: 0 8px 24px rgba(0, 0, 0, .45);
     --led: #10102a;
+    --code-bg: #17163d; --code-text: #e8e7fb; --code-head: #2d2b63;
+    --tk-keyword: #ff8fb1; --tk-string: #9fd8ff; --tk-comment: #a29fd6;
+    --tk-title: #d7b4ff; --tk-number: #8cc8ff; --tk-meta: #ffc57a;
   }
 }
 
@@ -2492,6 +2502,22 @@ body.admin-shell .shell-link.active {
 /* 빈칸 없는 긴 코드는 휴대폰 화면 밖으로 나간다. 한 줄에 안 들어갈 때만 중간에서 꺾는다 */
 .doc-body code { background: var(--fill); padding: 1px 5px; border-radius: 4px; font-size: .9em; overflow-wrap: anywhere; }
 .doc-body pre code { background: none; padding: 0; overflow-wrap: normal; }   /* 코드블록 안에서 배경이 두 겹으로 깔리는 것 방지 */
+/* 코드 예제 칸 — document.html의 renderCodeBlocks가 pre를 감싼다. 색은 --tk-* (SR #411) */
+.doc-body .code-box { margin: 16px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--code-bg); }
+.doc-body .code-head { display: flex; justify-content: space-between; align-items: center;
+  padding: 5px 8px 5px 14px; background: var(--code-head); border-bottom: 1px solid var(--border);
+  font-size: .78rem; font-weight: 700; color: var(--muted); }
+.doc-body .code-head button { min-height: 0; height: auto; border: 1px solid var(--border); background: var(--card);
+  color: var(--muted); border-radius: 6px; padding: 2px 10px; font-size: .75rem; cursor: pointer; }
+.doc-body .code-box pre { margin: 0; padding: 14px 16px; background: none; border-radius: 0;
+  font-size: .86rem; line-height: 1.65; color: var(--code-text); }
+.doc-body .code-box code { font-family: "D2Coding", "JetBrains Mono", Consolas, monospace; color: inherit; }
+.doc-body .hljs-keyword, .doc-body .hljs-literal { color: var(--tk-keyword); }
+.doc-body .hljs-string { color: var(--tk-string); }
+.doc-body .hljs-comment { color: var(--tk-comment); }
+.doc-body .hljs-title { color: var(--tk-title); }
+.doc-body .hljs-number { color: var(--tk-number); }
+.doc-body .hljs-meta, .doc-body .hljs-type, .doc-body .hljs-title.class_, .doc-body .hljs-attr { color: var(--tk-meta); }
 .doc-body img { max-width: 100%; }
 /* 그림(mermaid) — document.html의 renderDiagrams가 코드블록을 이 상자로 갈아 끼운다.
    넓은 그림은 상자 안에서만 옆으로 굴린다. 표와 같은 처리다(본문 전체가 옆으로 밀리지 않게). */

@@ -433,6 +433,7 @@ async function loadDoc() {
     if (editionOfSlug(d.slug) === "개념편") splitConceptHeadings(bodyEl);
     buildToc(bodyEl);
     renderPracticeLink(d);
+    renderCodeBlocks(bodyEl); // 색은 늦게 와도 된다 — 칸 모양과 복사 버튼은 바로 붙는다
     renderDiagrams(bodyEl);   // 기다리지 않는다 — 그림은 늦게 와도 글은 먼저 읽힌다
     renderFigures(bodyEl);    // 손으로 그린 그림도 마찬가지
     renderNextReads(d.slug);  // 이것도 기다리지 않는다
@@ -670,7 +671,63 @@ function markCurrentSection(절) {
  * <p>securityLevel은 strict다. 본문은 모델이 쓴 초안에서 오므로, 그림 안의 글에 든 태그나
  * 클릭 동작이 그대로 살아나면 안 된다.
  */
-const MERMAID_SRC = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js";
+/* 코드 예제(SR #411) — 언어 이름과 복사 버튼 띠를 달고, highlight.js로 색을 넣는다.
+ * 그림처럼 코드가 있는 문서에서만 라이브러리를 받는다. 못 받으면 색만 빠지고 칸은 그대로다.
+ * 색은 style.css의 --tk-* 변수라 테마를 바꿔도 다시 칠할 필요가 없다. */
+const HLJS_SRC = "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js";
+const HLJS_INTEGRITY = "sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp";
+const CODE_LABEL = { java: "Java", sql: "SQL", yaml: "YAML", yml: "YAML", bash: "Bash", sh: "Bash", shell: "Bash",
+  json: "JSON", xml: "XML", properties: "Properties", http: "HTTP", javascript: "JavaScript", js: "JavaScript", kotlin: "Kotlin" };
+
+async function renderCodeBlocks(bodyEl) {
+  const blocks = [...bodyEl.querySelectorAll("pre > code")].filter(c => !c.classList.contains("language-mermaid"));
+  if (blocks.length === 0) return;
+  for (const code of blocks) {
+    const pre = code.parentElement;
+    const lang = ([...code.classList].find(c => c.startsWith("language-")) || "").slice(9);
+    const box = document.createElement("div");
+    box.className = "code-box";
+    box.innerHTML = `<div class="code-head"><span>${escapeHtml(CODE_LABEL[lang] || lang || "코드")}</span>` +
+      `<button type="button">복사</button></div>`;
+    pre.replaceWith(box);
+    box.appendChild(pre);
+    const btn = box.querySelector("button");
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        btn.textContent = "복사했어요";
+      } catch (e) {
+        btn.textContent = "복사 못 함";
+      }
+      setTimeout(() => { btn.textContent = "복사"; }, 1500);
+    });
+  }
+  try {
+    await loadScript(HLJS_SRC, HLJS_INTEGRITY, () => window.hljs);
+  } catch (e) {
+    return;
+  }
+  for (const code of blocks) {
+    if (code.classList.contains("language-properties")) code.classList.replace("language-properties", "language-ini");
+    const lang = ([...code.classList].find(c => c.startsWith("language-")) || "").slice(9);
+    if (lang && hljs.getLanguage(lang)) hljs.highlightElement(code);   // 모르는 언어는 짐작해 칠하지 않는다
+  }
+}
+
+function loadScript(src, integrity, loaded) {
+  if (loaded()) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.integrity = integrity;
+    s.crossOrigin = "anonymous";
+    s.onload = resolve;
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+const MERMAID_SRC ="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js";
 const MERMAID_INTEGRITY = "sha384-rbtjAdnIQE/aQJGEgXrVUlMibdfTSa4PQju4HDhN3sR2PmaKFzhEafuePsl9H/9I";
 
 let 그림순번 = 0;   // mermaid.render가 요구하는 id — 다시 그릴 때도 겹치면 안 된다
