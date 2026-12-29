@@ -53,6 +53,7 @@ public class TopicQueueExporter extends SnapshotExporter {
                     + "usageResetAt은 관리 화면에서 사용 기록을 초기화한 날입니다. "
                     + "beginnerTopicBox·advancedTopicBox는 사람이 쓴 「글의 주제」로, 둘 다 있어야 배치가 그 범위를 꺼냅니다. conceptTopicBox(개념편)는 선택이고, 있으면 개념편도 만듭니다. "
                     + "skipConcept·skipAdvanced가 true인 줄은 그 편을 만들지 않습니다. 심화편을 빼면 입문편 상자만 있어도 꺼냅니다. "
+                    + "beginnerCodeExamples는 입문편 코드 예제 최대 개수이고, 없으면 기본 규칙을 따릅니다. "
                     + "id는 DB 행 번호이니 지우지 마세요 — 지우면 같은 범위가 한 벌 더 생깁니다. "
                     + "id 없이 손으로 적어 넣은 줄은 다음 기동에 DB로 흡수됩니다. "
                     + "이 파일이 갱신되면 커밋해야 다음 배치부터 반영됩니다.";
@@ -127,6 +128,7 @@ public class TopicQueueExporter extends SnapshotExporter {
                 item.getUsageResetAt() == null ? null : item.getUsageResetAt().toString(),
                 item.getBeginnerTopicBox(), item.getAdvancedTopicBox(), item.getConceptTopicBox(),
                 // 끈 편만 적는다. 세 편 다 만드는 줄까지 false를 붙이면 110줄이 모두 바뀐다
-                item.isSkipConcept() ? Boolean.TRUE : null, item.isSkipAdvanced() ? Boolean.TRUE : null);
+                item.isSkipConcept() ? Boolean.TRUE : null, item.isSkipAdvanced() ? Boolean.TRUE : null,
+                item.getBeginnerCodeExamples());
     }
 }

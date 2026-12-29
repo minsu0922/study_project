@@ -19,7 +19,18 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
                          String diagram, List<String> laterTopics,
                          String beginnerTopicBox, String advancedTopicBox,
                          String conceptTopicBox, String directCheck,
-                         String conceptOutOfScope, String conceptDiagram, String conceptConcepts) {
+                         String conceptOutOfScope, String conceptDiagram, String conceptConcepts,
+                         Integer beginnerCodeExamples) {
+
+    /** 입문편 코드 예제 개수(V69)를 정하지 않은 지시 */
+    public TopicBrief(String concepts, String questions, String outOfScope, String facts,
+                      String diagram, List<String> laterTopics,
+                      String beginnerTopicBox, String advancedTopicBox,
+                      String conceptTopicBox, String directCheck,
+                      String conceptOutOfScope, String conceptDiagram, String conceptConcepts) {
+        this(concepts, questions, outOfScope, facts, diagram, laterTopics, beginnerTopicBox, advancedTopicBox,
+                conceptTopicBox, directCheck, conceptOutOfScope, conceptDiagram, conceptConcepts, null);
+    }
 
     /** 글의 주제(V48)가 없는 지시 — 메모만 있는 경우와 V48 전의 호출부가 쓴다. */
     public TopicBrief(String concepts, String questions, String outOfScope, String facts,
@@ -43,7 +54,7 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
         TopicBrief base = brief != null ? brief : new TopicBrief(null, null, null, null, null, List.of());
         return new TopicBrief(base.concepts, base.questions, base.outOfScope, base.facts, base.diagram,
                 base.laterTopics, beginner, advanced, base.conceptTopicBox, base.directCheck,
-                base.conceptOutOfScope, base.conceptDiagram, base.conceptConcepts);
+                base.conceptOutOfScope, base.conceptDiagram, base.conceptConcepts, base.beginnerCodeExamples);
     }
 
     /** 개념편 글의 주제(V59)를 얹은 사본. 개념편은 선택이라 비어 있으면 그대로 돌려준다 */
@@ -54,7 +65,18 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
         TopicBrief b = brief != null ? brief : new TopicBrief(null, null, null, null, null, List.of());
         return new TopicBrief(b.concepts, b.questions, b.outOfScope, b.facts, b.diagram, b.laterTopics,
                 b.beginnerTopicBox, b.advancedTopicBox, concept, b.directCheck, b.conceptOutOfScope, b.conceptDiagram,
-                b.conceptConcepts);
+                b.conceptConcepts, b.beginnerCodeExamples);
+    }
+
+    /** 입문편 코드 예제 개수(V69)를 얹은 사본. {@code null}이면 그대로 돌려준다 */
+    public static TopicBrief withBeginnerCodeExamples(TopicBrief brief, Integer count) {
+        if (count == null) {
+            return brief;
+        }
+        TopicBrief b = brief != null ? brief : new TopicBrief(null, null, null, null, null, List.of());
+        return new TopicBrief(b.concepts, b.questions, b.outOfScope, b.facts, b.diagram, b.laterTopics,
+                b.beginnerTopicBox, b.advancedTopicBox, b.conceptTopicBox, b.directCheck, b.conceptOutOfScope,
+                b.conceptDiagram, b.conceptConcepts, count);
     }
 
     /** 개념편을 만들 주제인가 — 사람이 개념편 글의 주제를 썼다 */
@@ -104,7 +126,7 @@ public record TopicBrief(String concepts, String questions, String outOfScope, S
     public TopicBrief withLaterTopics(List<String> later) {
         return new TopicBrief(concepts, questions, outOfScope, facts, diagram, later,
                 beginnerTopicBox, advancedTopicBox, conceptTopicBox, directCheck, conceptOutOfScope, conceptDiagram,
-                conceptConcepts);
+                conceptConcepts, beginnerCodeExamples);
     }
 
     /** 형식을 갖춘 메모면 지시를, 아니면 {@code null}을 돌려준다. */

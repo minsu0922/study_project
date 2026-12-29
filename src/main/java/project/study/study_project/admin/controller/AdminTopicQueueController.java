@@ -130,7 +130,7 @@ public class AdminTopicQueueController {
     /** 만들 편 고르기(V68). 없는 id면 404(TOPIC_001). */
     @PutMapping("/{id}/editions")
     public ApiResponse<TopicQueueItemResponse> updateEditions(@PathVariable Long id,
-                                                             @RequestBody AdminTopicEditionsRequest request) {
+                                                             @Valid @RequestBody AdminTopicEditionsRequest request) {
         return ApiResponse.ok(topicQueueService.updateEditions(id, request));
     }
 

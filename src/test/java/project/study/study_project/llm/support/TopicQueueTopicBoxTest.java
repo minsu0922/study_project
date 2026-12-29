@@ -53,6 +53,24 @@ class TopicQueueTopicBoxTest {
     }
 
     @Test
+    void 입문편_코드_예제_개수를_꺼내고_작성_지시에_얹어도_다른_칸을_지나며_남는다() throws Exception {
+        Files.writeString(dir.resolve(TopicQueue.FILE_NAME), """
+                { "topics": [
+                  { "domain": "OS", "topic": "코드 많은 주제", "memo": "핵심 개념: 필터",
+                    "beginnerTopicBox": "입문", "advancedTopicBox": "심화", "beginnerCodeExamples": 3 }
+                ] }
+                """);
+
+        TopicQueue.Picked picked = TopicQueue.read(dir).next();
+        TopicBrief brief = TopicBrief.withBeginnerCodeExamples(TopicBrief.parse(picked.memo()), picked.beginnerCodeExamples());
+        brief = TopicBrief.withConceptTopicBox(TopicBrief.withTopicBoxes(brief, "입문", "심화"), "개념")
+                .withLaterTopics(java.util.List.of("다음 주제"));
+
+        assertThat(picked.beginnerCodeExamples()).isEqualTo(3);
+        assertThat(brief.beginnerCodeExamples()).isEqualTo(3);
+    }
+
+    @Test
     void 끈_편은_사용_기록을_찍어도_남는다() {
         var entry = new project.study.study_project.llm.dto.TopicQueueFile.Entry(
                 1L, "OS", "주제", null, null, null, null, "입문", null, null, null, true);

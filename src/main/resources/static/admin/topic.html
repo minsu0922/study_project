@@ -206,6 +206,15 @@ function renderBoxes(t) {
       <label><input type="checkbox" id="edAdvanced"${t.skipAdvanced ? "" : " checked"}> 심화편</label>
       <span class="meta">심화편을 빼면 고급 문제도 안 나와요</span>
     </div>
+    <!-- 입문편 코드 예제 개수(SR #407). 기본은 프롬프트 규칙(코드를 다루는 주제 2개까지) -->
+    <div class="filters" style="margin:0 0 10px;align-items:center;gap:14px">
+      <label for="edCode"><b>입문편 코드 예제</b></label>
+      <select id="edCode" style="width:auto;flex:none">
+        <option value="">기본 (2개까지)</option>
+        ${[0, 1, 2, 3, 4, 5].map(n => `<option value="${n}"${t.beginnerCodeExamples === n ? " selected" : ""}>${n === 0 ? "넣지 않음" : `${n}개까지`}</option>`).join("")}
+      </select>
+      <span class="meta">어노테이션·설정 코드를 여러 조각 보여 줘야 하는 주제만 늘려요</span>
+    </div>
     <div class="seg" id="vTabs" style="margin:6px 0 12px">
       ${tab("Beginner", "입문편")}${tab("Advanced", "심화편")}${tab("Concept", "개념편(선택)")}
     </div>
@@ -220,7 +229,7 @@ function renderBoxes(t) {
     });
   }
   document.getElementById("boxEditBtn").addEventListener("click", openBoxEdit);
-  for (const id of ["edConcept", "edAdvanced"]) {
+  for (const id of ["edConcept", "edAdvanced", "edCode"]) {
     document.getElementById(id).addEventListener("change", saveEditions);
   }
 }
@@ -232,9 +241,10 @@ async function saveEditions() {
       body: JSON.stringify({
         concept: document.getElementById("edConcept").checked,
         advanced: document.getElementById("edAdvanced").checked,
+        codeExamples: document.getElementById("edCode").value === "" ? null : Number(document.getElementById("edCode").value),
       }),
     });
-    showOk(message, `만들 편을 저장했어요. ${topicFile(current)}을 커밋하면 다음 배치부터 반영돼요.`);
+    showOk(message, `만들 편과 코드 예제 개수를 저장했어요. ${topicFile(current)}을 커밋하면 다음 배치부터 반영돼요.`);
     await reload();
   } catch (e) {
     showError(message, e);

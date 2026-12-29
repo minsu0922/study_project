@@ -119,7 +119,14 @@ public final class TopicQueue {
      */
     public record Picked(int index, DomainCode domain, String topic, String memo,
                          String beginnerTopicBox, String advancedTopicBox, Long id, String conceptTopicBox,
-                         boolean skipAdvanced) {
+                         boolean skipAdvanced, Integer beginnerCodeExamples) {
+
+        /** 코드 예제 개수를 정하지 않은 줄(V69 전) */
+        public Picked(int index, DomainCode domain, String topic, String memo,
+                      String beginnerTopicBox, String advancedTopicBox, Long id, String conceptTopicBox,
+                      boolean skipAdvanced) {
+            this(index, domain, topic, memo, beginnerTopicBox, advancedTopicBox, id, conceptTopicBox, skipAdvanced, null);
+        }
 
         /** 만들 편을 고르지 않은 줄(V68 전) */
         public Picked(int index, DomainCode domain, String topic, String memo,
@@ -245,7 +252,7 @@ public final class TopicQueue {
     private static Picked picked(int index, TopicQueueFile.Entry e) {
         return new Picked(index, parseDomain(e.domain()), e.topic().trim(), e.memo(),
                 e.beginnerTopicBox(), e.skipsAdvanced() ? null : e.advancedTopicBox(), e.id(),
-                e.skipsConcept() ? null : e.conceptTopicBox(), e.skipsAdvanced());
+                e.skipsConcept() ? null : e.conceptTopicBox(), e.skipsAdvanced(), e.beginnerCodeExamples());
     }
 
     /**
