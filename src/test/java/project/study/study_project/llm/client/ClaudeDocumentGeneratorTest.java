@@ -831,6 +831,20 @@ class ClaudeDocumentGeneratorTest {
     }
 
     @Test
+    @DisplayName("입문편은 결론 칸마다 몫이 달라 같은 결론을 되풀이하지 않는다")
+    void beginnerGivesEachConclusionSlotItsOwnJob() {
+        assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
+                .as("SR #397 스프링 MVC 입문편에서 같은 결론이 여섯 번 나왔다")
+                .contains("문서 전체에서 1~2개다")
+                .doesNotContain("문서 전체에서 2~4개다")
+                .contains("상자에는 그 절에서 처음 나온 사실만 쓴다")
+                .contains("상자 문장을 바로 앞 문단에 먼저 쓰지 마라")
+                .contains("상자는 왜 틀렸는지 문장을 되풀이하지 말고")
+                .as("다음 글 추천 카드가 첫 항목을 쓰므로 목록은 남기고 몫만 나눈다")
+                .contains("목록에는 첫 문단에 없는 결론만 쓴다");
+    }
+
+    @Test
     @DisplayName("입문편은 무대 하나를 세워 절마다 잇고, 심화편은 그 무대를 이어받는다")
     void bothEditionsShareOneStage() {
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
@@ -1000,7 +1014,7 @@ class ClaudeDocumentGeneratorTest {
     void allowsSummaryAndCodeExamples() {
         assertThat(ClaudeDocumentGenerator.BEGINNER_SYSTEM_PROMPT)
                 .as("요약은 정의상 되풀이라, 예외라고 적지 않으면 담백 규칙에 밀려 사라진다")
-                .contains("「정리」만 예외다")
+                .contains("「정리」 첫 문단만 예외다")
                 .as("2026-11-13 개수를 뺐다 — 개수를 채우려고 붙인 예제가 나왔다")
                 .contains("[코드 예제]")
                 .doesNotContain("예제를 3~5개 넣는다")
