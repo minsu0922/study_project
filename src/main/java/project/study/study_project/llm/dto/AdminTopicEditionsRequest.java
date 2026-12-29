@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Min;
  *
  * @param concept      개념편을 만드는가. 켜도 개념편 「글의 주제」가 없으면 만들지 않는다
  * @param advanced     심화편을 만드는가. 끄면 고급 문제일도 건너뛴다
- * @param codeExamples 입문편 코드 예제 최대 개수. {@code null}이면 프롬프트 기본(코드 주제 2개까지)
+ * @param codeExamples 입문편 코드 예제 최대 개수. {@code null}이면 프롬프트 기본(넣지 않음, SR #413)
  */
 public record AdminTopicEditionsRequest(
         boolean concept,
