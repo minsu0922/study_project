@@ -32,6 +32,18 @@ class TopicQueueItemTopicBoxTest {
     }
 
     @Test
+    void 심화편을_빼면_입문편_상자만_있어도_상자가_있다고_본다() {
+        TopicQueueItem item = item();
+        item.editTopicBoxes("입문편 글", null);
+
+        item.editEditions(false, true);
+
+        assertThat(item.hasTopicBoxes()).isTrue();
+        assertThat(item.isSkipAdvanced()).isTrue();
+        assertThat(item.isSkipConcept()).isFalse();
+    }
+
+    @Test
     void 줄바꿈을_LF로_맞추고_앞뒤_공백과_겹친_빈줄을_걷는다() {
         TopicQueueItem item = item();
 
