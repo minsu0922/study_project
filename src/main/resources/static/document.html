@@ -205,6 +205,10 @@ function decorateBody(root) {
     h.before(card);
     h.dataset.toc = h.textContent.trim();
     lead.textContent = lead.textContent.replace(/^\s*Q\.\s*/, "");   // 질문 안의 코드 조각은 그대로 둔다
+    // 제목이 flex라 질문을 한 덩이로 감싼다. 안 감싸면 코드 조각이 따로 한 칸을 차지한다
+    const text = document.createElement("span");
+    text.append(...h.childNodes);
+    h.append(text);
     h.insertAdjacentHTML("afterbegin", `<span class="qa-badge">Q</span>`);
     let n = h.nextElementSibling;
     card.append(h);
