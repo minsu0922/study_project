@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 268" role="img" aria-label="DispatcherServlet, 인터셉터, 컨트롤러 세 줄의 호출 순서. DispatcherServlet이 메서드를 고른 뒤 인터셉터에 preHandle을 부르며 handler를 건넨다. true가 돌아오면 컨트롤러 메서드를 부르고, 끝나면 postHandle, 응답을 보낸 뒤 afterCompletion을 부른다. 컨트롤러에서 오류가 나면 postHandle을 건너뛰고 afterCompletion으로 간다"><defs><marker id="interceptor-call-order-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker><marker id="interceptor-call-order-asc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-sc" fill="#4f46e5"/></marker><marker id="interceptor-call-order-abd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-bd" fill="#dc2626"/></marker></defs>
+<path d="M70 40 L70 236" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M200 40 L200 236" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M330 40 L330 236" class="cs-ln" fill="none" stroke="#dfe0ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="20" y="10" width="100" height="30" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="70" y="29" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">DispatcherServlet</text>
+<rect x="160" y="10" width="80" height="30" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="200" y="29" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">인터셉터</text>
+<rect x="290" y="10" width="80" height="30" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="330" y="29" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">컨트롤러</text>
+<text x="76" y="56" text-anchor="start" font-size="8" class="cf-mut" fill="#5a5975">메서드를 고른 뒤</text>
+<path d="M70 70 L198 70" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linecap="round" marker-end="url(#interceptor-call-order-aink)"/>
+<text x="134" y="66" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">preHandle(handler)</text>
+<path d="M200 90 L72 90" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#interceptor-call-order-aink)"/>
+<text x="134" y="86" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">true</text>
+<path d="M70 114 L328 114" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#interceptor-call-order-asc)"/>
+<text x="264" y="110" text-anchor="middle" font-size="8.5" font-weight="700" class="cf-sc" fill="#4f46e5">메서드 실행</text>
+<path d="M330 136 L72 136" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.6" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#interceptor-call-order-aink)"/>
+<text x="264" y="132" text-anchor="middle" font-size="8.5" class="cf-ink" fill="#1b1a3a">결과</text>
+<path d="M70 160 L198 160" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linecap="round" marker-end="url(#interceptor-call-order-aink)"/>
+<text x="134" y="156" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">postHandle</text>
+<text x="76" y="184" text-anchor="start" font-size="8" class="cf-mut" fill="#5a5975">응답을 보낸 뒤</text>
+<path d="M70 204 L198 204" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linecap="round" marker-end="url(#interceptor-call-order-aink)"/>
+<text x="134" y="200" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace, Consolas, monospace" class="cf-ink" fill="#1b1a3a">afterCompletion</text>
+<path d="M328 142 C318 182 262 204 204 206" class="cs-bd" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#interceptor-call-order-abd)"/>
+<text x="265" y="228" text-anchor="middle" font-size="8.5" font-weight="700" class="cf-bd" fill="#dc2626">오류가 나면 postHandle 건너뜀</text>
+<text x="200" y="258" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">보라 선: 컨트롤러 호출. 빨간 점선: 오류가 나면 바로 afterCompletion</text>
+</svg>
