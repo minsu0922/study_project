@@ -102,6 +102,15 @@ public final class DocumentEditions {
         return head.isBlank() ? null : head;
     }
 
+    /**
+     * 편 이름을 달 문서면 그 이름, 아니면 {@code null}. 다른 편이 {@code known}에 있거나,
+     * 대기열에서 편을 끈 주제의 문서({@code trimmed})면 단다(SR #425).
+     */
+    public static String labelIfEditioned(String slug, java.util.Set<String> known, java.util.Set<String> trimmed) {
+        return trimmed.contains(slug) || otherEditionsOf(slug).stream().anyMatch(known::contains)
+                ? labelOf(slug) : null;
+    }
+
     /** 화면에 붙일 편 이름. 짝이 있는지는 보지 않는다 — 그 판단은 호출부가 한다. */
     public static String labelOf(String slug) {
         return isConcept(slug) ? CONCEPT_LABEL : isAdvanced(slug) ? ADVANCED_LABEL : BEGINNER_LABEL;

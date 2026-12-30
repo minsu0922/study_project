@@ -52,6 +52,7 @@ public class NextReadService {
 
     private final CourseCatalog courseCatalog;
     private final LearningPathStatsRepository statsRepository;
+    private final project.study.study_project.document.repository.DocumentRepository documentRepository;
 
     /** @param courseKey 글을 연 코스의 키. 코스 밖에서 열었거나 없는 코스면 무시한다 */
     @Transactional(readOnly = true)
@@ -93,9 +94,9 @@ public class NextReadService {
             summaries.put(c.getSlug(), summaryOf(c.getContentMd()));
         }
         List<NextReadItem> items = new ArrayList<>();
+        java.util.Set<String> trimmed = java.util.Set.copyOf(documentRepository.findSlugsOfTrimmedTopics(chosen.keySet()));
         chosen.forEach((shown, reason) -> {
-            String edition = DocumentEditions.otherEditionsOf(shown).stream().anyMatch(bySlug::containsKey)
-                    ? DocumentEditions.labelOf(shown) : null;
+            String edition = DocumentEditions.labelIfEditioned(shown, bySlug.keySet(), trimmed);
             items.add(new NextReadItem(shown, bySlug.get(shown).getTitle(), edition, reason, summaries.get(shown)));
         });
         return items;

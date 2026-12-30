@@ -29,7 +29,7 @@ class CourseCatalogTest {
                 row(5, "http-advanced", "HTTP"));
         Set<String> slugs = docs.stream().map(DocumentRow::getSlug).collect(Collectors.toSet());
 
-        Course course = CourseCatalog.domainCourse(NETWORK, "네트워크", docs, slugs);
+        Course course = CourseCatalog.domainCourse(NETWORK, "네트워크", docs, slugs, Set.of());
 
         assertThat(course.key().toString()).isEqualTo("domain:NETWORK");
         assertThat(course.title()).isEqualTo("네트워크 코스");
@@ -64,11 +64,22 @@ class CourseCatalogTest {
                 row(4, "udp-concept", "UDP"));
         Set<String> slugs = docs.stream().map(DocumentRow::getSlug).collect(Collectors.toSet());
 
-        assertThat(CourseCatalog.domainCourse(NETWORK, "네트워크", docs, slugs).steps())
+        assertThat(CourseCatalog.domainCourse(NETWORK, "네트워크", docs, slugs, Set.of()).steps())
                 .extracting(Course.Step::documentSlug, Course.Step::edition)
                 .containsExactly(tuple("tcp-concept", "개념편"), tuple("tcp", "입문편"), tuple("tcp-advanced", "심화편"),
                         tuple("udp-concept", null));   // 짝이 없으면 편 이름을 달지 않는다
         assertThat(NextReadService.topicOf("tcp-concept")).isEqualTo("tcp");
+    }
+
+    @Test
+    @DisplayName("대기열에서 편을 끈 주제의 입문편은 짝이 없어도 「입문편」을 단다")
+    void trimmedTopicBeginnerIsLabelled() {
+        List<DocumentRow> docs = List.of(row(1, "filter", "필터"), row(2, "dns", "DNS"));
+        Set<String> slugs = docs.stream().map(DocumentRow::getSlug).collect(Collectors.toSet());
+
+        assertThat(CourseCatalog.domainCourse(NETWORK, "네트워크", docs, slugs, Set.of("filter")).steps())
+                .extracting(Course.Step::documentSlug, Course.Step::edition)
+                .containsExactly(tuple("filter", "입문편"), tuple("dns", null));
     }
 
     @Test

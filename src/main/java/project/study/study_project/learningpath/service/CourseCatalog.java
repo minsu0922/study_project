@@ -43,6 +43,7 @@ public class CourseCatalog {
     private final LearningPathStatsRepository statsRepository;
     private final DomainCatalog domainCatalog;
     private final project.study.study_project.llm.repository.TopicQueueItemRepository topicRepository;
+    private final project.study.study_project.document.repository.DocumentRepository documentRepository;
 
     /** 사용자에게 보이는 코스 전부 — 관리자 코스, 분야별 코스(분야 순서), 코드 코스 순. 단계 없는 코스는 뺀다 */
     @Transactional(readOnly = true)
@@ -50,16 +51,17 @@ public class CourseCatalog {
         List<DocumentRow> docs = statsRepository.findPublicDocuments();
         Set<String> publicSlugs = docs.stream().map(DocumentRow::getSlug).collect(Collectors.toSet());
         Map<String, String> publicTitles = titlesOf(docs);
+        Set<String> trimmed = trimmedSlugs();
 
         List<Course> courses = new ArrayList<>();
         for (LearningPath p : pathRepository.findPublished()) {
-            customCourse(p, publicTitles).ifPresent(courses::add);
+            customCourse(p, publicTitles, trimmed).ifPresent(courses::add);
         }
         Map<DomainCode, List<DocumentRow>> byDomain = docs.stream()
                 .collect(Collectors.groupingBy(DocumentRow::getDomain, LinkedHashMap::new, Collectors.toList()));
         for (DomainEntry d : domainCatalog.all()) {
             List<DocumentRow> mine = byDomain.get(d.code());
-            if (mine != null) courses.add(domainCourse(d.code(), d.displayName(), mine, publicSlugs));
+            if (mine != null) courses.add(domainCourse(d.code(), d.displayName(), mine, publicSlugs, trimmed));
         }
         codeCourse().ifPresent(courses::add);
         return courses;
@@ -74,7 +76,7 @@ public class CourseCatalog {
         return switch (key.kind()) {
             case CUSTOM -> pathRepository.findById(key.customId())
                     .filter(p -> includeUnpublished || p.isPublished())
-                    .flatMap(p -> customCourse(p, titlesOf(statsRepository.findPublicDocuments())));
+                    .flatMap(p -> customCourse(p, titlesOf(statsRepository.findPublicDocuments()), trimmedSlugs()));
             case DOMAIN -> {
                 DomainCode code = DomainCode.of(key.value());
                 if (!domainCatalog.exists(code)) yield Optional.empty();
@@ -82,7 +84,7 @@ public class CourseCatalog {
                 List<DocumentRow> mine = docs.stream().filter(d -> d.getDomain().equals(code)).toList();
                 Set<String> slugs = docs.stream().map(DocumentRow::getSlug).collect(Collectors.toSet());
                 yield mine.isEmpty() ? Optional.empty()
-                        : Optional.of(domainCourse(code, domainCatalog.displayName(code), mine, slugs));
+                        : Optional.of(domainCourse(code, domainCatalog.displayName(code), mine, slugs, trimmedSlugs()));
             }
             case CODE -> CODE_LANGUAGE.equals(key.value()) ? codeCourse() : Optional.empty();
         };
@@ -102,7 +104,7 @@ public class CourseCatalog {
      * 관리자 코스 — 정한 순서대로. 숨긴 문서의 단계는 건너뛰고 번호를 다시 매긴다.
      * 다른 편도 담는 코스는 단계 문서 자리에 그 주제의 공개된 편을 개념편·입문편·심화편 순으로 넣는다.
      */
-    private Optional<Course> customCourse(LearningPath p, Map<String, String> publicTitles) {
+    private Optional<Course> customCourse(LearningPath p, Map<String, String> publicTitles, Set<String> trimmed) {
         Set<String> publicSlugs = publicTitles.keySet();
         List<Course.Step> steps = new ArrayList<>();
         Set<String> added = new java.util.HashSet<>();
@@ -117,7 +119,7 @@ public class CourseCatalog {
             for (String slug : slugs) {
                 if (!added.add(slug)) continue;
                 String title = slug.equals(d.getSlug()) ? d.getTitle() : publicTitles.get(slug);
-                steps.add(Course.Step.document(steps.size() + 1, title, editionOf(slug, publicSlugs), slug));
+                steps.add(Course.Step.document(steps.size() + 1, title, DocumentEditions.labelIfEditioned(slug, publicSlugs, trimmed), slug));
             }
         }
         return steps.isEmpty() ? Optional.empty()
@@ -128,10 +130,11 @@ public class CourseCatalog {
      * 분야별 코스 — 사람이 순번을 정한 문서(V44)가 순번대로 앞에 선다. 나머지는 기본 규칙으로 뒤에 붙는다.
      * 기본 규칙: 주제마다 개념편·입문편·심화편 순, 주제끼리는 노선도의 역 순서. 역이 없는 주제는 뒤에, 먼저 만든 문서가 앞.
      */
-    static Course domainCourse(DomainCode domain, String name, List<DocumentRow> docs, Set<String> publicSlugs) {
+    static Course domainCourse(DomainCode domain, String name, List<DocumentRow> docs, Set<String> publicSlugs,
+                               Set<String> trimmed) {
         List<Course.Step> steps = new ArrayList<>();
         for (DocumentRow d : orderedForDomain(docs)) {
-            steps.add(Course.Step.document(steps.size() + 1, d.getTitle(), editionOf(d.getSlug(), publicSlugs), d.getSlug()));
+            steps.add(Course.Step.document(steps.size() + 1, d.getTitle(), DocumentEditions.labelIfEditioned(d.getSlug(), publicSlugs, trimmed), d.getSlug()));
         }
         String description = name + " 개념 문서 " + steps.size() + "편을 주제마다 쉬운 편부터 차례로 읽고 풀어요.";
         return new Course(PathKey.domain(domain.value()), name + " 코스", description, steps);
@@ -194,9 +197,8 @@ public class CourseCatalog {
                 "자바 코드 문제", "코드를 읽고 실행 결과·빈칸·오류 지점을 맞혀요. 단계 하나가 자바 코드 노선의 역 하나예요.", steps));
     }
 
-    /** 같은 주제의 다른 편이 공개돼 있을 때만 편 이름을 붙인다 — 한 편짜리 문서에 "입문편"을 달면 거짓말이 된다 */
-    private static String editionOf(String slug, Set<String> publicSlugs) {
-        return DocumentEditions.otherEditionsOf(slug).stream().anyMatch(publicSlugs::contains)
-                ? DocumentEditions.labelOf(slug) : null;
+    /** 대기열에서 편을 끈 주제의 문서 — 짝이 없어도 편 이름을 단다(SR #425) */
+    private Set<String> trimmedSlugs() {
+        return Set.copyOf(documentRepository.findAllSlugsOfTrimmedTopics());
     }
 }

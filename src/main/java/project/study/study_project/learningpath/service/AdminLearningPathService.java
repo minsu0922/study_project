@@ -104,9 +104,9 @@ public class AdminLearningPathService {
     private List<AdminPathDocumentOption> toOptions(List<AdminDocumentRow> docs, List<AdminDocumentRow> all) {
         Set<String> slugs = all.stream().map(AdminDocumentRow::getSlug).collect(Collectors.toSet());
         Map<String, Long> counts = problemCounts(docs.stream().map(AdminDocumentRow::getSlug).collect(Collectors.toSet()));
+        Set<String> trimmed = Set.copyOf(documentRepository.findAllSlugsOfTrimmedTopics());
         return docs.stream().map(d -> {
-            String edition = DocumentEditions.otherEditionsOf(d.getSlug()).stream().anyMatch(slugs::contains)
-                    ? DocumentEditions.labelOf(d.getSlug()) : null;
+            String edition = DocumentEditions.labelIfEditioned(d.getSlug(), slugs, trimmed);
             return new AdminPathDocumentOption(d.getId(), d.getSlug(), d.getTitle(), d.getDomain().value(),
                     domainCatalog.displayName(d.getDomain()), edition, d.isHidden(),
                     counts.getOrDefault(d.getSlug(), 0L), d.getSeq());
