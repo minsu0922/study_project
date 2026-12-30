@@ -63,6 +63,8 @@ class DocumentReadIntegrationTest {
     private AdminDocumentService adminDocumentService;
     @Autowired
     private CacheManager cacheManager;
+    @Autowired
+    private org.springframework.jdbc.core.JdbcTemplate jdbc;
 
     @Test
     @DisplayName("slug로 문서를 읽으면 본문과 태그가 나온다")
@@ -169,6 +171,21 @@ class DocumentReadIntegrationTest {
         assertThat(documentService.getDocuments(null, List.of(beginner), null, org.springframework.data.domain.PageRequest.of(0, 20))
                 .content()).extracting(project.study.study_project.document.dto.DocumentListItem::edition)
                 .containsExactlyInAnyOrder("입문편", "개념편");
+    }
+
+    @Test
+    @DisplayName("심화편·개념편을 끈 주제의 입문편은 짝이 없어도 목록과 문서 화면에 「입문편」을 단다")
+    void beginnerOfTrimmedTopicIsLabelled() {
+        String beginner = newSlug();
+        Long id = adminDocumentService.create(request(beginner, "입문편이다.", beginner)).id();
+        jdbc.update("INSERT INTO topic_queue (domain, topic, sort_order, created_at, skip_concept, skip_advanced)"
+                + " VALUES (?, '편 끈 주제', 0, NOW(6), true, true)", TestDomains.DATABASE.value());
+        jdbc.update("UPDATE document SET topic_id = LAST_INSERT_ID() WHERE id = ?", id);
+
+        assertThat(documentService.getDocument(beginner).edition()).isEqualTo("입문편");
+        assertThat(documentService.getDocuments(null, List.of(beginner), null, org.springframework.data.domain.PageRequest.of(0, 20))
+                .content()).extracting(project.study.study_project.document.dto.DocumentListItem::edition)
+                .containsExactly("입문편");
     }
 
     /**
