@@ -66,9 +66,14 @@ class ClaudeDocumentPolisherTest {
         }
     }
 
-    private static Raw reply(String contentMd, boolean truncated) {
-        String json = "{\"contentMd\":" + tools.jackson.databind.node.StringNode.valueOf(contentMd) + "}";
+    private static Raw reply(String before, String after, boolean truncated) {
+        String json = "{\"edits\":[{\"before\":" + tools.jackson.databind.node.StringNode.valueOf(before)
+                + ",\"after\":" + tools.jackson.databind.node.StringNode.valueOf(after) + "}]}";
         return new Raw(json, 1000, 500, 0, false, "", truncated);
+    }
+
+    private static Raw rawJson(String json) {
+        return new Raw(json, 1000, 500, 0, false, "", false);
     }
 
     private static Fake install(Raw raw) {
@@ -80,7 +85,7 @@ class ClaudeDocumentPolisherTest {
     @Test
     @DisplayName("요청은 64,000토큰이고 사고를 켜지 않으며 교정 교열 프롬프트를 싣는다")
     void requestShape() {
-        Fake fake = install(reply(BODY, false));
+        Fake fake = install(reply("대신 묻는", "대신 물어 주는", false));
 
         new ClaudeDocumentPolisher("claude-opus-5-5").polish("이름 풀이", BODY, DocumentEdition.BEGINNER);
 
@@ -93,7 +98,7 @@ class ClaudeDocumentPolisherTest {
     @Test
     @DisplayName("사용자 메시지에 제목과 본문 전문을 싣는다")
     void userMessageCarriesTitleAndBody() {
-        Fake fake = install(reply(BODY, false));
+        Fake fake = install(reply("대신 묻는", "대신 물어 주는", false));
 
         new ClaudeDocumentPolisher("claude-opus-5-5").polish("이름 풀이", BODY, DocumentEdition.BEGINNER);
 
@@ -102,33 +107,50 @@ class ClaudeDocumentPolisherTest {
     }
 
     @Test
-    @DisplayName("응답의 본문을 돌려준다")
+    @DisplayName("고친 곳을 원고에 끼워 넣은 본문을 돌려준다")
     void returnsPolishedBody() {
-        install(reply("# 이름 풀이\n\n고친 본문\n", false));
+        install(reply("대신 묻는", "대신 물어 주는", false));
 
         assertThat(new ClaudeDocumentPolisher("claude-opus-5-5").polish("이름 풀이", BODY, DocumentEdition.BEGINNER))
-                .isEqualTo("# 이름 풀이\n\n고친 본문\n");
+                .isEqualTo("# 이름 풀이\n\n## 무엇인가\n\n리졸버는 대신 물어 주는 서버다.\n");
+    }
+
+    @Test
+    @DisplayName("원고에 없거나 두 번 나오는 before는 그 수정만 버리고 나머지는 넣는다")
+    void unplaceableEditsAreSkipped() {
+        String body = "# 제목\n\n가는 가다. 가는 가다.\n\n나는 나다.\n";
+        List<PolishEdits.Edit> edits = List.of(
+                new PolishEdits.Edit("가는 가다.", "X"),          // 두 번 나온다
+                new PolishEdits.Edit("없는 문장.", "Y"),          // 원고에 없다
+                new PolishEdits.Edit("", "Z"),                    // 빈 before
+                new PolishEdits.Edit("나는 나다.", "나는 나다!"));
+
+        assertThat(ClaudeDocumentPolisher.apply(body, edits, DocumentEdition.BEGINNER))
+                .isEqualTo("# 제목\n\n가는 가다. 가는 가다.\n\n나는 나다!\n");
+    }
+
+    @Test
+    @DisplayName("빈 목록이면 원고 그대로, 목록이 없으면 실패로 던진다")
+    void emptyListKeepsOriginalAndMissingListThrows() {
+        install(rawJson("{\"edits\":[]}"));
+        assertThat(new ClaudeDocumentPolisher("claude-opus-5-5").polish("이름 풀이", BODY, DocumentEdition.BEGINNER))
+                .isEqualTo(BODY);
+
+        install(rawJson("{}"));
+        assertThatThrownBy(() -> new ClaudeDocumentPolisher("claude-opus-5-5")
+                .polish("이름 풀이", BODY, DocumentEdition.BEGINNER))
+                .isInstanceOf(BusinessException.class);
     }
 
     @Test
     @DisplayName("MAX_TOKENS에서 잘린 응답은 실패로 던진다 — 뒷부분이 빠진 문서가 나가면 안 된다")
     void truncatedReplyThrows() {
-        install(reply(BODY, true));
+        install(reply("대신 묻는", "대신 물어 주는", true));
 
         assertThatThrownBy(() -> new ClaudeDocumentPolisher("claude-opus-5-5")
                 .polish("이름 풀이", BODY, DocumentEdition.BEGINNER))
                 .isInstanceOf(BusinessException.class)
                 .hasMessageContaining("MAX_TOKENS");
-    }
-
-    @Test
-    @DisplayName("빈 본문은 실패로 던진다")
-    void blankReplyThrows() {
-        install(reply("  ", false));
-
-        assertThatThrownBy(() -> new ClaudeDocumentPolisher("claude-opus-5-5")
-                .polish("이름 풀이", BODY, DocumentEdition.BEGINNER))
-                .isInstanceOf(BusinessException.class);
     }
 
     @Test
@@ -153,7 +175,7 @@ class ClaudeDocumentPolisherTest {
     @Test
     @DisplayName("비용 요약에 어느 편의 교정 교열인지 남긴다")
     void ledgerLabelNamesEdition() {
-        install(reply(BODY, false));
+        install(reply("대신 묻는", "대신 물어 주는", false));
 
         new ClaudeDocumentPolisher("claude-opus-5-5").polish("이름 풀이", BODY, DocumentEdition.ADVANCED);
 
@@ -180,7 +202,7 @@ class ClaudeDocumentPolisherTest {
                 .as("고친 문장이 \"~보자\"로 끝났다(2026-11-19)").contains("청유형·명령형으로 바꾸지 않는다")
                 .as("소제목과 상자가 하나만 바뀌어도 편 전체를 버린다")
                 .contains("소제목이 어색해도 고치지 않는다").contains("이것도 하나만 바뀌면 글 전체를 버린다")
-                .as("앞뒤에 말을 붙이면 보존 대조에서 원본으로 돌아간다").contains("본문만 내놓는다").contains("변경 사유를 붙이지 않는다");
+                .as("앞뒤에 말을 붙이면 보존 대조에서 원본으로 돌아간다").contains("고친 곳만 목록으로 내놓는다").contains("변경 사유를 붙이지 않는다");
     }
 
     /** 코드가 되돌리는 말을 프롬프트가 알려 주지 않으면, 고친 덩어리가 이유 없이 버려진다. */
