@@ -145,9 +145,10 @@ function renderEdition(d) {
     : d.edition && d.counterpartSlug
       ? [{ slug: d.slug, label: d.edition }, { slug: d.counterpartSlug, label: d.edition === "심화편" ? "입문편" : "심화편" }]
       : [];
-  if (eds.length < 2 || !d.edition) {
-    return; // 한 편짜리 문서 — 없는 짝을 가리키느니 아무 말도 안 하는 편이 낫다
+  if (!d.edition) {
+    return; // 한 편짜리 옛 문서 — 없는 짝을 가리키느니 아무 말도 안 하는 편이 낫다
   }
+  // 편을 끈 주제(SR #425)는 다른 편 없이 편 이름만 단다
   const href = slug => "/document.html?slug=" + encodeURIComponent(slug);
   const others = eds.filter(e => e.slug !== d.slug);
 
