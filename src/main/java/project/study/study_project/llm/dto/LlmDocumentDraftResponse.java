@@ -73,10 +73,12 @@ public record LlmDocumentDraftResponse(
      *                   target을 본문에서 한 곳으로 찾았고, 금지 자리가 아닐 때
      * @param paragraph  지적된 문장이 든 문단(마크다운 원문). 직접 고치기 칸에 채운다. 처리했거나 본문에서 사라졌으면 {@code null}
      * @param status     OPEN(미처리)·ACCEPTED(수락)·EDITED(직접 수정)·DISMISSED(넘김)
+     * @param needsCheck 본문에 없는 사실을 넣은 초안이면 true — 검수자가 사실을 확인하고 수락한다(SR #421)
      */
     public record ReaderFindingView(String kind, String kindLabel, String type, String typeLabel, String weight,
                                     String section, String quote, String earlier, String reason,
                                     String op, String target, String text, String note,
-                                    boolean acceptable, String paragraph, String resolution, String status) {
+                                    boolean acceptable, String paragraph, String resolution, String status,
+                                    boolean needsCheck) {
     }
 }

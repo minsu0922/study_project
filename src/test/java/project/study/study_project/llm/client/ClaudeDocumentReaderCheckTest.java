@@ -54,6 +54,20 @@ class ClaudeDocumentReaderCheckTest {
     }
 
     @Test
+    @DisplayName("본문에 없는 사실을 넣은 초안은 사람 확인 표시를 그대로 달고 남는다(SR #421)")
+    void keepsDraftNeedingCheck() {
+        install("{\"findings\":[" + findingJson("리졸버는 대신 묻는 서버다.", "INSERT_AFTER", "리졸버는 대신 묻는 서버다.", "보통 통신사가 운영한다.")
+                .replace("\"note\":\"본문에서 가져왔다\"", "\"note\":\"누가 운영하는지 확인\",\"needsCheck\":true") + "]}");
+
+        List<ReaderFinding> got = new ClaudeDocumentReaderCheck("claude-opus-5-5")
+                .check("이름 풀이", BEG, DocumentEdition.BEGINNER, List.of(), null);
+
+        assertThat(got.get(0).suggestion().op()).isEqualTo(Op.INSERT_AFTER);
+        assertThat(got.get(0).suggestion().draft()).isTrue();
+        assertThat(got.get(0).suggestion().text()).isEqualTo("보통 통신사가 운영한다.");
+    }
+
+    @Test
     @DisplayName("본문에 두 번 나오는 target은 어디를 고칠지 몰라 사람 확인으로 바꾼다")
     void turnsAmbiguousTargetIntoNeedHuman() {
         List<ReaderFinding> got = ClaudeDocumentReaderCheck.sanitize(List.of(new ReaderFinding(

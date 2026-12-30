@@ -101,6 +101,23 @@ class LlmDocumentReaderFindingIntegrationTest {
     }
 
     @Test
+    @DisplayName("본문에 없는 사실을 넣은 초안은 사람 확인 표시를 달고 화면에 나가며, 수락하면 보통 제안처럼 들어간다(SR #421)")
+    void draftNeedingCheckIsShownAndAcceptable() throws Exception {
+        ReaderFinding draftFinding = new ReaderFinding(ReaderFinding.Kind.BLOCK, ReaderFinding.Type.UNDEFINED_TERM,
+                ReaderFinding.Weight.PAUSE, "왜 필요한가", "캐시는 빠르다.", "", "왜 빠른지 모르겠다",
+                new ReaderFinding.Suggestion(Op.INSERT_AFTER, "캐시는 빠르다.", "메모리에서 읽기 때문이다.", "메모리에서 읽는지 확인", true));
+        GeneratedDocumentDraft draft = draftWith(BODY, draftFinding, finding(Op.DELETE, "캐시는 빠르다고 했다.", ""));
+
+        var view = llmDocumentService.getDraft(draft.getId()).readerFindings();
+        assertThat(view.get(0).needsCheck()).isTrue();
+        assertThat(view.get(0).acceptable()).isTrue();
+        assertThat(view.get(1).needsCheck()).as("needsCheck 없이 저장된 지적은 보통 제안이다").isFalse();
+
+        var after = llmDocumentService.acceptReaderFinding(draft.getId(), 0);
+        assertThat(after.contentMd()).contains("캐시는 빠르다. 메모리에서 읽기 때문이다.");
+    }
+
+    @Test
     @DisplayName("지우기를 수락하면 앞뒤 공백이 한 칸으로 줄어든다")
     void acceptDeleteCollapsesSpaces() throws Exception {
         GeneratedDocumentDraft draft = draftWith(BODY, finding(Op.DELETE, "캐시는 빠르다고 했다.", ""));

@@ -46,7 +46,7 @@ public record ReaderFinding(
 
     public record Suggestion(
             @JsonPropertyDescription("REPLACE=target을 text로 바꾼다, INSERT_AFTER=target 바로 뒤 같은 문단에 text를 넣는다, "
-                    + "DELETE=target을 지운다, NEED_HUMAN=본문에 없는 사실이 필요해 고칠 수 없다")
+                    + "DELETE=target을 지운다, NEED_HUMAN=초안조차 쓸 수 없다")
             Op op,
 
             @JsonPropertyDescription("고칠 문장. 본문에서 글자 그대로 복사한다. NEED_HUMAN이면 빈 문자열")
@@ -55,9 +55,21 @@ public record ReaderFinding(
             @JsonPropertyDescription("새 문장. DELETE·NEED_HUMAN이면 빈 문자열")
             String text,
 
-            @JsonPropertyDescription("근거를 어디서 가져왔는지, NEED_HUMAN이면 사람이 확인할 물음 한 문장")
-            String note
+            @JsonPropertyDescription("근거를 어디서 가져왔는지, needsCheck·NEED_HUMAN이면 사람이 확인할 물음 한 문장")
+            String note,
+
+            @JsonPropertyDescription("text에 본문에 없는 사실을 넣은 초안이면 true. 사람이 사실을 확인한 뒤 넣는다")
+            Boolean needsCheck
     ) {
+        /** needsCheck가 생기기 전(SR #421)의 제안 — 저장된 지적과 테스트가 쓴다 */
+        public Suggestion(Op op, String target, String text, String note) {
+            this(op, target, text, note, false);
+        }
+
+        @com.fasterxml.jackson.annotation.JsonIgnore
+        public boolean draft() {
+            return Boolean.TRUE.equals(needsCheck);
+        }
     }
 
     /** 구조화 출력의 최상위 봉투 — 최상위는 객체여야 한다. */
