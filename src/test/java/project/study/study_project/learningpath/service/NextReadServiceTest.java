@@ -32,6 +32,8 @@ class NextReadServiceTest {
     CourseCatalog courseCatalog;
     @Mock
     LearningPathStatsRepository statsRepository;
+    @Mock
+    project.study.study_project.document.repository.DocumentRepository documentRepository;
     @InjectMocks
     NextReadService service;
 

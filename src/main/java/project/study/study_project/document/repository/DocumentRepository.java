@@ -110,6 +110,11 @@ public interface DocumentRepository extends JpaRepository<Document, Long>, Docum
             + " and (t.skipConcept = true or t.skipAdvanced = true)")
     List<String> findSlugsOfTrimmedTopics(@Param("slugs") Collection<String> slugs);
 
+    /** 편을 끈 주제의 문서 slug 전부 — 코스·다음 글처럼 문서 전체를 한 번에 보는 자리용 */
+    @Query("select d.slug from Document d, TopicQueueItem t where d.topicId = t.id"
+            + " and (t.skipConcept = true or t.skipAdvanced = true)")
+    List<String> findAllSlugsOfTrimmedTopics();
+
     /**
      * 분야 삭제 전 사용량 확인(6번 작업, {@code DomainSettingService#delete})용 —
      * 이 분야를 쓰는 문서가 몇 건인지. {@link ProblemRepository#countByDomain}과 같은 이유.
