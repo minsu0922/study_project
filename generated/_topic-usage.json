@@ -74,6 +74,12 @@
     "lastUsedAt" : "2026-09-11",
     "usedCount" : 1
   }, {
+    "id" : 62,
+    "domain" : "BACKEND_FRAMEWORK",
+    "topic" : "필터와 인터셉터 — 로그인 검사를 컨트롤러마다 쓰지 않고 한 곳에서 거르는 두 자리",
+    "lastUsedAt" : "2027-01-09",
+    "usedCount" : 1
+  }, {
     "id" : 70,
     "domain" : "DATABASE",
     "topic" : "Flyway — 코드는 깃으로 맞추는데, 데이터베이스 구조는 무엇으로 맞추나",
