@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="concept-fig" viewBox="0 0 400 206" role="img" aria-label="회원 API 서버 단면. 서블릿 컨테이너 안 왼쪽에 JWT 필터(1번)와 요청 제한 필터(2번)가 차례로 서 있고, 그 오른쪽 스프링 영역 안에 DispatcherServlet, 인터셉터, 컨트롤러 메서드 30개가 이어진다. 필터는 스프링 영역 바깥에서 먼저 요청을 거른다"><defs><marker id="filter-interceptor-position-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cf-ink" fill="#1b1a3a"/></marker></defs>
+<rect x="8" y="16" width="384" height="158" rx="6" class="cf-pn cs-ln" fill="#f1f2f6" stroke="#dfe0ea" stroke-width="1.5"/>
+<text x="16" y="30" text-anchor="start" font-size="9" font-weight="700" class="cf-mut" fill="#5a5975">서블릿 컨테이너</text>
+<rect x="186" y="40" width="198" height="124" rx="6" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
+<text x="194" y="54" text-anchor="start" font-size="9" font-weight="700" class="cf-sc" fill="#4f46e5">스프링 영역</text>
+<text x="20" y="96" text-anchor="middle" font-size="9" class="cf-ink" fill="#1b1a3a">요청</text>
+<path d="M12 105 L36 105" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linecap="round" marker-end="url(#filter-interceptor-position-aink)"/>
+<rect x="38" y="80" width="58" height="50" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="67" y="102" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">JWT</text>
+<text x="67" y="116" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">필터</text>
+<circle cx="67" cy="72" r="8" class="cf-sc" fill="#4f46e5"/>
+<text x="67" y="75.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">1</text>
+<path d="M96 105 L108 105" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linecap="round" marker-end="url(#filter-interceptor-position-aink)"/>
+<rect x="110" y="80" width="62" height="50" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="141" y="102" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">요청 제한</text>
+<text x="141" y="116" text-anchor="middle" font-size="10" font-weight="700" class="cf-ink" fill="#1b1a3a">필터</text>
+<circle cx="141" cy="72" r="8" class="cf-sc" fill="#4f46e5"/>
+<text x="141" y="75.6" text-anchor="middle" font-size="10" font-weight="700" class="cf-pp" fill="#ffffff">2</text>
+<path d="M172 105 L192 105" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linecap="round" marker-end="url(#filter-interceptor-position-aink)"/>
+<rect x="194" y="80" width="66" height="50" rx="4" class="cf-pp cs-sc" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="227" y="102" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">Dispatcher</text>
+<text x="227" y="116" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">Servlet</text>
+<path d="M260 105 L270 105" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linecap="round" marker-end="url(#filter-interceptor-position-aink)"/>
+<rect x="272" y="80" width="50" height="50" rx="4" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.5"/>
+<text x="297" y="109" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-ink" fill="#1b1a3a">인터셉터</text>
+<path d="M322 105 L332 105" class="cs-ink" fill="none" stroke="#1b1a3a" stroke-width="1.8" stroke-linecap="round" marker-end="url(#filter-interceptor-position-aink)"/>
+<rect x="334" y="66" width="44" height="18" rx="3" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.2"/>
+<rect x="334" y="96" width="44" height="18" rx="3" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.2"/>
+<rect x="334" y="126" width="44" height="18" rx="3" class="cf-pp cs-ink" fill="#ffffff" stroke="#1b1a3a" stroke-width="1.2"/>
+<text x="356" y="78" text-anchor="middle" font-size="8" class="cf-ink" fill="#1b1a3a">메서드</text>
+<text x="356" y="108" text-anchor="middle" font-size="8" class="cf-ink" fill="#1b1a3a">메서드</text>
+<text x="356" y="138" text-anchor="middle" font-size="8" class="cf-ink" fill="#1b1a3a">메서드</text>
+<text x="356" y="157" text-anchor="middle" font-size="8.5" font-weight="700" class="cf-ink" fill="#1b1a3a">컨트롤러 30개</text>
+<text x="200" y="196" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">필터는 스프링 영역 밖에서, 인터셉터는 그 안에서 요청을 거른다</text>
+</svg>
