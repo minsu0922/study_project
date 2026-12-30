@@ -462,7 +462,7 @@ function readerCard(it) {
       ${f.resolution ? `<p class="meta"><span class="badge ${f.status === "DISMISSED" ? "gray" : "green"}">${{ ACCEPTED: "수락", EDITED: "직접 수정" }[f.status] ?? "넘김"}</span> ${escapeHtml(f.resolution)}</p>` : ""}
       ${pending ? `
       <div class="row-actions">
-        ${f.acceptable ? `<button data-act="reader-accept" data-i="${it.index}">제안 수락</button>` : ""}
+        ${f.acceptable ? `<button data-act="reader-accept" data-i="${it.index}">${f.needsCheck ? "확인하고 수락" : "제안 수락"}</button>` : ""}
         ${f.paragraph != null ? `<button class="btn-outline" data-act="reader-edit-open" data-i="${it.index}">직접 고치기</button>` : ""}
         <button class="btn-outline" data-act="reader-dismiss" data-i="${it.index}">넘김</button>
       </div>
@@ -487,8 +487,9 @@ function suggestionBox(f) {
   }
   const why = op !== "NEED_HUMAN" && !f.acceptable && f.status === "OPEN"
     ? `<p class="meta">지금 본문에는 바로 넣을 수 없어요 — 문장이 바뀌었거나 제목·표·코드 같은 자리예요.</p>` : "";
-  return `<div class="review-sug ${op === "NEED_HUMAN" ? "need-human" : ""}">
-      <div class="review-sug-op">제안 · ${OP_NAMES[op] ?? op}</div>${rows}
+  // 본문에 없는 사실을 넣은 초안(SR #421) — 사람 확인 칸 색으로 그리고, 확인할 물음(note)을 함께 보인다
+  return `<div class="review-sug ${op === "NEED_HUMAN" || f.needsCheck ? "need-human" : ""}">
+      <div class="review-sug-op">${f.needsCheck ? "사람 확인 필요 · 초안" : "제안"} · ${OP_NAMES[op] ?? op}</div>${rows}
       ${f.note ? `<p class="meta">${escapeHtml(f.note)}</p>` : ""}${why}</div>`;
 }
 

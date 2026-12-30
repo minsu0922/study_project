@@ -371,7 +371,7 @@ public class LlmDocumentService {
                 f.weight() == null ? null : f.weight().name(), f.section(), f.quote(), f.earlier(), f.reason(),
                 op.name(), s == null ? "" : s.target(), s == null ? "" : s.text(), s == null ? "" : s.note(),
                 acceptable, stored.status() == DraftReaderFinding.Status.OPEN ? paragraphOf(content, f.quote()) : null,
-                stored.resolution(), stored.status().name());
+                stored.resolution(), stored.status().name(), s != null && s.draft());
     }
 
     private static String readerTypeLabel(ReaderFinding.Type type) {
