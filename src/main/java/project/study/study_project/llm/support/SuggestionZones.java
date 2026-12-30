@@ -99,6 +99,12 @@ public final class SuggestionZones {
         if (inFence) {
             return trimmed.startsWith(SKETCH_MARK) && after.stripLeading().startsWith(SKETCH_MARK);
         }
+        // 「정리」 결론 줄도 정의 줄과 같은 꼴이다. 줄 전체를 고쳐도 줄표까지가 그대로면 형식이 안 깨진다(SR #419)
+        int dash = trimmed.startsWith("- **") ? line.indexOf(DEFINITION_DASH) : -1;
+        if (dash >= 0) {
+            String head = line.substring(0, dash + DEFINITION_DASH.length());
+            return after.startsWith(head) && !after.substring(head.length()).isBlank();
+        }
         return trimmed.startsWith("|") && !TABLE_RULE.matcher(trimmed).matches()
                 && pipes(after) == pipes(line);
     }

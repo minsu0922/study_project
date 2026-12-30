@@ -126,4 +126,20 @@ class SuggestionZonesTest {
     void definitionHeadForbidden() {
         assertThat(forbidden("리졸버(resolver)")).isTrue();
     }
+
+    @Test
+    @DisplayName("정의·결론 줄 전체 한 줄 바꾸기는 줄표까지가 그대로면 받고, 앞부분이 바뀌면 막는다(SR #419)")
+    void definitionLineAcceptsReplaceKeepingHead() {
+        String md = "- **메서드 정보는 인터셉터에 둔다** — 메서드를 아는 곳은 인터셉터만이다.\n";
+        String line = md.strip();
+        int[] whole = TextSpans.locateOnce(md, line).orElseThrow();
+
+        assertThat(SuggestionZones.forbidden(md, whole[0], whole[1], ReaderFinding.Op.REPLACE,
+                "- **메서드 정보는 인터셉터에 둔다** — 인터셉터나 AOP처럼 메서드를 아는 곳에서 한다.")).isFalse();
+        assertThat(SuggestionZones.forbidden(md, whole[0], whole[1], ReaderFinding.Op.REPLACE,
+                "- **메서드 정보는 AOP에 둔다** — 메서드를 아는 곳에서 한다.")).isTrue();
+        assertThat(SuggestionZones.forbidden(md, whole[0], whole[1], ReaderFinding.Op.REPLACE,
+                "- **메서드 정보는 인터셉터에 둔다** — ")).isTrue();
+        assertThat(SuggestionZones.forbidden(md, whole[0], whole[1], ReaderFinding.Op.DELETE, "")).isTrue();
+    }
 }
