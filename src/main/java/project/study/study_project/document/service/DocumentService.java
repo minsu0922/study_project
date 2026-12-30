@@ -131,7 +131,10 @@ public class DocumentService {
             return page;
         }
         Set<String> existing = new HashSet<>(documentRepository.findExistingSlugs(candidates));
-        return page.map(item -> DocumentEditions.otherEditionsOf(item.slug()).stream().anyMatch(existing::contains)
+        Set<String> trimmed = new HashSet<>(documentRepository.findSlugsOfTrimmedTopics(
+                page.getContent().stream().map(DocumentListItem::slug).toList()));
+        return page.map(item -> trimmed.contains(item.slug())
+                || DocumentEditions.otherEditionsOf(item.slug()).stream().anyMatch(existing::contains)
                 ? item.withEdition(DocumentEditions.labelOf(item.slug()))
                 : item);
     }
@@ -160,8 +163,9 @@ public class DocumentService {
                 .filter(s -> s.equals(slug) || existing.contains(s))
                 .map(s -> new DocumentDetailResponse.EditionLink(s, DocumentEditions.labelOf(s)))
                 .toList();
+        boolean trimmed = !documentRepository.findSlugsOfTrimmedTopics(List.of(slug)).isEmpty();
         return DocumentDetailResponse.withEditions(document, domainCatalog.displayName(document.getDomain()),
-                existing.contains(counterpart) ? counterpart : null, editions.size() > 1 ? editions : List.of());
+                existing.contains(counterpart) ? counterpart : null, editions.size() > 1 ? editions : List.of(), trimmed);
     }
 
 }

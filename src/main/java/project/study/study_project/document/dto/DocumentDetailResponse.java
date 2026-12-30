@@ -58,16 +58,18 @@ public record DocumentDetailResponse(
      * @param counterpartSlug 실제로 존재하는 짝의 slug. 짝이 없으면 {@code null}
      */
     public static DocumentDetailResponse withEdition(Document d, String domainLabel, String counterpartSlug) {
-        return withEditions(d, domainLabel, counterpartSlug, List.of());
+        return withEditions(d, domainLabel, counterpartSlug, List.of(), false);
     }
 
     /**
      * 세 편을 아는 자리(학습자 단건 조회). 편 이름은 짝이 있거나 다른 편이 하나라도 있으면 단다 —
      * 개념편과 입문편만 있는 주제의 입문편은 심화편 짝이 없어도 「입문편」이다
+     *
+     * @param trimmedTopic 대기열에서 편을 끈 주제의 문서면 true. 짝이 없어도 편 이름을 단다
      */
     public static DocumentDetailResponse withEditions(Document d, String domainLabel, String counterpartSlug,
-                                                      List<EditionLink> editions) {
-        boolean labelled = counterpartSlug != null || editions.size() > 1;
+                                                      List<EditionLink> editions, boolean trimmedTopic) {
+        boolean labelled = trimmedTopic || counterpartSlug != null || editions.size() > 1;
         return new DocumentDetailResponse(
                 d.getId(),
                 d.getDomain(),

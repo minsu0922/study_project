@@ -105,6 +105,11 @@ public interface DocumentRepository extends JpaRepository<Document, Long>, Docum
     @Query("select d.slug from Document d where d.slug in :slugs and d.hidden = false")
     List<String> findExistingSlugs(@Param("slugs") Collection<String> slugs);
 
+    /** 주어진 slug 중 대기열에서 개념편이나 심화편을 끈 주제의 문서. 짝이 없어도 편 이름을 단다(SR #425) */
+    @Query("select d.slug from Document d, TopicQueueItem t where d.topicId = t.id and d.slug in :slugs"
+            + " and (t.skipConcept = true or t.skipAdvanced = true)")
+    List<String> findSlugsOfTrimmedTopics(@Param("slugs") Collection<String> slugs);
+
     /**
      * 분야 삭제 전 사용량 확인(6번 작업, {@code DomainSettingService#delete})용 —
      * 이 분야를 쓰는 문서가 몇 건인지. {@link ProblemRepository#countByDomain}과 같은 이유.
