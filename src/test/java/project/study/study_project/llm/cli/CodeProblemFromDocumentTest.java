@@ -96,14 +96,36 @@ class CodeProblemFromDocumentTest {
         SourceDocument doc = new SourceDocument("filter-slug", "필터와 인터셉터", BODY);
         Map<Difficulty, Integer> plan = CodeProblemCli.plan();
 
-        String spring = ClaudeCodeProblemGenerator.buildPrompt("필터와 인터셉터", plan, List.of(), doc, TestDomains.BACKEND_FRAMEWORK);
+        String spring = ClaudeCodeProblemGenerator.buildPrompt("필터와 인터셉터", plan, List.of(), doc, null, TestDomains.BACKEND_FRAMEWORK);
         assertThat(spring).contains("[근거 문서] 필터와 인터셉터").contains("chain.doFilter를 부르지 않으면")
-                .contains("MockMvc").contains("가르친 동작만");
+                .contains("MockMvc").contains("가르친 동작만")
+                .as("심화편이 없으면 고급도 입문편에서 낸다").contains("고급도 입문편에서").doesNotContain("[심화편]");
 
-        assertThat(ClaudeCodeProblemGenerator.buildPrompt("주제", plan, List.of(), doc, TestDomains.LANGUAGE_RUNTIME))
+        assertThat(ClaudeCodeProblemGenerator.buildPrompt("주제", plan, List.of(), doc, null, TestDomains.LANGUAGE_RUNTIME))
                 .contains("[근거 문서]").doesNotContain("MockMvc");
-        assertThat(ClaudeCodeProblemGenerator.buildPrompt("주제", plan, List.of(), null, TestDomains.BACKEND_FRAMEWORK))
+        assertThat(ClaudeCodeProblemGenerator.buildPrompt("주제", plan, List.of(), null, null, TestDomains.BACKEND_FRAMEWORK))
                 .as("문서 없는 주간 코드 주제는 지금과 같다")
                 .isEqualTo(ClaudeCodeProblemGenerator.buildPrompt("주제", plan, List.of()));
+    }
+
+    @Test
+    @DisplayName("심화편이 있으면 함께 넘겨 고급은 심화편 실패 조건 절에서 낸다(SR #443)")
+    void advancedEditionFeedsAdvancedProblem() throws Exception {
+        writeTopics(", \"codeProblems\": true");
+        GeneratedDocumentFile file = new GeneratedDocumentFile("테스트", DOC_DATE.toString(), DOC_DATE + "T00:00:00Z",
+                TestDomains.BACKEND_FRAMEWORK, "test-model",
+                new GeneratedDocumentItem("필터와 인터셉터", "filter-slug", BODY, List.of("spring")),
+                new GeneratedDocumentItem("필터와 인터셉터", "filter-slug-advanced", "# 심화\n\n## 어떤 때 통하지 않는가\n비동기 요청\n", List.of("spring")))
+                .withTopicId(62L);
+        JsonMappers.STRICT.writeValue(Files.createDirectories(dir.resolve(BatchOptions.DOCUMENT_SUBDIR))
+                .resolve(DOC_DATE + ".json").toFile(), file);
+
+        CodeProblemCli.DocumentSource source = CodeProblemCli.documentSourceFor(dir, DOC_DATE.plusDays(1));
+        assertThat(source.advanced().slug()).isEqualTo("filter-slug-advanced");
+
+        String prompt = ClaudeCodeProblemGenerator.buildPrompt(source.topic(), CodeProblemCli.plan(), List.of(),
+                source.document(), source.advanced(), source.domain());
+        assertThat(prompt).contains("고급은 [심화편]의 '어떤 때 통하지 않는가' 절에서").contains("[심화편] 필터와 인터셉터")
+                .contains("비동기 요청").doesNotContain("고급도 입문편에서");
     }
 }
