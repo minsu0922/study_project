@@ -69,6 +69,7 @@ job 2  3. AI 검수   (API 키 있음)  모르고 풀기(A) → 대조 검수(B)
 |---|---|
 | 실행 중 키 유출 | 검증 스텝에는 키가 없다. Gradle 태스크도 `generate`·`review`일 때만 키를 넘긴다 |
 | 자식 프로세스 | 환경변수를 비우고 실행한다. 5초, `-Xmx64m` 상한 |
+| 스프링 코드 | 코드에 `import org.springframework.`가 있으면 spring-webmvc·spring-test·servlet-api를 붙여 컴파일·실행한다. MockMvc로 필터·DispatcherServlet·인터셉터·컨트롤러까지 실제로 돈다. 20초, `-Xmx256m` 상한. 라이브러리는 Gradle `codeRunnerLibs`가 넘기고 앱 클래스는 보이지 않는다. 스프링의 파일·네트워크·리플렉션 도구는 금지 목록에 있다(SR #439) |
 | 작업 공간 오염 | 검수·커밋은 새 러너(job 2)에서 한다. job 1에서는 정해진 파일만 받는다 |
 | git 토큰 | `persist-credentials: false`, 토큰은 push 스텝에만 |
 | 파일·네트워크 접근 | 실행 전에 금지 소재 규칙(`CodeProblemRule`)이 걸러 낸다 |

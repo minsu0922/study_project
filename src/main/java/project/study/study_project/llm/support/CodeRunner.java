@@ -32,6 +32,10 @@ import java.util.stream.Stream;
 public class CodeRunner {
 
     static final long TIMEOUT_SECONDS = 5;
+    /** 스프링 코드는 DispatcherServlet을 띄우느라 1~3초를 먼저 쓴다. 순수 자바 한도로는 멀쩡한 코드가 시간 초과로 떨어진다 */
+    static final long SPRING_TIMEOUT_SECONDS = 20;
+    /** 스프링 라이브러리 경로. Gradle이 넣는다(build.gradle codeRunnerLibs). 없으면 스프링 코드는 컴파일 오류로 떨어진다 */
+    static final String SPRING_CLASSPATH_PROPERTY = "codeRunner.classpath";
     private static final Pattern MAIN_FRAME = Pattern.compile("\\(Main\\.java:(\\d+)\\)");
     private static final Pattern EXCEPTION_HEAD =
             Pattern.compile("Exception in thread \"main\" ([\\w.$]+)");
@@ -63,11 +67,13 @@ public class CodeRunner {
             dir = Files.createTempDirectory("code-problem-");
             Path source = dir.resolve("Main.java");
             Files.writeString(source, code, StandardCharsets.UTF_8);
-            int errorLine = compile(source, dir);
+            boolean spring = usesSpring(code);
+            String classpath = spring ? dir + java.io.File.pathSeparator + springClasspath() : dir.toString();
+            int errorLine = compile(source, dir, classpath);
             if (errorLine != 0) {
                 return Result.compileError(errorLine);
             }
-            return execute(dir);
+            return execute(dir, classpath, spring);
         } catch (IOException | InterruptedException e) {
             if (e instanceof InterruptedException) {
                 Thread.currentThread().interrupt();
@@ -79,7 +85,15 @@ public class CodeRunner {
     }
 
     /** @return 첫 오류의 줄 번호. 컴파일됐으면 0. 줄을 알 수 없는 오류는 -1 */
-    private static int compile(Path source, Path dir) throws IOException {
+    static boolean usesSpring(String code) {
+        return code != null && code.contains("import org.springframework.");
+    }
+
+    private static String springClasspath() {
+        return System.getProperty(SPRING_CLASSPATH_PROPERTY, "");
+    }
+
+    private static int compile(Path source, Path dir, String classpath) throws IOException {
         JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
         if (compiler == null) {
             throw new IllegalStateException("JDK의 컴파일러를 찾지 못했습니다(JRE로 실행 중인지 확인).");
@@ -87,7 +101,7 @@ public class CodeRunner {
         DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
         try (StandardJavaFileManager files = compiler.getStandardFileManager(diagnostics, null, StandardCharsets.UTF_8)) {
             boolean ok = compiler.getTask(null, files, diagnostics,
-                    List.of("-d", dir.toString(), "-proc:none", "-Xlint:none"), null,
+                    List.of("-d", dir.toString(), "-cp", classpath, "-proc:none", "-Xlint:none"), null,
                     files.getJavaFileObjects(source.toFile())).call();
             if (ok) {
                 return 0;
@@ -100,10 +114,10 @@ public class CodeRunner {
         }
     }
 
-    private static Result execute(Path dir) throws IOException, InterruptedException {
+    private static Result execute(Path dir, String classpath, boolean spring) throws IOException, InterruptedException {
         String java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
-        ProcessBuilder builder = new ProcessBuilder(java, "-Xmx64m", "-Dfile.encoding=UTF-8",
-                "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-cp", dir.toString(), "Main");
+        ProcessBuilder builder = new ProcessBuilder(java, spring ? "-Xmx256m" : "-Xmx64m", "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-cp", classpath, "Main");
         builder.directory(dir.toFile());
         // 부모의 환경변수를 넘기지 않는다. API 키와 토큰이 거기 있다
         builder.environment().clear();
@@ -114,7 +128,7 @@ public class CodeRunner {
         builder.redirectInput(ProcessBuilder.Redirect.from(nullDevice()));
 
         Process process = builder.start();
-        boolean finished = process.waitFor(TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        boolean finished = process.waitFor(spring ? SPRING_TIMEOUT_SECONDS : TIMEOUT_SECONDS, TimeUnit.SECONDS);
         if (!finished) {
             process.destroyForcibly().waitFor(2, TimeUnit.SECONDS);
         }
