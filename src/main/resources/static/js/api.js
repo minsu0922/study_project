@@ -765,8 +765,7 @@ function showRecoveryCode(box, code) {
 /**
  * 문제에 딸린 코드를 줄 번호와 함께 그린다. 코드가 없으면 빈 문자열.
  *
- * 색칠 라이브러리를 쓰지 않는다. 문제의 코드는 5~15줄이라 고정폭과 줄 번호면 읽히고,
- * 해설이 "3행"처럼 줄을 가리키므로 번호가 색보다 먼저다.
+ * 해설이 "3행"처럼 줄을 가리키므로 번호가 색보다 먼저다. 색은 줄을 그린 뒤 highlightProblemCode가 입힌다.
  */
 function codeBlockHtml(code, focusLine, language) {
   if (!code) return "";
@@ -791,11 +790,62 @@ function codeBlockHtml(code, focusLine, language) {
   const lines = String(code).replaceAll("\r\n", "\n").split("\n");
   // 그림 자료는 원문 상자를 먼저 그리고 drawProblemDiagrams가 그림으로 갈아 끼운다.
   // 못 그리면 원문이 그대로 남는다. 화살표가 적힌 원문은 읽을 수라도 있다.
-  const diagram = isDiagramSource(code) ? ` data-diagram="${escapeHtml(code)}"` : "";
-  return `<pre class="q-code"${diagram}><code>${lines.map((line, i) =>
-    `<span class="q-code-line${i + 1 === focusLine ? " is-focus" : ""}"><span class="q-code-no">${i + 1}</span>${
-      escapeHtml(line) || " "}</span>`
-  ).join("\n")}</code></pre>`;
+  const lang = String(language || "").toLowerCase();
+  // 언어를 모르는 자료(검수함의 옛 응답 등)는 예전 상자 그대로 둔다
+  if (isDiagramSource(code) || !lang) {
+    const diagram = isDiagramSource(code) ? ` data-diagram="${escapeHtml(code)}"` : "";
+    return `<pre class="q-code"${diagram}><code>${lines.map((line, i) =>
+      `<span class="q-code-line${i + 1 === focusLine ? " is-focus" : ""}"><span class="q-code-no">${i + 1}</span>${
+        escapeHtml(line) || " "}</span>`
+    ).join("\n")}</code></pre>`;
+  }
+  // 문서의 코드 예제 칸과 같은 모양: 언어 띠 + 코드 배경. 색은 highlightProblemCode가 나중에 입힌다
+  return `<div class="q-code-box"><div class="q-code-head"><span>${escapeHtml(PROBLEM_CODE_LABEL[lang] || lang)}</span>`
+    + `<span>${lines.length}줄</span></div>`
+    + `<pre class="q-code" data-lang="${escapeHtml(lang)}"><code>${lines.map((line, i) =>
+    `<span class="q-code-line${i + 1 === focusLine ? " is-focus" : ""}"><span class="q-code-no">${i + 1}</span><span class="q-code-src">${
+      escapeHtml(line) || " "}</span></span>`
+  ).join("\n")}</code></pre></div>`;
+}
+
+const PROBLEM_CODE_LABEL = { java: "Java", sql: "SQL", yaml: "YAML", yml: "YAML", bash: "Bash", sh: "Bash",
+  json: "JSON", xml: "XML", http: "HTTP", javascript: "JavaScript", js: "JavaScript", kotlin: "Kotlin" };
+const PROBLEM_HLJS_SRC = "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js";
+const PROBLEM_HLJS_INTEGRITY = "sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp";
+let problemHljsLoading = null;
+
+/**
+ * root 안의 문제 코드에 문서 코드 예제와 같은 색을 입힌다. 못 받으면 색만 빠지고 칸은 그대로다.
+ * 줄 번호·가리키는 줄 띠를 지키려고 줄마다 따로 칠한다.
+ * shortcut: 여러 줄에 걸친 주석(/* … *\/)과 텍스트 블록은 둘째 줄부터 색이 빠진다. 문제 코드에 흔해지면 전체를 칠한 뒤 줄로 나눈다.
+ */
+async function highlightProblemCode(root) {
+  const blocks = [...(root ?? document).querySelectorAll("pre.q-code[data-lang]:not([data-lit])")];
+  if (blocks.length === 0) return;
+  if (!window.hljs) {
+    problemHljsLoading ??= new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = PROBLEM_HLJS_SRC;
+      s.integrity = PROBLEM_HLJS_INTEGRITY;
+      s.crossOrigin = "anonymous";
+      s.onload = resolve;
+      s.onerror = () => { problemHljsLoading = null; reject(); };
+      document.head.appendChild(s);
+    });
+    try {
+      await problemHljsLoading;
+    } catch (e) {
+      return;
+    }
+  }
+  for (const pre of blocks) {
+    const lang = pre.dataset.lang;
+    pre.dataset.lit = "1";
+    if (!hljs.getLanguage(lang)) continue;   // 모르는 언어는 짐작해 칠하지 않는다
+    for (const src of pre.querySelectorAll(".q-code-src")) {
+      src.innerHTML = hljs.highlight(src.textContent, { language: lang, ignoreIllegals: true }).value;
+    }
+  }
 }
 
 /**
@@ -925,6 +975,7 @@ function loadProblemMermaid() {
  */
 async function drawProblemDiagrams(root) {
   drawProblemFigures(root);   // 손그림은 mermaid를 기다리지 않는다
+  highlightProblemCode(root);   // 코드 색칠도 그림을 기다리지 않는다
   const boxes = [...(root ?? document).querySelectorAll("pre.q-code[data-diagram]")];
   if (boxes.length === 0) return;
   try {

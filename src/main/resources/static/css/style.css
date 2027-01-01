@@ -1833,6 +1833,14 @@ button:disabled { background: var(--border-strong); color: var(--text-2); cursor
   background: var(--primary-soft); border-left: 4px solid var(--primary); font-weight: 700;
 }
 .q-code-line.is-focus .q-code-no { color: var(--primary); }
+/* 언어를 아는 코드(자바 코드 문제 등)는 문서 코드 예제 칸(.doc-body .code-box)과 같은 모양이다 */
+.q-code-box { margin: 12px 0 16px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--code-bg); }
+.q-code-head { display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 14px; background: var(--code-head); border-bottom: 1px solid var(--border);
+  font-size: .78rem; font-weight: 700; color: var(--muted); }
+.q-code-box .q-code { margin: 0; padding: 14px 16px; border: 0; border-radius: 0; background: none;
+  color: var(--code-text); font-family: "D2Coding", "JetBrains Mono", ui-monospace, Consolas, monospace; line-height: 1.7; }
+.q-code-box .q-code-line.is-focus { margin: 0 -16px; padding: 0 16px 0 12px; }
 /* 그림 자료(mermaid) — drawProblemDiagrams가 원문 상자를 이 상자로 갈아 끼운다.
    넓은 그림은 상자 안에서만 옆으로 굴린다. 카드 전체가 옆으로 밀리지 않게 한다. */
 .q-diagram {
@@ -2512,12 +2520,14 @@ body.admin-shell .shell-link.active {
 .doc-body .code-box pre { margin: 0; padding: 14px 16px; background: none; border-radius: 0;
   font-size: .86rem; line-height: 1.65; color: var(--code-text); }
 .doc-body .code-box code { font-family: "D2Coding", "JetBrains Mono", Consolas, monospace; color: inherit; }
-.doc-body .hljs-keyword, .doc-body .hljs-literal { color: var(--tk-keyword); }
-.doc-body .hljs-string { color: var(--tk-string); }
-.doc-body .hljs-comment { color: var(--tk-comment); }
-.doc-body .hljs-title { color: var(--tk-title); }
-.doc-body .hljs-number { color: var(--tk-number); }
-.doc-body .hljs-meta, .doc-body .hljs-type, .doc-body .hljs-title.class_, .doc-body .hljs-attr { color: var(--tk-meta); }
+/* 문제 코드(.q-code, api.js highlightProblemCode)도 같은 색을 쓴다 */
+.doc-body .hljs-keyword, .doc-body .hljs-literal, .q-code .hljs-keyword, .q-code .hljs-literal { color: var(--tk-keyword); }
+.doc-body .hljs-string, .q-code .hljs-string { color: var(--tk-string); }
+.doc-body .hljs-comment, .q-code .hljs-comment { color: var(--tk-comment); }
+.doc-body .hljs-title, .q-code .hljs-title { color: var(--tk-title); }
+.doc-body .hljs-number, .q-code .hljs-number { color: var(--tk-number); }
+.doc-body .hljs-meta, .doc-body .hljs-type, .doc-body .hljs-title.class_, .doc-body .hljs-attr,
+.q-code .hljs-meta, .q-code .hljs-type, .q-code .hljs-title.class_, .q-code .hljs-attr { color: var(--tk-meta); }
 .doc-body img { max-width: 100%; }
 /* 그림(mermaid) — document.html의 renderDiagrams가 코드블록을 이 상자로 갈아 끼운다.
    넓은 그림은 상자 안에서만 옆으로 굴린다. 표와 같은 처리다(본문 전체가 옆으로 밀리지 않게). */

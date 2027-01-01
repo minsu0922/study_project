@@ -983,7 +983,7 @@ async function loadDrafts(jumpToLast = false) {
             : (d.status === "PENDING" ? "<i>(없음 — 승인 전에 붙이는 편이 낫다)</i>" : "<i>(없음)</i>")}
         </div>
         <p style="margin:6px 0 6px; white-space:pre-wrap"><b>${escapeHtml(d.question)}</b></p>
-        ${codeBlockHtml(d.code, d.codeFocusLine)}
+        ${codeBlockHtml(d.code, d.codeFocusLine, d.codeKind ? "java" : undefined)}
         ${d.expectedOutput ? `<div style="margin:-4px 0 12px; padding:10px 14px; font-size:var(--fs-3);
             background:var(--primary-soft); border:1px solid var(--primary-border);
             border-left:4px solid var(--primary); border-radius:8px">
