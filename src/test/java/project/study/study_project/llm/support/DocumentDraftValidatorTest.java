@@ -467,7 +467,8 @@ class DocumentDraftValidatorTest {
                 "```mermaid\nflowchart LR\n```\n\n손님이 창구로 가는 곳을 보면 된다.",
                 "## 덧붙임\n\n창구를 알았으니 이제 길이 궁금해진다.",
                 "## 덧붙임\n\n그렇다면 왜 창구를 거칠까? 답은 은행에 있다.",
-                "비유로 말하면, 프로그램은 손님이다.")) {
+                "비유로 말하면, 프로그램은 손님이다.",
+                "건물에 빗대면 인원 제한대가 방문객이 누구인지 모르는 채로 인원을 세는 셈이다.")) {
             assertThat(DocumentDraftValidator.validate(TITLE, "cache-strategy", advancedBody(TITLE) + "\n\n" + template + "\n"))
                     .as(template)
                     .anyMatch(c -> c.message().contains("틀에 박힌 문장") && c.severity() == DraftCheck.Severity.WARNING);
@@ -477,7 +478,8 @@ class DocumentDraftValidatorTest {
     @Test
     @DisplayName("그림 옆이 아닌 '보면 된다'와 절 가운데의 물음은 틀 문장이 아니다")
     void ordinarySentencesAreNotTemplates() {
-        String body = advancedBody(TITLE) + "\n\n## 덧붙임\n\n로그 한 줄이면 충분하다.\n\n왜 그럴까? 시각만 보면 된다.\n";
+        String body = advancedBody(TITLE) + "\n\n## 덧붙임\n\n로그 한 줄이면 충분하다.\n\n왜 그럴까? 시각만 보면 된다.\n"
+                + "\n필터는 건물에 빗대면 정문의 보안 검색대에 해당한다.\n"; // 새 개념 소개는 되풀이가 아니다
         assertThat(DocumentDraftValidator.validate(TITLE, "cache-strategy", body))
                 .extracting(DraftCheck::message).noneMatch(m -> m.contains("틀에 박힌 문장"));
     }
