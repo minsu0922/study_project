@@ -660,6 +660,16 @@ public class ClaudeProblemGenerator implements ProblemGenerator {
      * 맞추려고 지어낸다. 시스템 프롬프트의 {@code [개수를 채우지 못할 때]}와 같은 원리이고,
      * 여기서 한 번 더 적는 이유는 <b>재료가 마를 가능성이 배치보다 훨씬 높은 경로</b>여서다.
      */
+    /**
+     * 심화편 없이 입문편을 읽는 중급(SR #435). 심화편 절과 "입문편에서 가져온 부분"을 가리키는 평소 문구는
+     * 이 본문에 없는 자리라 쓸 수 없다. 본론은 초급 재료라 묻지 않게 막는다.
+     */
+    static final String BEGINNER_ONLY_INTERMEDIATE_FOCUS = "[이번 난이도에서 쓸 부분] 이 문서는 입문편 한 편뿐이다. "
+            + "'%s' 소제목과 '%s' 절(그 아래 소제목 포함)만 쓴다. "
+            + "본론의 정의·역할·동작 순서는 초급 문제가 쓰므로 묻지 마라. "
+            + "문서가 밝힌 설계 이유와 실무 판단을 문서에 없는 새로운 상황에 적용해 판단하게 만들어라. "
+            + "두 자리에서 고루 캐고, 재료가 모자라면 개수를 채우려고 지어내지 말고 적게 내라.";
+
     private String sourceFocus(Difficulty difficulty, SourceDocument doc) {
         if (doc.kind() == SourceDocument.Kind.UPLOADED) {
             return uploadedSourceFocus(difficulty);
@@ -669,6 +679,10 @@ public class ClaudeProblemGenerator implements ProblemGenerator {
             return CONCEPT_SOURCE_FOCUS;
         }
         List<String> sections = SOURCE_SECTIONS.get(difficulty);
+        if (difficulty == Difficulty.INTERMEDIATE
+                && ClaudeDocumentGenerator.editionOf(doc.contentMd()) == DocumentEdition.BEGINNER) {
+            return BEGINNER_ONLY_INTERMEDIATE_FOCUS.formatted(sections.get(1), sections.get(2));
+        }
         return switch (difficulty) {
             // 2026-08-23: 초급이 두 절을 캐게 됐다. 첫 절은 그날 문서에 신설된 상위 개념 설명으로,
             // 계층·단계·상태의 이름과 역할이 표로 빠짐없이 들어가는 자리다 — 초급 재료가 가장

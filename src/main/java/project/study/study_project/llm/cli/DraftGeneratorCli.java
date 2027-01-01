@@ -7,6 +7,7 @@ import project.study.study_project.llm.support.JsonMappers;
 import project.study.study_project.global.common.Difficulty;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.global.common.ProblemType;
+import project.study.study_project.llm.client.ClaudeDocumentGenerator;
 import project.study.study_project.llm.client.DocumentEdition;
 import project.study.study_project.llm.client.ClaudeCalls;
 import project.study.study_project.llm.client.ClaudeProblemGenerator;
@@ -286,6 +287,12 @@ public final class DraftGeneratorCli {
         // Javadoc) — 관리 화면을 아직 안 썼거나 파일이 깨졌을 때도 2026-09-21 이전과 같은
         // 프롬프트가 나가야 하므로, 여기서 따로 null 방어를 하지 않는다.
         // 초급(11-27)·중급(11-28)은 한 세트에 유형을 섞는다. 사람이 유형을 지목했거나 근거가 없으면 지금처럼 하나로 낸다
+        if (beginnerOnlyIntermediate(difficulty, source) && !opts.containsKey("count")
+                && count > BEGINNER_ONLY_INTERMEDIATE_COUNT) {
+            System.out.printf("심화편 없이 입문편으로 내는 중급이라 %d문제를 %d문제로 줄입니다(재료 두 절뿐)%n",
+                    count, BEGINNER_ONLY_INTERMEDIATE_COUNT);
+            count = BEGINNER_ONLY_INTERMEDIATE_COUNT;
+        }
         TypeMix mix = mixFor(difficulty, opts.containsKey(BatchOptions.PROBLEM_TYPE_OPT), source, count);
         if (mix != null && mix.isMixed()) {
             System.out.println("유형 구성: " + mix.summary());
@@ -358,9 +365,22 @@ public final class DraftGeneratorCli {
         }
     }
 
+    /**
+     * 심화편 없이 입문편을 읽는 중급의 문제 수(SR #435). 재료가 「왜 이렇게 설계됐는가」와 실무 절
+     * 두 곳 약 1,000자뿐이라, 5문제를 채우면 뒷번호가 비거나 초급이 쓰는 본론으로 넘어간다.
+     */
+    static final int BEGINNER_ONLY_INTERMEDIATE_COUNT = 3;
+
+    /** 심화편을 뺐거나 심화편 생성이 실패해 중급이 입문편 본문을 그대로 읽는 날인가 */
+    static boolean beginnerOnlyIntermediate(Difficulty difficulty, SourceDocument source) {
+        return difficulty == Difficulty.INTERMEDIATE && source != null
+                && ClaudeDocumentGenerator.editionOf(source.contentMd()) == DocumentEdition.BEGINNER;
+    }
+
     /** 초급·중급이고, 사람이 유형을 지목하지 않았고, 근거 문서가 있을 때만 유형 구성을 만든다. 아니면 null */
     static TypeMix mixFor(Difficulty difficulty, boolean typePinned, SourceDocument source, int count) {
-        if (typePinned || source == null) {
+        // 입문편만 읽는 중급은 순서 문제를 섞지 않는다. 번호 목록이 본론에만 있어 초급과 같은 목록을 묻게 된다
+        if (typePinned || source == null || beginnerOnlyIntermediate(difficulty, source)) {
             return null;
         }
         return switch (difficulty) {
