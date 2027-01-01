@@ -48,6 +48,8 @@ public final class ProblemSolver {
     ) {
     }
 
+    static final String READER_NOTE_MESSAGE = "학습자가 읽다 걸릴 곳이 있습니다";
+
     private ProblemSolver() {
     }
 
@@ -101,7 +103,7 @@ public final class ProblemSolver {
             }
             if (j.readerNote() != null && !j.readerNote().isBlank()) {
                 findings.add(new Finding(s.index(), FindingType.READER_NOTE,
-                        "학습자가 읽다 걸릴 곳이 있습니다", s.inOriginalNumbers(j.readerNote().strip())));
+                        READER_NOTE_MESSAGE, s.inOriginalNumbers(j.readerNote().strip())));
             }
         }
         return findings;

@@ -68,7 +68,19 @@ public final class ProblemEditor {
             @JsonPropertyDescription("'질문에 적힌 정답 구절'이 주어진 문제만, 그 구절을 걷어 낸 질문 전체. 아니면 빈 문자열")
             String questionFix,
             @JsonPropertyDescription("[자료]가 사실과 다르거나 정답을 뒷받침하지 않으면 그 점. 아니면 빈 문자열")
-            String exhibitIssue
+            String exhibitIssue,
+            @JsonPropertyDescription("'독자 점검:' 줄이 있는 문제만, 걸린 곳을 푸는 고친 안 하나. 아니면 target을 빈 문자열로")
+            ReaderFix readerFix
+    ) {
+    }
+
+    public record ReaderFix(
+            @JsonPropertyDescription("고칠 칸. QUESTION(질문 전체) 또는 CHOICE(보기 하나의 글). 고칠 것이 없으면 빈 문자열")
+            String target,
+            @JsonPropertyDescription("CHOICE일 때 고친 보기 번호 1~4. 아니면 0")
+            int choiceNo,
+            @JsonPropertyDescription("고친 질문 전체 또는 고친 보기 글 전체. 정답과 보기의 뜻은 그대로 둔다")
+            String text
     ) {
     }
 
@@ -116,6 +128,9 @@ public final class ProblemEditor {
                 sb.append("검수자 풀이: ").append(s.inOriginalNumbers(solve.answerReason())).append('\n');
                 if (QuoteMatch.in(solve.answerInQuestionQuote(), item.question())) {
                     sb.append("질문에 적힌 정답 구절: 「").append(solve.answerInQuestionQuote().strip()).append("」\n");
+                }
+                if (solve.readerNote() != null && !solve.readerNote().isBlank()) {
+                    sb.append("독자 점검: ").append(s.inOriginalNumbers(solve.readerNote().strip())).append('\n');
                 }
             }
             for (FormIssue issue : formIssues.getOrDefault(s.index(), List.of())) {
@@ -229,6 +244,52 @@ public final class ProblemEditor {
         if (e.exhibitIssue() != null && !e.exhibitIssue().isBlank()) {
             out.add(new Finding(s.index(), FindingType.EXHIBIT_MISMATCH,
                     "자료가 사실과 다르거나 정답을 뒷받침하지 않습니다", e.exhibitIssue().strip()));
+        }
+
+        // 고친 안이 붙은 독자 점검은 풀이가 낸 같은 지적을 대신한다(ProblemReviewPipeline.edit)
+        String note = solve == null || solve.readerNote() == null ? "" : solve.readerNote().strip();
+        Suggestion readerSuggestion = note.isEmpty() ? null : readerSuggestionOf(item, e.readerFix());
+        if (readerSuggestion != null) {
+            out.add(new Finding(s.index(), FindingType.READER_NOTE, ProblemSolver.READER_NOTE_MESSAGE,
+                    s.inOriginalNumbers(note), readerSuggestion));
+        }
+    }
+
+    /**
+     * 독자 점검의 고친 안을 제안으로 바꾼다. 질문·보기 글은 정답을 바꿀 수 있어 넣지 않고 제안으로만 둔다.
+     *
+     * @return 형식 검사를 통과하고 지금 글과 다르면 제안, 아니면 {@code null}
+     */
+    static Suggestion readerSuggestionOf(GeneratedProblemItem item, ReaderFix fix) {
+        if (fix == null || fix.target() == null || fix.text() == null || fix.text().isBlank()) {
+            return null;
+        }
+        String text = fix.text().strip();
+        switch (fix.target().strip().toUpperCase()) {
+            case "QUESTION" -> {
+                if (text.equals(item.question().strip())
+                        || ProblemItemRule.defectOf(withQuestion(item, text), ProblemType.MULTIPLE_CHOICE) != null) {
+                    return null;
+                }
+                return new Suggestion(FixTarget.QUESTION, null, text);
+            }
+            case "CHOICE" -> {
+                int idx = fix.choiceNo() - 1;
+                if (idx < 0 || idx >= item.choices().size() || text.equals(item.choices().get(idx).text().strip())) {
+                    return null;
+                }
+                List<GeneratedChoice> choices = new ArrayList<>(item.choices());
+                GeneratedChoice old = choices.get(idx);
+                choices.set(idx, new GeneratedChoice(text, old.correct(), old.rationale(), old.matchText()));
+                if (ProblemItemRule.defectOf(withExplanationAndChoices(item, item.explanation(), choices),
+                        ProblemType.MULTIPLE_CHOICE) != null) {
+                    return null;
+                }
+                return new Suggestion(FixTarget.CHOICE, idx, text);
+            }
+            default -> {
+                return null;
+            }
         }
     }
 

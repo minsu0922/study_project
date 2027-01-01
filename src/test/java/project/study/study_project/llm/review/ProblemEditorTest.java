@@ -63,7 +63,42 @@ class ProblemEditorTest {
 
     private static Edit edit(String reason, List<String> failed, String explanation, List<RationaleFix> rationales,
                              String questionFix, String exhibitIssue) {
-        return new Edit(1, reason, failed, explanation, rationales, questionFix, exhibitIssue);
+        return new Edit(1, reason, failed, explanation, rationales, questionFix, exhibitIssue, null);
+    }
+
+    private static Edit readerEdit(String target, int choiceNo, String text) {
+        return new Edit(1, "", List.of(), "", List.of(), "", "", new ProblemEditor.ReaderFix(target, choiceNo, text));
+    }
+
+    private static Map<Integer, Solve> noted(String note) {
+        return Map.of(0, new Solve(1, "", 1, 0, "", "", "", note));
+    }
+
+    @Test
+    @DisplayName("독자 점검의 고친 질문은 질문 제안으로, 고친 보기는 그 보기의 제안으로 붙는다")
+    void readerNoteGetsSuggestion() {
+        assertThat(findings(FINE, readerEdit("QUESTION", 0, "같은 PC의 두 탭이 연 연결을 서버가 가르는 값은?"),
+                noted("'두 탭'이 같은 PC인지 질문이 말하지 않는다"))).singleElement().satisfies(x -> {
+            assertThat(x.type()).isEqualTo(FindingType.READER_NOTE);
+            assertThat(x.detail()).contains("같은 PC인지");
+            assertThat(x.suggestion().target()).isEqualTo(FixTarget.QUESTION);
+            assertThat(x.suggestion().text()).isEqualTo("같은 PC의 두 탭이 연 연결을 서버가 가르는 값은?");
+        });
+
+        assertThat(findings(FINE, readerEdit("CHOICE", 2, "서버 쪽 포트 번호"), noted("2번 보기의 '서버 포트'가 흐리다")))
+                .singleElement().satisfies(x -> {
+                    assertThat(x.suggestion().target()).isEqualTo(FixTarget.CHOICE);
+                    assertThat(x.suggestion().choiceIndex()).isEqualTo(1);
+                });
+    }
+
+    @Test
+    @DisplayName("독자 점검이 없거나, 고친 안이 비었거나 지금 글과 같으면 붙이지 않는다")
+    void readerSuggestionNeedsNoteAndChange() {
+        assertThat(findings(FINE, readerEdit("QUESTION", 0, "새 질문은?"), Map.of())).isEmpty();
+        assertThat(findings(FINE, readerEdit("", 0, ""), noted("걸린다"))).isEmpty();
+        assertThat(findings(FINE, readerEdit("CHOICE", 2, "서버 포트"), noted("걸린다"))).isEmpty();
+        assertThat(findings(FINE, readerEdit("CHOICE", 9, "없는 보기"), noted("걸린다"))).isEmpty();
     }
 
     private static List<Finding> findings(Edit e) {

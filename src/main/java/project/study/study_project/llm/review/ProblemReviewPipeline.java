@@ -109,11 +109,11 @@ public class ProblemReviewPipeline implements ProblemReviewer {
             log.warn("편집 호출 실패 — 풀이 지적만 남기고 해설은 고치지 않습니다: {}", e.getMessage());
             return findings;
         }
-        // 고친 질문이 붙은 "질문에 정답이 적힘"은 풀이가 낸 같은 지적을 대신한다. 한 결함에 지적 둘은 나쁘다
+        // 고친 안이 붙은 "질문에 정답이 적힘"·"독자 점검"은 풀이가 낸 같은 지적을 대신한다. 한 결함에 지적 둘은 나쁘다
         List<Finding> merged = new ArrayList<>(findings);
         for (Finding f : edited) {
-            if (f.type() == FindingType.QUESTION_REVEALS) {
-                merged.removeIf(x -> x.type() == FindingType.QUESTION_REVEALS && x.problemIndex() == f.problemIndex());
+            if (f.type() == FindingType.QUESTION_REVEALS || f.type() == FindingType.READER_NOTE) {
+                merged.removeIf(x -> x.type() == f.type() && x.problemIndex() == f.problemIndex());
             }
             merged.add(f);
         }
