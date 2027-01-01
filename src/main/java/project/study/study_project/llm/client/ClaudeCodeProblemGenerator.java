@@ -24,7 +24,8 @@ import java.util.Map;
 @Slf4j
 public class ClaudeCodeProblemGenerator {
 
-    private static final long MAX_TOKENS = 16_000L;
+    /** 스프링 코드 문제 5개(문제당 45줄 안팎)와 사고 과정이 16,000을 넘어 답이 잘렸다(SR #445). 쓴 만큼만 과금된다 */
+    private static final long MAX_TOKENS = 32_000L;
 
     /** 코드 문제 난이도의 정의. 검수의 "모르고 풀기"도 같은 정의로 급을 매긴다. */
     static final String DIFFICULTY_GUIDE = Prompts.load("code-problem/difficulty-guide.txt");
