@@ -78,6 +78,37 @@ class CodeRunnerSpringTest {
     }
 
     @Test
+    @DisplayName("JSON 본문을 객체로 받아 객체를 JSON으로 돌려주고, 요청 방법이 틀리면 405를 낸다")
+    void jsonBodyAndStatus() {
+        CodeRunner.Result result = new CodeRunner().run("""
+                import org.springframework.test.web.servlet.*;
+                import org.springframework.test.web.servlet.setup.*;
+                import org.springframework.web.bind.annotation.*;
+                import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+
+                public class Main {
+                    record Answer(String language, int score) {}
+                    @RestController
+                    static class SubmitController {
+                        @PostMapping("/submissions")
+                        Answer submit(@RequestBody Answer a) { return new Answer(a.language(), 100); }
+                    }
+                    public static void main(String[] args) throws Exception {
+                        MockMvc mvc = MockMvcBuilders.standaloneSetup(new SubmitController()).build();
+                        var ok = mvc.perform(post("/submissions").contentType("application/json")
+                                .content("{\\"language\\":\\"java\\",\\"score\\":0}")).andReturn().getResponse();
+                        System.out.println(ok.getStatus() + " " + ok.getContentAsString());
+                        System.out.println(mvc.perform(get("/submissions")).andReturn().getResponse().getStatus());
+                    }
+                }
+                """);
+
+        assertThat(result.stdout()).as(result.toString()).isEqualTo("""
+                200 {"language":"java","score":100}
+                405""");
+    }
+
+    @Test
     @DisplayName("스프링 import가 없는 코드는 예전처럼 순수 자바로 돈다")
     void plainJavaUnchanged() {
         assertThat(CodeRunner.usesSpring("public class Main {}")).isFalse();

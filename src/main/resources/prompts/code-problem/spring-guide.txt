@@ -6,8 +6,14 @@
 - import는 java.util, java.io.IOException, jakarta.servlet.*, jakarta.servlet.http.*,
   org.springframework.web.bind.annotation.*, org.springframework.web.servlet.*, org.springframework.test.web.servlet.*,
   org.springframework.test.web.servlet.setup.*, MockMvcRequestBuilders 정적 import만 쓴다.
-- 컨트롤러·필터·인터셉터는 Main 안의 static 클래스로 두고, main에는 throws Exception을 붙인다.
+- 컨트롤러·필터·인터셉터는 Main 안의 static 클래스로 두고, 요청·응답 본문은 Main 안의 record로 둔다.
+  main에는 throws Exception을 붙인다.
+- JSON은 실제로 바뀐다. 본문은 post(...).contentType("application/json").content("{...}")로 보내고,
+  객체를 돌려주면 JSON 글자가 된다.
 - 45줄 안으로 쓴다. import와 MockMvc 준비는 짧게 두고, 묻는 지점이 한눈에 보이게 한다.
-- 출력은 필터·인터셉터·컨트롤러 안의 System.out.println으로만 찍는다. 스프링이 남기는 로그는 출력에 들지 않는다.
+- 출력은 System.out.println으로만 찍는다. 스프링이 남기는 로그는 출력에 들지 않는다.
+  응답 상태와 본문은 main에서 찍는다.
+  var r = mvc.perform(get("/orders")).andReturn().getResponse();
+  System.out.println(r.getStatus() + " " + r.getContentAsString());
 - 컨트롤러에서 잡히지 않은 예외는 perform이 ServletException으로 다시 던진다.
   CODE_ERROR 문제가 아니면 main에서 잡아 한 줄을 출력해, 출력 순서를 묻는 문제로 만든다.
