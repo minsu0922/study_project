@@ -119,6 +119,8 @@ dependencies {
     codeRunnerLibs 'org.springframework:spring-webmvc'
     codeRunnerLibs 'org.springframework:spring-test'
     codeRunnerLibs 'jakarta.servlet:jakarta.servlet-api'
+    // @RequestBody·객체 응답의 JSON 변환. 없으면 JSON 요청이 415로 끝난다(SR #447)
+    codeRunnerLibs 'tools.jackson.core:jackson-databind'
 }
 
 tasks.named('test') {
