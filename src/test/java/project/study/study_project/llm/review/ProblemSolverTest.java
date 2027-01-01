@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import project.study.study_project.llm.client.GeneratedProblemItem;
 import project.study.study_project.llm.client.GeneratedProblemItem.GeneratedChoice;
+import project.study.study_project.llm.client.ProblemReview;
 import project.study.study_project.llm.client.ProblemReview.Finding;
 import project.study.study_project.llm.client.ProblemReview.FindingType;
 import project.study.study_project.llm.client.SourceDocument;
@@ -28,7 +29,7 @@ class ProblemSolverTest {
 
     /** 섞인 화면에서 정답을 맞힌 풀이 */
     private static Solve fine(Shown s) {
-        return new Solve(1, "이유", s.correctNo(), 0, "", DOC, "");
+        return new Solve(1, "이유", s.correctNo(), 0, "", DOC, "", "");
     }
 
     private static List<Finding> findings(Shown s, Solve solve) {
@@ -46,7 +47,7 @@ class ProblemSolverTest {
     @DisplayName("다른 보기를 고르면 정답 의심, 근거 속 번호는 원래 순서로 바꾼다")
     void answerMismatchUsesOriginalNumbers() {
         Shown s = new Shown(0, mc("표의 모양을 뭐라 하나?"), List.of(2, 0, 3, 1));
-        Solve wrong = new Solve(1, "1번 컬럼이 맞다", 1, 0, "", DOC, "");
+        Solve wrong = new Solve(1, "1번 컬럼이 맞다", 1, 0, "", DOC, "", "");
 
         List<Finding> f = findings(s, wrong);
 
@@ -60,7 +61,7 @@ class ProblemSolverTest {
     @DisplayName("다른 정답이 있으면 정답이 둘일 수 있음")
     void otherCorrect() {
         Shown s = new Shown(0, mc("표의 모양을 뭐라 하나?"), List.of(0, 1, 2, 3));
-        Solve two = new Solve(1, "이유", 1, 2, "테이블도 맞다", DOC, "");
+        Solve two = new Solve(1, "이유", 1, 2, "테이블도 맞다", DOC, "", "");
 
         assertThat(findings(s, two)).extracting(Finding::type).containsExactly(FindingType.OTHER_CORRECT);
     }
@@ -70,9 +71,9 @@ class ProblemSolverTest {
     void noSupport() {
         Shown s = Shown.showable(List.of(mc("표의 모양을 뭐라 하나?"))).get(0);
 
-        assertThat(findings(s, new Solve(1, "이유", s.correctNo(), 0, "", "", "")))
+        assertThat(findings(s, new Solve(1, "이유", s.correctNo(), 0, "", "", "", "")))
                 .extracting(Finding::type).containsExactly(FindingType.NO_SUPPORT);
-        assertThat(findings(s, new Solve(1, "이유", s.correctNo(), 0, "", "지어낸 문장", "")))
+        assertThat(findings(s, new Solve(1, "이유", s.correctNo(), 0, "", "지어낸 문장", "", "")))
                 .singleElement().satisfies(x -> assertThat(x.detail()).contains("지어낸 문장"));
     }
 
@@ -80,7 +81,7 @@ class ProblemSolverTest {
     @DisplayName("질문에 그대로 적힌 정답 구절이면 질문에 정답이 적힘")
     void answerInQuestion() {
         Shown s = Shown.showable(List.of(mc("표의 모양과 배치, 곧 스키마를 뭐라 하나?"))).get(0);
-        Solve revealed = new Solve(1, "이유", s.correctNo(), 0, "", DOC, "곧 스키마를");
+        Solve revealed = new Solve(1, "이유", s.correctNo(), 0, "", DOC, "곧 스키마를", "");
 
         assertThat(findings(s, revealed)).singleElement().satisfies(x -> {
             assertThat(x.type()).isEqualTo(FindingType.QUESTION_REVEALS);
@@ -92,16 +93,30 @@ class ProblemSolverTest {
     @DisplayName("질문에 없는 구절은 질문에 정답이 적힘을 내지 않는다")
     void answerInQuestionMustBeInQuestion() {
         Shown s = Shown.showable(List.of(mc("표의 모양을 뭐라 하나?"))).get(0);
-        Solve made = new Solve(1, "이유", s.correctNo(), 0, "", DOC, "스키마라고 부른다");
+        Solve made = new Solve(1, "이유", s.correctNo(), 0, "", DOC, "스키마라고 부른다", "");
 
         assertThat(findings(s, made)).isEmpty();
+    }
+
+    @Test
+    @DisplayName("독자 점검 메모가 있으면 승인을 막지 않는 독자 점검 지적이 된다(SR #437)")
+    void readerNoteBecomesPolishFinding() {
+        Shown s = Shown.showable(List.of(mc("표의 모양을 뭐라 하나?"))).get(0);
+
+        assertThat(findings(s, new Solve(1, "이유", s.correctNo(), 0, "", DOC, "", "보기의 '사용자 번호'를 질문이 소개하지 않았다")))
+                .singleElement().satisfies(x -> {
+                    assertThat(x.type()).isEqualTo(FindingType.READER_NOTE);
+                    assertThat(x.type().grade()).isEqualTo(ProblemReview.Grade.POLISH);
+                    assertThat(x.detail()).contains("사용자 번호");
+                });
+        assertThat(findings(s, new Solve(1, "이유", s.correctNo(), 0, "", DOC, "", "  "))).isEmpty();
     }
 
     @Test
     @DisplayName("응답에서 빠진 문제는 건너뛴다")
     void skipsMissingSolve() {
         List<Shown> shown = Shown.showable(List.of(mc("표의 모양을 뭐라 하나?"), mc("둘째 문제는?")));
-        Solve first = new Solve(1, "이유", shown.get(0).correctNo(), 0, "", DOC, "");
+        Solve first = new Solve(1, "이유", shown.get(0).correctNo(), 0, "", DOC, "", "");
 
         assertThat(ProblemSolver.findingsOf(shown, new SolveBatch(List.of(first)), DOC)).isEmpty();
     }
@@ -124,7 +139,7 @@ class ProblemSolverTest {
     void solvedAsMarked() {
         Shown s = Shown.showable(List.of(mc("표의 모양을 뭐라 하나?"))).get(0);
         assertThat(ProblemSolver.solvedAsMarked(s, fine(s))).isTrue();
-        assertThat(ProblemSolver.solvedAsMarked(s, new Solve(1, "", s.correctNo() % 4 + 1, 0, "", DOC, ""))).isFalse();
+        assertThat(ProblemSolver.solvedAsMarked(s, new Solve(1, "", s.correctNo() % 4 + 1, 0, "", DOC, "", ""))).isFalse();
         assertThat(ProblemSolver.solvedAsMarked(s, null)).isFalse();
     }
 }

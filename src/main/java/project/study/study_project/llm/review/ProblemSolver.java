@@ -36,7 +36,9 @@ public final class ProblemSolver {
             @JsonPropertyDescription("정답을 뒷받침하는 문서 문장 하나. 문서에서 글자 그대로 복사한다. 없으면 빈 문자열")
             String supportQuote,
             @JsonPropertyDescription("질문 안에 정답이 그대로 적혀 있으면 그 구절. 질문에서 글자 그대로 복사한다. 아니면 빈 문자열")
-            String answerInQuestionQuote
+            String answerInQuestionQuote,
+            @JsonPropertyDescription("학습자로서 질문과 보기를 읽다 걸린 곳과 고칠 방향. 걸린 곳이 없으면 빈 문자열")
+            String readerNote
     ) {
     }
 
@@ -96,6 +98,10 @@ public final class ProblemSolver {
                 findings.add(new Finding(s.index(), FindingType.QUESTION_REVEALS,
                         "질문 안에 정답이 그대로 적혀 있습니다",
                         "질문의 구절: 「%s」".formatted(revealed)));
+            }
+            if (j.readerNote() != null && !j.readerNote().isBlank()) {
+                findings.add(new Finding(s.index(), FindingType.READER_NOTE,
+                        "학습자가 읽다 걸릴 곳이 있습니다", s.inOriginalNumbers(j.readerNote().strip())));
             }
         }
         return findings;

@@ -28,6 +28,8 @@ public final class ProblemReview {
         /** AI가 낸 지적이 아니다. 문서 사실 검수 지적과 근거 인용을 코드가 대조한다({@code FlaggedSourceRule}). */
         SOURCE_FLAGGED("근거 문단에 사실 지적", Grade.DEFECT),
         EXPLANATION_MISMATCH("해설 어긋남", Grade.DEFECT),
+        /** 풀이 호출이 학습자 눈으로 낸다. 문서 독자 점검처럼 승인을 막지 않는다 */
+        READER_NOTE("독자 점검", Grade.POLISH),
         /** 아래 셋은 편집 호출이 낸다. 고쳐 넣은 둘은 들여올 때 처리된 것으로 저장한다(옛 글은 근거에 있다) */
         EXPLANATION_REWRITTEN("AI가 해설을 고침", Grade.POLISH),
         RATIONALE_REWRITTEN("AI가 오답 설명을 고침", Grade.POLISH),
