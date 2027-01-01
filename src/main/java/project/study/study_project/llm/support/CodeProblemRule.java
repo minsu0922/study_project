@@ -33,7 +33,11 @@ public final class CodeProblemRule {
             new Banned("currentTimeMillis|nanoTime|\\.now\\(|new\\s+Date\\b", "현재 시각은 실행마다 달라진다"),
             new Banned("\\bHashMap\\b|\\bHashSet\\b|identityHashCode", "순회 순서와 해시값은 정해져 있지 않다"),
             new Banned("System\\.in\\b|\\bScanner\\b|\\bConsole\\b", "입력을 받는 코드는 실행 검증에서 멈춘다"),
-            new Banned("java\\.io\\.|java\\.nio\\.|java\\.net\\.|\\bFiles?\\b|\\bSocket\\b|\\bURL\\b", "파일과 네트워크는 쓰지 않는다"),
+            // IOException만 연다. 서블릿 필터의 doFilter가 이 예외를 던지게 선언돼 있다(SR #439)
+            new Banned("java\\.io\\.(?!IOException\\b)|java\\.nio\\.|java\\.net\\.|\\bFiles?\\b|\\bSocket\\b|\\bURL\\b", "파일과 네트워크는 쓰지 않는다"),
+            new Banned("\\b(FileCopyUtils|StreamUtils|FileSystemUtils|ResourceUtils|ReflectionUtils|Resource|"
+                    + "RestTemplate|RestClient|WebClient)\\b|org\\.springframework\\.core\\.io",
+                    "스프링에서도 파일·네트워크·리플렉션 도구는 쓰지 않는다"),
             new Banned("\\bRuntime\\b|ProcessBuilder|System\\.exit|System\\.getenv|System\\.getProperty|"
                     + "java\\.lang\\.reflect|\\.getDeclared|setAccessible|\\bClassLoader\\b|\\bUnsafe\\b",
                     "실행 환경을 건드리는 코드는 쓰지 않는다"));

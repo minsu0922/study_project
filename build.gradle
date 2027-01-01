@@ -110,8 +110,21 @@ dependencies {
     // testImplementation 'org.testcontainers:mysql'
 }
 
+// 코드 문제 실행 장치가 스프링 코드를 컴파일·실행할 때 쓰는 라이브러리(SR #439). 앱 클래스패스와 따로 둬
+// 모델이 쓴 코드가 앱 클래스를 보지 못하게 한다. 버전은 Boot BOM이 정한다.
+configurations {
+    codeRunnerLibs
+}
+dependencies {
+    codeRunnerLibs 'org.springframework:spring-webmvc'
+    codeRunnerLibs 'org.springframework:spring-test'
+    codeRunnerLibs 'jakarta.servlet:jakarta.servlet-api'
+}
+
 tasks.named('test') {
     useJUnitPlatform()
+    // 실행할 때 푼다. 설정 단계에서 풀면 모든 빌드가 이 라이브러리를 내려받는다
+    doFirst { systemProperty 'codeRunner.classpath', configurations.codeRunnerLibs.asPath }
     // JDBC URL이 serverTimezone=Asia/Seoul이라 JVM도 같은 시간대여야 한다. CI 러너는 UTC여서
     // 한국 시각 00~09시에는 LocalDate.now()와 DB의 DATE()가 하루 어긋난다.
     systemProperty 'user.timezone', 'Asia/Seoul'
@@ -296,6 +309,8 @@ tasks.register('generateCodeProblems', JavaExec) {
     description = '자바 코드 문제를 생성하고(generate) 실행해서 확인한 것만 generated/ 에 저장한다(verify)'
     mainClass = 'project.study.study_project.llm.cli.CodeProblemCli'
     classpath = sourceSets.main.runtimeClasspath
+    // 실행할 때 푼다. 설정 단계에서 풀면 모든 빌드가 이 라이브러리를 내려받는다
+    doFirst { systemProperty 'codeRunner.classpath', configurations.codeRunnerLibs.asPath }
 
     String raw = project.hasProperty('codeArgs') ? project.property('codeArgs').toString().trim() : ''
     if (!raw.isEmpty()) {
