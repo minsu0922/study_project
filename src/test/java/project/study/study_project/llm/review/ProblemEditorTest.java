@@ -163,7 +163,7 @@ class ProblemEditorTest {
     @Test
     @DisplayName("풀이가 낸 질문 구절이 있으면 고친 질문을 제안으로 붙인다")
     void questionFixWithSolverQuote() {
-        Solve solve = new Solve(1, "", 1, 0, "", "", "두 탭의");
+        Solve solve = new Solve(1, "", 1, 0, "", "", "두 탭의", "");
         List<Finding> f = findings(FINE, edit("", List.of(), "", List.of(), "두 연결을 가르는 값은?", ""), Map.of(0, solve));
 
         assertThat(f).singleElement().satisfies(x -> {
@@ -200,7 +200,7 @@ class ProblemEditorTest {
     @DisplayName("프롬프트는 원래 순서 보기와 정답 표시, 코드 검사 줄을 싣는다")
     void promptCarriesOriginalOrderAndFormIssues() {
         Shown shuffled = new Shown(0, item(), List.of(2, 0, 3, 1));
-        String prompt = ProblemEditor.buildPrompt(List.of(shuffled), Map.of(0, new Solve(1, "풀이 이유", 2, 0, "", "", "")),
+        String prompt = ProblemEditor.buildPrompt(List.of(shuffled), Map.of(0, new Solve(1, "풀이 이유", 2, 0, "", "", "", "")),
                 SOURCE, Map.of(0, List.of(new FormIssue("B3", "걸음이 모자람 (1줄, 기준 3줄 이상)"))));
 
         assertThat(prompt).contains(MD)

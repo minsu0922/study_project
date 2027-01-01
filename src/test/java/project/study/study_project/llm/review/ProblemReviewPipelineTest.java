@@ -60,7 +60,7 @@ class ProblemReviewPipelineTest {
             for (int k = 0; k < shown.size(); k++) {
                 int correct = shown.get(k).correctNo();
                 int chosen = k == 0 && !firstCorrect ? correct % 4 + 1 : correct;
-                solves.add(new Solve(k + 1, "이유", chosen, 0, "", SUPPORT, ""));
+                solves.add(new Solve(k + 1, "이유", chosen, 0, "", SUPPORT, "", ""));
             }
             return new SolveBatch(solves);
         };
