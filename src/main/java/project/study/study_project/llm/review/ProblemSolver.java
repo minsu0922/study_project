@@ -25,7 +25,8 @@ public final class ProblemSolver {
     public record Solve(
             @JsonPropertyDescription("문제 번호. 입력으로 준 번호를 그대로 돌려준다")
             int problemNo,
-            @JsonPropertyDescription("이 문제를 직접 푼 과정. 어느 보기가 왜 맞는지")
+            // "푼 과정"을 쓰라고 하면 추론 빼내기로 거절될 수 있다(코드 문제에서 실제로 났다, SR #453)
+            @JsonPropertyDescription("그 보기를 고른 근거. 학습자에게 해설하듯 두세 문장")
             String answerReason,
             @JsonPropertyDescription("정답으로 고른 보기 번호 1~4")
             int chosenNo,
