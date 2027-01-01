@@ -975,6 +975,9 @@ public final class DocumentDraftValidator {
     private static final Pattern TEMPLATE_OPENER = Pattern.compile(
             "(?m)^##\\s[^\\n]*\\n\\s*\\n(여기까지 읽었다면[^\\n]*|(?![#>|\\-])[^\\n]*(?:궁금해진다\\.|차례다\\.|[까가]\\?)[^\\n]*)$");
 
+    /** 앞 문장을 비유로 되풀이하는 "~에 빗대면 ~셈이다" 한 문장(SR #433). 새 개념을 소개하는 "~에 빗대면 ~에 해당한다"는 걸리지 않는다 */
+    private static final Pattern METAPHOR_ECHO = Pattern.compile("[^.\\n]*빗대면[^.\\n]*셈이다\\.");
+
     /** 프롬프트와 교정 교열이 놓친 틀 문장을 검수자에게 알린다(SR #253). 읽기의 문제라 승인은 막지 않는다. */
     private static void checkTemplateSentences(String body, List<DraftCheck> checks) {
         List<String> found = new ArrayList<>();
@@ -988,6 +991,10 @@ public final class DocumentDraftValidator {
         }
         if (body.contains("비유로 말하면")) {
             found.add("비유로 말하면");
+        }
+        Matcher echo = METAPHOR_ECHO.matcher(body);
+        while (echo.find()) {
+            found.add(echo.group());
         }
         if (!found.isEmpty()) {
             checks.add(DraftCheck.warning("틀에 박힌 문장이 %d곳 있습니다. 빼거나 본론으로 바꿔 주세요: %s"

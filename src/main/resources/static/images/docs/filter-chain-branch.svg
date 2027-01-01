@@ -30,5 +30,5 @@
 <rect x="316" y="151" width="76" height="40" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
 <text x="354" y="168" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">Dispatcher</text>
 <text x="354" y="181" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-sc" fill="#4f46e5">Servlet</text>
-<text x="200" y="233" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">앞 필터가 막은 요청은 뒤 필터에 닿지 않는다</text>
+<text x="200" y="233" text-anchor="middle" font-size="9.5" class="cf-mut" fill="#5a5975">앞 필터에서 막힌 요청은 다음 필터로 넘어가지 않는다</text>
 </svg>
