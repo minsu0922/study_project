@@ -101,7 +101,8 @@ public class ClaudeCodeProblemReviewer {
             int problemNo,
             @JsonPropertyDescription("고른 보기 번호(1부터)")
             int chosenNo,
-            @JsonPropertyDescription("푼 과정")
+            // "푼 과정을 쓰라"고 하면 추론 빼내기(reasoning_extraction)로 거절된다(SR #453)
+            @JsonPropertyDescription("그 보기를 고른 근거. 학습자에게 해설하듯 두세 문장")
             String reason,
             @JsonPropertyDescription("두 가지로 읽히는 곳. 없으면 빈 문자열")
             String ambiguity,
