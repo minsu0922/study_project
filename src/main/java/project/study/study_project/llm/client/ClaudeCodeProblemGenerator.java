@@ -7,6 +7,7 @@ import com.anthropic.models.messages.StructuredMessageCreateParams;
 import com.anthropic.models.messages.ThinkingConfigAdaptive;
 import lombok.extern.slf4j.Slf4j;
 import project.study.study_project.global.common.Difficulty;
+import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.global.exception.BusinessException;
 import project.study.study_project.global.exception.ErrorCode;
 
@@ -16,8 +17,8 @@ import java.util.Map;
 /**
  * 자바 코드 문제 생성 — 주제 하나로 코드 문제 여러 개를 낸다.
  *
- * <p>개념 문제 생성({@link ClaudeProblemGenerator})과 달리 근거 문서를 받지 않는다.
- * 정답의 근거는 실행 결과이고, 배치가 생성 직후 코드를 실제로 돌려 대조한다.
+ * <p>정답의 근거는 실행 결과이고, 배치가 생성 직후 코드를 실제로 돌려 대조한다.
+ * 코드 표시를 켠 개념 주제는 입문편을 함께 받아 그 범위 안에서 묻는다(SR #441).
  * 그래서 프롬프트는 "맞는 문제를 써라"보다 "기계가 대조할 수 있게 써라"에 무게를 둔다.
  */
 @Slf4j
@@ -29,6 +30,8 @@ public class ClaudeCodeProblemGenerator {
     static final String DIFFICULTY_GUIDE = Prompts.load("code-problem/difficulty-guide.txt");
 
     static final String SYSTEM_PROMPT = Prompts.load("code-problem/system.txt").formatted(DIFFICULTY_GUIDE);
+    static final String DOCUMENT_GUIDE = Prompts.load("code-problem/document-guide.txt");
+    static final String SPRING_GUIDE = Prompts.load("code-problem/spring-guide.txt");
 
     private final String model;
 
@@ -42,6 +45,15 @@ public class ClaudeCodeProblemGenerator {
      * @param avoidCodes 같은 주제로 전에 낸 코드. 주제가 되풀이되므로 겹치지 않게 보여 준다
      */
     public List<CodeProblem.Item> generate(String topic, Map<Difficulty, Integer> plan, List<String> avoidCodes) {
+        return generate(topic, plan, avoidCodes, null, null);
+    }
+
+    /**
+     * 문서 기반 코드 문제(SR #441). {@code source}가 있으면 그 본문 안에서만 묻게 하고,
+     * 스프링 분야면 MockMvc로 도는 스프링 코드를 쓰게 한다. 실행 장치가 스프링을 돌린다(SR #439).
+     */
+    public List<CodeProblem.Item> generate(String topic, Map<Difficulty, Integer> plan, List<String> avoidCodes,
+                                           SourceDocument source, DomainCode domain) {
         StructuredMessageCreateParams<CodeProblem.Batch> params = MessageCreateParams.builder()
                 .model(model)
                 .maxTokens(MAX_TOKENS)
@@ -49,7 +61,7 @@ public class ClaudeCodeProblemGenerator {
                 .thinking(ThinkingConfigAdaptive.builder().build())
                 .system(SYSTEM_PROMPT)
                 .outputConfig(CodeProblem.Batch.class)
-                .addUserMessage(buildPrompt(topic, plan, avoidCodes))
+                .addUserMessage(buildPrompt(topic, plan, avoidCodes, source, domain))
                 .build();
         try {
             return java.util.Optional.ofNullable(ClaudeCalls.create("코드 문제 생성", params).value())
@@ -66,6 +78,25 @@ public class ClaudeCodeProblemGenerator {
 
     /** 요청 글. 테스트가 다른 패키지에서 부른다. */
     public static String buildPrompt(String topic, Map<Difficulty, Integer> plan, List<String> avoidCodes) {
+        return buildPrompt(topic, plan, avoidCodes, null, null);
+    }
+
+    /** 스프링 코드를 쓰게 할 분야. 실행 장치가 얹은 라이브러리가 스프링 MVC까지라 이 분야만 연다 */
+    static boolean springDomain(DomainCode domain) {
+        return domain != null && "BACKEND_FRAMEWORK".equals(domain.value());
+    }
+
+    public static String buildPrompt(String topic, Map<Difficulty, Integer> plan, List<String> avoidCodes,
+                                     SourceDocument source, DomainCode domain) {
+        String base = basePrompt(topic, plan, avoidCodes);
+        if (source == null) {
+            return base;
+        }
+        return base + "\n" + DOCUMENT_GUIDE.strip() + "\n" + (springDomain(domain) ? "\n" + SPRING_GUIDE.strip() + "\n" : "")
+                + "\n[근거 문서] " + source.title() + "\n" + source.contentMd().strip() + "\n";
+    }
+
+    private static String basePrompt(String topic, Map<Difficulty, Integer> plan, List<String> avoidCodes) {
         int total = plan.values().stream().mapToInt(Integer::intValue).sum();
         StringBuilder sb = new StringBuilder("주제: ").append(topic).append('\n')
                 .append("문제 수: ").append(total).append("개 (");

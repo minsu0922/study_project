@@ -215,6 +215,11 @@ function renderBoxes(t) {
       </select>
       <span class="meta">코드를 봐야 이해되는 주제만 개수를 정해요</span>
     </div>
+    <!-- 자바 코드 문제(SR #441). 켜면 문서가 나온 다음 날 코드 문제 배치가 입문편을 근거로 낸다 -->
+    <div class="filters" style="margin:0 0 10px;align-items:center;gap:14px">
+      <label><input type="checkbox" id="edCodeProblems"${t.codeProblems ? " checked" : ""}> <b>자바 코드 문제도 내기</b></label>
+      <span class="meta">문서가 나온 다음 날 입문편으로 코드 문제 5개를 내요. 스프링 분야는 실제 스프링 코드로 내요</span>
+    </div>
     <div class="seg" id="vTabs" style="margin:6px 0 12px">
       ${tab("Beginner", "입문편")}${tab("Advanced", "심화편")}${tab("Concept", "개념편(선택)")}
     </div>
@@ -229,7 +234,7 @@ function renderBoxes(t) {
     });
   }
   document.getElementById("boxEditBtn").addEventListener("click", openBoxEdit);
-  for (const id of ["edConcept", "edAdvanced", "edCode"]) {
+  for (const id of ["edConcept", "edAdvanced", "edCode", "edCodeProblems"]) {
     document.getElementById(id).addEventListener("change", saveEditions);
   }
 }
@@ -242,9 +247,10 @@ async function saveEditions() {
         concept: document.getElementById("edConcept").checked,
         advanced: document.getElementById("edAdvanced").checked,
         codeExamples: document.getElementById("edCode").value === "" ? null : Number(document.getElementById("edCode").value),
+        codeProblems: document.getElementById("edCodeProblems").checked,
       }),
     });
-    showOk(message, `만들 편과 코드 예제 개수를 저장했어요. ${topicFile(current)}을 커밋하면 다음 배치부터 반영돼요.`);
+    showOk(message, `만들 편과 코드 설정을 저장했어요. ${topicFile(current)}을 커밋하면 다음 배치부터 반영돼요.`);
     await reload();
   } catch (e) {
     showError(message, e);

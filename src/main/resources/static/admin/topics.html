@@ -402,6 +402,8 @@ async function loadTopicQueue() {
               [t.skipConcept && "개념", t.skipAdvanced && "심화"].filter(Boolean).join("·")} 뺌</span>` : ""}
           ${topicKind === "CONCEPT" && t.beginnerCodeExamples != null
             ? ` <span class="badge gray" title="입문편 코드 예제 최대 개수">코드 ${t.beginnerCodeExamples}개</span>` : ""}
+          ${topicKind === "CONCEPT" && t.codeProblems
+            ? ` <span class="badge gray" title="문서가 나온 다음 날 입문편으로 자바 코드 문제도 내요">코드 문제</span>` : ""}
           ${t.next ? ` <span class="badge orange">다음 차례${
             // 날짜는 4일 주기의 다음 문서일이다. 코드 문제 주제는 주 1회 배치가 쓰므로 그 날짜가 아니다
             topicKind === "CONCEPT" && nextDocumentDate ? ` · ${escapeHtml(nextDocumentDate)}` : ""}</span>` : ""}

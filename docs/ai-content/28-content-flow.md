@@ -121,9 +121,10 @@ flowchart TB
 - 켜고 끄기는 관리 콘솔 배치 현황 화면의 버튼으로 한다. `llm.generation.batch-enabled`는 두 번째 자물쇠다.
 - Batch API로 부른다. 요금이 반값인 대신 답이 늦게 온다.
 
-### 자바 코드 문제: 매주 일요일 02:47 (한국 시간)
+### 자바 코드 문제: 매일 02:47 (한국 시간)
 
-워크플로는 `.github/workflows/llm-code-problems.yml`이다. 주제는 `_code-topics.json`에서 꺼낸다.
+워크플로는 `.github/workflows/llm-code-problems.yml`이다. 일요일에는 `_code-topics.json`에서 주제를 꺼낸다.
+다른 날은 어제 나온 문서의 주제에 「자바 코드 문제도 내기」가 켜져 있을 때만 그 입문편으로 낸다(SR #441). 둘 다 아니면 건너뛴다.
 모델이 쓴 코드를 실제로 돌려 정답을 확인하는 단계가 따로 있다. 그 단계에는 API 키를 주지 않는다.
 
 자세한 규칙: [16 운영 매뉴얼](16-llm-pipeline-operations.md) · [24 코드 문제](24-java-code-problems.md)

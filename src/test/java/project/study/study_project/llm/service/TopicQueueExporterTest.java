@@ -161,6 +161,16 @@ class TopicQueueExporterTest {
         assertThat(TopicQueueExporter.toEntry(code).beginnerCodeExamples()).isEqualTo(3);
     }
 
+    @Test
+    void 자바_코드_문제_표시는_켠_주제만_파일에_적는다() {
+        TopicQueueItem plain = item(1L, DomainCode.of("BACKEND_FRAMEWORK"), "기본", null, 1);
+        TopicQueueItem code = item(2L, DomainCode.of("BACKEND_FRAMEWORK"), "필터와 인터셉터", null, 2);
+        code.editCodeProblems(true);
+
+        assertThat(TopicQueueExporter.toEntry(plain).codeProblems()).isNull();
+        assertThat(TopicQueueExporter.toEntry(code).makesCodeProblems()).isTrue();
+    }
+
     private TopicQueueFile read() throws Exception {
         return objectMapper.readValue(tempDir.resolve(TopicQueue.FILE_NAME).toFile(), TopicQueueFile.class);
     }

@@ -10,7 +10,10 @@ import project.study.study_project.llm.client.ClaudeCalls;
 import project.study.study_project.llm.client.ClaudeCodeProblemGenerator;
 import project.study.study_project.llm.client.ClaudeCodeProblemReviewer;
 import project.study.study_project.llm.client.CodeProblem;
+import project.study.study_project.llm.client.GeneratedDocumentItem;
 import project.study.study_project.llm.client.GeneratedProblemItem;
+import project.study.study_project.llm.client.SourceDocument;
+import project.study.study_project.llm.dto.GeneratedDocumentFile;
 import project.study.study_project.llm.client.ProblemReview;
 import project.study.study_project.llm.dto.GeneratedBatchFile;
 import project.study.study_project.llm.support.CodeFactChecker;
@@ -21,6 +24,7 @@ import project.study.study_project.llm.support.TopicQueue;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -67,7 +71,17 @@ public final class CodeProblemCli {
      * @param topicIndex 주제 파일 안의 위치. 통과한 문제가 있을 때 사용 표시를 찍는다. 주제를 손으로 줬으면 -1
      */
     record Candidates(String date, String topic, int topicIndex, DomainCode domain, String model,
-                      List<CodeProblem.Item> items) {
+                      List<CodeProblem.Item> items, String documentSlug) {
+
+        /** 문서 없이 코드 주제로 만든 후보 */
+        Candidates(String date, String topic, int topicIndex, DomainCode domain, String model,
+                   List<CodeProblem.Item> items) {
+            this(date, topic, topicIndex, domain, model, items, null);
+        }
+    }
+
+    /** 문서 기반 코드 문제의 재료(SR #441). 어제 나온 문서의 주제가 코드 문제 표시를 켰을 때만 있다 */
+    record DocumentSource(String topic, DomainCode domain, SourceDocument document) {
     }
 
     /**
@@ -115,31 +129,100 @@ public final class CodeProblemCli {
             BatchReports.announce("⏭️ **%s 코드 문제**는 이미 있어 건너뜁니다.".formatted(date));
             return;
         }
-        TopicQueue queue = TopicQueue.read(outDir, TopicQueue.CODE_FILE_NAME);
         String givenTopic = givenTopic(opts, System::getenv);
-        TopicQueue.Picked picked = givenTopic != null ? null : queue.next();
-        if (picked == null && givenTopic == null) {
+        DocumentSource fromDocument = givenTopic != null ? null : documentSourceFor(outDir, date);
+        if (fromDocument == null && givenTopic == null
+                && !"true".equalsIgnoreCase(opts.get("any-day")) && !weeklyDue(outDir, date)) {
+            System.out.printf("%s: 어제 나온 문서가 코드 문제를 내는 주제가 아니고, 주간 코드 주제 날도 아니라 건너뜁니다.%n", date);
+            return;
+        }
+        TopicQueue queue = TopicQueue.read(outDir, TopicQueue.CODE_FILE_NAME);
+        TopicQueue.Picked picked = givenTopic != null || fromDocument != null ? null : queue.next();
+        if (picked == null && givenTopic == null && fromDocument == null) {
             BatchReports.announce(("⏭️ **%s 코드 문제**: 코드 문제 주제가 없어 건너뜁니다. "
                     + "관리 화면의 '코드 문제 주제' 탭에서 주제를 넣고 `%s`을 커밋하세요.")
                     .formatted(date, TopicQueue.CODE_FILE_NAME));
             return;
         }
-        String topic = picked == null ? givenTopic : picked.topic();
-        DomainCode domain = picked == null ? DomainCode.of(opts.getOrDefault("domain", "LANGUAGE_RUNTIME")) : picked.domain();
+        String topic = fromDocument != null ? fromDocument.topic() : picked == null ? givenTopic : picked.topic();
+        DomainCode domain = fromDocument != null ? fromDocument.domain()
+                : picked == null ? DomainCode.of(opts.getOrDefault("domain", "LANGUAGE_RUNTIME")) : picked.domain();
         String model = BatchOptions.resolveModel(opts);
         ClaudeCalls.useBatch(!"false".equalsIgnoreCase(opts.getOrDefault(BatchOptions.BATCH_API_OPT, "true")));
 
         List<String> avoid = previousCodes(outDir, topic);
-        System.out.printf("코드 문제 생성 시작: 주제 \"%s\" (%s), 모델 %s, 전에 낸 코드 %d개%n", topic, domain, model, avoid.size());
-        List<CodeProblem.Item> items = new ClaudeCodeProblemGenerator(model).generate(topic, plan(), avoid);
+        System.out.printf("코드 문제 생성 시작: 주제 \"%s\" (%s), 모델 %s, 전에 낸 코드 %d개%s%n", topic, domain, model, avoid.size(),
+                fromDocument == null ? "" : ", 근거 문서 " + fromDocument.document().slug());
+        List<CodeProblem.Item> items = new ClaudeCodeProblemGenerator(model).generate(topic, plan(), avoid,
+                fromDocument == null ? null : fromDocument.document(), domain);
         if (items == null || items.isEmpty()) {
             throw new IllegalStateException("모델이 코드 문제를 하나도 반환하지 않았습니다.");
         }
         Files.writeString(workDir.resolve(CANDIDATES_FILE), MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(
-                new Candidates(date.toString(), topic, picked == null ? -1 : picked.index(), domain, model, items)));
+                new Candidates(date.toString(), topic, picked == null ? -1 : picked.index(), domain, model, items,
+                        fromDocument == null ? null : fromDocument.document().slug())));
         BatchReports.announce("📝 **%s 코드 문제 후보 %d개** — 주제 \"%s\". 다음 단계에서 실행해 확인합니다."
                 .formatted(date, items.size(), topic));
         BatchReports.reportCostSummary(date, ClaudeCalls.ledger());
+    }
+
+    /**
+     * 어제 나온 문서가 코드 문제를 내는 주제면 그 입문편을 재료로 돌려준다. 아니면 {@code null}.
+     * 문서 배치는 0일차 새벽에 돌고 이 배치는 그보다 늦게 돌아, 날짜 하루 차이가 곧 「문서 다음 날」이다.
+     */
+    static DocumentSource documentSourceFor(Path outDir, LocalDate date) {
+        Path file = outDir.resolve(BatchOptions.DOCUMENT_SUBDIR).resolve(date.minusDays(1) + ".json");
+        if (!Files.exists(file)) {
+            return null;
+        }
+        try {
+            GeneratedDocumentFile parsed = FileFormats.read(MAPPER, file, FileFormats.Kind.DOCUMENTS, GeneratedDocumentFile.class);
+            TopicQueue concepts = TopicQueue.read(outDir);
+            if (parsed.topicId() == null || !concepts.makesCodeProblems(parsed.topicId())) {
+                return null;
+            }
+            GeneratedDocumentItem doc = parsed.document();
+            if (doc == null || doc.contentMd() == null || doc.contentMd().isBlank()) {
+                return null;
+            }
+            if (DocumentBatch.readExistingDocuments(outDir).rejectedSlugs().contains(doc.slug())) {
+                BatchReports.announce("⏭️ **%s 코드 문제**: 근거 입문편이 검수에서 거절돼 문서 기반 코드 문제를 내지 않습니다."
+                        .formatted(date));
+                return null;
+            }
+            TopicQueue.Picked topic = concepts.byId(parsed.topicId());
+            return new DocumentSource(topic == null ? doc.title() : topic.topic(), parsed.domain(),
+                    new SourceDocument(doc.slug(), doc.title(), doc.contentMd()));
+        } catch (Exception e) {
+            System.out.println("어제 문서를 읽지 못해 문서 기반 코드 문제를 건너뜁니다: " + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * 주간 코드 주제를 낼 날인가. 일요일이 기본이고, 일요일을 문서 기반 코드 문제가 차지했으면 월요일로 미룬다.
+     * 한 날짜에 코드 문제 파일은 한 벌이라(파일 이름이 날짜) 같은 날 둘을 낼 수 없다.
+     */
+    static boolean weeklyDue(Path outDir, LocalDate date) throws Exception {
+        if (date.getDayOfWeek() == DayOfWeek.SUNDAY) {
+            return true;
+        }
+        return date.getDayOfWeek() == DayOfWeek.MONDAY && documentBasedOn(outDir, date.minusDays(1));
+    }
+
+    private static boolean documentBasedOn(Path outDir, LocalDate day) throws Exception {
+        if (!Files.isDirectory(outDir)) {
+            return false;
+        }
+        try (Stream<Path> files = Files.list(outDir)) {
+            for (Path f : files.filter(f -> f.getFileName().toString().startsWith(day + "-code-")).toList()) {
+                GeneratedBatchFile batch = FileFormats.read(MAPPER, f, FileFormats.Kind.BATCH_PROBLEMS, GeneratedBatchFile.class);
+                if (batch.documentSlug() != null) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**
@@ -404,7 +487,7 @@ public final class CodeProblemCli {
                 "GitHub Actions가 자동 생성한 자바 코드 문제 초안입니다. 코드는 배치가 실제로 컴파일하고 실행해 "
                         + "정답과 대조했습니다. 로컬 앱이 기동할 때 검수 대기함으로 들여옵니다.",
                 date.toString(), Instant.now().toString(), candidates.domain(), difficulty,
-                ProblemType.MULTIPLE_CHOICE, candidates.model(), null, problems)
+                ProblemType.MULTIPLE_CHOICE, candidates.model(), candidates.documentSlug(), problems)
                 .withCode(candidates.topic(), parts);
     }
 
