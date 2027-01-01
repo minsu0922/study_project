@@ -396,6 +396,12 @@ public final class TopicQueue {
         return null;
     }
 
+    /** 이 id의 주제가 자바 코드 문제도 내는가(V70). 없거나 못 쓰는 줄이면 거짓 */
+    public boolean makesCodeProblems(long id) {
+        return file.topics().stream()
+                .anyMatch(e -> isUsable(e) && e.id() != null && e.id() == id && e.makesCodeProblems());
+    }
+
     /** 사용 기록을 합친 마지막 사용일. 안 쓴 줄이면 {@code null} */
     public String lastUsedAtOf(Picked picked) {
         if (picked == null || picked.index() < 0 || picked.index() >= file.topics().size()) {

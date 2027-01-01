@@ -63,13 +63,29 @@ public record TopicQueueFile(String note, List<Entry> topics) {
      * @param skipConcept      {@code true}면 개념편을 만들지 않는다(V68). 비우면 만든다
      * @param skipAdvanced     {@code true}면 심화편을 만들지 않고, 입문편 상자만 있으면 꺼낸다(V68)
      * @param beginnerCodeExamples 입문편 코드 예제 최대 개수(V69). 비우면 프롬프트 기본을 따른다
+     * @param codeProblems     {@code true}면 문서가 나온 다음 날 입문편을 근거로 자바 코드 문제도 낸다(V70)
      */
     @JsonIgnoreProperties(ignoreUnknown = true)
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Entry(Long id, String domain, String topic, String memo,
                         String lastUsedAt, Integer usedCount, String usageResetAt,
                         String beginnerTopicBox, String advancedTopicBox, String conceptTopicBox,
-                        Boolean skipConcept, Boolean skipAdvanced, Integer beginnerCodeExamples) {
+                        Boolean skipConcept, Boolean skipAdvanced, Integer beginnerCodeExamples,
+                        Boolean codeProblems) {
+
+        /** 자바 코드 문제 표시가 없는 줄 — V70 전의 호출부와 테스트가 쓴다 */
+        public Entry(Long id, String domain, String topic, String memo, String lastUsedAt, Integer usedCount,
+                     String usageResetAt, String beginnerTopicBox, String advancedTopicBox, String conceptTopicBox,
+                     Boolean skipConcept, Boolean skipAdvanced, Integer beginnerCodeExamples) {
+            this(id, domain, topic, memo, lastUsedAt, usedCount, usageResetAt, beginnerTopicBox, advancedTopicBox,
+                    conceptTopicBox, skipConcept, skipAdvanced, beginnerCodeExamples, null);
+        }
+
+        /** 문서가 나온 다음 날 자바 코드 문제도 내는 줄인가(V70) */
+        @JsonIgnore
+        public boolean makesCodeProblems() {
+            return Boolean.TRUE.equals(codeProblems);
+        }
 
         /** 코드 예제 개수를 정하지 않은 줄 — V69 전의 호출부와 테스트가 쓴다 */
         public Entry(Long id, String domain, String topic, String memo, String lastUsedAt, Integer usedCount,
@@ -141,7 +157,7 @@ public record TopicQueueFile(String note, List<Entry> topics) {
          */
         public Entry usedOn(String date) {
             return new Entry(id, domain, topic, memo, date, (usedCount == null ? 0 : usedCount) + 1, usageResetAt,
-                    beginnerTopicBox, advancedTopicBox, conceptTopicBox, skipConcept, skipAdvanced, beginnerCodeExamples);
+                    beginnerTopicBox, advancedTopicBox, conceptTopicBox, skipConcept, skipAdvanced, beginnerCodeExamples, codeProblems);
         }
 
         /** 사용 기록 파일의 기록을 합친 사본. 초기화한 날까지의 기록과 더 오래된 기록은 버린다 */
@@ -158,7 +174,7 @@ public record TopicQueueFile(String note, List<Entry> topics) {
             }
             int count = Math.max(usedCount == null ? 0 : usedCount, usage.usedCount() == null ? 1 : usage.usedCount());
             return new Entry(id, domain, topic, memo, date, count, usageResetAt, beginnerTopicBox, advancedTopicBox,
-                    conceptTopicBox, skipConcept, skipAdvanced, beginnerCodeExamples);
+                    conceptTopicBox, skipConcept, skipAdvanced, beginnerCodeExamples, codeProblems);
         }
     }
 }

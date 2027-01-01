@@ -46,7 +46,8 @@ public record TopicQueueItemResponse(
         LocalDateTime linkCheckedAt,
         boolean skipConcept,
         boolean skipAdvanced,
-        Integer beginnerCodeExamples
+        Integer beginnerCodeExamples,
+        boolean codeProblems
 ) {
 
     /**
@@ -62,6 +63,7 @@ public record TopicQueueItemResponse(
                 item.getBeginnerTopicBox(), item.getAdvancedTopicBox(), item.hasTopicBoxes(),
                 item.getConceptTopicBox(),
                 item.getShortName(), item.getLinkCheckedAt(),
-                item.isSkipConcept(), item.isSkipAdvanced(), item.getBeginnerCodeExamples());
+                item.isSkipConcept(), item.isSkipAdvanced(), item.getBeginnerCodeExamples(),
+                item.isCodeProblems());
     }
 }

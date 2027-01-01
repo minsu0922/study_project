@@ -17,6 +17,8 @@ public final class CodeProblemRule {
 
     /** 화면 한 장에 들어올 길이. 넘으면 문제가 아니라 과제가 된다. */
     static final int MAX_LINES = 30;
+    /** 스프링 코드는 import와 MockMvc 준비만 15줄 안팎이다. 프롬프트는 45줄을 시키고 여유를 둔다(SR #441) */
+    static final int MAX_SPRING_LINES = 50;
 
     /** 역슬래시와 u. 이 파일에 붙여 적으면 자바가 이 줄을 이스케이프로 읽으려다 컴파일이 깨진다. */
     private static final String UNICODE_ESCAPE = "\\" + "u";
@@ -74,8 +76,9 @@ public final class CodeProblemRule {
             return "Main 클래스와 main 메서드가 없다";
         }
         int lines = lineCount(code);
-        if (lines > MAX_LINES) {
-            return "코드가 %d줄이다(기준 %d줄)".formatted(lines, MAX_LINES);
+        int maxLines = CodeRunner.usesSpring(code) ? MAX_SPRING_LINES : MAX_LINES;
+        if (lines > maxLines) {
+            return "코드가 %d줄이다(기준 %d줄)".formatted(lines, maxLines);
         }
         // 금지어를 유니코드 이스케이프로 적으면 아래 검사를 지나친다. 자바는 소스의 그 표기를 먼저 풀어 읽는다
         if (code.contains(UNICODE_ESCAPE) || item.choices().stream().anyMatch(c -> c.text().contains(UNICODE_ESCAPE))) {
