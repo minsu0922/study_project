@@ -70,8 +70,28 @@ class ProblemReviewPipelineTest {
         return prompt -> {
             editorPrompts.add(prompt);
             return new EditBatch(List.of(new Edit(1, "B3: 「두 탭이 같은 서버에 붙는다.」 — 값이 없다", List.of("B3", "C2"), NEW,
-                    List.of(new RationaleFix(4, NEW_RATIONALE)), "", "")));
+                    List.of(new RationaleFix(4, NEW_RATIONALE)), "", "", null)));
         };
+    }
+
+    @Test
+    @DisplayName("고친 안이 붙은 독자 점검은 풀이가 낸 독자 점검을 대신하고, 질문은 제안으로만 남는다")
+    void readerNoteWithFixReplacesSolverNote() {
+        List<GeneratedProblemItem> problems = List.of(mc("두 탭의 연결을 가르는 값은?"));
+        Function<String, SolveBatch> solver = prompt -> new SolveBatch(List.of(
+                new Solve(1, "이유", Shown.showable(problems).get(0).correctNo(), 0, "", SUPPORT, "", "두 탭이 같은 PC인지 모른다")));
+        Function<String, EditBatch> editor = prompt -> {
+            editorPrompts.add(prompt);
+            return new EditBatch(List.of(new Edit(1, "", List.of(), "", List.of(), "", "",
+                    new ProblemEditor.ReaderFix("QUESTION", 0, "같은 PC의 두 탭이 연 연결을 가르는 값은?"))));
+        };
+
+        Reviewed r = new ProblemReviewPipeline(solver, editor).review(problems, SOURCE, null);
+
+        assertThat(editorPrompts).singleElement().asString().contains("독자 점검: 두 탭이 같은 PC인지 모른다");
+        assertThat(r.findings()).filteredOn(f -> f.type() == FindingType.READER_NOTE).singleElement()
+                .satisfies(f -> assertThat(f.suggestion().text()).isEqualTo("같은 PC의 두 탭이 연 연결을 가르는 값은?"));
+        assertThat(r.problems().get(0).question()).isEqualTo("두 탭의 연결을 가르는 값은?");
     }
 
     @Test
