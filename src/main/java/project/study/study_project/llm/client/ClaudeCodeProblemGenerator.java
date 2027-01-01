@@ -45,15 +45,16 @@ public class ClaudeCodeProblemGenerator {
      * @param avoidCodes 같은 주제로 전에 낸 코드. 주제가 되풀이되므로 겹치지 않게 보여 준다
      */
     public List<CodeProblem.Item> generate(String topic, Map<Difficulty, Integer> plan, List<String> avoidCodes) {
-        return generate(topic, plan, avoidCodes, null, null);
+        return generate(topic, plan, avoidCodes, null, null, null);
     }
 
     /**
      * 문서 기반 코드 문제(SR #441). {@code source}가 있으면 그 본문 안에서만 묻게 하고,
      * 스프링 분야면 MockMvc로 도는 스프링 코드를 쓰게 한다. 실행 장치가 스프링을 돌린다(SR #439).
+     * {@code advanced}(심화편)가 있으면 고급 문제는 거기서 낸다(SR #443).
      */
     public List<CodeProblem.Item> generate(String topic, Map<Difficulty, Integer> plan, List<String> avoidCodes,
-                                           SourceDocument source, DomainCode domain) {
+                                           SourceDocument source, SourceDocument advanced, DomainCode domain) {
         StructuredMessageCreateParams<CodeProblem.Batch> params = MessageCreateParams.builder()
                 .model(model)
                 .maxTokens(MAX_TOKENS)
@@ -61,7 +62,7 @@ public class ClaudeCodeProblemGenerator {
                 .thinking(ThinkingConfigAdaptive.builder().build())
                 .system(SYSTEM_PROMPT)
                 .outputConfig(CodeProblem.Batch.class)
-                .addUserMessage(buildPrompt(topic, plan, avoidCodes, source, domain))
+                .addUserMessage(buildPrompt(topic, plan, avoidCodes, source, advanced, domain))
                 .build();
         try {
             return java.util.Optional.ofNullable(ClaudeCalls.create("코드 문제 생성", params).value())
@@ -78,7 +79,7 @@ public class ClaudeCodeProblemGenerator {
 
     /** 요청 글. 테스트가 다른 패키지에서 부른다. */
     public static String buildPrompt(String topic, Map<Difficulty, Integer> plan, List<String> avoidCodes) {
-        return buildPrompt(topic, plan, avoidCodes, null, null);
+        return buildPrompt(topic, plan, avoidCodes, null, null, null);
     }
 
     /** 스프링 코드를 쓰게 할 분야. 실행 장치가 얹은 라이브러리가 스프링 MVC까지라 이 분야만 연다 */
@@ -87,13 +88,25 @@ public class ClaudeCodeProblemGenerator {
     }
 
     public static String buildPrompt(String topic, Map<Difficulty, Integer> plan, List<String> avoidCodes,
-                                     SourceDocument source, DomainCode domain) {
+                                     SourceDocument source, SourceDocument advanced, DomainCode domain) {
         String base = basePrompt(topic, plan, avoidCodes);
         if (source == null) {
             return base;
         }
-        return base + "\n" + DOCUMENT_GUIDE.strip() + "\n" + (springDomain(domain) ? "\n" + SPRING_GUIDE.strip() + "\n" : "")
-                + "\n[근거 문서] " + source.title() + "\n" + source.contentMd().strip() + "\n";
+        String editions = advanced == null
+                ? "- 근거 문서는 입문편 한 편이다. 고급도 입문편에서 내되, 실패하는 조건이나 순서가 꼬이는 경우를 묻는다."
+                : "- 초급·중급은 [근거 문서](입문편)에서만 낸다. 고급은 [심화편]의 '%s' 절에서 낸다."
+                        .formatted(ClaudeDocumentGenerator.FAILURE_MODE_SECTION.replace("## ", ""));
+        StringBuilder sb = new StringBuilder(base).append('\n').append(DOCUMENT_GUIDE.strip()).append('\n')
+                .append(editions).append('\n');
+        if (springDomain(domain)) {
+            sb.append('\n').append(SPRING_GUIDE.strip()).append('\n');
+        }
+        sb.append("\n[근거 문서] ").append(source.title()).append('\n').append(source.contentMd().strip()).append('\n');
+        if (advanced != null) {
+            sb.append("\n[심화편] ").append(advanced.title()).append('\n').append(advanced.contentMd().strip()).append('\n');
+        }
+        return sb.toString();
     }
 
     private static String basePrompt(String topic, Map<Difficulty, Integer> plan, List<String> avoidCodes) {

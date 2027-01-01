@@ -80,8 +80,12 @@ public final class CodeProblemCli {
         }
     }
 
-    /** 문서 기반 코드 문제의 재료(SR #441). 어제 나온 문서의 주제가 코드 문제 표시를 켰을 때만 있다 */
-    record DocumentSource(String topic, DomainCode domain, SourceDocument document) {
+    /**
+     * 문서 기반 코드 문제의 재료(SR #441). 어제 나온 문서의 주제가 코드 문제 표시를 켰을 때만 있다.
+     *
+     * @param advanced 심화편. 있으면 고급 1문제를 여기서 낸다(SR #443). 뺀 주제나 생성 실패면 {@code null}
+     */
+    record DocumentSource(String topic, DomainCode domain, SourceDocument document, SourceDocument advanced) {
     }
 
     /**
@@ -154,7 +158,8 @@ public final class CodeProblemCli {
         System.out.printf("코드 문제 생성 시작: 주제 \"%s\" (%s), 모델 %s, 전에 낸 코드 %d개%s%n", topic, domain, model, avoid.size(),
                 fromDocument == null ? "" : ", 근거 문서 " + fromDocument.document().slug());
         List<CodeProblem.Item> items = new ClaudeCodeProblemGenerator(model).generate(topic, plan(), avoid,
-                fromDocument == null ? null : fromDocument.document(), domain);
+                fromDocument == null ? null : fromDocument.document(),
+                fromDocument == null ? null : fromDocument.advanced(), domain);
         if (items == null || items.isEmpty()) {
             throw new IllegalStateException("모델이 코드 문제를 하나도 반환하지 않았습니다.");
         }
@@ -191,8 +196,12 @@ public final class CodeProblemCli {
                 return null;
             }
             TopicQueue.Picked topic = concepts.byId(parsed.topicId());
+            // 개념편은 싣지 않는다. 정의·비유 위주라 코드로 물을 동작이 없고, 같은 내용이 입문편 본론에 있다
+            GeneratedDocumentItem adv = parsed.advancedDocument();
+            SourceDocument advanced = adv == null || adv.contentMd() == null || adv.contentMd().isBlank()
+                    ? null : new SourceDocument(adv.slug(), adv.title(), adv.contentMd());
             return new DocumentSource(topic == null ? doc.title() : topic.topic(), parsed.domain(),
-                    new SourceDocument(doc.slug(), doc.title(), doc.contentMd()));
+                    new SourceDocument(doc.slug(), doc.title(), doc.contentMd()), advanced);
         } catch (Exception e) {
             System.out.println("어제 문서를 읽지 못해 문서 기반 코드 문제를 건너뜁니다: " + e.getMessage());
             return null;
