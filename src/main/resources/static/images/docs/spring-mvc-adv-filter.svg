@@ -18,9 +18,9 @@
 <text x="292" y="197" text-anchor="middle" font-size="10" font-weight="700" class="cf-mut" fill="#5a5975">경로 변수 2개</text>
 <path d="M364 160 L376 172" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M364 172 L376 160" class="cs-mut" fill="none" stroke="#5a5975" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="292" y="222" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">빈칸이 많아 밀린다</text>
+<text x="292" y="222" text-anchor="middle" font-size="9.5" font-weight="700" class="cf-mut" fill="#5a5975">경로 변수가 많아 밀린다</text>
 <path d="M108 207 L108 262" class="cs-sc" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#spring-mvc-adv-filter-asc)"/>
-<text x="116" y="238" text-anchor="start" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">③ 빈칸이 적은 줄</text>
+<text x="116" y="238" text-anchor="start" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">③ 경로 변수가 적은 줄</text>
 <rect x="64" y="267" width="272" height="42" rx="4" class="cf-ss cs-sc" fill="#eeedfb" stroke="#4f46e5" stroke-width="2"/>
 <text x="200" y="285" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">④ 핸들러 어댑터</text>
 <text x="200" y="298.2" text-anchor="middle" font-size="10" font-weight="700" class="cf-sc" fill="#4f46e5">여기서야 글자 &quot;3&quot;을 Long 3으로 바꾼다</text>
