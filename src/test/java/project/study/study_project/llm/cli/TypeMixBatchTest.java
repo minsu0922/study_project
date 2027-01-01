@@ -32,6 +32,10 @@ class TypeMixBatchTest {
             **"꺼 두면 0원이다."**
             """);
 
+    /** 중급이 평소 읽는 심화편 본문 — 실패 조건 절이 있어야 심화편으로 읽힌다 */
+    private static final SourceDocument ADVANCED_DOC = new SourceDocument("cloud-advanced", "클라우드",
+            DOC.contentMd() + "\n## 어떤 때 통하지 않는가\n\n예약 인스턴스는 꺼도 요금이 나간다.\n");
+
     private static GeneratedProblemItem choice(String question, String explanation) {
         return new GeneratedProblemItem(question, "", "", explanation,
                 List.of(new GeneratedChoice("정답", true, ""), new GeneratedChoice("오답1", false, "틀림"),
@@ -48,10 +52,21 @@ class TypeMixBatchTest {
     @DisplayName("지목 없는 초급·중급에 근거 문서가 있을 때만 섞는다")
     void mixOnlyForUnpinnedBeginnerWithSource() {
         assertThat(DraftGeneratorCli.mixFor(Difficulty.BEGINNER, false, DOC, 7).isMixed()).isTrue();
-        assertThat(DraftGeneratorCli.mixFor(Difficulty.INTERMEDIATE, false, DOC, 5).summary())
+        assertThat(DraftGeneratorCli.mixFor(Difficulty.INTERMEDIATE, false, ADVANCED_DOC, 5).summary())
                 .isEqualTo("객관식 4 · 순서 배열 1");
         assertThat(DraftGeneratorCli.mixFor(Difficulty.ADVANCED, false, DOC, 3)).isNull();
-        assertThat(DraftGeneratorCli.mixFor(Difficulty.INTERMEDIATE, true, DOC, 5)).isNull();
+        assertThat(DraftGeneratorCli.mixFor(Difficulty.INTERMEDIATE, true, ADVANCED_DOC, 5)).isNull();
+    }
+
+    @Test
+    @DisplayName("심화편 없이 입문편을 읽는 중급은 순서 문제를 섞지 않고 3문제로 줄인다(SR #435)")
+    void beginnerOnlyIntermediateIsSmallAndUnmixed() {
+        assertThat(DraftGeneratorCli.beginnerOnlyIntermediate(Difficulty.INTERMEDIATE, DOC)).isTrue();
+        assertThat(DraftGeneratorCli.beginnerOnlyIntermediate(Difficulty.INTERMEDIATE, ADVANCED_DOC)).isFalse();
+        assertThat(DraftGeneratorCli.beginnerOnlyIntermediate(Difficulty.BEGINNER, DOC)).isFalse();
+        assertThat(DraftGeneratorCli.mixFor(Difficulty.INTERMEDIATE, false, DOC, 5))
+                .as("번호 목록은 본론에만 있어 초급과 같은 목록을 묻게 된다").isNull();
+        assertThat(DraftGeneratorCli.BEGINNER_ONLY_INTERMEDIATE_COUNT).isEqualTo(3);
         assertThat(DraftGeneratorCli.mixFor(Difficulty.BEGINNER, true, DOC, 7)).isNull();
         assertThat(DraftGeneratorCli.mixFor(Difficulty.BEGINNER, false, null, 7)).isNull();
     }

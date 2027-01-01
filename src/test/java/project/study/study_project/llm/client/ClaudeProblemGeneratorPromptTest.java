@@ -38,6 +38,10 @@ class ClaudeProblemGeneratorPromptTest {
             "xss-and-csrf", "XSS와 CSRF — 브라우저를 믿으면 생기는 일",
             "# XSS와 CSRF\n\n## 왜 필요한가\n서버는 요청을 보낸 게 진짜 그 사용자인지 볼 수 없다.");
 
+    /** 중급이 평소 읽는 심화편 본문. 실패 조건 절이 있어야 심화편으로 읽힌다 */
+    private static final SourceDocument ADVANCED_DOC = new SourceDocument(
+            "xss-and-csrf-advanced", DOC.title(), DOC.contentMd() + "\n\n## 어떤 때 통하지 않는가\n토큰이 새면 막지 못한다.");
+
     @Test
     @DisplayName("근거 문서를 주면 본문 전문이 프롬프트에 실린다 — 안 실으면 모델은 평소대로 지어낸다")
     void includesSourceDocumentBody() {
@@ -52,7 +56,7 @@ class ClaudeProblemGeneratorPromptTest {
     @Test
     @DisplayName("'문서에 없는 것을 묻지 마라'와 '베껴 쓰지 마라'가 함께 실린다 — 한쪽만 있으면 반대쪽으로 망가진다")
     void constrainsToDocumentWithoutCopying() {
-        String prompt = prompt(Difficulty.INTERMEDIATE, DOC);
+        String prompt = prompt(Difficulty.INTERMEDIATE, ADVANCED_DOC);
 
         assertThat(prompt).as("범위를 닫지 않으면 학습자가 문서를 읽고도 못 푸는 문제가 나온다")
                 .contains("문서에 없는 사실을 끌어와 문제를 내지 마라");
@@ -68,7 +72,7 @@ class ClaudeProblemGeneratorPromptTest {
     @DisplayName("난이도마다 문서에서 캐낼 부분이 다르다 — 같으면 사흘 내내 비슷한 문제가 나온다")
     void picksDifferentPartOfDocumentPerDifficulty() {
         String beginner = prompt(Difficulty.BEGINNER, DOC);
-        String intermediate = prompt(Difficulty.INTERMEDIATE, DOC);
+        String intermediate = prompt(Difficulty.INTERMEDIATE, ADVANCED_DOC);
         String advanced = prompt(Difficulty.ADVANCED, DOC);
 
         assertThat(beginner).contains("정의·역할 부분");
@@ -105,7 +109,7 @@ class ClaudeProblemGeneratorPromptTest {
                 .contains("## 면접에서 이렇게 물어본다")
                 .as("옛 이름도 함께 지목해야 2026-09-16 이전 문서에서 <지목한 절이 없는> 상태가 안 된다")
                 .contains(ClaudeDocumentGenerator.LEGACY_FAILURE_MODE_SECTION);
-        assertThat(prompt(Difficulty.INTERMEDIATE, DOC))
+        assertThat(prompt(Difficulty.INTERMEDIATE, ADVANCED_DOC))
                 .as("중급 재료는 2026-09-14부터 심화편의 적용 절이다. 뒤의 둘은 심화편이 없는 "
                         + "옛 문서로 떨어질 때 쓰는 입문편 절이라 함께 지목한다")
                 .contains("## 실무에서 어디에 나타나는가")
@@ -113,6 +117,18 @@ class ClaudeProblemGeneratorPromptTest {
                 .contains("## 실무에서는 이렇게 쓴다")
                 .as("옛 이름도 함께 지목한다 — 고급과 같은 이유다")
                 .contains(ClaudeDocumentGenerator.LEGACY_REAL_WORLD_SECTION);
+    }
+
+    @Test
+    @DisplayName("심화편 없이 입문편을 읽는 중급은 입문편 두 자리만 지목하고 본론을 막는다(SR #435)")
+    void beginnerOnlyIntermediateFocus() {
+        String prompt = prompt(Difficulty.INTERMEDIATE, DOC);
+
+        assertThat(prompt).contains("입문편 한 편뿐이다")
+                .contains("### 왜 이렇게 설계됐는가").contains("## 실무에서는 이렇게 쓴다")
+                .contains("초급 문제가 쓰므로 묻지 마라")
+                .as("없는 심화편 절과 '가져온 부분'을 가리키면 모델이 아무 데나 캔다")
+                .doesNotContain("## 실무에서 어디에 나타나는가").doesNotContain("입문편에서 가져온 부분에 있다");
     }
 
     /**
@@ -217,7 +233,7 @@ class ClaudeProblemGeneratorPromptTest {
     @Test
     @DisplayName("근거 문서를 주면 원문 인용을 요구한다 — 인용이 없으면 '문서에서 냈는가'를 잴 수 없다")
     void requiresVerbatimQuoteWhenSourceDocumentGiven() {
-        String prompt = prompt(Difficulty.INTERMEDIATE, DOC);
+        String prompt = prompt(Difficulty.INTERMEDIATE, ADVANCED_DOC);
 
         assertThat(prompt).contains("[근거 인용]").contains("sourceQuote");
         assertThat(prompt).as("요약을 허용하면 문자열 대조가 성립하지 않아 검사가 통째로 무력해진다")
@@ -577,7 +593,7 @@ class ClaudeProblemGeneratorPromptTest {
         // 2026-09-17: 중급도 초급처럼 "이내"로 돌아왔다. 상황형이 빠지면서 지문에 하한을 걸
         // 이유가 사라졌다 — 비교·인과·판정·순서는 짧은 것이 정상이고, 하한을 걸면 짧아도 되는
         // 문제에 군더더기를 붙이게 된다(SITUATION_QUESTION_MIN 주석과 같은 판단).
-        assertThat(prompt(Difficulty.INTERMEDIATE, DOC))
+        assertThat(prompt(Difficulty.INTERMEDIATE, ADVANCED_DOC))
                 .as("중급 상한도 검증기 상수와 같은 숫자여야 한다 — 갈라지면 잘 쓴 지문이 매번 경고를 단다")
                 .contains("%d자 이내".formatted(ProblemItemRule.INTERMEDIATE_QUESTION_MAX));
     }
@@ -1244,7 +1260,7 @@ class ClaudeProblemGeneratorPromptTest {
                 .as("배분은 껐어도 문형 반복 금지는 살아 있어야 한다 — 형태가 같을수록 더 겹친다")
                 .contains("[같은 문제를 다섯 번 내지 마라]는 그대로 지켜라");
 
-        assertThat(prompt(Difficulty.INTERMEDIATE, DOC))
+        assertThat(prompt(Difficulty.INTERMEDIATE, ADVANCED_DOC))
                 .as("지목이 없으면 그 줄 자체가 없어야 한다 — 배치의 기본 동작을 건드리지 않는다")
                 .doesNotContain("묻는 형태:");
     }
