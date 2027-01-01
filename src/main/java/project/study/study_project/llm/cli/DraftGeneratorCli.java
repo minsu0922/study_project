@@ -17,6 +17,7 @@ import project.study.study_project.llm.client.ProblemReview;
 import project.study.study_project.llm.client.RejectionNote;
 import project.study.study_project.llm.client.SourceDocument;
 import project.study.study_project.llm.dto.GeneratedBatchFile;
+import project.study.study_project.llm.review.ProblemPolisher;
 import project.study.study_project.llm.review.ProblemReviewPipeline;
 import project.study.study_project.llm.support.DomainSettings;
 import project.study.study_project.llm.support.GenerationSchedule;
@@ -317,6 +318,12 @@ public final class DraftGeneratorCli {
         // 모델이 실제로 몇 개를 돌려줬는지가 로그에서 사라지고, 결함 줄의 번호(4번·5번)도
         // 원본과 어긋난다 — 프롬프트를 고칠 때 보는 것이 바로 그 두 가지다.
         List<GeneratedProblemItem> kept = YieldReporter.dropBlankQuestions(problems);
+
+        // ── 7-3. 교정 교열(SR #457) ───────────────────────────────
+        // 중급·고급 지문이 압축된 말로 읽기 어려웠다. 검수보다 앞에 둬야 고친 글도 풀이·편집이 다시 본다
+        if (ProblemPolisher.appliesTo(difficulty)) {
+            kept = new ProblemPolisher(model).polish(kept, type);
+        }
 
         // ── 8. 파일로 저장 ────────────────────────────────────────
         GeneratedBatchFile batch = new GeneratedBatchFile(
