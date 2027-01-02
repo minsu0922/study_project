@@ -37,7 +37,8 @@
     "questionKind" : "SITUATION",
     "skipReason" : ""
   }, {
-    "question" : "상황: 추상 클래스 BaseHandler가 생성자 끝에서 register()를 불러 핸들러를 등록한다. 자식 핸들러는 여러 팀이 계속 추가한다.\n증상: 일부 자식의 register()에서 설정 필드가 null로 보인다.\n조건: 자식의 register()는 모두 자기 필드에 담긴 설정 객체를 읽어야 한다.\n가장 적절한 대응은?",
+    "question" : "상황: 추상 클래스 BaseHandler와 자식 핸들러 하나는 자료와 같다. 자식 핸들러는 여러 팀이 계속 추가한다.\n증상: 일부 자식의 register()에서 설정 필드가 null로 보인다.\n조건: 자식의 register()는 모두 자기 필드에 담긴 설정 객체를 읽어야 한다.\n가장 적절한 대응은?",
+    "exhibit" : "public abstract class BaseHandler {\n    protected BaseHandler() {\n        register();\n    }\n\n    protected abstract void register();\n}\n\npublic class PaymentHandler extends BaseHandler {\n    private final PaymentConfig config = new PaymentConfig();\n\n    protected void register() {\n        HandlerRegistry.add(this, config);\n    }\n}",
     "answer" : "",
     "explanation" : "규칙: 부모 생성자는 자식 필드가 채워지기 전에 실행된다.\nnew PaymentHandler()를 부른다: 부모 생성자가 먼저 돈다.\n부모 생성자가 register()를 부른다: 자식 구현이 실행된다 → 설정 필드가 아직 null이다.\n부모 생성자가 끝난다: 이때 자식 필드에 설정이 채워진다 → 이미 늦었다.\n생성이 끝난 뒤 init()에서 부른다: 설정이 채워져 있다 → 모든 자식이 제대로 등록된다.\n그래서 register() 호출을 생성자 밖으로 뺀다.\n(심화편의 '어떤 때 통하지 않는가' 절을 다시 읽어 보라)",
     "choices" : [ {
