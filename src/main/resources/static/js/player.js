@@ -167,6 +167,7 @@ function startPlayer(mountEl, problems, opts = {}) {
              aria-valuenow="${state.idx + offset}" aria-valuemin="0" aria-valuemax="${total}"
           ><i style="width:${progressPct}%"></i></div>`}
         <div class="play-head">
+          <span class="meta play-no" title="문제 번호">#${Number(p.id)}</span>
           <span class="badge">${escapeHtml(domainLabel(p.domain))}</span>
           ${difficultyBadge(p.difficulty)}
           <span class="badge gray">${escapeHtml(typeLabel(p.type))}</span>
