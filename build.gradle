@@ -352,6 +352,26 @@ tasks.register('evalPrompt', JavaExec) {
     }
 }
 
+// 문서 생성 프롬프트 평가(SR #488) — 고정 주제로 한 편을 만들어 형식 검사·분량을 잰다. API 1회(입문편 실측 $0.64)
+//   .\gradlew.bat evalDocument -PevalArgs="--topic-id=1148 --edition=beginner --label=sr488-after"
+tasks.register('evalDocument', JavaExec) {
+    group = 'llm'
+    description = '고정 주제로 문서 한 편을 생성해 형식 검사·분량을 재고 eval/에 보고서를 남긴다'
+    mainClass = 'project.study.study_project.llm.cli.DocumentEvalCli'
+    classpath = sourceSets.main.runtimeClasspath
+
+    String documentEvalApiKey = project.findProperty('anthropicApiKey') ?: System.getenv('ANTHROPIC_API_KEY')
+    if (documentEvalApiKey) {
+        environment 'ANTHROPIC_API_KEY', documentEvalApiKey
+    }
+    if (project.hasProperty('evalArgs')) {
+        String raw = project.property('evalArgs').toString().trim()
+        if (!raw.isEmpty()) {
+            args raw.split(/\s+/)
+        }
+    }
+}
+
 // 문제 검수 적발률 측정(docs/22 §4) — 승인된 문제에 오류를 심어 검수기를 채점한다. 묶음 3개면 API 6회다.
 tasks.register('evalProblemReview', JavaExec) {
     group = 'llm'
