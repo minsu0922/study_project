@@ -10,8 +10,8 @@
   "documentSlug" : "mutex-and-semaphore-advanced",
   "problems" : [ {
     "type" : "MULTIPLE_CHOICE",
-    "question" : "상황: 포인트 적립 메서드가 락을 쥔 채 포인트를 더하고 알림 서비스를 부른다. 1초에 20건이 온다.\n증상: 알림 응답이 20ms에서 500ms로 느려지자, 11초 만에 요청 스레드 200개가 모두 차고 상품 조회까지 멈췄다.\n조건: 알림은 늦어도 꼭 보내야 하고, 포인트는 틀리면 안 된다.\n적립이 다시 막히지 않게 할 조치로 가장 적절한 것은?",
-    "exhibit" : "",
+    "question" : "상황: 포인트 적립 메서드는 자료와 같다. 1초에 20건이 온다.\n증상: 알림 응답이 20ms에서 500ms로 느려지자, 11초 만에 요청 스레드 200개가 모두 차고 상품 조회까지 멈췄다.\n조건: 알림은 늦어도 꼭 보내야 하고, 포인트는 틀리면 안 된다.\n적립이 다시 막히지 않게 할 조치로 가장 적절한 것은?",
+    "exhibit" : "public synchronized void earn(long memberId, int amount) {\n    pointRepository.add(memberId, amount);\n    notificationClient.send(memberId, amount);\n}",
     "answer" : "",
     "explanation" : "규칙: 락 하나가 1초에 들이는 수는 1초를 락을 쥔 시간으로 나눈 값이다.\n알림이 20ms다: 1초에 50건이 지나간다 → 20건이 와도 여유가 있다.\n알림이 500ms로 느려진다: 1초에 2건만 지나간다 → 매초 18건씩 쌓여 약 11초면 200개가 찬다.\n포인트만 락 안에서 더한다: 락을 쥐는 시간이 아주 짧다 → 줄이 생기지 않는다.\n알림은 락을 푼 뒤 보낸다: 그 요청만 500ms 늦고 다른 적립은 막지 않는다.\n그래서 느려질 수 있는 알림을 락 밖으로 옮긴다.\n(심화편의 '어떤 때 통하지 않는가' 절을 다시 읽어 보라)",
     "choices" : [ {

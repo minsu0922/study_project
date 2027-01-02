@@ -8,7 +8,8 @@
   "model" : "claude-opus-5",
   "documentSlug" : "why-constructor-injection-in-spring-advanced",
   "problems" : [ {
-    "question" : "상황: OrderService와 CouponService가 서로를 생성자로 받아 고리가 생겼다. 쿠폰 쪽은 주문 금액을 확인하려고 OrderService가 필요하다. 둘 다 @Transactional이 걸려 있다.\n증상: 인자에 @Lazy를 붙이니 기동은 되지만, 쿠폰을 쓰는 경로에서 롤백이 안 된 일이 두 건 나왔다.\n이 상황에서 가장 적절한 조치는?",
+    "question" : "상황: OrderService와 CouponService가 서로를 생성자로 받아 고리가 생겼다. 쿠폰 쪽은 주문 금액을 확인하려고 OrderService가 필요하다. 두 클래스의 선언은 자료와 같다.\n증상: 자료처럼 인자에 @Lazy를 붙이니 기동은 되지만, 쿠폰을 쓰는 경로에서 롤백이 안 된 일이 두 건 나왔다.\n이 상황에서 가장 적절한 조치는?",
+    "exhibit" : "@Service\n@Transactional\npublic class OrderService {\n    public OrderService(CouponService couponService) { ... }\n}\n\n@Service\n@Transactional\npublic class CouponService {\n    public CouponService(@Lazy OrderService orderService) { ... }\n}",
     "answer" : "",
     "explanation" : "규칙: 트랜잭션 프록시가 붙는 빈이 순환에 끼면 상대가 프록시 아닌 원본을 쥘 수 있다.\n@Lazy로 기동만 통과시킨다: 고리는 그대로 남아 있다.\n쿠폰 소멸 메서드를 부른다: 손에 쥔 것이 원본이면 트랜잭션 없이 실행된다.\n도중에 예외가 난다: 되돌릴 트랜잭션이 없다 → 일부 변경이 남는다.\n금액 계산을 제3의 빈으로 뗀다: 두 서비스가 서로를 요구하지 않는다 → 고리가 사라진다.\n그래서 함께 쓰는 계산을 제3의 빈으로 떼어 낸다.\n(심화편의 '어떤 때 통하지 않는가' 절에서 AOP가 붙은 빈이 순환에 끼는 경우와 순환을 미루는 수단들의 성질 표를 다시 읽어 보라)",
     "choices" : [ {
