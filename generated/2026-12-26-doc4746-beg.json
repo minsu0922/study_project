@@ -72,8 +72,8 @@
     "skipReason" : ""
   }, {
     "type" : "MULTIPLE_CHOICE",
-    "question" : "프로그램이 회원 객체를 끝없이 만들어 목록에 담고, 목록에서 하나도 빼지 않는다. 메서드 호출은 깊어지지 않는다. 계속 돌렸을 때 날 오류와 까닭은?",
-    "exhibit" : "",
+    "question" : "프로그램이 자료처럼 회원 객체를 끝없이 만들어 목록에 담고, 목록에서 하나도 빼지 않는다. 메서드 호출은 깊어지지 않는다. 계속 돌렸을 때 날 오류와 까닭은?",
+    "exhibit" : "private final List<Member> members = new ArrayList<>();\n\npublic void run() {\n    while (true) members.add(new Member());\n}",
     "answer" : "",
     "explanation" : "규칙: 오류 이름이 넘친 곳을 알려 준다.\n회원 객체를 하나 만든다: 힙에 상자가 하나 놓인다.\n목록에 담는다: 목록이 객체를 가리킨다 → JVM이 치우지 못한다.\n같은 일을 끝없이 되풀이한다: 상자만 늘고 빠지지 않는다 → 힙이 가득 찬다.\n새 객체를 하나 더 만든다: 놓을 자리가 없다 → OutOfMemoryError가 난다.\n그래서 힙이 가득 차서 나는 OutOfMemoryError다.\n(개념편의 '개념 정의' 절을 다시 읽어 보라)",
     "choices" : [ {

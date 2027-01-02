@@ -176,7 +176,8 @@
     "title" : "필드 주입이 값을 꽂을 때 쓰는 자바 기능",
     "questionKind" : "JUDGMENT"
   }, {
-    "question" : "OrderService가 필드 타입을 OrderRepository로 선언하면 어느 구현이 들어와도 save를 부르는 코드는 그대로다. 이 OrderRepository 같은 선언을 가리키는 용어와 그 뜻은?",
+    "question" : "자료처럼 OrderService가 필드 타입을 OrderRepository로 선언하면 어느 구현이 들어와도 save를 부르는 코드는 그대로다. 이 OrderRepository 같은 선언을 가리키는 용어와 그 뜻은?",
+    "exhibit" : "public class OrderService {\n    private final OrderRepository repository;\n\n    public void place(Order order) { repository.save(order); }\n}",
     "answer" : "",
     "explanation" : "규칙: 인터페이스는 메서드의 이름과 인자, 반환 타입만 적고 실제 코드는 비워 둔 선언이다.\nOrderService가 repository.save(order)를 부른다.\nOrderRepository 인터페이스: void save(Order order);라는 선언만 있다. 어디에 어떻게 저장하는지는 말하지 않는다.\nMySqlOrderRepository가 들어온다: save가 MySQL에 쓴다.\n테스트에서 MemoryOrderRepository가 들어온다: save가 메모리 목록에 넣는다.\n두 경우 모두 OrderService의 repository.save(order) 한 줄은 바뀌지 않는다.\n그래서 OrderRepository 같은 선언을 가리키는 말은 인터페이스다.\n(입문편의 '바탕이 되는 개념' 절을 다시 읽어 보라)",
     "choices" : [ {
