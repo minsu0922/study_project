@@ -71,10 +71,13 @@ try {
 
         <!-- 필터 줄은 모든 목록이 같은 모양이다(api.js wireFilterBar). 분야·난이도는 옆 기둥과 같은 값을 가리키고
              (syncFilterSelects), 필터 지우기는 둘 다 함께 푼다 -->
+        <!-- 검색 줄과 상태 칩을 한 판으로 묶는다. 둘 다 "목록을 좁히는 손잡이"라 떨어져 있으면 따로 노는 것처럼 보인다 -->
+        <div class="pl-controls">
         <div class="filters" role="search">
           <div class="field field-search"><label for="q">검색 <span class="meta">(제목·지문)</span></label>
+            <span class="pl-search"><svg class="pl-search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input type="search" id="q" maxlength="50" placeholder="예: TIME_WAIT"
-                   autocomplete="off" enterkeyhint="search"></div>
+                   autocomplete="off" enterkeyhint="search"></span></div>
           <div class="field"><label for="fDomain">분야</label><select id="fDomain"></select></div>
           <div class="field"><label for="fLevel">난이도</label><select id="fLevel"></select></div>
           <div class="field"><label for="fType">유형</label><select id="fType"></select></div>
@@ -83,9 +86,11 @@ try {
         </div>
 
         <div class="pl-chips" id="chips" role="radiogroup" aria-label="풀이 상태"></div>
+        </div>
 
         <div class="pl-head" aria-hidden="true">
           <span class="pl-state"></span>
+          <span class="pl-no">번호</span>
           <span class="pl-title">제목</span>
           <span class="pl-type">유형</span>
           <span class="pl-lv">난이도</span>
@@ -558,7 +563,8 @@ function renderList(rows, data) {
     return `
     <a class="pl-row" href="/quiz.html?problemId=${p.id}" data-lv="${p.difficulty}">
       <span class="pl-state">${stateIcon(p.state)}</span>
-      <span class="pl-title"><span class="meta pl-no" title="문제 번호">#${Number(p.id)}</span>${stationTag(p, stationById, stationBySlug)}${p.title
+      <span class="pl-no" title="문제 번호">${Number(p.id)}</span>
+      <span class="pl-title">${stationTag(p, stationById, stationBySlug)}${p.title
         ? escapeHtml(p.title)
         : `<span style="color:var(--muted)">(제목 없음 — 관리 화면에서 채울 수 있어요)</span>`}<span
           class="pl-comments" data-comments-of="${p.id}"></span></span>
@@ -566,7 +572,7 @@ function renderList(rows, data) {
       <span class="pl-lv"><span class="pl-badge" data-lv="${p.difficulty}">${lvLabel}</span></span>
       <span class="pl-when">${whenLabel(p.lastAttemptedAt)}</span>
       ${p.reviewDue ? `<span class="pl-due">복습</span>` : ""}
-      <span class="pl-meta-line">${lvLabel} · ${escapeHtml(typeLabel(p.type))}${anon ? "" : ` · ${whenLabel(p.lastAttemptedAt)}`}</span>
+      <span class="pl-meta-line">#${Number(p.id)} · ${lvLabel} · ${escapeHtml(typeLabel(p.type))}${anon ? "" : ` · ${whenLabel(p.lastAttemptedAt)}`}</span>
     </a>`;
   }).join("");
 
