@@ -119,17 +119,24 @@ class CourseProgressIntegrationTest {
         linked.linkTopic(topic.getId());
         Problem loose = problem(null);
         loose.attachCode("class Main { public static void main(String[] a) { System.out.println(2); } }", "java");
+        Problem fromDoc = problem(doc().getSlug());
+        fromDoc.attachCode("class Main { public static void main(String[] a) { System.out.println(3); } }", "java");
         problemRepository.flush();
         User me = fixtures.user(Role.USER);
         submit(me, linked, "O");
+        submit(me, fromDoc, "O");
 
         Course course = catalog.find(PathKey.code("java")).orElseThrow();
+        assertThat(course.title()).isEqualTo("코드 연습");
         Course.Step step = course.steps().stream().filter(s -> topic.getId().equals(s.topicId())).findFirst().orElseThrow();
         assertThat(step.title()).isEqualTo("코스 테스트 코드 주제");
         assertThat(course.steps().get(course.steps().size() - 1).topicId()).as("주제 없는 문제 단계가 끝").isNull();
         CourseProgress progress = progressService.progressOf(me.getId(), course);
         assertThat(progress.steps().get(step.seq() - 1).total()).isEqualTo(1);
         assertThat(progress.steps().get(step.seq() - 1).solved()).isEqualTo(1);
+        CourseProgress.StepProgress last = progress.steps().get(progress.steps().size() - 1);
+        assertThat(last.total()).as("문서에서 낸 코드 문제는 분야 코스 몫이라 빠진다").isEqualTo(1);
+        assertThat(last.solved()).isZero();
     }
 
     @Test
