@@ -69,12 +69,15 @@ try {
         <div id="docFilter" hidden></div>
         <div id="stationCard" hidden></div>
 
-        <!-- 필터 줄은 모든 목록이 같은 모양이다(api.js wireFilterBar). 분야·난이도는 옆 기둥에서 고르고,
-             필터 지우기는 그것까지 함께 푼다 -->
+        <!-- 필터 줄은 모든 목록이 같은 모양이다(api.js wireFilterBar). 분야·난이도는 옆 기둥과 같은 값을 가리키고
+             (syncFilterSelects), 필터 지우기는 둘 다 함께 푼다 -->
         <div class="filters" role="search">
           <div class="field field-search"><label for="q">검색 <span class="meta">(제목·지문)</span></label>
             <input type="search" id="q" maxlength="50" placeholder="예: TIME_WAIT"
                    autocomplete="off" enterkeyhint="search"></div>
+          <div class="field"><label for="fDomain">분야</label><select id="fDomain"></select></div>
+          <div class="field"><label for="fLevel">난이도</label><select id="fLevel"></select></div>
+          <div class="field"><label for="fType">유형</label><select id="fType"></select></div>
           <div class="field field-reset"><label>&nbsp;</label>
             <button type="button" id="filterResetBtn" class="btn-outline">필터 지우기</button></div>
         </div>
@@ -143,6 +146,7 @@ let selectedStation = null;
 const stationBySlug = new Map();
 const stationById = new Map();
 let selectedLevels = new Set();
+let selectedType = "";
 let selectedState = "";
 let page = 0;
 let summary = null;
@@ -410,6 +414,31 @@ function initFilters() {
   /* 검색은 치기를 멈추면 찾는다. Enter는 기다리지 않고 바로 찾는다(api.js wireSearchInput).
    * 예전에는 제출할 때만 찾았는데, 모든 목록의 필터 줄을 한 모양으로 맞추며 바꿨다(2026-10-17).
    * 결과가 칸 바로 아래에서 바뀌어 언제 찾았는지가 보인다. */
+  // 검색 줄의 고르기 칸. 분야·난이도는 옆 기둥과 같은 변수를 바꾸고, 그리기는 loadList의 syncFilterSelects가 맞춘다
+  fillSelect(document.getElementById("fLevel"), LEVELS, "전체");
+  fillSelect(document.getElementById("fType"), TYPES, "전체");
+  domainsReady.then(() => { fillDomainSelect(document.getElementById("fDomain"), "전체"); syncFilterSelects(); });
+  document.getElementById("fDomain").addEventListener("change", e => {
+    selectedDomain = e.target.value || null;
+    selectedLine = selectedDomain;
+    selectedStation = null;
+    page = 0;
+    renderDomains();
+    loadList();
+  });
+  document.getElementById("fLevel").addEventListener("change", e => {
+    selectedLevels = new Set(e.target.value ? [e.target.value] : []);
+    document.querySelectorAll("#levels .pl-level").forEach(b =>
+      b.setAttribute("aria-pressed", String(selectedLevels.has(b.dataset.lv))));
+    page = 0;
+    loadList();
+  });
+  document.getElementById("fType").addEventListener("change", e => {
+    selectedType = e.target.value;
+    page = 0;
+    loadList();
+  });
+
   wireFilterBar({
     search: "q", reset: "filterResetBtn",
     onReset: clearFilters,
@@ -421,7 +450,14 @@ function initFilters() {
   });
   keyword = document.getElementById("q").value.trim();
   showResetWhenActive("filterResetBtn", () => document.getElementById("q").value.trim() !== ""
-    || Boolean(selectedLine || selectedDomain || selectedState) || selectedLevels.size > 0);
+    || Boolean(selectedLine || selectedDomain || selectedState || selectedType) || selectedLevels.size > 0);
+}
+
+/** 검색 줄 고르기 칸을 지금 조건에 맞춘다. 난이도를 둘 이상 고르면 칸 하나로는 못 적어 "전체"로 둔다 */
+function syncFilterSelects() {
+  document.getElementById("fDomain").value = selectedDomain || "";
+  document.getElementById("fLevel").value = levelParam() || "";
+  document.getElementById("fType").value = selectedType;
 }
 
 /* ═══════════ 목록 ═══════════ */
@@ -474,10 +510,12 @@ function syncQuickStart() {
 
 async function loadList() {
   syncQuickStart();
+  syncFilterSelects();
   const params = new URLSearchParams({ page: String(page), size: String(PAGE_SIZE) });
   if (selectedDomain) params.set("domain", selectedDomain);
   const lv = levelParam();
   if (lv) params.set("difficulty", lv);
+  if (selectedType) params.set("type", selectedType);
   if (selectedState === "DUE") params.set("reviewDue", "true");
   else if (selectedState) params.set("state", selectedState);
   if (keyword) params.set("keyword", keyword);
@@ -520,7 +558,7 @@ function renderList(rows, data) {
     return `
     <a class="pl-row" href="/quiz.html?problemId=${p.id}" data-lv="${p.difficulty}">
       <span class="pl-state">${stateIcon(p.state)}</span>
-      <span class="pl-title">${stationTag(p, stationById, stationBySlug)}${p.title
+      <span class="pl-title"><span class="meta pl-no" title="문제 번호">#${Number(p.id)}</span>${stationTag(p, stationById, stationBySlug)}${p.title
         ? escapeHtml(p.title)
         : `<span style="color:var(--muted)">(제목 없음 — 관리 화면에서 채울 수 있어요)</span>`}<span
           class="pl-comments" data-comments-of="${p.id}"></span></span>
@@ -622,7 +660,7 @@ function emptyStateHtml() {
         맞힐수록 다음 차례가 점점 멀어져요.</div>` : ""}
       <div class="act"><a class="btn" href="/quiz.html?start=1">새 문제 풀기</a></div></div>`;
   }
-  if (selectedDomain || selectedLevels.size > 0 || selectedState) {
+  if (selectedDomain || selectedLevels.size > 0 || selectedState || selectedType) {
     return `<div class="pl-empty">조건에 맞는 문제가 없어요
       <div class="act"><button class="btn-outline" id="resetBtn">필터 초기화</button></div></div>`;
   }
@@ -635,8 +673,9 @@ function clearFilters() {
   selectedLine = null;
   selectedStation = null;
   selectedLevels.clear();
+  selectedType = "";
   selectedState = "";
-  keyword = "";                                  // 검색어도 함께 지운다
+  keyword = "";                                // 검색어도 함께 지운다
   document.getElementById("q").value = "";       // 칸에 남아 있으면 지워진 줄 모른다
   page = 0;
   document.querySelectorAll("#levels .pl-level").forEach(b => b.setAttribute("aria-pressed", "false"));

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import project.study.study_project.global.common.Difficulty;
+import project.study.study_project.global.common.ProblemType;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.global.response.ApiResponse;
 import project.study.study_project.global.response.PageResponse;
@@ -54,6 +55,7 @@ public class ProblemListController {
             @AuthenticationPrincipal Long userId,
             @RequestParam(required = false) DomainCode domain,
             @RequestParam(required = false) Difficulty difficulty,
+            @RequestParam(required = false) ProblemType type,
             @RequestParam(required = false) ProblemListItem.SolveState state,
             @RequestParam(required = false, defaultValue = "false") boolean reviewDue,
             // 지문·제목에서 찾을 말. 비어 있으면 안 거른다(서비스의 blankToNull)
@@ -67,7 +69,7 @@ public class ProblemListController {
             @PageableDefault(size = 20) Pageable pageable
     ) {
         return ApiResponse.ok(problemListService.getList(
-                userId, domain, difficulty, state, reviewDue, keyword, documentSlug, station, codeLine, pageable));
+                userId, domain, difficulty, type, state, reviewDue, keyword, documentSlug, station, codeLine, pageable));
     }
 
     /** 통계 카드 + 분야별 진척. 화면을 열 때 한 번 부른다(필터를 바꿔도 다시 부르지 않는다). */

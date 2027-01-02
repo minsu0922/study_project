@@ -5,6 +5,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import project.study.study_project.global.common.Difficulty;
+import project.study.study_project.global.common.ProblemType;
 import project.study.study_project.global.common.DomainCode;
 import project.study.study_project.domainsetting.support.DomainCatalog;
 import project.study.study_project.global.common.SearchKeyword;
@@ -70,9 +71,19 @@ public class ProblemListService {
                                                  ProblemListItem.SolveState state, boolean onlyDue,
                                                  String keyword, String documentSlug, Long station,
                                                  boolean codeLine, Pageable pageable) {
+        return getList(userId, domain, difficulty, null, state, onlyDue, keyword, documentSlug, station, codeLine,
+                pageable);
+    }
+
+    /** @param type {@code null}이면 유형을 가리지 않는다 */
+    @Transactional(readOnly = true)
+    public PageResponse<ProblemListItem> getList(Long userId, DomainCode domain, Difficulty difficulty,
+                                                 ProblemType type, ProblemListItem.SolveState state,
+                                                 boolean onlyDue, String keyword, String documentSlug,
+                                                 Long station, boolean codeLine, Pageable pageable) {
         LocalDateTime now = LocalDateTime.now();
         return PageResponse.from(problemRepository
-                .findListForUser(userId, domain, difficulty,
+                .findListForUser(userId, domain, difficulty, type,
                         SearchKeyword.likePattern(keyword), Texts.trimToNull(documentSlug), station, codeLine,
                         state == null ? null : state.name(), onlyDue, now, pageable)
                 .map(row -> new ProblemListItem(

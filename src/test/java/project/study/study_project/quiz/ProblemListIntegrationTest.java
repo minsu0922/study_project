@@ -256,7 +256,23 @@ class ProblemListIntegrationTest {
                 });
     }
 
+    @Test
+    @DisplayName("유형 필터는 그 유형 문제만 준다 — 비우면 유형을 가리지 않는다")
+    void typeFilter() {
+        String title = "유형 필터 " + UUID.randomUUID();
+        newOx(title);
+
+        assertThat(countByType(ProblemType.OX, title)).isEqualTo(1);
+        assertThat(countByType(ProblemType.MULTIPLE_CHOICE, title)).isZero();
+        assertThat(countByType(null, title)).isEqualTo(1);
+    }
+
     /* ── 도우미 ──────────────────────────────────────────────── */
+
+    private long countByType(ProblemType type, String keyword) {
+        return problemListService.getList(userId, null, null, type, null, false, keyword, null, null, false,
+                PageRequest.of(0, 50)).totalElements();
+    }
 
     /** 정답이 "O"인 OX 문제 하나. 지문을 매번 다르게 해 중복 제약에 걸리지 않게 한다. */
     private Long newOx(String title) {

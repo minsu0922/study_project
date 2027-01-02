@@ -3667,6 +3667,9 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .pl-row:hover { background: var(--fill); }
 .pl-state { width: 18px; flex: none; display: flex; align-items: center; font-size: var(--fs-3); }
 .pl-title { flex: 1; min-width: 0; font-size: var(--fs-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 문제 번호. 문의·토론에서 번호로 부를 수 있게 작게 둔다 */
+.pl-no, .play-no { font-size: var(--fs-1); font-variant-numeric: tabular-nums; }
+.pl-no { margin-right: 6px; }
 .pl-type { width: 56px; flex: none; font-size: var(--fs-1); color: var(--text-2); }
 .pl-lv   { width: 46px; flex: none; }
 .pl-when { width: 74px; flex: none; font-size: var(--fs-1); color: var(--text-2); text-align: right; }

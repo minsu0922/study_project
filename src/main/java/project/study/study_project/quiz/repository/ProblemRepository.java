@@ -331,6 +331,7 @@ public interface ProblemRepository extends JpaRepository<Problem, Long> {
             where p.hidden = false
               and (:domain is null or p.domain = :domain)
               and (:difficulty is null or p.difficulty = :difficulty)
+              and (:type is null or p.type = :type)
               and (:state is null
                    or (:state = 'CORRECT'
                        and exists (select 1 from Submission s
@@ -396,6 +397,7 @@ public interface ProblemRepository extends JpaRepository<Problem, Long> {
             @Param("userId") Long userId,
             @Param("domain") DomainCode domain,
             @Param("difficulty") Difficulty difficulty,
+            @Param("type") ProblemType type,
             @Param("keyword") String keyword,
             @Param("documentSlug") String documentSlug,
             @Param("station") Long station,
