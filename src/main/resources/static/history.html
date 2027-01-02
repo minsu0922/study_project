@@ -85,7 +85,7 @@ async function init() {
       } else list.innerHTML = data.content.map(s => `
           <a class="list-row split" href="/quiz.html?problemId=${s.problemId}">
             <span class="list-row-main">
-              <span class="list-row-title">${escapeHtml(short(s.title))}</span>
+              <span class="list-row-title">${problemNoHtml(s.problemId)}${escapeHtml(short(s.title))}</span>
               <span class="meta"><span class="list-row-domain">${escapeHtml(domainLabel(s.domain))}</span>${
                 difficultyBadge(s.difficulty)}푼 날 ${shortDay(s.submittedAt)}</span>
             </span>

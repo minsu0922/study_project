@@ -176,7 +176,7 @@ async function loadSideRooms() {
     const data = await api("/api/quiz/rooms?size=5");
     box.innerHTML = data.rooms.length
       ? data.rooms.map(r => `<a class="pl-room" href="/discussion.html?problemId=${r.problemId}">
-          <span class="name">${escapeHtml(r.problemTitle)}</span>
+          <span class="name">${problemNoHtml(r.problemId)}${escapeHtml(r.problemTitle)}</span>
           <span class="meta">${escapeHtml(domainLabel(r.domain))} · 글 ${r.postCount}</span></a>`).join("")
       : `<span class="meta">아직 열린 방이 없어요</span>`;
   } catch (e) {
@@ -207,7 +207,7 @@ function postRow(p) {
       p.likeCount ? ` <span class="list-row-count">${icon("thumb")} ${p.likeCount}</span>` : ""}</a>
     <span class="meta">
       <span class="list-row-domain">${escapeHtml(domainLabel(p.domain))}</span>
-      <a class="list-row-sub" href="/discussion.html?problemId=${p.problemId}">${escapeHtml(p.problemTitle)}</a>
+      <a class="list-row-sub" href="/discussion.html?problemId=${p.problemId}">${problemNoHtml(p.problemId)}${escapeHtml(p.problemTitle)}</a>
       · ${escapeHtml(p.nickname || "탈퇴한 사용자")} · ${shortDay(p.createdAt)}
     </span>
   </div>`;
@@ -226,7 +226,7 @@ function myCommentRow(c) {
 /* 토론방 한 줄. 줄 전체가 그 방으로 가는 링크다. */
 function roomRow(r) {
   return `<a class="list-row" href="/discussion.html?problemId=${r.problemId}">
-    <span class="list-row-title">${escapeHtml(r.problemTitle)}</span>
+    <span class="list-row-title">${problemNoHtml(r.problemId)}${escapeHtml(r.problemTitle)}</span>
     <span class="meta">
       <span class="list-row-domain">${escapeHtml(domainLabel(r.domain))}</span>
       글 ${r.postCount}개 · 최근 글 ${shortDay(r.lastPostAt)}

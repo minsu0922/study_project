@@ -76,7 +76,7 @@ async function init() {
     return `
       <div class="list-row split">
         <span class="list-row-main">
-          <a class="list-row-title" href="${href}">${escapeHtml(short(b.title))}</a>
+          <a class="list-row-title" href="${href}">${b.type === "PROBLEM" ? problemNoHtml(b.targetId) : ""}${escapeHtml(short(b.title))}</a>
           <span class="meta"><span class="list-row-domain">${escapeHtml(domainLabel(b.domain))}</span>${
             b.difficulty ? difficultyBadge(b.difficulty) : ""}담은 날 ${shortDay(b.createdAt)}</span>
         </span>
