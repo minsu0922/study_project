@@ -3642,16 +3642,36 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .pl-room .meta { font-size: var(--fs-1); }
 
 /* ── 상태 필터 칩 ─────────────────────────────────────────────── */
-.pl-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+/* 목록을 좁히는 판: 검색 줄 위, 상태 칩 아래. 칩은 하나만 고르는 것이라 낱개 알약 대신 한 줄짜리 전환 막대로 그린다 */
+.pl-controls {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 14px 16px 12px; margin-bottom: 14px;
+}
+.pl-controls .filters { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.pl-search { position: relative; display: block; }
+.pl-search-ico {
+  position: absolute; left: 11px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%);
+  fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; pointer-events: none;
+}
+.pl-search input { padding-left: 36px; }
+.pl-search:focus-within .pl-search-ico { stroke: var(--primary); }
+
+.pl-chips {
+  display: inline-flex; gap: 2px; padding: 3px; margin: 0;
+  background: var(--fill); border-radius: var(--radius-lg);
+}
 .pl-chip {
-  border: 1px solid var(--control-border); background: var(--card);
-  border-radius: 20px; padding: 6px 12px;
+  border: 0; background: transparent; border-radius: 9px; padding: 7px 16px;
   font: inherit; font-size: var(--fs-1); cursor: pointer; color: var(--text-2);
+  transition: background-color .15s, color .15s;
 }
-.pl-chip:hover { border-color: var(--text-2); }
+.pl-chip:hover { color: var(--text); }
 .pl-chip[aria-checked="true"] {
-  background: var(--primary); border-color: var(--primary); color: var(--on-primary);
+  background: var(--primary); color: var(--on-primary); font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .25);
 }
+.pl-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .pl-chip { transition: none; } }
 
 /* ── 목록 ─────────────────────────────────────────────────────── */
 .pl-head, .pl-row {
@@ -3667,9 +3687,15 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
 .pl-row:hover { background: var(--fill); }
 .pl-state { width: 18px; flex: none; display: flex; align-items: center; font-size: var(--fs-3); }
 .pl-title { flex: 1; min-width: 0; font-size: var(--fs-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* 문제 번호. 문의·토론에서 번호로 부를 수 있게 작게 둔다 */
-.pl-no, .play-no { font-size: var(--fs-1); font-variant-numeric: tabular-nums; }
-.pl-no { margin-right: 6px; }
+/* 문제 번호. 문의·토론에서 번호로 부를 수 있게 둔다. 목록에서는 제목 앞 자기 칸(자릿수가 맞게 고정폭·오른쪽 맞춤),
+   복습 화면처럼 제목 줄 안에 들어갈 때는 제목과 한 칸 띄운다 */
+.pl-no, .play-no { font-size: var(--fs-1); font-variant-numeric: tabular-nums; color: var(--muted); }
+.pl-no { margin-right: 10px; }
+.pl-head .pl-no, .pl-row .pl-no {
+  width: 52px; flex: none; margin-right: 4px; text-align: right;
+  padding-right: 12px; border-right: 1px solid var(--border);
+}
+.pl-head .pl-no { border-right-color: transparent; }
 .pl-type { width: 56px; flex: none; font-size: var(--fs-1); color: var(--text-2); }
 .pl-lv   { width: 46px; flex: none; }
 .pl-when { width: 74px; flex: none; font-size: var(--fs-1); color: var(--text-2); text-align: right; }
@@ -3771,7 +3797,9 @@ a.user-line:hover .user-line-text { text-decoration: underline; }
     flex: 1 1 100%; order: 2; margin-top: 3px;
     font-size: var(--fs-1); color: var(--text-2);
   }
-  .pl-lv, .pl-type, .pl-when { display: none; }   /* 2줄 메타가 대신한다 */
+  .pl-lv, .pl-type, .pl-when, .pl-row .pl-no { display: none; }   /* 2줄 메타가 대신한다(번호도 메타 맨 앞에) */
+  .pl-chips { display: flex; max-width: 100%; }
+  .pl-controls { padding: 12px; }
   /* 상태 아이콘은 우측 끝 고정 */
   .pl-state { position: absolute; right: 12px; top: 12px; }
 }
