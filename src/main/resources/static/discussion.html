@@ -85,7 +85,7 @@ async function loadProblem() {
   const p = data.problems[0];
   // 공개 응답에는 문제 제목이 없고 지문만 있다. 지문이 곧 "무엇을 두고 하는 이야기인지"다.
   card.innerHTML = `
-    <div class="meta">이 문제의 토론방이에요</div>
+    <div class="meta">${problemNoHtml(problemId)}이 문제의 토론방이에요</div>
     <div class="room-problem-title">${escapeHtml(p.question)}</div>
     <a class="btn-outline btn-sm btn" href="/quiz.html?problemId=${encodeURIComponent(problemId)}">문제 보기</a>`;
   card.hidden = false;

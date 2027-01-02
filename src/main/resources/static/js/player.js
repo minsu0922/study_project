@@ -905,6 +905,7 @@ function startPlayer(mountEl, problems, opts = {}) {
         <h2>틀린 문제 복기 (${state.misses.length}개)</h2>
         ${state.misses.map(m => `
           <div class="card">
+            <div>${problemNoHtml(m.pid)}</div>
             ${wrongCardHtml(m, { foldExplanation: true })}
             <!-- 틀린 문제를 다시 읽는 이 자리가 "왜 이게 답이지"를 묻고 싶어지는 때다. -->
             <div>${roomLink(m.pid)}</div>
@@ -931,7 +932,7 @@ function startPlayer(mountEl, problems, opts = {}) {
           `<li><span>${escapeHtml(domainLabel(dm))}</span><b>${ok} / ${n}</b></li>`).join("")}</ul>
         ${state.unanswered.length ? `<p class="meta">답하지 않은 문제 ${state.unanswered.length}개는 오답으로 셌어요.
           눌러서 다시 풀어 보세요.</p><ul>${state.unanswered.map(p =>
-          `<li><a href="/quiz.html?problemId=${pidOf(p)}">${escapeHtml(shortQuestion(p.question))}</a></li>`).join("")}</ul>` : ""}
+          `<li><a href="/quiz.html?problemId=${pidOf(p)}">${problemNoHtml(pidOf(p))}${escapeHtml(shortQuestion(p.question))}</a></li>`).join("")}</ul>` : ""}
       </div>`;
 
     const retryHtml = opts.retry === false ? ""

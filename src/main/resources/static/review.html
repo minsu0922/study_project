@@ -293,7 +293,7 @@ function rowHtml(r, w) {
     <details class="list-row wa-item${ready ? " ready" : ""}">
       <summary>
         <!-- 제목이 있으면 제목. 옛 문제는 제목이 없어 지문으로 대신한다(docs/18) -->
-        <span class="list-row-title wa-title"><span class="meta pl-no" title="문제 번호">#${Number(r.problemId)}</span>${stationTag(r, stationById, stationBySlug)}${escapeHtml(r.title || r.question)}</span>
+        <span class="list-row-title wa-title">${problemNoHtml(r.problemId)}${stationTag(r, stationById, stationBySlug)}${escapeHtml(r.title || r.question)}</span>
         <span class="meta"><span class="list-row-domain">${escapeHtml(r.domainLabel)}</span>${
           w ? difficultyBadge(w.difficulty) : ""}${stageBadge}<span class="rv-when">${text}</span></span>
       </summary>

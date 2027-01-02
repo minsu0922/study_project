@@ -325,6 +325,11 @@ function postCategoryChip(category, label) {
 function domainLabel(v) { const f = DOMAINS.find(d => d[0] === v); return f ? f[1] : v; }
 function difficultyLabel(v) { const f = DIFFICULTIES.find(d => d[0] === v); return f ? f[1] : v; }
 function typeLabel(v) { const f = TYPES.find(d => d[0] === v); return f ? f[1] : v; }
+/** 제목 앞에 붙이는 문제 번호(#42). 문의·토론에서 번호로 부를 수 있게 사용자 화면 곳곳에 둔다. 숫자가 아니면 빈 문자열 */
+function problemNoHtml(id) {
+  const n = Number(id);
+  return Number.isInteger(n) && n > 0 ? `<span class="pl-no" title="문제 번호">#${n}</span>` : "";
+}
 
 /**
  * 난이도 배지 HTML — 색과 글자를 <한 곳에서> 만든다(2026-08-29 개편 3단계).
