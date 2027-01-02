@@ -79,7 +79,7 @@ async function start() {
     return;
   }
   const code = data.building.filter(s => s.kind === "CODE").length;
-  $("summary").textContent = `공사 중 ${data.building.length - code}곳 · 열렸지만 문제가 없는 역 ${data.noProblem.length}곳 · 자바 코드 노선 공사 중 ${code}곳`;
+  $("summary").textContent = `공사 중 ${data.building.length - code}곳 · 열렸지만 문제가 없는 역 ${data.noProblem.length}곳 · 코드 연습 노선 공사 중 ${code}곳`;
   if (data.unusedCodeTopics === 0) {
     $("codeNote").innerHTML = `<div class="alert info">안 쓴 코드 주제가 없어요. 배치는 가장 오래 안 쓴 주제를 다시 써서 있는 역에 문제만 늘려요.
       새 코드 역을 열려면 <a href="/admin/topics.html">주제 대기열</a>에 코드 주제를 더하세요.</div>`;

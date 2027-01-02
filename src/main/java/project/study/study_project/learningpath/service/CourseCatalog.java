@@ -180,7 +180,7 @@ public class CourseCatalog {
     }
 
     /**
-     * 자바 코드 코스 —코드 주제 하나가 단계 하나이고, 자바 코드 노선의 역 하나다(설계 2026-12-02-station-admin-code-line).
+     * 코드 연습 코스 —코드 주제 하나가 단계 하나이고, 코드 연습 노선의 역 하나다(설계 2026-12-02-station-admin-code-line).
      * 문제가 있는 주제만 대기열 순서로 세우고, 주제가 없는 코드 문제는 맨 끝 단계에 모은다.
      */
     private Optional<Course> codeCourse() {
@@ -194,7 +194,7 @@ public class CourseCatalog {
             steps.add(Course.Step.code(steps.size() + 1, null, "그 밖의 코드 문제"));
         }
         return steps.isEmpty() ? Optional.empty() : Optional.of(new Course(PathKey.code(CODE_LANGUAGE),
-                "자바 코드 문제", "코드를 읽고 실행 결과·빈칸·오류 지점을 맞혀요. 단계 하나가 자바 코드 노선의 역 하나예요.", steps));
+                "코드 연습", "자바 코드를 읽고 실행 결과·빈칸·오류 지점을 맞혀요. 단계 하나가 코드 연습 노선의 역 하나예요.", steps));
     }
 
     /** 대기열에서 편을 끈 주제의 문서 — 짝이 없어도 편 이름을 단다(SR #425) */

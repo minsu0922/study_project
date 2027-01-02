@@ -73,9 +73,12 @@ public interface LearningPathStatsRepository extends Repository<Problem, Long> {
             + "where p.hidden = false and p.documentSlug in :slugs group by p.documentSlug")
     List<KeyCount> countProblemsBySlug(@Param("slugs") Collection<String> slugs);
 
-    /** 코드 코스의 단계마다 문제 수 — 코드 주제로 묶는다. 주제가 없는 문제는 topicId가 null인 한 줄이다 */
+    /**
+     * 코드 코스의 단계마다 문제 수 — 코드 주제로 묶는다. 주제가 없는 문제는 topicId가 null인 한 줄이다.
+     * 코드 코스 쿼리는 모두 문서에서 낸 코드 문제(documentSlug 있음)를 뺀다. 그 문제는 분야 코스의 단계다
+     */
     @Query("select p.topicId as topicId, count(p) as cnt from Problem p "
-            + "where p.hidden = false and p.code is not null and p.codeLanguage = :lang group by p.topicId")
+            + "where p.hidden = false and p.code is not null and p.codeLanguage = :lang and p.documentSlug is null group by p.topicId")
     List<TopicCount> countCodeProblemsByTopic(@Param("lang") String lang);
 
     interface TopicCount {
@@ -112,6 +115,7 @@ public interface LearningPathStatsRepository extends Repository<Problem, Long> {
                    count(distinct case when s.correct = true then p.id end) as solved
             from Submission s join s.problem p
             where s.userId = :userId and p.hidden = false and p.code is not null and p.codeLanguage = :lang
+                  and p.documentSlug is null
             group by p.topicId
             """)
     List<TopicProgress> codeProgressByTopic(@Param("userId") Long userId, @Param("lang") String lang);
@@ -125,7 +129,7 @@ public interface LearningPathStatsRepository extends Repository<Problem, Long> {
     List<Problem> findStepCodeProblems(@Param("lang") String lang, @Param("topicId") Long topicId);
 
     @Query("select p from Problem p where p.hidden = false and p.code is not null "
-            + "and p.codeLanguage = :lang and p.topicId is null order by p.id asc")
+            + "and p.codeLanguage = :lang and p.topicId is null and p.documentSlug is null order by p.id asc")
     List<Problem> findStepCodeProblemsWithoutTopic(@Param("lang") String lang);
 
     /** 넘긴 문제 가운데 내가 맞힌 적 있는 것 — 단계 세트에서 아직 못 맞힌 문제를 앞에 세운다 */
