@@ -771,6 +771,8 @@ function codeBlockHtml(code, focusLine, language) {
   if (!code) return "";
   // 글 자료(text)는 코드가 아니다. 줄 번호·고정폭이 붙으면 한글이 띄엄띄엄 읽힌다(2026-11-28)
   if (language === "text") {
+    // 고급 자료의 자바 코드는 코드 상자로 그린다. 저장 값을 java로 두면 자바 코스 문제 수에 섞여서 text로 남긴다
+    if (JAVA_EXHIBIT_HEAD.test(String(code).trimStart())) return codeBlockHtml(code, focusLine, "java");
     // 명령 줄($ …)이 있으면 터미널 출력이다 — 칸을 맞춰야 읽히므로 고정폭 검은 창으로 그린다
     const text = String(code).replaceAll("\r\n", "\n");
     if (/^\$ /m.test(text)) {
@@ -807,6 +809,9 @@ function codeBlockHtml(code, focusLine, language) {
       escapeHtml(line) || " "}</span></span>`
   ).join("\n")}</code></pre></div>`;
 }
+
+/** 자바 코드 자료의 첫 줄: 애너테이션이나 선언. 로그(시각으로 시작)·표·HTTP 줄과 겹치지 않는다 */
+const JAVA_EXHIBIT_HEAD = /^(?:@[A-Z]\w*|(?:public|protected|private|class|interface|record|import|package)\s)/;
 
 const PROBLEM_CODE_LABEL = { java: "Java", sql: "SQL", yaml: "YAML", yml: "YAML", bash: "Bash", sh: "Bash",
   json: "JSON", xml: "XML", http: "HTTP", javascript: "JavaScript", js: "JavaScript", kotlin: "Kotlin" };
